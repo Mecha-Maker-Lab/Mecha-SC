@@ -42,6 +42,7 @@ android {
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBanner\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitial\"")
         buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewarded\"")
+        buildConfigField("boolean", "GUEST_MODE", "false")
         buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/oztok/\"")
         buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL").orEmpty()}\"")
         buildConfigField("String", "MORE_APPS_URL", "\"https://play.google.com/store/apps/dev?id=MMLab\"")
@@ -67,6 +68,15 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             val release = signingConfigs.getByName("release")
             if (release.storeFile != null) signingConfig = release
+        }
+        // نسخة المطوّر الشخصية للتجربة: مثل release لكن تسجيل الدخول اختياري ورصيد بلا حد دون حساب.
+        // معرّف مختلف فتُثبَّت بجانب نسخة المتجر، ولا تُرفع إلى Play أبدًا.
+        create("personal") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".personal"
+            versionNameSuffix = "-personal"
+            matchingFallbacks += "release"
+            buildConfigField("boolean", "GUEST_MODE", "true")
         }
     }
 

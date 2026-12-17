@@ -122,6 +122,10 @@ private fun SignInStep(state: OnboardingUiState, onEvent: (OnboardingEvent) -> U
             { onEvent(OnboardingEvent.SignIn) },
             Modifier.fillMaxWidth(),
         )
+        if (state.canSkipSignIn) {
+            Spacer(Modifier.height(Spacing.sm))
+            PillButton(stringResource(R.string.onb_signin_skip), { onEvent(OnboardingEvent.SkipSignIn) }, Modifier.fillMaxWidth(), filled = false)
+        }
     }
 }
 

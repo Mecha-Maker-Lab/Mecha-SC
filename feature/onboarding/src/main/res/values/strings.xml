@@ -7,6 +7,7 @@
     <string name="onb_signin_title">Sign in with Google</string>
     <string name="onb_signin_body">OzTok keeps your scroll balance and subscription on your Google account, so they stay with you on any phone.</string>
     <string name="onb_signin_button">Continue with Google</string>
+    <string name="onb_signin_skip">Skip (unlimited test mode)</string>
     <string name="onb_access_title">Allow car control</string>
     <string name="onb_access_body">OzTok needs the Accessibility service to move between TikTok videos when you press your car buttons.</string>
     <string name="onb_access_disclosure_title">How OzTok uses Accessibility</string>

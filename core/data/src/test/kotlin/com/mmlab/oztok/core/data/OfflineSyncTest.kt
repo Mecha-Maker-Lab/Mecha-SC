@@ -48,7 +48,8 @@ class OfflineSyncTest {
         override fun observe(uid: String) = emptyFlow<ServerBalance?>()
     }
 
-    private fun repo(scope: TestScope, store: LedgerStore, server: ServerApi, scheduled: MutableList<Unit>) = LedgerBalanceRepository(
+    private fun repo(scope: TestScope, store: LedgerStore, server: ServerApi, scheduled: MutableList<Unit>, guest: Boolean = false) = LedgerBalanceRepository(
+        features = com.mmlab.oztok.core.domain.config.AppFeatures(guestMode = guest),
         store = store,
         api = server,
         plans = object : PlanRepository {
@@ -75,6 +76,23 @@ class OfflineSyncTest {
         assertThat(store.saved.pending).hasSize(2)
         assertThat(scheduled).isNotEmpty()
         assertThat(repo.balance.value.remaining).isEqualTo(1)
+    }
+
+    @Test fun guestModeWithoutAccountIsUnlimitedAndQueuesNothing() = runTest(UnconfinedTestDispatcher()) {
+        val store = MemoryStore(LedgerState())
+        val scheduled = mutableListOf<Unit>()
+        val repo = repo(this, store, FakeServer(0), scheduled, guest = true)
+        repeat(100) { assertThat(repo.deduct()).isEqualTo(DeductResult.Allowed(null)) }
+        advanceUntilIdle()
+        assertThat(store.saved.pending).isEmpty()
+        assertThat(scheduled).isEmpty()
+        assertThat(repo.balance.value.remaining).isNull()
+        assertThat(repo.balance.value.loaded).isTrue()
+    }
+
+    @Test fun storeBuildWithoutAccountHasNoScrolls() = runTest(UnconfinedTestDispatcher()) {
+        val repo = repo(this, MemoryStore(LedgerState()), FakeServer(0), mutableListOf(), guest = false)
+        assertThat(repo.deduct()).isEqualTo(DeductResult.Exhausted)
     }
 
     @Test fun syncWhenBackOnlineClearsQueueAndUsesServerValue() = runTest(UnconfinedTestDispatcher()) {

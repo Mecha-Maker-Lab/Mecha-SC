@@ -7,6 +7,7 @@
     <string name="onb_signin_title">الدخول بحساب Google</string>
     <string name="onb_signin_body">يحفظ OzTok رصيد التمرير والاشتراك في حساب Google، فيبقيان معك على أي هاتف.</string>
     <string name="onb_signin_button">المتابعة بحساب Google</string>
+    <string name="onb_signin_skip">تخطٍّ (وضع التجربة بلا حد)</string>
     <string name="onb_access_title">السماح بالتحكم من السيارة</string>
     <string name="onb_access_body">يحتاج OzTok خدمة Accessibility للانتقال بين فيديوهات TikTok عند الضغط على أزرار السيارة.</string>
     <string name="onb_access_disclosure_title">كيف يستخدم OzTok خدمة Accessibility</string>

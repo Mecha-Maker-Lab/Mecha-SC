@@ -7,6 +7,7 @@ import com.mmlab.oztok.core.domain.balance.DeductResult
 import com.mmlab.oztok.core.domain.balance.Ledger
 import com.mmlab.oztok.core.domain.balance.LedgerState
 import com.mmlab.oztok.core.domain.balance.ServerBalance
+import com.mmlab.oztok.core.domain.config.AppFeatures
 import com.mmlab.oztok.core.domain.repo.AuthRepository
 import com.mmlab.oztok.core.domain.repo.BalanceRepository
 import com.mmlab.oztok.core.domain.repo.BalanceView
@@ -46,10 +47,11 @@ class LedgerBalanceRepository @Inject constructor(
     private val store: LedgerStore,
     private val api: ServerApi,
     private val plans: PlanRepository,
-    auth: AuthRepository,
+    private val auth: AuthRepository,
     private val clock: Clock,
     private val scheduler: SyncScheduler,
     @AppScope private val scope: CoroutineScope,
+    private val features: AppFeatures,
 ) : BalanceRepository {
     private val state = MutableStateFlow<LedgerState?>(null)
     private val mutex = Mutex()
@@ -73,7 +75,9 @@ class LedgerBalanceRepository @Inject constructor(
         }.launchIn(scope)
     }
 
-    override val balance: StateFlow<BalanceView> = combine(state, plans.catalog) { s, catalog ->
+    override val balance: StateFlow<BalanceView> = combine(state, plans.catalog, auth.userId) { s, catalog, uid ->
+        // نسخة التجربة دون حساب: تمرير بلا حد محليًا
+        if (isGuest(uid)) return@combine BalanceView(true, catalog.plan(null).id, null, 0, null, false)
         val ledger = s ?: LedgerState()
         val server = ledger.server
         val now = clock.now()
@@ -88,7 +92,10 @@ class LedgerBalanceRepository @Inject constructor(
         )
     }.stateIn(scope, SharingStarted.Eagerly, BalanceView(false, "free", 0, 0, null, false))
 
+    private fun isGuest(uid: String?) = features.guestMode && uid == null
+
     override suspend fun deduct(): DeductResult {
+        if (isGuest(auth.userId.value)) return DeductResult.Allowed(null)
         loaded.await()
         val result = mutex.withLock {
             val current = state.value ?: LedgerState()

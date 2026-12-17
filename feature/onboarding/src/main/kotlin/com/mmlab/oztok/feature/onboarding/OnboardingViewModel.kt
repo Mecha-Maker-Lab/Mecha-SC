@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mmlab.oztok.core.control.CarConnectionMonitor
 import com.mmlab.oztok.core.control.PairedDevice
+import com.mmlab.oztok.core.domain.config.AppFeatures
 import com.mmlab.oztok.core.domain.repo.AppResult
 import com.mmlab.oztok.core.domain.repo.AuthRepository
 import com.mmlab.oztok.core.domain.repo.ErrorKind
@@ -29,11 +30,14 @@ data class OnboardingUiState(
     val devices: List<PairedDevice> = emptyList(),
     val selectedAddress: String? = null,
     val finished: Boolean = false,
+    /** نسخة التجربة فقط: يمكن تخطي تسجيل الدخول. */
+    val canSkipSignIn: Boolean = false,
 )
 
 sealed interface OnboardingEvent {
     data object AcceptSafety : OnboardingEvent
     data object SignIn : OnboardingEvent
+    data object SkipSignIn : OnboardingEvent
     data object ContinueFromAccessibility : OnboardingEvent
 
     /** عند العودة للشاشة من إعدادات النظام أو بعد نتيجة الإذن. */
@@ -48,8 +52,14 @@ class OnboardingViewModel @Inject constructor(
     private val auth: AuthRepository,
     private val car: CarConnectionMonitor,
     private val saved: SavedStateHandle,
+    private val features: AppFeatures,
 ) : ViewModel() {
-    private val mutableState = MutableStateFlow(OnboardingUiState(step = saved.get<String>(KEY_STEP)?.let(OnboardingStep::valueOf) ?: OnboardingStep.SAFETY))
+    private val mutableState = MutableStateFlow(
+        OnboardingUiState(
+            step = saved.get<String>(KEY_STEP)?.let(OnboardingStep::valueOf) ?: OnboardingStep.SAFETY,
+            canSkipSignIn = features.guestMode,
+        ),
+    )
     val uiState: StateFlow<OnboardingUiState> = mutableState.asStateFlow()
 
     init {
@@ -58,7 +68,7 @@ class OnboardingViewModel @Inject constructor(
             val s = settings.current()
             val first = when {
                 !s.safetyAccepted -> OnboardingStep.SAFETY
-                auth.userId.value == null -> OnboardingStep.SIGN_IN
+                auth.userId.value == null && mutableState.value.step <= OnboardingStep.SIGN_IN -> OnboardingStep.SIGN_IN
                 else -> mutableState.value.step.coerceAtLeast(OnboardingStep.ACCESSIBILITY)
             }
             go(first)
@@ -84,6 +94,8 @@ class OnboardingViewModel @Inject constructor(
                     is AppResult.Failure -> mutableState.update { it.copy(signingIn = false, error = r.kind) }
                 }
             }
+
+            OnboardingEvent.SkipSignIn -> if (features.guestMode) go(OnboardingStep.ACCESSIBILITY)
 
             OnboardingEvent.ContinueFromAccessibility -> if (mutableState.value.accessibilityEnabled) go(OnboardingStep.DEVICE)
 

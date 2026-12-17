@@ -3,6 +3,7 @@ package com.mmlab.oztok
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mmlab.oztok.core.data.FirebaseGate
+import com.mmlab.oztok.core.domain.config.AppFeatures
 import com.mmlab.oztok.core.domain.repo.AuthRepository
 import com.mmlab.oztok.core.domain.repo.BalanceRepository
 import com.mmlab.oztok.core.domain.repo.PlanRepository
@@ -28,13 +29,14 @@ class MainViewModel @Inject constructor(
     auth: AuthRepository,
     plans: PlanRepository,
     gate: FirebaseGate,
+    features: AppFeatures,
 ) : ViewModel() {
     /** null حتى تُقرأ الإعدادات؛ تبقى شاشة النظام ظاهرة حتى ذلك. */
     val state: StateFlow<MainUiState?> = combine(settings.settings, auth.userId, balance.balance) { s, uid, b ->
         MainUiState(
             settings = s,
-            // تسجيل الدخول إلزامي متى كان Firebase مهيأ
-            needsOnboarding = !s.onboardingDone || (gate.available && uid == null),
+            // تسجيل الدخول إلزامي متى كان Firebase مهيأ، إلا في نسخة التجربة
+            needsOnboarding = !s.onboardingDone || (gate.available && uid == null && !features.guestMode),
             isSubscriber = b.isSubscriber,
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
