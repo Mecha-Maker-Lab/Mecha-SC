@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onb_step">الخطوة %1$s من %2$s</string>
+    <string name="onb_safety_title">السلامة أولًا</string>
+    <string name="onb_safety_body">لا يُستخدم OzTok أثناء القيادة. يتحكم الراكب في الفيديوهات، أو يُستخدم والسيارة متوقفة فقط.</string>
+    <string name="onb_safety_accept">مفهوم</string>
+    <string name="onb_signin_title">الدخول بحساب Google</string>
+    <string name="onb_signin_body">يحفظ OzTok رصيد التمرير والاشتراك في حساب Google، فيبقيان معك على أي هاتف.</string>
+    <string name="onb_signin_button">المتابعة بحساب Google</string>
+    <string name="onb_access_title">السماح بالتحكم من السيارة</string>
+    <string name="onb_access_body">يحتاج OzTok خدمة Accessibility للانتقال بين فيديوهات TikTok عند الضغط على أزرار السيارة.</string>
+    <string name="onb_access_disclosure_title">كيف يستخدم OzTok خدمة Accessibility</string>
+    <string name="onb_access_disclosure">• يتحقق فقط هل TikTok أو TikTok Lite هو التطبيق الظاهر على الشاشة.\n• ينفّذ سحبة (الفيديو التالي أو السابق) أو نقرة (تشغيل/إيقاف) على TikTok عند الضغط على زر في السيارة.\n• لا يقرأ أي نص أو محتوى أو بيانات شخصية من الشاشة، ولا يجمعها ولا يحفظها ولا يشاركها.\n• لا يفعل شيئًا في أي تطبيق آخر.</string>
+    <string name="onb_access_button">موافقة وفتح الإعدادات</string>
+    <string name="onb_access_hint">في الإعدادات: افتح \"التطبيقات المثبتة\" أو \"التطبيقات التي تم تنزيلها\"، واختر \"أزرار السيارة في OzTok\" وفعّلها.</string>
+    <string name="onb_access_done">خدمة Accessibility مفعّلة</string>
+    <string name="onb_device_title">اختيار السيارة</string>
+    <string name="onb_device_body">اختيار السيارة من أجهزة Bluetooth المقترنة بهذا الهاتف. يعمل OzTok مع هذا الجهاز فقط.</string>
+    <string name="onb_device_permission">السماح بالوصول إلى Bluetooth</string>
+    <string name="onb_device_permission_body">يحتاج OzTok هذا الإذن لرؤية أجهزة Bluetooth المقترنة ومعرفة وقت اتصال السيارة.</string>
+    <string name="onb_device_empty_title">لا أجهزة مقترنة</string>
+    <string name="onb_device_empty_body">إقران الهاتف بالسيارة من إعدادات Bluetooth، ثم العودة إلى هنا.</string>
+    <string name="onb_device_open_bt">فتح إعدادات Bluetooth</string>
+    <string name="onb_device_selected">مختار</string>
+    <string name="onb_finish">إنهاء</string>
+    <string name="onb_continue">متابعة</string>
+    <string name="err_no_network">لا يوجد اتصال بالإنترنت. تحقق من الاتصال ثم أعد المحاولة.</string>
+    <string name="err_cancelled">أُلغي الدخول.</string>
+    <string name="err_not_configured">هذه النسخة غير مربوطة بخادم OzTok بعد.</string>
+    <string name="err_no_account">لا يوجد حساب Google على هذا الهاتف. يمكن إضافته من إعدادات النظام.</string>
+    <string name="err_generic">حدث خطأ. أعد المحاولة.</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="oz_explaining">Oz روبوت MMLab يشرح</string>
+</resources>

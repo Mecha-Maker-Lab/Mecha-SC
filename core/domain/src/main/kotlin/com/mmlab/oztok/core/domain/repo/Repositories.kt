@@ -101,3 +101,14 @@ interface RewardedAds {
     fun load()
     fun show()
 }
+
+/** سجل الأعطال المحلي: بيانات تقنية فقط (لا نصوص المستخدم)، آخر 5 أعطال. */
+interface CrashLogRepository {
+    fun record(error: Throwable, lastScreens: List<String>)
+
+    /** نص تقني جاهز للإرفاق برسالة "تواصل معنا"، أو null إن لم توجد أعطال. */
+    fun report(): String?
+    fun hasUnreadCrash(): Boolean
+    fun markRead()
+    fun clear()
+}
