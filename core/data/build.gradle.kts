@@ -3,6 +3,7 @@ plugins {
     id("oztok.android.library")
     id("oztok.hilt")
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kover)
 }
 
 android {
@@ -29,4 +30,34 @@ dependencies {
     implementation(libs.credentials.play)
     implementation(libs.googleid)
     testImplementation(libs.turbine)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+}
+
+// بوابة التغطية: 70% على الأقل لطبقة البيانات.
+// تُستثنى المحوّلات الرقيقة حول SDKs التي لا تعمل إلا مع خدمات Google الحقيقية (تُختبر يدويًا وفي CI على المحاكي)،
+// والكود المولَّد من Hilt.
+kover {
+    reports {
+        filters {
+            excludes {
+                classes(
+                    "com.mmlab.oztok.core.data.di.*",
+                    "com.mmlab.oztok.core.data.server.FirebaseServerApi*",
+                    "com.mmlab.oztok.core.data.auth.FirebaseAuthRepository*",
+                    "com.mmlab.oztok.core.data.billing.PlayBillingRepository*",
+                    "com.mmlab.oztok.core.data.FirebaseGate*",
+                    "com.mmlab.oztok.core.data.CurrentActivity*",
+                    "com.mmlab.oztok.core.data.plan.RemoteConfigPlanRepository*",
+                    "com.mmlab.oztok.core.data.balance.SyncWorker*",
+                    "com.mmlab.oztok.core.data.balance.WorkManagerSyncScheduler*",
+                    "hilt_aggregated_deps.*",
+                    "*_Factory*", "*_HiltModules*", "*Hilt_*", "*_AssistedFactory*", "*BuildConfig",
+                )
+            }
+        }
+        verify {
+            rule { minBound(70) }
+        }
+    }
 }

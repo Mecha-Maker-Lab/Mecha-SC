@@ -78,7 +78,7 @@ fun HomeScreen(
     Column(Modifier.fillMaxSize().background(c.background)) {
         OzTopBar(stringResource(R.string.home_title)) {
             IconButton(onClick = onSettings) {
-                Icon(painterResource(DsR.drawable.ic_tune), contentDescription = stringResource(R.string.home_settings), tint = c.background)
+                Icon(painterResource(DsR.drawable.ic_tune), contentDescription = stringResource(R.string.home_settings), tint = c.onBar)
             }
         }
         PatternBackground(Modifier.weight(1f).fillMaxWidth()) {

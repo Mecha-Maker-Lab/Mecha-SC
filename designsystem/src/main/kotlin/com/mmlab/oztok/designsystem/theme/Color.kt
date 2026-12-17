@@ -30,7 +30,14 @@ data class OzColors(
     val hovered: Color,
     val selected: Color,
     val isDark: Boolean,
-)
+) {
+    /**
+     * الشريط العلوي: حبري بنص ورقي في الفاتح. في الداكن يصبح سطحًا داكنًا بنص فاتح وحد سفلي،
+     * لأن شريطًا فاتحًا فوق الأسود يبهر العين ليلًا في السيارة (الداكن مصمَّم وليس معكوسًا).
+     */
+    val bar: Color get() = if (isDark) surface else ink
+    val onBar: Color get() = if (isDark) ink else background
+}
 
 /** القيم الخام في مكان واحد. */
 object Palette {

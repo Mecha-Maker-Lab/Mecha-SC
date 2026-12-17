@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.oss.licenses)
     alias(libs.plugins.roborazzi)
+    alias(libs.plugins.play.publisher)
 }
 
 // Firebase اختياري وقت البناء: لا نفعّل الإضافة إلا إن وُضع ملف google-services.json (لا يُرفع إلى git)
@@ -34,13 +35,14 @@ android {
     defaultConfig {
         // معرّف الحزمة ثابت بعد الإصدار الأول ولا يتغير أبدًا
         applicationId = "com.mmlab.oztok"
-        versionCode = 1
+        // في CI يأتي رقم الإصدار من رقم التشغيل حتى يزيد مع كل رفع إلى Play
+        versionCode = System.getenv("OZTOK_VERSION_CODE")?.toIntOrNull() ?: 1
         versionName = "1.0.0"
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBanner\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitial\"")
         buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewarded\"")
-        buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/OzTok/privacy/oztok/\"")
+        buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/oztok/\"")
         buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL").orEmpty()}\"")
         buildConfigField("String", "MORE_APPS_URL", "\"https://play.google.com/store/apps/dev?id=MMLab\"")
     }
@@ -124,4 +126,13 @@ dependencies {
     testImplementation(libs.roborazzi.compose)
     testImplementation(libs.roborazzi.junit)
     debugImplementation(libs.compose.ui.test.manifest)
+}
+
+// النشر إلى مسار الاختبار الداخلي في Play عبر Gradle Play Publisher (في CI فقط).
+// بيانات حساب الخدمة تأتي من متغير البيئة ANDROID_PUBLISHER_CREDENTIALS (سر GitHub)، وملفات المتجر
+// تُنسخ من store/ إلى src/main/play بالسكربت tools/stage_play_listing.py قبل النشر.
+play {
+    track.set("internal")
+    defaultToAppBundles.set(true)
+    releaseStatus.set(com.github.triplet.gradle.androidpublisher.ReleaseStatus.COMPLETED)
 }

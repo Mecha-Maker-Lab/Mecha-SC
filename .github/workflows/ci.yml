@@ -31,7 +31,7 @@ jobs:
       - name: Unit, architecture and screenshot tests
         run: ./gradlew test verifyRoborazziDebug --stacktrace
       - name: Coverage (Kover) and mutation (Pitest)
-        run: ./gradlew :core:domain:koverVerify :core:domain:pitest --stacktrace
+        run: ./gradlew :core:domain:koverVerify :core:data:koverVerify :core:domain:pitest --stacktrace
       - name: Detekt, ktlint, Lint
         run: ./gradlew detekt spotlessCheck :app:lintDebug --stacktrace
       - uses: actions/upload-artifact@v4
@@ -41,6 +41,18 @@ jobs:
           path: |
             **/build/reports/**
             **/build/outputs/roborazzi/**
+
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Check store text limits and image sizes
+        run: python3 tools/check_store.py
 
   functions:
     runs-on: ubuntu-latest

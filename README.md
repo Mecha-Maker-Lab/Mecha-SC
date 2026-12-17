@@ -121,6 +121,41 @@ cp .env.example .env && chmod 600 .env
 ```
 يبني APK وAAB موقّعين في `app/build/outputs/apk/release/` و`app/build/outputs/bundle/release/`. ملف `mapping.txt` في `app/build/outputs/mapping/release/`.
 
+### أسرار GitHub للنشر الآلي
+كل دمج في `main` يبني الحزمة ويرفعها مع ملفات `store/` إلى الاختبار الداخلي في Play (انظر [`store/release_guide.md`](store/release_guide.md)). الأوامر تقرأ القيم من `.env` والملفات مباشرة ولا تطبع شيئًا. يلزمها `gh`:
+```bash
+sudo dnf install -y gh && gh auth login
+```
+يثبّت أداة GitHub ويسجّل دخولك.
+```bash
+set -a && . ./.env && set +a
+```
+يحمّل قيم `.env` في الطرفية الحالية فقط دون عرضها.
+```bash
+base64 -w0 oztok-upload.p12 | gh secret set OZTOK_KEYSTORE_BASE64 -R Mecha-Maker-Lab/OzTok
+```
+يرفع مخزن المفاتيح مُرمّزًا كسرّ مشفّر.
+```bash
+printf '%s' "$OZTOK_KEYSTORE_PASSWORD" | gh secret set OZTOK_KEYSTORE_PASSWORD -R Mecha-Maker-Lab/OzTok
+```
+يرفع كلمة مرور المخزن دون أن تظهر.
+```bash
+base64 -w0 app/google-services.json | gh secret set OZTOK_GOOGLE_SERVICES_JSON_BASE64 -R Mecha-Maker-Lab/OzTok
+```
+يرفع ملف Firebase (بعد تنزيله في الخطوة 3).
+```bash
+gh secret set OZTOK_PLAY_SERVICE_ACCOUNT_JSON -R Mecha-Maker-Lab/OzTok < ~/Downloads/oztok-play-publisher.json
+```
+يرفع مفتاح حساب خدمة النشر في Play (انظر أدناه). غيّر المسار لمكان الملف عندك ثم احذف الملف.
+```bash
+for k in OZTOK_ADMOB_APP_ID OZTOK_ADMOB_BANNER_ID OZTOK_ADMOB_INTERSTITIAL_ID OZTOK_ADMOB_REWARDED_ID OZTOK_CONTACT_EMAIL; do printf '%s' "${!k}" | gh secret set "$k" -R Mecha-Maker-Lab/OzTok; done
+```
+يرفع معرّفات AdMob الحقيقية وبريد التواصل من `.env` (أضفها هناك أولًا).
+
+### حساب خدمة Play (للنشر الآلي)
+1. Google Cloud Console (نفس مشروع Firebase) ← IAM ← Service accounts ← Create باسم `oztok-play-publisher` ← Keys ← Add key ← JSON.
+2. Play Console ← Users and permissions ← Invite new users ← بريد حساب الخدمة ← صلاحية التطبيق OzTok: *Release to testing tracks* و*Manage store presence*.
+
 ---
 
 ## 6. التثبيت على هاتفك عبر Wi-Fi
@@ -172,6 +207,8 @@ adb logcat -s OzTokLatency
 ---
 
 ## 8. ملفات مهمة
-- المتجر: [`store/`](store/) · الخصوصية: [`store/privacy_policy.md`](store/privacy_policy.md) و[`docs/privacy/oztok/index.html`](docs/privacy/oztok/index.html)
+- المتجر: [`store/`](store/) · الخصوصية: [`privacy_policy.md`](privacy_policy.md) و[`docs/privacy/oztok/index.html`](docs/privacy/oztok/index.html)
 - إجابات Play Console: [`store/play_console_answers.md`](store/play_console_answers.md) · دليل الإصدار: [`store/release_guide.md`](store/release_guide.md)
+- `docs/app-ads.txt` ← يُنقل إلى جذر `mecha-maker-lab.github.io`. صفحة الخصوصية تُنشر على `https://mecha-maker-lab.github.io/privacy/oztok/`.
+- أدوات: `python3 tools/store_assets.py` (يعيد توليد صور المتجر من لقطات `StoreScreenshotTest`)، `python3 tools/privacy_page.py`، `python3 tools/check_store.py`.
 - [`LEARNING.md`](LEARNING.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md)

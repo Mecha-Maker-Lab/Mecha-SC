@@ -1,5 +1,7 @@
-# الإصدار: عند الدمج في main (أو يدويًا) نبني APK وAAB موقّعين ونرفعهما كمخرجات وكإصدار على GitHub.
-# الرفع إلى Google Play يدوي أول مرة (انظر docs/release_guide.md). الأسرار في GitHub Actions secrets فقط ولا تُطبع أبدًا.
+# الإصدار: عند كل دمج في main نبني AAB وAPK موقّعين (versionCode من رقم التشغيل)، ثم نرفع الحزمة
+# وكل ما في store/ إلى مسار الاختبار الداخلي في Play عبر Gradle Play Publisher. الترقية إلى الاختبار المغلق والإنتاج يدوية.
+# أول رفع للتطبيق يجب أن يكون يدويًا من Play Console (انظر store/release_guide.md).
+# الأسرار في GitHub Actions secrets فقط ولا تُطبع أبدًا.
 name: Release
 
 on:
@@ -40,6 +42,7 @@ jobs:
           OZTOK_ADMOB_INTERSTITIAL_ID: ${{ secrets.OZTOK_ADMOB_INTERSTITIAL_ID }}
           OZTOK_ADMOB_REWARDED_ID: ${{ secrets.OZTOK_ADMOB_REWARDED_ID }}
           OZTOK_CONTACT_EMAIL: ${{ secrets.OZTOK_CONTACT_EMAIL }}
+          OZTOK_VERSION_CODE: ${{ github.run_number }}
         run: ./gradlew :app:assembleRelease :app:bundleRelease --stacktrace
       - name: Verify signature and 16 KB alignment
         run: |
@@ -48,7 +51,28 @@ jobs:
           "$BT/apksigner" verify "$APK"
           "$BT/zipalign" -c -P 16 4 "$APK"
           jarsigner -verify app/build/outputs/bundle/release/app-release.aab > /dev/null
-          rm -f "$RUNNER_TEMP/oztok-upload.p12" app/google-services.json
+      - name: Check store files
+        run: python3 tools/check_store.py
+      # الرفع إلى Play internal مع ملفات المتجر؛ يُتخطّى إن لم يُضبط سر حساب الخدمة بعد
+      - name: Publish to Play internal testing
+        env:
+          ANDROID_PUBLISHER_CREDENTIALS: ${{ secrets.OZTOK_PLAY_SERVICE_ACCOUNT_JSON }}
+          OZTOK_KEYSTORE_PASSWORD: ${{ secrets.OZTOK_KEYSTORE_PASSWORD }}
+          OZTOK_KEY_PASSWORD: ${{ secrets.OZTOK_KEYSTORE_PASSWORD }}
+          OZTOK_KEY_ALIAS: upload
+          OZTOK_ADMOB_APP_ID: ${{ secrets.OZTOK_ADMOB_APP_ID }}
+          OZTOK_ADMOB_BANNER_ID: ${{ secrets.OZTOK_ADMOB_BANNER_ID }}
+          OZTOK_ADMOB_INTERSTITIAL_ID: ${{ secrets.OZTOK_ADMOB_INTERSTITIAL_ID }}
+          OZTOK_ADMOB_REWARDED_ID: ${{ secrets.OZTOK_ADMOB_REWARDED_ID }}
+          OZTOK_CONTACT_EMAIL: ${{ secrets.OZTOK_CONTACT_EMAIL }}
+          OZTOK_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          if [ -z "$ANDROID_PUBLISHER_CREDENTIALS" ]; then echo "Play service account not set; skipping upload"; exit 0; fi
+          python3 tools/stage_play_listing.py
+          ./gradlew :app:publishBundle :app:publishListing --artifact-dir app/build/outputs/bundle/release
+      - name: Remove secret files
+        if: always()
+        run: rm -f "$RUNNER_TEMP/oztok-upload.p12" app/google-services.json
       - uses: actions/upload-artifact@v4
         with:
           name: oztok-release

@@ -43,7 +43,7 @@ IBM Plex Sans Arabic (عادي، نصف عريض، عريض) لكل النصوص
 | أهداف اللمس | 48dp على الأقل |
 
 ## المكونات
-`OzTopBar` (شريط حبري)، `RivetedCard`، `PlainItem`، `PillButton`، `SwitchRow`، `StatusLine`، `SectionTitle`،
+`OzTopBar` (شريط حبري في الفاتح؛ سطح داكن بحد سفلي في الداكن لتجنب الإبهار ليلًا)، `RivetedCard`، `PlainItem`، `PillButton`، `SwitchRow`، `StatusLine`، `SectionTitle`،
 `SegmentedProgress` (10 مقاطع، يمتلئ من بداية السطر)، `MechanicalLoader` (يظهر بعد 300ms)، `OzStateView` (فارغ/خطأ بزر تصحيح)،
 `AnimatedSplash`، `OzWelcomeScreen`، `PatternBackground`، `Modifier.filterTouchesWhenObscured()` (حماية من النقر المخفي).
 

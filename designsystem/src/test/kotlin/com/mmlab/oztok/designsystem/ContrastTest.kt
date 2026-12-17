@@ -34,6 +34,7 @@ class ContrastTest {
         "success/background" to (c.success to c.background), "warning/background" to (c.warning to c.background),
         "error/background" to (c.error to c.background), "error/surface" to (c.error to c.surface),
         "info/background" to (c.info to c.background), "ink/hovered" to (c.ink to c.hovered), "ink/selected" to (c.ink to c.selected),
+        "onBar/bar" to (c.onBar to c.bar),
     )
 
     @Test fun `text pairs pass AA in every theme`() {

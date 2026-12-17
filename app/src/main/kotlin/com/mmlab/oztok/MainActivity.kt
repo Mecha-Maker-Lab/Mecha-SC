@@ -29,6 +29,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.mmlab.oztok.ads.AdsManager
 import com.mmlab.oztok.ads.BannerAd
@@ -101,9 +102,10 @@ class MainActivity : AppCompatActivity() {
             ThemeMode.DARK -> true
         }
         OzTheme(dark = dark, softBlack = s.darkStyle == DarkStyle.SOFT_BLACK) {
-            SystemBars(dark)
             // شاشة البداية المتحركة لا تُعاد عند الفتح لأجل الإعلان بمكافأة
             var splashDone by rememberSaveable { mutableStateOf(openedForReward) }
+            var topBarShown by remember { mutableStateOf(false) }
+            SystemBars(dark, topBar = topBarShown && splashDone && s.welcomeShown)
             when {
                 !splashDone -> AnimatedSplash(stringResource(R.string.splash_description)) { splashDone = true }
 
@@ -115,14 +117,18 @@ class MainActivity : AppCompatActivity() {
                     onDone = viewModel::welcomeDone,
                 )
 
-                else -> MainContent(state, actions, openedForReward)
+                else -> MainContent(state, actions, openedForReward) { topBarShown = it }
             }
         }
     }
 
     @Composable
-    private fun MainContent(state: MainUiState, actions: ActivitySettingsActions, openedForReward: Boolean) {
+    private fun MainContent(state: MainUiState, actions: ActivitySettingsActions, openedForReward: Boolean, onTopBar: (Boolean) -> Unit) {
         val nav = rememberNavController()
+        // كل الشاشات عدا الإعداد الأولي تبدأ بالشريط العلوي، فتحتاج أيقونات شريط الحالة لونًا فاتحًا فوقه
+        val entry by nav.currentBackStackEntryAsState()
+        val topBar = entry?.destination?.hasRoute(OnboardingRoute::class) == false
+        LaunchedEffect(topBar) { onTopBar(topBar) }
         val safeMode by crashGuard.safeMode.collectAsStateWithLifecycle()
         val adsReady by ads.ready.collectAsStateWithLifecycle()
         val updateReady by play.updateDownloaded.collectAsStateWithLifecycle()
@@ -196,11 +202,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     @Composable
-    private fun SystemBars(dark: Boolean) {
+    private fun SystemBars(dark: Boolean, topBar: Boolean) {
         val bg = Oz.colors.background.toArgb()
-        DisposableEffect(dark, bg) {
-            val style = if (dark) SystemBarStyle.dark(bg) else SystemBarStyle.light(bg, bg)
-            enableEdgeToEdge(style, style)
+        val bar = Oz.colors.bar.toArgb()
+        DisposableEffect(dark, topBar, bg, bar) {
+            // شريط الحالة فوق الشريط العلوي (حبري في الفاتح، داكن في الداكن) ⇒ أيقونات فاتحة
+            val status = if (dark || topBar) SystemBarStyle.dark(if (topBar) bar else bg) else SystemBarStyle.light(bg, bg)
+            val navigation = if (dark) SystemBarStyle.dark(bg) else SystemBarStyle.light(bg, bg)
+            enableEdgeToEdge(status, navigation)
             onDispose {}
         }
     }

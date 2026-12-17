@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -30,7 +31,8 @@ import com.mmlab.oztok.designsystem.theme.Oz
 import com.mmlab.oztok.designsystem.theme.Spacing
 
 /**
- * الشريط العلوي: عنصر هيكلي بلون الحبر (هوية العائلة)، ونص بلون الورق. زر الرجوع ينعكس في RTL.
+ * الشريط العلوي: عنصر هيكلي بلون الحبر (هوية العائلة) ونص ورقي في الفاتح، وسطح داكن بحد سفلي في الداكن
+ * (انظر [com.mmlab.oztok.designsystem.theme.OzColors.bar]). زر الرجوع ينعكس في RTL.
  */
 @Composable
 fun OzTopBar(
@@ -42,13 +44,15 @@ fun OzTopBar(
 ) {
     val c = Oz.colors
     Row(
-        modifier.fillMaxWidth().background(c.ink).statusBarsPadding().defaultMinSize(minHeight = TopBarHeight)
+        modifier.fillMaxWidth().background(
+            c.bar,
+        ).then(if (c.isDark) Modifier.bottomBorder(c.border) else Modifier).statusBarsPadding().defaultMinSize(minHeight = TopBarHeight)
             .padding(horizontal = Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onBack != null) {
             IconButton(onClick = onBack) {
-                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = backLabel, tint = c.background)
+                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = backLabel, tint = c.onBar)
             }
         } else {
             Spacer(Modifier.width(Spacing.md - Spacing.xs))
@@ -56,7 +60,7 @@ fun OzTopBar(
         Text(
             title,
             style = MaterialTheme.typography.titleLarge,
-            color = c.background,
+            color = c.onBar,
             modifier = Modifier.weight(1f).semantics { heading() },
             maxLines = 1,
         )
@@ -65,6 +69,12 @@ fun OzTopBar(
 }
 
 private val TopBarHeight = androidx.compose.ui.unit.Dp(56f)
+private val BarBorder = androidx.compose.ui.unit.Dp(2f)
+
+private fun Modifier.bottomBorder(color: androidx.compose.ui.graphics.Color) = drawBehind {
+    val w = BarBorder.toPx()
+    drawRect(color, topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - w), size = androidx.compose.ui.geometry.Size(size.width, w))
+}
 
 /** عنوان قسم صغير داخل الشاشة. */
 @Composable

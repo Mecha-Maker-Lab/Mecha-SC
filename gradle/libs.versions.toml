@@ -33,6 +33,7 @@ playReview = "2.0.2"
 playUpdate = "2.1.0"
 ossLicenses = "17.5.3"
 ossLicensesPlugin = "0.13.0"
+playPublisher = "4.1.2"
 profileinstaller = "1.4.1"
 guava = "33.8.0-android"
 roborazzi = "1.82.0"
@@ -121,4 +122,5 @@ roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
 pitest = { id = "info.solidsoft.pitest", version.ref = "pitest" }
+play-publisher = { id = "com.github.triplet.play", version.ref = "playPublisher" }
 dependency-check = { id = "org.owasp.dependencycheck", version.ref = "dependencyCheck" }
