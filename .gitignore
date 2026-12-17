@@ -1,0 +1,28 @@
+# أسرار التوقيع والبيئة — لا تُرفع أبدًا
+*.jks
+*.keystore
+keystore/
+.env
+.env.*
+!.env.example
+*.p12
+# ملف Firebase يضعه المطوّر محليًا
+google-services.json
+# ملفات البناء المحلية
+local.properties
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.idsig
+release-out/
+# بيئة التطوير
+.idea/
+*.iml
+.DS_Store
+captures/
+# Cloud Functions
+functions/node_modules/
+functions/lib/
+.firebase/
