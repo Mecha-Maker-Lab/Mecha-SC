@@ -25,6 +25,11 @@ class ControlEngineTest {
         override suspend fun setReversed(value: Boolean) { s = s.copy(reversed = value) }
         override suspend fun setSafetyAccepted() = Unit
         override suspend fun setOnboardingDone() = Unit
+        override suspend fun setWelcomeShown() = Unit
+        override suspend fun setThemeMode(mode: com.mmlab.oztok.core.domain.repo.ThemeMode) = Unit
+        override suspend fun setDarkStyle(style: com.mmlab.oztok.core.domain.repo.DarkStyle) = Unit
+        override suspend fun incrementSession() = Unit
+        override suspend fun clear() = Unit
     }
 
     private class FakeBalance(var left: Int) : BalanceRepository {

@@ -3,10 +3,13 @@ package com.mmlab.oztok.core.data.settings
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.mmlab.oztok.core.data.AppScope
+import com.mmlab.oztok.core.domain.repo.DarkStyle
 import com.mmlab.oztok.core.domain.repo.Settings
+import com.mmlab.oztok.core.domain.repo.ThemeMode
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -38,6 +41,10 @@ class DataStoreSettingsRepository @Inject constructor(
         val reversed = booleanPreferencesKey("reversed")
         val safety = booleanPreferencesKey("safety_accepted")
         val onboarding = booleanPreferencesKey("onboarding_done")
+        val welcome = booleanPreferencesKey("welcome_shown")
+        val theme = stringPreferencesKey("theme_mode")
+        val darkStyle = stringPreferencesKey("dark_style")
+        val sessions = intPreferencesKey("session_count")
     }
 
     private val cached: StateFlow<Settings?> = context.settingsStore.data.map { p ->
@@ -48,6 +55,10 @@ class DataStoreSettingsRepository @Inject constructor(
             reversed = p[Keys.reversed] ?: false,
             safetyAccepted = p[Keys.safety] ?: false,
             onboardingDone = p[Keys.onboarding] ?: false,
+            welcomeShown = p[Keys.welcome] ?: false,
+            themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
+            darkStyle = p[Keys.darkStyle]?.let { runCatching { DarkStyle.valueOf(it) }.getOrNull() } ?: DarkStyle.PURE_BLACK,
+            sessionCount = p[Keys.sessions] ?: 0,
         )
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
@@ -63,6 +74,17 @@ class DataStoreSettingsRepository @Inject constructor(
     override suspend fun setReversed(value: Boolean) = edit { it[Keys.reversed] = value }
     override suspend fun setSafetyAccepted() = edit { it[Keys.safety] = true }
     override suspend fun setOnboardingDone() = edit { it[Keys.onboarding] = true }
+    override suspend fun setWelcomeShown() = edit { it[Keys.welcome] = true }
+    override suspend fun setThemeMode(mode: ThemeMode) = edit { it[Keys.theme] = mode.name }
+    override suspend fun setDarkStyle(style: DarkStyle) = edit { it[Keys.darkStyle] = style.name }
+    override suspend fun incrementSession() = edit { it[Keys.sessions] = (it[Keys.sessions] ?: 0) + 1 }
+
+    // نبقي عدّاد الجلسات كي لا تظهر الإعلانات في جلسة "أولى" جديدة بعد المسح
+    override suspend fun clear() = edit { prefs ->
+        val sessions = prefs[Keys.sessions]
+        prefs.clear()
+        if (sessions != null) prefs[Keys.sessions] = sessions
+    }
 
     private suspend fun edit(block: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
         context.settingsStore.edit { block(it) }

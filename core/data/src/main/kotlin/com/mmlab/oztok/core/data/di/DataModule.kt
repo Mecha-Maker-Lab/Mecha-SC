@@ -14,6 +14,8 @@ import com.mmlab.oztok.core.data.server.ServerApi
 import com.mmlab.oztok.core.data.settings.DataStoreSettingsRepository
 import com.mmlab.oztok.core.domain.repo.AuthRepository
 import com.mmlab.oztok.core.domain.repo.BalanceRepository
+import com.mmlab.oztok.core.domain.repo.BillingRepository
+import com.mmlab.oztok.core.data.billing.PlayBillingRepository
 import com.mmlab.oztok.core.domain.repo.PlanRepository
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import dagger.Binds
@@ -22,7 +24,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
+import com.mmlab.oztok.core.domain.di.DefaultDispatcher
 import kotlinx.coroutines.SupervisorJob
 import javax.inject.Singleton
 
@@ -36,10 +39,11 @@ abstract class DataModule {
     @Binds abstract fun server(impl: FirebaseServerApi): ServerApi
     @Binds abstract fun ledgerStore(impl: DataStoreLedgerStore): LedgerStore
     @Binds abstract fun syncScheduler(impl: WorkManagerSyncScheduler): SyncScheduler
+    @Binds abstract fun billing(impl: PlayBillingRepository): BillingRepository
 
     companion object {
         @Provides @Singleton @AppScope
-        fun appScope(): CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        fun appScope(@DefaultDispatcher dispatcher: CoroutineDispatcher): CoroutineScope = CoroutineScope(SupervisorJob() + dispatcher)
 
         @Provides fun clock(): Clock = Clock { System.currentTimeMillis() }
     }

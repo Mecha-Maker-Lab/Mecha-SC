@@ -53,7 +53,11 @@ class OfflineSyncTest {
             override val catalog = MutableStateFlow(PlanCatalog.DEFAULT)
             override suspend fun refresh() = Unit
         },
-        auth = object : AuthRepository { override val userId = MutableStateFlow<String?>(null) },
+        auth = object : AuthRepository {
+            override val userId = MutableStateFlow<String?>(null)
+            override suspend fun signInWithGoogle() = com.mmlab.oztok.core.domain.repo.AppResult.Success(Unit)
+            override suspend fun signOut() = Unit
+        },
         clock = { now },
         scheduler = { scheduled.add(Unit) },
         scope = scope.backgroundScope,
