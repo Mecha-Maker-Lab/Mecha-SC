@@ -80,7 +80,7 @@ jobs:
         with:
           fetch-depth: 0
       # البحث عن أسرار مسرّبة في كل التاريخ
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-java@v4
