@@ -26,15 +26,12 @@ fun interface ForegroundCheck {
 /**
  * قلب OzTok: يحوّل الزر إلى قرار. يُستدعى لكل ضغطة (لا تأخير ولا منع للضغطات السريعة).
  */
-class ControlEngine @Inject constructor(
-    private val settings: SettingsRepository,
-    private val balance: BalanceRepository,
-) {
+class ControlEngine @Inject constructor(private val settings: SettingsRepository, private val balance: BalanceRepository) {
     suspend fun onKey(keyCode: Int, foreground: ForegroundCheck): Decision {
         val s = settings.current()
-        if (!s.enabled) return Decision.Ignore
-        val action = KeyMapper.map(keyCode, s.reversed) ?: return Decision.Ignore
-        if (!foreground.isTikTokInForeground()) return Decision.Ignore
+        val action = KeyMapper.map(keyCode, s.reversed)?.takeIf { s.enabled }
+        // فحص التطبيق الظاهر قبل كل إجراء: لا خصم ولا إيماءة خارج TikTok
+        if (action == null || !foreground.isTikTokInForeground()) return Decision.Ignore
         if (!action.consumesBalance) return Decision.Perform(action, remaining = null, counted = false)
         return when (val r = balance.deduct()) {
             is DeductResult.Allowed -> Decision.Perform(action, r.remaining, counted = true)

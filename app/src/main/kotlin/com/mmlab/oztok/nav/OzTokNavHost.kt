@@ -12,12 +12,7 @@ import com.mmlab.oztok.feature.settings.SettingsRoute as SettingsScreenRoute
 import com.mmlab.oztok.feature.subscription.SubscriptionRoute as SubscriptionScreenRoute
 
 @Composable
-fun OzTokNavHost(
-    nav: NavHostController,
-    startOnboarding: Boolean,
-    settingsActions: SettingsActions,
-    banner: @Composable () -> Unit,
-) {
+fun OzTokNavHost(nav: NavHostController, startOnboarding: Boolean, settingsActions: SettingsActions, banner: @Composable () -> Unit) {
     NavHost(nav, startDestination = if (startOnboarding) OnboardingRoute else HomeRoute) {
         composable<OnboardingRoute> {
             OnboardingScreenRoute(onDone = {

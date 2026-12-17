@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  تطابقات خاطئة في OWASP Dependency-Check: الأداة تخمّن هوية المكتبة من اسمها،
+  فتربط مكتبات AndroidX وGoogle بمنتجات أخرى قديمة لا علاقة لها بها.
+  كل سطر هنا مُراجَع يدويًا. لا نُخفي أي ثغرة حقيقية: المكتبات القديمة الحقيقية (Guava وKotlin) رُفعت.
+-->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+  <suppress>
+    <notes>androidx.sqlite غلاف Kotlin حول SQLite المدمج في أندرويد، وليس محرك SQLite نفسه بالإصدار 2.5.0</notes>
+    <packageUrl regex="true">^pkg:maven/androidx\.sqlite/.*$</packageUrl>
+    <cpe>cpe:/a:sqlite:sqlite</cpe>
+  </suppress>
+  <suppress>
+    <notes>androidx.browser (Custom Tabs) ليس متصفح أندرويد القديم من 2008</notes>
+    <packageUrl regex="true">^pkg:maven/androidx\.browser/.*$</packageUrl>
+    <cpe>cpe:/a:android:android_browser</cpe>
+  </suppress>
+  <suppress>
+    <notes>مكتبات Google Play Services ليست Android SDK القديم ولا Google Apps من 2008</notes>
+    <packageUrl regex="true">^pkg:maven/com\.google\.android\.gms/.*$</packageUrl>
+    <cpe>cpe:/a:google:android_sdk</cpe>
+    <cpe>cpe:/a:google:play_services_sdk</cpe>
+    <cpe>cpe:/a:google:google_apps</cpe>
+  </suppress>
+  <suppress>
+    <notes>رقم 21.1.1 هو إصدار Crashlytics وليس إصدار Guava المضمّنة فيه</notes>
+    <packageUrl regex="true">^pkg:maven/com\.google\.firebase/firebase-crashlytics@.*$</packageUrl>
+    <cpe>cpe:/a:google:guava</cpe>
+  </suppress>
+  <suppress>
+    <notes>kotlinx-coroutines-play-services ليست برنامج "Tasks" الذي تشير إليه هذه الثغرات</notes>
+    <packageUrl regex="true">^pkg:maven/org\.jetbrains\.kotlinx/kotlinx-coroutines-play-services@.*$</packageUrl>
+    <cpe>cpe:/a:tasks:tasks</cpe>
+  </suppress>
+</suppressions>

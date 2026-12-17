@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mmlab.oztok.designsystem.R as DsR
 import com.mmlab.oztok.designsystem.component.MechanicalLoader
 import com.mmlab.oztok.designsystem.component.OzMood
 import com.mmlab.oztok.designsystem.component.OzRobot
@@ -34,7 +35,6 @@ import com.mmlab.oztok.designsystem.component.StatusLine
 import com.mmlab.oztok.designsystem.format.latinQuantity
 import com.mmlab.oztok.designsystem.theme.Oz
 import com.mmlab.oztok.designsystem.theme.Spacing
-import com.mmlab.oztok.designsystem.R as DsR
 
 @Composable
 fun RewardedRoute(onBack: () -> Unit, onSubscribe: () -> Unit, viewModel: RewardedViewModel = hiltViewModel()) {
@@ -79,11 +79,14 @@ fun RewardedScreen(state: RewardedUiState, onEvent: (RewardedEvent) -> Unit, onB
                         Modifier.fillMaxWidth(),
                         icon = DsR.drawable.ic_ads_click,
                     )
+
                     RewardedPhase.LOADING -> MechanicalLoader(stringResource(R.string.rw_loading))
+
                     RewardedPhase.WAITING_GRANT -> {
                         MechanicalLoader(stringResource(R.string.rw_adding))
                         Text(stringResource(R.string.rw_adding), style = MaterialTheme.typography.bodyMedium, color = c.inkMuted)
                     }
+
                     RewardedPhase.UNAVAILABLE -> {
                         // الزر معطّل مع تلميح قصير، وزر إعادة المحاولة متاح
                         PillButton(res.latinQuantity(R.plurals.rw_button, state.rewardScrolls), {}, Modifier.fillMaxWidth(), enabled = false)
@@ -92,6 +95,7 @@ fun RewardedScreen(state: RewardedUiState, onEvent: (RewardedEvent) -> Unit, onB
                         Spacer(Modifier.height(Spacing.sm))
                         PillButton(stringResource(R.string.rw_retry), { onEvent(RewardedEvent.Retry) }, filled = false, icon = DsR.drawable.ic_refresh)
                     }
+
                     RewardedPhase.GRANTED -> PillButton(stringResource(R.string.rw_close), onBack, Modifier.fillMaxWidth())
                 }
                 if (!granted) {

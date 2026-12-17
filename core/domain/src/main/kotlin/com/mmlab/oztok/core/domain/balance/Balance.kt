@@ -24,10 +24,7 @@ data class PendingOp(val id: String, val atMillis: Long)
 
 /** الحالة المحلية: آخر نسخة من الخادم + الخصومات المنتظرة. */
 @Serializable
-data class LedgerState(
-    val server: ServerBalance? = null,
-    val pending: List<PendingOp> = emptyList(),
-)
+data class LedgerState(val server: ServerBalance? = null, val pending: List<PendingOp> = emptyList())
 
 /** نتيجة محاولة خصم ضغطة. */
 sealed interface DeductResult {

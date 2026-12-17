@@ -14,6 +14,7 @@ import com.mmlab.oztok.core.domain.repo.Settings
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import com.mmlab.oztok.core.domain.repo.ThemeMode
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -22,7 +23,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class SettingsUiState(
     val settings: Settings = Settings(),
@@ -72,22 +72,30 @@ class SettingsViewModel @Inject constructor(
                 settings.setEnabled(event.value)
                 if (event.value) car.checkCurrentConnection()
             }
+
             is SettingsEvent.SetReversed -> viewModelScope.launch { settings.setReversed(event.value) }
+
             is SettingsEvent.SelectCar -> viewModelScope.launch {
                 settings.setCarDevice(event.device.address, event.device.name)
                 car.checkCurrentConnection()
             }
+
             is SettingsEvent.SetTheme -> viewModelScope.launch { settings.setThemeMode(event.mode) }
+
             is SettingsEvent.SetDarkStyle -> viewModelScope.launch { settings.setDarkStyle(event.style) }
+
             SettingsEvent.RefreshDevices -> {
                 permission.value = car.hasPermission()
                 devices.value = car.pairedDevices()
             }
+
             is SettingsEvent.SetTesting -> {
                 lastTest.value = null
                 if (event.active) car.startButtonTest(bus) else car.endButtonTest(bus)
             }
+
             SettingsEvent.Restore -> viewModelScope.launch { billing.restore() }
+
             SettingsEvent.ClearData -> viewModelScope.launch {
                 car.endButtonTest(bus)
                 settings.clear()

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +25,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.foundation.selection.toggleable
 import com.mmlab.oztok.designsystem.R
 import com.mmlab.oztok.designsystem.theme.Oz
 import com.mmlab.oztok.designsystem.theme.Spacing
@@ -33,7 +33,13 @@ import com.mmlab.oztok.designsystem.theme.Spacing
  * الشريط العلوي: عنصر هيكلي بلون الحبر (هوية العائلة)، ونص بلون الورق. زر الرجوع ينعكس في RTL.
  */
 @Composable
-fun OzTopBar(title: String, modifier: Modifier = Modifier, onBack: (() -> Unit)? = null, backLabel: String? = null, actions: @Composable RowScope.() -> Unit = {}) {
+fun OzTopBar(
+    title: String,
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+    backLabel: String? = null,
+    actions: @Composable RowScope.() -> Unit = {},
+) {
     val c = Oz.colors
     Row(
         modifier.fillMaxWidth().background(c.ink).statusBarsPadding().defaultMinSize(minHeight = TopBarHeight)
@@ -91,8 +97,12 @@ fun SwitchRow(title: String, checked: Boolean, onCheckedChange: (Boolean) -> Uni
             checked = checked,
             onCheckedChange = null,
             colors = SwitchDefaults.colors(
-                checkedTrackColor = c.accent, checkedThumbColor = c.onAccent, checkedBorderColor = c.border,
-                uncheckedTrackColor = c.surfaceMuted, uncheckedThumbColor = c.inkMuted, uncheckedBorderColor = c.border,
+                checkedTrackColor = c.accent,
+                checkedThumbColor = c.onAccent,
+                checkedBorderColor = c.border,
+                uncheckedTrackColor = c.surfaceMuted,
+                uncheckedThumbColor = c.inkMuted,
+                uncheckedBorderColor = c.border,
             ),
         )
     }

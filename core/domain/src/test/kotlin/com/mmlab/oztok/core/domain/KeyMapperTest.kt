@@ -9,8 +9,7 @@ import org.junit.Test
 class KeyMapperTest {
     @Test fun nextMapsToNextVideo() = assertThat(KeyMapper.map(MediaKeyCodes.NEXT, reversed = false)).isEqualTo(ControlAction.NEXT_VIDEO)
 
-    @Test fun previousMapsToPreviousVideo() =
-        assertThat(KeyMapper.map(MediaKeyCodes.PREVIOUS, reversed = false)).isEqualTo(ControlAction.PREVIOUS_VIDEO)
+    @Test fun previousMapsToPreviousVideo() = assertThat(KeyMapper.map(MediaKeyCodes.PREVIOUS, reversed = false)).isEqualTo(ControlAction.PREVIOUS_VIDEO)
 
     @Test fun playPauseKeysAllToggle() {
         listOf(MediaKeyCodes.PLAY_PAUSE, MediaKeyCodes.PLAY, MediaKeyCodes.PAUSE).forEach {

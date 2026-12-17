@@ -12,6 +12,5 @@
     <string name="no_app_to_open">لا يوجد تطبيق يفتح هذا. يلزم تثبيت متصفح أو تطبيق بريد.</string>
     <string name="safe_mode_message">أُغلق OzTok فجأة مرتين. الإعلانات والمزامنة متوقفة في هذه الجلسة.</string>
     <string name="ad_label">إعلان</string>
-    <string name="update_ready">تم تنزيل التحديث</string>
     <string name="update_restart">إعادة التشغيل</string>
 </resources>

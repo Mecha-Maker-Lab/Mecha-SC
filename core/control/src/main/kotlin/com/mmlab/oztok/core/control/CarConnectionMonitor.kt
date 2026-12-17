@@ -12,13 +12,13 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** جهاز Bluetooth مقترن يظهر في قائمة اختيار السيارة. */
 data class PairedDevice(val address: String, val name: String)

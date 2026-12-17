@@ -3,6 +3,7 @@ package com.mmlab.oztok.crash
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import androidx.core.content.edit
 import com.mmlab.oztok.core.domain.repo.CrashLogRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.ArrayDeque
@@ -18,10 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * التحكم من السيارة يبقى يعمل في الوضع الآمن لأنه الوظيفة الأساسية.
  */
 @Singleton
-class CrashGuard @Inject constructor(
-    @ApplicationContext context: Context,
-    private val crashLog: CrashLogRepository,
-) {
+class CrashGuard @Inject constructor(@ApplicationContext context: Context, private val crashLog: CrashLogRepository) {
     private val prefs = context.getSharedPreferences("crash_guard", Context.MODE_PRIVATE)
     private val screens = ArrayDeque<String>()
     private val _safeMode = MutableStateFlow(false)
@@ -39,8 +37,8 @@ class CrashGuard @Inject constructor(
     fun onProcessStart() {
         val before = prefs.getInt(KEY_STARTUP_CRASHES, 0)
         _safeMode.value = before >= SAFE_MODE_AFTER
-        prefs.edit().putInt(KEY_STARTUP_CRASHES, before + 1).apply()
-        Handler(Looper.getMainLooper()).postDelayed({ prefs.edit().putInt(KEY_STARTUP_CRASHES, 0).apply() }, STABLE_AFTER_MS)
+        prefs.edit { putInt(KEY_STARTUP_CRASHES, before + 1) }
+        Handler(Looper.getMainLooper()).postDelayed({ prefs.edit { putInt(KEY_STARTUP_CRASHES, 0) } }, STABLE_AFTER_MS)
     }
 
     /** اسم عام للشاشة فقط (بلا معاملات) يرافق تقرير العطل. */

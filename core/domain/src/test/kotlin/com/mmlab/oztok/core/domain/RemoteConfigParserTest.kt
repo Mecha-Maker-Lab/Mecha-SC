@@ -46,6 +46,5 @@ class RemoteConfigParserTest {
         assertThat(RemoteConfigParser.parse(json, 25)).isEqualTo(PlanCatalog.DEFAULT)
     }
 
-    @Test fun invalidRewardUsesFallbackReward() =
-        assertThat(RemoteConfigParser.parse(valid, 0).rewardScrolls).isEqualTo(PlanCatalog.DEFAULT.rewardScrolls)
+    @Test fun invalidRewardUsesFallbackReward() = assertThat(RemoteConfigParser.parse(valid, 0).rewardScrolls).isEqualTo(PlanCatalog.DEFAULT.rewardScrolls)
 }

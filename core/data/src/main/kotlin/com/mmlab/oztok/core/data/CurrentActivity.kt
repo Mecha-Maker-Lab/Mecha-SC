@@ -14,6 +14,10 @@ class CurrentActivity @Inject constructor() {
     private var ref: WeakReference<Activity>? = null
     val activity: Activity? get() = ref?.get()?.takeUnless { it.isFinishing || it.isDestroyed }
 
-    fun set(activity: Activity) { ref = WeakReference(activity) }
-    fun clear(activity: Activity) { if (ref?.get() === activity) ref = null }
+    fun set(activity: Activity) {
+        ref = WeakReference(activity)
+    }
+    fun clear(activity: Activity) {
+        if (ref?.get() === activity) ref = null
+    }
 }

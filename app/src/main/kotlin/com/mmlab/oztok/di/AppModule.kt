@@ -15,6 +15,8 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 abstract class AppModule {
     @Binds abstract fun appLinks(impl: AppLinksImpl): AppLinks
+
     @Binds abstract fun rewarded(impl: AdMobRewardedAds): RewardedAds
+
     @Binds abstract fun crashLog(impl: FileCrashLogRepository): CrashLogRepository
 }

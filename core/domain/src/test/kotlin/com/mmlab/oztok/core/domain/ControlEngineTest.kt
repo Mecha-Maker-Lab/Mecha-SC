@@ -20,9 +20,13 @@ class ControlEngineTest {
     private class FakeSettings(var s: Settings = Settings(enabled = true)) : SettingsRepository {
         override val settings = MutableStateFlow(s)
         override suspend fun current() = s
-        override suspend fun setEnabled(value: Boolean) { s = s.copy(enabled = value) }
+        override suspend fun setEnabled(value: Boolean) {
+            s = s.copy(enabled = value)
+        }
         override suspend fun setCarDevice(address: String, name: String) = Unit
-        override suspend fun setReversed(value: Boolean) { s = s.copy(reversed = value) }
+        override suspend fun setReversed(value: Boolean) {
+            s = s.copy(reversed = value)
+        }
         override suspend fun setSafetyAccepted() = Unit
         override suspend fun setOnboardingDone() = Unit
         override suspend fun setWelcomeShown() = Unit

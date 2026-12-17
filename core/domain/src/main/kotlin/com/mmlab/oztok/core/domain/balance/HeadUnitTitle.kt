@@ -4,6 +4,5 @@ package com.mmlab.oztok.core.domain.balance
 object HeadUnitTitle {
     const val APP_NAME = "OzTok"
 
-    fun format(remaining: Int?, leftTemplate: String): String =
-        if (remaining == null) APP_NAME else leftTemplate.replace("{remaining}", remaining.toString())
+    fun format(remaining: Int?, leftTemplate: String): String = if (remaining == null) APP_NAME else leftTemplate.replace("{remaining}", remaining.toString())
 }

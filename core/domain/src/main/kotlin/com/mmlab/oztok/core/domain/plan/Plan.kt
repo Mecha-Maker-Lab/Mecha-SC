@@ -27,11 +27,7 @@ data class Plan(
 
 /** كل ما يأتي من Remote Config ويخص الخطط والمكافآت. */
 @Serializable
-data class PlanCatalog(
-    val plans: List<Plan>,
-    val freePlanId: String,
-    val rewardScrolls: Int,
-) {
+data class PlanCatalog(val plans: List<Plan>, val freePlanId: String, val rewardScrolls: Int) {
     val freePlan: Plan get() = plans.first { it.id == freePlanId }
     val paidPlans: List<Plan> get() = plans.filter { !it.isFree }
 

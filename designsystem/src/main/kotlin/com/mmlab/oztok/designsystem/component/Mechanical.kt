@@ -84,7 +84,9 @@ fun SegmentedProgress(progress: Float, description: String, modifier: Modifier =
         val segW = (size.width - gap * (segments - 1)) / segments
         val filled = floor(p * segments).toInt()
         repeat(segments) { i ->
-            val x = i * (segW + gap)
+            // يمتلئ من بداية السطر: من اليمين في العربية
+            val start = i * (segW + gap)
+            val x = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - start - segW else start
             val tl = Offset(x, 0f)
             if (i < filled) drawRoundRect(c.accent, tl, Size(segW, size.height), CornerRadius(2.dp.toPx()))
             drawRoundRect(c.ink, tl, Size(segW, size.height), CornerRadius(2.dp.toPx()), style = Stroke(1.dp.toPx()))

@@ -44,14 +44,7 @@ interface SettingsRepository {
 }
 
 /** ما تعرضه الشاشة الرئيسية عن الرصيد. remaining = null ⇒ بلا حد. */
-data class BalanceView(
-    val loaded: Boolean,
-    val planId: String,
-    val remaining: Int?,
-    val quota: Int,
-    val nextResetMillis: Long?,
-    val isSubscriber: Boolean,
-)
+data class BalanceView(val loaded: Boolean, val planId: String, val remaining: Int?, val quota: Int, val nextResetMillis: Long?, val isSubscriber: Boolean)
 
 interface BalanceRepository {
     val balance: StateFlow<BalanceView>

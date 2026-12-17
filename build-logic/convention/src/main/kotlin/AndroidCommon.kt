@@ -21,5 +21,9 @@ internal fun Project.configureAndroidCommon(extension: CommonExtension) {
         testOptions.unitTests.isIncludeAndroidResources = true
     }
     // ذاكرة كافية لاختبارات اللقطات
-    tasks.withType<Test>().configureEach { maxHeapSize = "3g" }
+    tasks.withType<Test>().configureEach {
+        maxHeapSize = "3g"
+        // Hilt يولّد أصناف اختبار حتى في الوحدات التي لا اختبارات فيها؛ لا نعدّ ذلك خطأً
+        failOnNoDiscoveredTests.set(false)
+    }
 }

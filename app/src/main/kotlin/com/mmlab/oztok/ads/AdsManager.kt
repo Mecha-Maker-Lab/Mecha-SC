@@ -36,10 +36,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * الموافقة عبر UMP أولًا، ثم تهيئة الحزمة في خيط خلفي. لا طلب إعلان قبل ذلك.
  */
 @Singleton
-class AdsManager @Inject constructor(
-    @ApplicationContext private val context: Context,
-    @IoDispatcher private val io: CoroutineDispatcher,
-) {
+class AdsManager @Inject constructor(@ApplicationContext private val context: Context, @IoDispatcher private val io: CoroutineDispatcher) {
     private val scope = CoroutineScope(SupervisorJob() + io)
     private val started = AtomicBoolean(false)
     private val consentAsked = AtomicBoolean(false)

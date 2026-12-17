@@ -1,0 +1,132 @@
+# التكامل المستمر: مع كل دفع وطلب دمج نبني ونختبر ونفحص الجودة والأمان.
+# لا أسرار هنا: البناء بلا توقيع وبلا Firebase (التطبيق يعمل بدونه في وضع "غير مهيأ").
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+      # اختبارات الوحدة + Konsist (البنية والنصوص) + التباين وعمى الألوان + اللقطات
+      - name: Unit, architecture and screenshot tests
+        run: ./gradlew test verifyRoborazziDebug --stacktrace
+      - name: Coverage (Kover) and mutation (Pitest)
+        run: ./gradlew :core:domain:koverVerify :core:domain:pitest --stacktrace
+      - name: Detekt, ktlint, Lint
+        run: ./gradlew detekt spotlessCheck :app:lintDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            **/build/reports/**
+            **/build/outputs/roborazzi/**
+
+  functions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - run: npm ci
+      # بناء TypeScript واختبارات الرصيد والتحقق من توقيع SSV
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # البحث عن أسرار مسرّبة في كل التاريخ
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gradle/dependency-check-data
+          key: nvd-${{ github.run_id }}
+          restore-keys: nvd-
+      - name: OWASP Dependency-Check
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: ./gradlew dependencyCheckAnalyze --no-configuration-cache --no-parallel --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owasp
+          path: '**/build/reports/dependency-check-report.*'
+
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      # تثبيت التطبيق وفتحه على محاكي API 29 (الحد الأدنى) و36، والتأكد أنه يبقى يعمل بلا أعطال
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          script: |
+            ./gradlew :app:installDebug
+            adb shell am start -W -n com.mmlab.oztok/.MainActivity
+            sleep 8
+            adb shell pidof com.mmlab.oztok
+            adb shell am start -W -n com.mmlab.oztok/.MainActivity --es com.mmlab.oztok.extra.DESTINATION rewarded
+            sleep 4
+            adb shell pidof com.mmlab.oztok
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          arch: x86_64
+          target: google_apis
+          script: |
+            ./gradlew :app:installDebug
+            adb shell am start -W -n com.mmlab.oztok/.MainActivity
+            sleep 8
+            adb shell pidof com.mmlab.oztok

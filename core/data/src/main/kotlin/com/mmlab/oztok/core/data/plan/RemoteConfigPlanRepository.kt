@@ -6,11 +6,11 @@ import com.mmlab.oztok.core.data.FirebaseGate
 import com.mmlab.oztok.core.domain.plan.PlanCatalog
 import com.mmlab.oztok.core.domain.plan.RemoteConfigParser
 import com.mmlab.oztok.core.domain.repo.PlanRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.tasks.await
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** الخطط والحصص وفترات التجديد ومكافأة الإعلان: كلها من Remote Config وتتغير دون تحديث التطبيق. */
 @Singleton

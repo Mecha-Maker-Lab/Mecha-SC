@@ -11,6 +11,9 @@ import com.mmlab.oztok.core.domain.repo.AuthRepository
 import com.mmlab.oztok.core.domain.repo.BalanceRepository
 import com.mmlab.oztok.core.domain.repo.BalanceView
 import com.mmlab.oztok.core.domain.repo.PlanRepository
+import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,9 +30,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import java.util.UUID
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** طلب مزامنة لاحقة عند عودة الإنترنت (WorkManager في التطبيق الحقيقي). */
 fun interface SyncScheduler {

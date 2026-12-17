@@ -1,14 +1,14 @@
 package com.mmlab.oztok.core.control
 
 import com.mmlab.oztok.core.domain.control.ControlAction
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** ما وصل في وضع "اختبار الأزرار": الزر ورمزه والإجراء المقابل (null = زر غير مستخدم). */
 data class ButtonTestEvent(val keyCode: Int, val keyName: String, val action: ControlAction?)
@@ -31,8 +31,16 @@ class ControlBus @Inject constructor() {
     private val testEvents = MutableSharedFlow<ButtonTestEvent>(extraBufferCapacity = 16)
     val buttonTestEvents: SharedFlow<ButtonTestEvent> = testEvents.asSharedFlow()
 
-    fun onForegroundChanged(packageName: String?) { foreground.value = packageName }
-    fun onAccessibilityConnected(connected: Boolean) { accessibility.value = connected }
-    fun setButtonTestMode(enabled: Boolean) { testMode.value = enabled }
-    fun emitTest(event: ButtonTestEvent) { testEvents.tryEmit(event) }
+    fun onForegroundChanged(packageName: String?) {
+        foreground.value = packageName
+    }
+    fun onAccessibilityConnected(connected: Boolean) {
+        accessibility.value = connected
+    }
+    fun setButtonTestMode(enabled: Boolean) {
+        testMode.value = enabled
+    }
+    fun emitTest(event: ButtonTestEvent) {
+        testEvents.tryEmit(event)
+    }
 }

@@ -8,13 +8,13 @@ import com.mmlab.oztok.core.domain.repo.BalanceView
 import com.mmlab.oztok.core.domain.repo.PlanRepository
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class HomeUiState(
     val enabled: Boolean = true,
@@ -43,7 +43,13 @@ class HomeViewModel @Inject constructor(
 ) : ViewModel() {
     private val accessibility = MutableStateFlow(true)
 
-    val uiState: StateFlow<HomeUiState> = combine(settings.settings, balance.balance, plans.catalog, accessibility, car.carConnected) { s, b, catalog, access, connected ->
+    val uiState: StateFlow<HomeUiState> = combine(settings.settings, balance.balance, plans.catalog, accessibility, car.carConnected) {
+            s,
+            b,
+            catalog,
+            access,
+            connected,
+        ->
         val plan = catalog.plan(b.planId)
         HomeUiState(
             enabled = s.enabled,
@@ -66,6 +72,7 @@ class HomeViewModel @Inject constructor(
                 // عند التفعيل: إن كانت السيارة متصلة الآن تبدأ الجلسة فورًا
                 if (event.enabled) car.checkCurrentConnection()
             }
+
             is HomeEvent.Resumed -> accessibility.value = event.accessibilityEnabled
         }
     }

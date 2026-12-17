@@ -16,11 +16,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-data class MainUiState(
-    val settings: Settings,
-    val needsOnboarding: Boolean,
-    val isSubscriber: Boolean,
-) {
+data class MainUiState(val settings: Settings, val needsOnboarding: Boolean, val isSubscriber: Boolean) {
     /** لا إعلانات في الجلسة الأولى ولا للمشتركين (الإعلان بمكافأة مستثنى لأنه بطلب المستخدم). */
     val adsAllowed: Boolean get() = !isSubscriber && settings.sessionCount >= 2
 }

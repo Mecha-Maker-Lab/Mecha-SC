@@ -7,12 +7,12 @@ import com.mmlab.oztok.core.domain.repo.PlanRepository
 import com.mmlab.oztok.core.domain.repo.RewardedAds
 import com.mmlab.oztok.core.domain.repo.RewardedState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
 
 /** مراحل الشاشة: انتظار قرار المستخدم ← الإعلان ← انتظار منح الخادم ← تمت الإضافة. */
 enum class RewardedPhase { OFFER, LOADING, UNAVAILABLE, WAITING_GRANT, GRANTED }
@@ -26,11 +26,7 @@ sealed interface RewardedEvent {
 }
 
 @HiltViewModel
-class RewardedViewModel @Inject constructor(
-    private val ads: RewardedAds,
-    balance: BalanceRepository,
-    plans: PlanRepository,
-) : ViewModel() {
+class RewardedViewModel @Inject constructor(private val ads: RewardedAds, balance: BalanceRepository, plans: PlanRepository) : ViewModel() {
     /** الرصيد لحظة فتح الشاشة: نعرف وصول المكافأة حين يزيد. */
     private val startRemaining = MutableStateFlow<Int?>(balance.balance.value.remaining)
 
@@ -46,7 +42,9 @@ class RewardedViewModel @Inject constructor(
         RewardedUiState(phase, catalog.rewardScrolls)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), RewardedUiState())
 
-    init { ads.load() }
+    init {
+        ads.load()
+    }
 
     fun onEvent(event: RewardedEvent) {
         when (event) {

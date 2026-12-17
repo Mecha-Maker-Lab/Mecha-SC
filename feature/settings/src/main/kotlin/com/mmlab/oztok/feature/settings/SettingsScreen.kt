@@ -39,9 +39,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.semantics
 import androidx.core.os.LocaleListCompat
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -50,6 +50,7 @@ import com.mmlab.oztok.core.control.PairedDevice
 import com.mmlab.oztok.core.domain.control.ControlAction
 import com.mmlab.oztok.core.domain.repo.DarkStyle
 import com.mmlab.oztok.core.domain.repo.ThemeMode
+import com.mmlab.oztok.designsystem.R as DsR
 import com.mmlab.oztok.designsystem.component.OzTopBar
 import com.mmlab.oztok.designsystem.component.PillButton
 import com.mmlab.oztok.designsystem.component.PlainItem
@@ -60,7 +61,6 @@ import com.mmlab.oztok.designsystem.component.filterTouchesWhenObscured
 import com.mmlab.oztok.designsystem.theme.Oz
 import com.mmlab.oztok.designsystem.theme.Spacing
 import com.mmlab.oztok.designsystem.theme.TechValueStyle
-import com.mmlab.oztok.designsystem.R as DsR
 
 @Composable
 fun SettingsRoute(onBack: () -> Unit, actions: SettingsActions, viewModel: SettingsViewModel = hiltViewModel()) {
@@ -92,7 +92,9 @@ fun SettingsScreen(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, onB
             SectionTitle(stringResource(R.string.st_section_control))
             RivetedCard(Modifier.fillMaxWidth()) {
                 SwitchRow(
-                    stringResource(R.string.st_enabled), s.enabled, { onEvent(SettingsEvent.SetEnabled(it)) },
+                    stringResource(R.string.st_enabled),
+                    s.enabled,
+                    { onEvent(SettingsEvent.SetEnabled(it)) },
                     subtitle = stringResource(R.string.st_enabled_sub),
                 )
                 ValueRow(
@@ -104,7 +106,9 @@ fun SettingsScreen(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, onB
                     carDialog = true
                 }
                 SwitchRow(
-                    stringResource(R.string.st_reverse), s.reversed, { onEvent(SettingsEvent.SetReversed(it)) },
+                    stringResource(R.string.st_reverse),
+                    s.reversed,
+                    { onEvent(SettingsEvent.SetReversed(it)) },
                     subtitle = stringResource(R.string.st_reverse_sub),
                 )
             }
@@ -310,13 +314,7 @@ private fun actionLabel(action: ControlAction?): String = stringResource(
 )
 
 @Composable
-private fun CarDialog(
-    devices: List<PairedDevice>,
-    hasPermission: Boolean,
-    selected: String?,
-    onEvent: (SettingsEvent) -> Unit,
-    onDismiss: () -> Unit,
-) {
+private fun CarDialog(devices: List<PairedDevice>, hasPermission: Boolean, selected: String?, onEvent: (SettingsEvent) -> Unit, onDismiss: () -> Unit) {
     val c = Oz.colors
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         onEvent(SettingsEvent.RefreshDevices)
@@ -330,7 +328,9 @@ private fun CarDialog(
                     !hasPermission -> PillButton(stringResource(R.string.st_car_permission), {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) launcher.launch(Manifest.permission.BLUETOOTH_CONNECT)
                     })
+
                     devices.isEmpty() -> Text(stringResource(R.string.st_car_empty), color = c.inkMuted)
+
                     else -> devices.forEach { d ->
                         Row(
                             Modifier.fillMaxWidth().selectable(d.address == selected, role = Role.RadioButton) {

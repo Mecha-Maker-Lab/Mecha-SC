@@ -6,10 +6,10 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.mmlab.oztok.core.domain.balance.LedgerState
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.flow.first
-import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.first
+import kotlinx.serialization.json.Json
 
 /** حفظ النسخة المحلية من الرصيد والطابور، كي يستمر العمل دون إنترنت وبعد إعادة التشغيل. */
 interface LedgerStore {

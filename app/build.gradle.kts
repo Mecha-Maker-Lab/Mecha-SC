@@ -7,6 +7,7 @@ plugins {
     id("oztok.hilt")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.oss.licenses)
+    alias(libs.plugins.roborazzi)
 }
 
 // Firebase اختياري وقت البناء: لا نفعّل الإضافة إلا إن وُضع ملف google-services.json (لا يُرفع إلى git)
@@ -118,4 +119,9 @@ dependencies {
 
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit)
+    debugImplementation(libs.compose.ui.test.manifest)
 }

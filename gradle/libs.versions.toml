@@ -9,7 +9,7 @@ coroutines = "1.11.0"
 serialization = "1.13.0"
 composeBom = "2026.12.00"
 activityCompose = "1.13.0"
-coreKtx = "1.19.1"
+coreKtx = "1.20.0"
 lifecycle = "2.11.1"
 navigation = "2.10.2"
 datastore = "1.3.0"
@@ -34,6 +34,15 @@ playUpdate = "2.1.0"
 ossLicenses = "17.5.3"
 ossLicensesPlugin = "0.13.0"
 profileinstaller = "1.4.1"
+guava = "33.8.0-android"
+roborazzi = "1.82.0"
+kover = "0.9.11"
+konsist = "0.18.1"
+detekt = "1.23.8"
+spotless = "8.12.0"
+ktlint = "1.8.0"
+pitest = "1.19.0"
+dependencyCheck = "13.1.0"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
@@ -85,6 +94,12 @@ play-update = { module = "com.google.android.play:app-update-ktx", version.ref =
 oss-licenses = { module = "com.google.android.gms:play-services-oss-licenses", version.ref = "ossLicenses" }
 profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "profileinstaller" }
 splashscreen = { module = "androidx.core:core-splashscreen", version = "1.2.0" }
+compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
+roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
+roborazzi-junit = { module = "io.github.takahirom.roborazzi:roborazzi-junit-rule", version.ref = "roborazzi" }
+konsist = { module = "com.lemonappdev:konsist", version.ref = "konsist" }
 # إضافات Gradle تستخدمها build-logic
 android-gradlePlugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
@@ -101,3 +116,9 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 oss-licenses = { id = "com.google.android.gms.oss-licenses-plugin", version.ref = "ossLicensesPlugin" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+pitest = { id = "info.solidsoft.pitest", version.ref = "pitest" }
+dependency-check = { id = "org.owasp.dependencycheck", version.ref = "dependencyCheck" }

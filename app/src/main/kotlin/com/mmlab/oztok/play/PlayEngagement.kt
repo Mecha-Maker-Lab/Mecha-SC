@@ -2,6 +2,7 @@ package com.mmlab.oztok.play
 
 import android.app.Activity
 import android.content.Context
+import androidx.core.content.edit
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
@@ -49,7 +50,7 @@ class PlayEngagement @Inject constructor(@ApplicationContext context: Context) {
 
     fun maybeAskForReview(activity: Activity, sessionCount: Int) {
         if (sessionCount < REVIEW_AFTER_SESSIONS || prefs.getBoolean(KEY_REVIEW_ASKED, false)) return
-        prefs.edit().putBoolean(KEY_REVIEW_ASKED, true).apply()
+        prefs.edit { putBoolean(KEY_REVIEW_ASKED, true) }
         reviews.requestReviewFlow().addOnSuccessListener { info ->
             if (!activity.isFinishing) reviews.launchReviewFlow(activity, info)
         }

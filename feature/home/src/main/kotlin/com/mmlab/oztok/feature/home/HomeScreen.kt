@@ -30,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.oztok.core.control.TikTokAccessibilityService
+import com.mmlab.oztok.designsystem.R as DsR
 import com.mmlab.oztok.designsystem.component.MechanicalLoader
 import com.mmlab.oztok.designsystem.component.OzTopBar
 import com.mmlab.oztok.designsystem.component.PatternBackground
@@ -43,7 +44,6 @@ import com.mmlab.oztok.designsystem.format.latinQuantity
 import com.mmlab.oztok.designsystem.theme.Oz
 import com.mmlab.oztok.designsystem.theme.Spacing
 import com.mmlab.oztok.designsystem.theme.TechValueStyle
-import com.mmlab.oztok.designsystem.R as DsR
 
 @Composable
 fun HomeRoute(
@@ -120,8 +120,12 @@ fun HomeScreen(
                         val b = state.balance
                         val remaining = b.remaining
                         when {
-                            !b.loaded -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { MechanicalLoader(stringResource(R.string.home_loading)) }
+                            !b.loaded -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                MechanicalLoader(stringResource(R.string.home_loading))
+                            }
+
                             remaining == null -> Text(stringResource(R.string.home_unlimited), style = MaterialTheme.typography.headlineMedium, color = c.ink)
+
                             else -> {
                                 Text(
                                     res.latinQuantity(R.plurals.home_scrolls_left, remaining),
@@ -131,7 +135,7 @@ fun HomeScreen(
                                 if (b.quota > 0) {
                                     Text(res.latinQuantity(R.plurals.home_scrolls_quota, b.quota), style = TechValueStyle, color = c.inkMuted)
                                     Spacer(Modifier.height(Spacing.sm))
-                                    SegmentedProgress(1f - remaining.toFloat() / b.quota, stringResource(R.string.home_progress))
+                                    SegmentedProgress(remaining.toFloat() / b.quota, stringResource(R.string.home_progress))
                                 }
                             }
                         }

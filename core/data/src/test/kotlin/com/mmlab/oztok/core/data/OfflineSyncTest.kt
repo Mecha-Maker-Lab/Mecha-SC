@@ -28,7 +28,9 @@ class OfflineSyncTest {
 
     private class MemoryStore(var saved: LedgerState) : LedgerStore {
         override suspend fun load() = saved
-        override suspend fun save(state: LedgerState) { saved = state }
+        override suspend fun save(state: LedgerState) {
+            saved = state
+        }
     }
 
     /** خادم وهمي يطبّق منطق الخادم الحقيقي: لا خصم مكرر ولا رصيد تحت الصفر. */

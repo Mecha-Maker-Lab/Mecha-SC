@@ -1,8 +1,8 @@
 package com.mmlab.oztok.core.domain
 
 import com.google.common.truth.Truth.assertThat
-import com.mmlab.oztok.core.domain.control.GestureSpec
 import com.mmlab.oztok.core.domain.control.ControlAction
+import com.mmlab.oztok.core.domain.control.GestureSpec
 import com.mmlab.oztok.core.domain.control.SupportedApps
 import org.junit.Test
 

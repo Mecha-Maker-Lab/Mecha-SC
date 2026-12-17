@@ -27,11 +27,7 @@ import kotlinx.coroutines.launch
  * هذا الإعلان يطلبه المستخدم بنقرة، لذلك يُسمح به حتى في الجلسة الأولى (بخلاف الشريط والبيني).
  */
 @Singleton
-class AdMobRewardedAds @Inject constructor(
-    private val ads: AdsManager,
-    private val current: CurrentActivity,
-    private val auth: AuthRepository,
-) : RewardedAds {
+class AdMobRewardedAds @Inject constructor(private val ads: AdsManager, private val current: CurrentActivity, private val auth: AuthRepository) : RewardedAds {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _state = MutableStateFlow(RewardedState.LOADING)
     override val state: StateFlow<RewardedState> = _state.asStateFlow()

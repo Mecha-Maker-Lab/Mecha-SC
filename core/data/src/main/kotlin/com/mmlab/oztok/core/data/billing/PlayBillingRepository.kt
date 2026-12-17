@@ -22,13 +22,13 @@ import com.mmlab.oztok.core.domain.repo.ErrorKind
 import com.mmlab.oztok.core.domain.repo.ProductPrice
 import com.mmlab.oztok.core.domain.repo.PurchaseStatus
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * اشتراكات Google Play Billing. العميل لا يمنح رصيدًا أبدًا: كل شراء يُرسل إلى الخادم (verifyPurchase)
@@ -95,10 +95,10 @@ class PlayBillingRepository @Inject constructor(
     }
 
     override suspend fun purchase(productId: String): AppResult<Unit> {
-        if (!ready()) return AppResult.Failure(ErrorKind.NOT_AVAILABLE)
-        val d = details[productId] ?: return AppResult.Failure(ErrorKind.NOT_AVAILABLE)
-        val offer = d.subscriptionOfferDetails?.firstOrNull() ?: return AppResult.Failure(ErrorKind.NOT_AVAILABLE)
-        val activity = current.activity ?: return AppResult.Failure(ErrorKind.NOT_AVAILABLE)
+        val d = details[productId].takeIf { ready() }
+        val offer = d?.subscriptionOfferDetails?.firstOrNull()
+        val activity = current.activity
+        if (d == null || offer == null || activity == null) return AppResult.Failure(ErrorKind.NOT_AVAILABLE)
         val params = BillingFlowParams.newBuilder().setProductDetailsParamsList(
             listOf(BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(d).setOfferToken(offer.offerToken).build()),
         ).build()
@@ -118,12 +118,14 @@ class PlayBillingRepository @Inject constructor(
     private suspend fun handle(purchase: Purchase) {
         when (purchase.purchaseState) {
             Purchase.PurchaseState.PENDING -> statusState.value = PurchaseStatus.PENDING
+
             Purchase.PurchaseState.PURCHASED -> {
                 statusState.value = PurchaseStatus.VERIFYING
                 val productId = purchase.products.firstOrNull() ?: return
                 statusState.value = runCatching { api.verifyPurchase(productId, purchase.purchaseToken) }
                     .fold({ PurchaseStatus.ACTIVE }, { PurchaseStatus.FAILED })
             }
+
             else -> Unit
         }
     }

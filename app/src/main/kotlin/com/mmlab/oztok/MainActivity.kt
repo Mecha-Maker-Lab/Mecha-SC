@@ -76,9 +76,10 @@ class MainActivity : AppCompatActivity() {
         splash.setKeepOnScreenCondition { viewModel.state.value == null }
         if (savedInstanceState == null) consumeIntent(intent)
         val actions = ActivitySettingsActions(this, ads, crashLog)
+        val openedForReward = savedInstanceState == null && pendingDestination.value != null
         setContent {
             val state by viewModel.state.collectAsStateWithLifecycle()
-            state?.let { AppRoot(it, actions, openedForReward = savedInstanceState == null && pendingDestination.value != null) }
+            state?.let { AppRoot(it, actions, openedForReward) }
         }
     }
 
@@ -105,6 +106,7 @@ class MainActivity : AppCompatActivity() {
             var splashDone by rememberSaveable { mutableStateOf(openedForReward) }
             when {
                 !splashDone -> AnimatedSplash(stringResource(R.string.splash_description)) { splashDone = true }
+
                 !s.welcomeShown -> OzWelcomeScreen(
                     stringResource(R.string.welcome_title),
                     stringResource(R.string.welcome_subtitle),
@@ -112,6 +114,7 @@ class MainActivity : AppCompatActivity() {
                     stringResource(R.string.oz_description),
                     onDone = viewModel::welcomeDone,
                 )
+
                 else -> MainContent(state, actions, openedForReward)
             }
         }

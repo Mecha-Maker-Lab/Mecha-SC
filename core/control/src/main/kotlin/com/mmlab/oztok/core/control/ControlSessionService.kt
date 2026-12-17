@@ -27,6 +27,7 @@ import com.mmlab.oztok.core.domain.control.SupportedApps
 import com.mmlab.oztok.core.domain.repo.BalanceRepository
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.combine
@@ -35,7 +36,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * خدمة المقدمة أثناء اتصال السيارة. تملك جلسة الوسائط (MediaSession) التي تستقبل أزرار السيارة
@@ -44,10 +44,15 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class ControlSessionService : LifecycleService() {
     @Inject lateinit var bus: ControlBus
+
     @Inject lateinit var performer: GesturePerformer
+
     @Inject lateinit var engine: ControlEngine
+
     @Inject lateinit var settings: SettingsRepository
+
     @Inject lateinit var balance: BalanceRepository
+
     @Inject lateinit var links: AppLinks
 
     @Inject @ControlScope
@@ -148,6 +153,7 @@ class ControlSessionService : LifecycleService() {
                 }
 
                 Decision.Exhausted -> performer.startActivity(links.rewardedIntent())
+
                 Decision.Ignore -> Unit
             }
         }

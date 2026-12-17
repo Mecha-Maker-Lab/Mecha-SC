@@ -25,6 +25,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.oztok.core.domain.plan.ResetPeriod
 import com.mmlab.oztok.core.domain.repo.PurchaseStatus
+import com.mmlab.oztok.designsystem.R as DsR
 import com.mmlab.oztok.designsystem.component.LoadingState
 import com.mmlab.oztok.designsystem.component.OzMood
 import com.mmlab.oztok.designsystem.component.OzStateView
@@ -36,7 +37,6 @@ import com.mmlab.oztok.designsystem.component.filterTouchesWhenObscured
 import com.mmlab.oztok.designsystem.format.latinQuantity
 import com.mmlab.oztok.designsystem.theme.Oz
 import com.mmlab.oztok.designsystem.theme.Spacing
-import com.mmlab.oztok.designsystem.R as DsR
 
 @Composable
 fun SubscriptionRoute(onBack: () -> Unit, viewModel: SubscriptionViewModel = hiltViewModel()) {
@@ -53,6 +53,7 @@ fun SubscriptionScreen(state: SubscriptionUiState, onEvent: (SubscriptionEvent) 
         OzTopBar(stringResource(R.string.sub_title), onBack = onBack, backLabel = stringResource(R.string.sub_back))
         when {
             state.loading && state.plans.isEmpty() -> LoadingState(stringResource(R.string.sub_loading))
+
             state.plans.isEmpty() -> OzStateView(
                 OzMood.CONFUSED,
                 stringResource(R.string.sub_empty_title),
@@ -61,6 +62,7 @@ fun SubscriptionScreen(state: SubscriptionUiState, onEvent: (SubscriptionEvent) 
                 actionIcon = DsR.drawable.ic_refresh,
                 onAction = { onEvent(SubscriptionEvent.Load) },
             )
+
             else -> Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(Spacing.screen),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -98,7 +100,9 @@ fun SubscriptionScreen(state: SubscriptionUiState, onEvent: (SubscriptionEvent) 
                             }
                         }
                     }
-                    PillButton(stringResource(R.string.sub_restore), { onEvent(SubscriptionEvent.Restore) }, Modifier.fillMaxWidth(), filled = false, icon = DsR.drawable.ic_restart_alt)
+                    PillButton(stringResource(R.string.sub_restore), {
+                        onEvent(SubscriptionEvent.Restore)
+                    }, Modifier.fillMaxWidth(), filled = false, icon = DsR.drawable.ic_restart_alt)
                 }
             }
         }

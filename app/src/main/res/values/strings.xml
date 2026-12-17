@@ -13,6 +13,5 @@
     <string name="no_app_to_open">No app can open this. Install a browser or an email app.</string>
     <string name="safe_mode_message">OzTok closed unexpectedly twice. Ads and sync are paused for this session.</string>
     <string name="ad_label">Ad</string>
-    <string name="update_ready">Update downloaded</string>
     <string name="update_restart">Restart</string>
 </resources>

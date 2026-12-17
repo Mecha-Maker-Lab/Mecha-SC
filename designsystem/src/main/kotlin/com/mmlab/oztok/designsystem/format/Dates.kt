@@ -31,5 +31,6 @@ object Dates {
     }
 
     /** "12 يناير 2027 · 3 رجب 1448 هـ" */
-    fun both(millis: Long, locale: Locale, zone: ZoneId = ZoneId.systemDefault()): String = "${gregorian(millis, locale, zone)} · ${hijri(millis, locale, zone)}"
+    fun both(millis: Long, locale: Locale, zone: ZoneId = ZoneId.systemDefault()): String =
+        "${gregorian(millis, locale, zone)} · ${hijri(millis, locale, zone)}"
 }

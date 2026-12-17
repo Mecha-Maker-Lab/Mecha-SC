@@ -18,8 +18,12 @@ import javax.inject.Singleton
 class GesturePerformer @Inject constructor() : ForegroundCheck {
     private var service: WeakReference<AccessibilityService>? = null
 
-    fun attach(s: AccessibilityService) { service = WeakReference(s) }
-    fun detach() { service = null }
+    fun attach(s: AccessibilityService) {
+        service = WeakReference(s)
+    }
+    fun detach() {
+        service = null
+    }
 
     val isAvailable: Boolean get() = service?.get() != null
 

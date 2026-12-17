@@ -10,12 +10,12 @@ import com.mmlab.oztok.core.domain.repo.AuthRepository
 import com.mmlab.oztok.core.domain.repo.ErrorKind
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** خطوات أول تشغيل بالترتيب المطلوب. */
 enum class OnboardingStep { SAFETY, SIGN_IN, ACCESSIBILITY, DEVICE }
@@ -49,8 +49,8 @@ class OnboardingViewModel @Inject constructor(
     private val car: CarConnectionMonitor,
     private val saved: SavedStateHandle,
 ) : ViewModel() {
-    private val state = MutableStateFlow(OnboardingUiState(step = saved.get<String>(KEY_STEP)?.let(OnboardingStep::valueOf) ?: OnboardingStep.SAFETY))
-    val uiState: StateFlow<OnboardingUiState> = state.asStateFlow()
+    private val mutableState = MutableStateFlow(OnboardingUiState(step = saved.get<String>(KEY_STEP)?.let(OnboardingStep::valueOf) ?: OnboardingStep.SAFETY))
+    val uiState: StateFlow<OnboardingUiState> = mutableState.asStateFlow()
 
     init {
         // نبدأ من أول خطوة لم تكتمل (مثلًا بعد إغلاق التطبيق في المنتصف)
@@ -59,10 +59,10 @@ class OnboardingViewModel @Inject constructor(
             val first = when {
                 !s.safetyAccepted -> OnboardingStep.SAFETY
                 auth.userId.value == null -> OnboardingStep.SIGN_IN
-                else -> state.value.step.coerceAtLeast(OnboardingStep.ACCESSIBILITY)
+                else -> mutableState.value.step.coerceAtLeast(OnboardingStep.ACCESSIBILITY)
             }
             go(first)
-            state.update { it.copy(selectedAddress = s.carDeviceAddress) }
+            mutableState.update { it.copy(selectedAddress = s.carDeviceAddress) }
         }
     }
 
@@ -74,19 +74,20 @@ class OnboardingViewModel @Inject constructor(
             }
 
             OnboardingEvent.SignIn -> viewModelScope.launch {
-                state.update { it.copy(signingIn = true, error = null) }
+                mutableState.update { it.copy(signingIn = true, error = null) }
                 when (val r = auth.signInWithGoogle()) {
                     is AppResult.Success -> {
-                        state.update { it.copy(signingIn = false) }
+                        mutableState.update { it.copy(signingIn = false) }
                         go(OnboardingStep.ACCESSIBILITY)
                     }
-                    is AppResult.Failure -> state.update { it.copy(signingIn = false, error = r.kind) }
+
+                    is AppResult.Failure -> mutableState.update { it.copy(signingIn = false, error = r.kind) }
                 }
             }
 
-            OnboardingEvent.ContinueFromAccessibility -> if (state.value.accessibilityEnabled) go(OnboardingStep.DEVICE)
+            OnboardingEvent.ContinueFromAccessibility -> if (mutableState.value.accessibilityEnabled) go(OnboardingStep.DEVICE)
 
-            is OnboardingEvent.Refresh -> state.update {
+            is OnboardingEvent.Refresh -> mutableState.update {
                 it.copy(
                     accessibilityEnabled = event.accessibilityEnabled,
                     bluetoothPermission = car.hasPermission(),
@@ -96,21 +97,21 @@ class OnboardingViewModel @Inject constructor(
 
             is OnboardingEvent.SelectDevice -> viewModelScope.launch {
                 settings.setCarDevice(event.device.address, event.device.name)
-                state.update { it.copy(selectedAddress = event.device.address) }
+                mutableState.update { it.copy(selectedAddress = event.device.address) }
             }
 
             OnboardingEvent.Finish -> viewModelScope.launch {
-                if (state.value.selectedAddress == null) return@launch
+                if (mutableState.value.selectedAddress == null) return@launch
                 settings.setOnboardingDone()
                 car.checkCurrentConnection()
-                state.update { it.copy(finished = true) }
+                mutableState.update { it.copy(finished = true) }
             }
         }
     }
 
     private fun go(step: OnboardingStep) {
         saved[KEY_STEP] = step.name
-        state.update { it.copy(step = step, error = null) }
+        mutableState.update { it.copy(step = step, error = null) }
     }
 
     private companion object {

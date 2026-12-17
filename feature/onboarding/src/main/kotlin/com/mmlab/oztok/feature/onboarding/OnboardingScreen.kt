@@ -31,8 +31,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -40,6 +40,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.oztok.core.control.TikTokAccessibilityService
 import com.mmlab.oztok.core.domain.repo.ErrorKind
+import com.mmlab.oztok.designsystem.R as DsR
 import com.mmlab.oztok.designsystem.component.MechanicalLoader
 import com.mmlab.oztok.designsystem.component.OzMood
 import com.mmlab.oztok.designsystem.component.OzRobot
@@ -49,7 +50,6 @@ import com.mmlab.oztok.designsystem.component.RivetedCard
 import com.mmlab.oztok.designsystem.component.StatusLine
 import com.mmlab.oztok.designsystem.theme.Oz
 import com.mmlab.oztok.designsystem.theme.Spacing
-import com.mmlab.oztok.designsystem.R as DsR
 
 /** شاشة أول تشغيل: السلامة ← الدخول ← Accessibility ← اختيار السيارة. */
 @Composable
@@ -183,7 +183,13 @@ private fun DeviceStep(state: OnboardingUiState, onEvent: (OnboardingEvent) -> U
                 state.devices.forEach { d -> DeviceItem(d.name, d.address == state.selectedAddress) { onEvent(OnboardingEvent.SelectDevice(d)) } }
             }
             Spacer(Modifier.height(Spacing.lg))
-            PillButton(stringResource(R.string.onb_finish), { onEvent(OnboardingEvent.Finish) }, Modifier.fillMaxWidth(), enabled = state.selectedAddress != null)
+            PillButton(
+                stringResource(R.string.onb_finish),
+                { onEvent(OnboardingEvent.Finish) },
+                Modifier.fillMaxWidth(),
+                enabled =
+                    state.selectedAddress != null,
+            )
         }
     }
 }

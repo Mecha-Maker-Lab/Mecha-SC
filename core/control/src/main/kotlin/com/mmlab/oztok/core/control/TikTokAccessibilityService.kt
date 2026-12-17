@@ -15,7 +15,9 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class TikTokAccessibilityService : AccessibilityService() {
     @Inject lateinit var bus: ControlBus
+
     @Inject lateinit var performer: GesturePerformer
+
     @Inject lateinit var car: CarConnectionMonitor
 
     private val btReceiver = object : BroadcastReceiver() {

@@ -18,11 +18,11 @@ import com.mmlab.oztok.core.domain.repo.AppResult
 import com.mmlab.oztok.core.domain.repo.AuthRepository
 import com.mmlab.oztok.core.domain.repo.ErrorKind
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.tasks.await
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * الدخول بحساب Google: Credential Manager يعرض اختيار الحساب ويعيد رمز Google،

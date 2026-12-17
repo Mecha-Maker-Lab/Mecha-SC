@@ -57,8 +57,12 @@ fun DrawScope.drawAppSymbol(c: OzColors, progress: Float = 1f, panelFill: Color 
     val upper = Path().apply {
         addRoundRect(
             androidx.compose.ui.geometry.RoundRect(
-                left, top, right, panelY,
-                topLeftCornerRadius = CornerRadius(s * 0.07f), topRightCornerRadius = CornerRadius(s * 0.07f),
+                left,
+                top,
+                right,
+                panelY,
+                topLeftCornerRadius = CornerRadius(s * 0.07f),
+                topRightCornerRadius = CornerRadius(s * 0.07f),
             ),
         )
     }

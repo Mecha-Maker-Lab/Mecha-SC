@@ -20,11 +20,8 @@ import javax.inject.Singleton
 
 /** مزامنة الخصومات المنتظرة عند عودة الإنترنت. */
 @HiltWorker
-class SyncWorker @AssistedInject constructor(
-    @Assisted context: Context,
-    @Assisted params: WorkerParameters,
-    private val balance: BalanceRepository,
-) : CoroutineWorker(context, params) {
+class SyncWorker @AssistedInject constructor(@Assisted context: Context, @Assisted params: WorkerParameters, private val balance: BalanceRepository) :
+    CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = if (balance.sync()) Result.success() else Result.retry()
 }
 
@@ -33,8 +30,12 @@ class WorkManagerSyncScheduler @Inject constructor(@ApplicationContext private v
     override fun schedule() {
         val request = OneTimeWorkRequestBuilder<SyncWorker>()
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-            .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+            .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, BACKOFF_SECONDS, TimeUnit.SECONDS)
             .build()
         WorkManager.getInstance(context).enqueueUniqueWork("oztok-sync", ExistingWorkPolicy.KEEP, request)
+    }
+
+    private companion object {
+        const val BACKOFF_SECONDS = 30L
     }
 }

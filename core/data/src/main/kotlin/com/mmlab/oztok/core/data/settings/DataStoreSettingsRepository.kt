@@ -9,9 +9,11 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.mmlab.oztok.core.data.AppScope
 import com.mmlab.oztok.core.domain.repo.DarkStyle
 import com.mmlab.oztok.core.domain.repo.Settings
-import com.mmlab.oztok.core.domain.repo.ThemeMode
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
+import com.mmlab.oztok.core.domain.repo.ThemeMode
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -20,8 +22,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
-import javax.inject.Singleton
 
 private val Context.settingsStore by preferencesDataStore("settings")
 
@@ -30,10 +30,7 @@ private val Context.settingsStore by preferencesDataStore("settings")
  * (جزء من هدف الاستجابة خلال 150ms).
  */
 @Singleton
-class DataStoreSettingsRepository @Inject constructor(
-    @ApplicationContext private val context: Context,
-    @AppScope scope: CoroutineScope,
-) : SettingsRepository {
+class DataStoreSettingsRepository @Inject constructor(@ApplicationContext private val context: Context, @AppScope scope: CoroutineScope) : SettingsRepository {
     private object Keys {
         val enabled = booleanPreferencesKey("enabled")
         val carAddress = stringPreferencesKey("car_address")

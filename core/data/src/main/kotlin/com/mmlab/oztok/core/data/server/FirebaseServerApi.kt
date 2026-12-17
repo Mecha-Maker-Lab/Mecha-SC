@@ -5,12 +5,12 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.functions.FirebaseFunctions
 import com.mmlab.oztok.core.domain.balance.PendingOp
 import com.mmlab.oztok.core.domain.balance.ServerBalance
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** تنفيذ Firebase: Cloud Functions للكتابة، وFirestore للقراءة فقط (القواعد تمنع كتابة العميل). */
 @Singleton
@@ -22,6 +22,7 @@ class FirebaseServerApi @Inject constructor() : ServerApi {
 
     override suspend fun syncUsage(ops: List<PendingOp>): SyncResult {
         val data = call("syncUsage", mapOf("ops" to ops.map { mapOf("id" to it.id, "at" to it.atMillis) }))
+
         @Suppress("UNCHECKED_CAST")
         val acked = (data["acknowledged"] as? List<String>).orEmpty()
         return SyncResult(parseBalance(data), acked)
