@@ -20,8 +20,8 @@ FONTS = ROOT / "designsystem/src/main/res/font"
 PAPER, INK, VIOLET, VIOLET_LIGHT, SOFT = "#FFFDF7", "#16161A", "#5A3DB5", "#B9A6F5", "#ECE7FA"
 
 CAPTIONS = {
-    "ar": ["أزرار سيارتك تقلّب TikTok", "رصيد إضافي بمشاهدة إعلان", "خطط تناسب قيادتك", "اختبر أزرار سيارتك"],
-    "en": ["Your car buttons scroll TikTok", "More scrolls with a short ad", "Plans for every drive", "Test your car buttons"],
+    "ar": ["أزرار سيارتك تقلّب TikTok", "اختبر أزرار سيارتك"],
+    "en": ["Your car buttons scroll TikTok", "Test your car buttons"],
 }
 # المقاس النهائي لكل جهاز (نسبة أبعاد ≤ 2 كما يشترط Play)
 FRAMES = {"phone": (1080, 1920), "tablet7": (1200, 1920), "tablet10": (1600, 2560)}
@@ -101,7 +101,7 @@ def screenshots() -> None:
 
 
 def design_preview() -> None:
-    names = ["home_ar_light", "home_ar_pureBlack", "home_ar_softBlack", "settings_en_pureBlack", "subscription_ar_light", "rewarded_ar_softBlack"]
+    names = ["home_ar_light", "home_ar_pureBlack", "home_ar_softBlack", "settings_en_pureBlack", "adbreak_en_light", "adbreak_ar_softBlack"]
     shots = [Image.open(ROOT / "app/src/test/screenshots" / f"{n}.png").convert("RGB") for n in names]
     tw = 400
     thumbs = [s.resize((tw, int(s.height * tw / s.width))) for s in shots]

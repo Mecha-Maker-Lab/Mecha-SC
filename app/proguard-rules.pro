@@ -10,7 +10,7 @@
     public static int e(...);
 }
 
-# أسماء الأصناف المسلسلة (مسارات التنقل وبيانات Remote Config والسجل المحلي)
+# أسماء الأصناف المسلسلة (مسارات التنقل والسجل المحلي)
 -keepattributes *Annotation*, InnerClasses
 -keepclassmembers @kotlinx.serialization.Serializable class ** { *; }
 

@@ -12,30 +12,29 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 </style></head><body><main>
 <section dir="rtl" lang="ar">
 <h1>سياسة الخصوصية — OzTok</h1>
-<p>آخر تحديث: 17 ديسمبر 2026 · الناشر: MMLab (Mecha Maker Lab) · التواصل: CONTACT_EMAIL</p>
+<p>آخر تحديث: 18 ديسمبر 2026 · الناشر: MMLab (Mecha Maker Lab) · التواصل: CONTACT_EMAIL</p>
 <h2>ما الذي يفعله التطبيق</h2>
 <p>OzTok يحوّل أزرار الوسائط في سيارتك (عبر البلوتوث) إلى تمرير ولمس داخل TikTok فقط.</p>
 <h2>البيانات التي نعالجها</h2>
 <table>
 <tr><th>البيانات</th><th>لماذا</th><th>أين تُحفظ</th></tr>
-<tr><td>بيانات تسجيل الدخول بحساب Google: المعرّف (UID) والبريد الإلكتروني والاسم المعروض</td><td>إنشاء حسابك وحفظ رصيدك وخطتك ومزامنتهما</td><td>Google Firebase Authentication وFirestore</td></tr>
-<tr><td>رصيد التمريرات، الخطة، تاريخ التجديد، معرّفات عمليات الخصم</td><td>احتساب الرصيد ومنع الخصم المكرر</td><td>Firestore</td></tr>
-<tr><td>بصمة (SHA-256) لرمز الشراء من Google Play</td><td>التحقق من الاشتراك ومنع إعادة استخدامه</td><td>Firestore</td></tr>
-<tr><td>بصمة معرّف مكافأة الإعلان</td><td>منع منح المكافأة مرتين</td><td>Firestore</td></tr>
+<tr><td>عدّاد التمريرات حتى الفاصل الإعلاني التالي</td><td>معرفة موعد الإعلان (كل 50 ثم 30 تمريرة بالتناوب)</td><td>على هاتفك فقط</td></tr>
 <tr><td>اسم سيارة البلوتوث وعنوانها</td><td>تشغيل الخدمة مع سيارتك فقط</td><td>على هاتفك فقط</td></tr>
 <tr><td>الإعدادات (المظهر، عكس الأزرار…)</td><td>تذكّر تفضيلاتك</td><td>على هاتفك فقط</td></tr>
-<tr><td>سجل الأعطال (اسم الخطأ وسطور الشيفرة فقط، دون رسائل أو محتوى)</td><td>إصلاح الأعطال</td><td>على هاتفك فقط، ولا يُرسل إلا إن أرفقته بنفسك في رسالة بريد</td></tr>
+<tr><td>سجل الأعطال (اسم الخطأ وسطور الشيفرة فقط، دون رسائل أو محتوى)</td><td>إصلاح الأعطال</td><td>على هاتفك، ولا يُرسل إلا إن أرفقته بنفسك في رسالة بريد</td></tr>
+<tr><td>تقارير الأعطال التلقائية (نوع الخطأ، سطور الشيفرة، طراز الجهاز وإصدار النظام)</td><td>إصلاح الأعطال</td><td>Google Firebase Crashlytics</td></tr>
+<tr><td>أسماء الشاشات التي تفتحها داخل التطبيق ومعرّف تثبيت عشوائي</td><td>معرفة الشاشات المستخدمة وتحسينها</td><td>Google Firebase Analytics</td></tr>
 </table>
 <h2>خدمة إمكانية الوصول</h2>
 <p>يستخدم OzTok واجهة AccessibilityService لغرض واحد: تنفيذ إيماءة تمرير أو لمسة داخل TikTok عند ضغطك زرًا في السيارة، ومعرفة إن كان TikTok هو التطبيق الظاهر. <strong>لا يقرأ محتوى الشاشة، ولا يجمع النصوص، ولا يحفظ أو يرسل أي بيانات من هذه الخدمة</strong>، ولا يتصرف في أي تطبيق آخر.</p>
 <h2>الإعلانات</h2>
-<p>نعرض إعلانات Google AdMob (شريط في الشاشة الرئيسية، إعلان عند الفتح، وإعلان بمكافأة تطلبه بنفسك) لغير المشتركين فقط، ولا نعرض أي إعلان فوق TikTok. قد تجمع AdMob معرّفات الجهاز وبيانات تقريبية وفق <a href="https://policies.google.com/technologies/ads">سياسة Google</a>، ونطلب موافقتك أولًا حيث يلزم القانون (UMP). يمكنك تغيير خيارات الخصوصية الإعلانية من الإعدادات. لا نستخدم معرّف الإعلانات (AD_ID).</p>
-<h2>المشتريات</h2>
-<p>تتم الاشتراكات عبر Google Play Billing. لا نرى بيانات الدفع.</p>
+<p>التطبيق مجاني بالكامل ويعتمد على إعلانات Google AdMob: شريط في الشاشة الرئيسية، وإعلان عند فتح التطبيق، و<strong>فاصل إعلاني إجباري</strong> بعد كل 50 تمريرة ثم 30 ثم 50 وهكذا (لا إعلانات في أول جلسة). عند حلول الفاصل يتوقف التمرير وتُفتح شاشة OzTok، وتضغط بنفسك لعرض الإعلان ثم تعود إلى TikTok؛ <strong>لا نعرض أي إعلان فوق TikTok</strong>، وإن تعذّر تحميل الإعلان تكمل بدونه. قد تجمع AdMob معرّفات الجهاز وبيانات تقريبية وفق <a href="https://policies.google.com/technologies/ads">سياسة Google</a>، ونطلب موافقتك أولًا حيث يلزم القانون (UMP). يمكنك تغيير خيارات الخصوصية الإعلانية من الإعدادات. لا نستخدم معرّف الإعلانات (AD_ID).</p>
+<h2>لا حسابات ولا مشتريات</h2>
+<p>لا يوجد تسجيل دخول ولا اشتراكات ولا مشتريات داخل التطبيق، ولا نحفظ أي بيانات عنك على خوادمنا.</p>
 <h2>ما لا نفعله</h2>
-<p>لا نبيع بياناتك، ولا نجمع الموقع أو جهات الاتصال أو الصور أو الميكروفون، ولا نستخدم أدوات تحليلات.</p>
+<p>لا نبيع بياناتك، ولا نجمع الموقع أو جهات الاتصال أو الصور أو الميكروفون، ولا نربط بيانات التحليلات بهويتك أو نستخدمها للإعلانات.</p>
 <h2>الأمان والاحتفاظ والحذف</h2>
-<p>كل الاتصالات مشفّرة (HTTPS). يُحتفظ ببيانات الرصيد ما دام حسابك قائمًا. لحذف حسابك وبياناتك: من الإعدادات ← «مسح البيانات»، ثم راسلنا على CONTACT_EMAIL لحذف سجلك على الخادم خلال 30 يومًا.</p>
+<p>كل الاتصالات مشفّرة (HTTPS). تحتفظ Google ببيانات Crashlytics وAnalytics وفق مدد الاحتفاظ الافتراضية لـ Firebase. لحذف بياناتك من هاتفك: الإعدادات ← «مسح البيانات» أو أزل التطبيق. ولطلب حذف بيانات Crashlytics/Analytics المرتبطة بجهازك راسلنا على CONTACT_EMAIL وننفّذ الطلب خلال 30 يومًا.</p>
 <h2>الأطفال</h2>
 <p>التطبيق موجّه للبالغين (18+) ولا يستهدف الأطفال.</p>
 <h2>التغييرات</h2>
@@ -43,30 +42,29 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 </section>
 <section dir="ltr" lang="en">
 <h1>Privacy Policy — OzTok</h1>
-<p>Last updated: December 17, 2026 · Publisher: MMLab (Mecha Maker Lab) · Contact: CONTACT_EMAIL</p>
+<p>Last updated: December 18, 2026 · Publisher: MMLab (Mecha Maker Lab) · Contact: CONTACT_EMAIL</p>
 <h2>What the app does</h2>
 <p>OzTok turns your car's Bluetooth media buttons into swipes and taps inside TikTok only.</p>
 <h2>Data we process</h2>
 <table>
 <tr><th>Data</th><th>Why</th><th>Where it is stored</th></tr>
-<tr><td>Google sign-in data: account ID (UID), email address and display name</td><td>Create your account and keep and sync your balance and plan</td><td>Google Firebase Authentication and Firestore</td></tr>
-<tr><td>Scroll balance, plan, reset date, usage operation IDs</td><td>Calculate the balance and prevent double charges</td><td>Firestore</td></tr>
-<tr><td>SHA-256 hash of your Google Play purchase token</td><td>Verify the subscription and prevent token reuse</td><td>Firestore</td></tr>
-<tr><td>Hash of the ad reward transaction ID</td><td>Prevent granting a reward twice</td><td>Firestore</td></tr>
+<tr><td>Scroll counter until the next ad break</td><td>Know when the next ad is due (every 50 then 30 scrolls, alternating)</td><td>On your phone only</td></tr>
 <tr><td>Your car's Bluetooth name and address</td><td>Run only with your car</td><td>On your phone only</td></tr>
 <tr><td>Settings (theme, reversed buttons…)</td><td>Remember your preferences</td><td>On your phone only</td></tr>
-<tr><td>Crash log (error class and code lines only, no messages or content)</td><td>Fix crashes</td><td>On your phone only; sent only if you attach it to an email yourself</td></tr>
+<tr><td>Crash log (error class and code lines only, no messages or content)</td><td>Fix crashes</td><td>On your phone; sent only if you attach it to an email yourself</td></tr>
+<tr><td>Automatic crash reports (error type, code lines, device model and OS version)</td><td>Fix crashes</td><td>Google Firebase Crashlytics</td></tr>
+<tr><td>Names of the screens you open in the app and a random installation ID</td><td>Learn which screens are used and improve them</td><td>Google Firebase Analytics</td></tr>
 </table>
 <h2>Accessibility service</h2>
 <p>OzTok uses the AccessibilityService API for one purpose: to perform a swipe or tap inside TikTok when you press a car button, and to know whether TikTok is the app in front. <strong>It does not read screen content, does not collect text, and does not store or send any data from this service</strong>, and it never acts in any other app.</p>
 <h2>Ads</h2>
-<p>We show Google AdMob ads (a banner on the home screen, an ad on app open, and a rewarded ad you request yourself) to non-subscribers only, and never over TikTok. AdMob may collect device identifiers and approximate data under <a href="https://policies.google.com/technologies/ads">Google's policy</a>; we ask for your consent first where the law requires (UMP). You can change ad privacy choices in Settings. We do not use the advertising ID (AD_ID).</p>
-<h2>Purchases</h2>
-<p>Subscriptions go through Google Play Billing. We never see your payment details.</p>
+<p>The app is completely free and funded by Google AdMob ads: a banner on the home screen, an ad on app open, and a <strong>mandatory ad break</strong> after every 50 scrolls, then 30, then 50 and so on (no ads in your first session). When a break is due, scrolling stops and an OzTok screen opens; you tap to show the ad yourself and then return to TikTok. <strong>We never show an ad over TikTok</strong>, and if the ad cannot load you continue without it. AdMob may collect device identifiers and approximate data under <a href="https://policies.google.com/technologies/ads">Google's policy</a>; we ask for your consent first where the law requires (UMP). You can change ad privacy choices in Settings. We do not use the advertising ID (AD_ID).</p>
+<h2>No accounts, no purchases</h2>
+<p>There is no sign-in, no subscription and no in-app purchase, and we keep no data about you on our own servers.</p>
 <h2>What we do not do</h2>
-<p>We do not sell your data, and we do not collect location, contacts, photos or the microphone. We use no analytics tools.</p>
+<p>We do not sell your data, and we do not collect location, contacts, photos or the microphone. We do not link analytics to your identity or use it for advertising.</p>
 <h2>Security, retention and deletion</h2>
-<p>All traffic is encrypted (HTTPS). Balance data is kept while your account exists. To delete your account and data: Settings → "Clear data", then email CONTACT_EMAIL and we delete your server record within 30 days.</p>
+<p>All traffic is encrypted (HTTPS). Google keeps Crashlytics and Analytics data under Firebase's default retention periods. To delete data on your phone: Settings → "Clear data", or uninstall the app. To request deletion of Crashlytics/Analytics data tied to your device, email CONTACT_EMAIL and we handle it within 30 days.</p>
 <h2>Children</h2>
 <p>The app is for adults (18+) and is not directed at children.</p>
 <h2>Changes</h2>

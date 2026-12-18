@@ -9,7 +9,7 @@ import javax.inject.Inject
 
 /** نوايا فتح التطبيق من خدمة الجلسة: صريحة ومحصورة في نشاطنا. */
 class AppLinksImpl @Inject constructor(@ApplicationContext private val context: Context) : AppLinks {
-    override fun rewardedIntent(): Intent = base().putExtra(MainActivity.EXTRA_DESTINATION, MainActivity.DESTINATION_REWARDED)
+    override fun adBreakIntent(): Intent = base().putExtra(MainActivity.EXTRA_DESTINATION, MainActivity.DESTINATION_AD_BREAK)
 
     override fun homeIntent(): Intent = base()
 

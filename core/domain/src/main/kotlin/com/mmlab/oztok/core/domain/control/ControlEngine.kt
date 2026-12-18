@@ -1,7 +1,8 @@
 package com.mmlab.oztok.core.domain.control
 
-import com.mmlab.oztok.core.domain.balance.DeductResult
-import com.mmlab.oztok.core.domain.repo.BalanceRepository
+import com.mmlab.oztok.core.domain.ads.AdBreakSchedule
+import com.mmlab.oztok.core.domain.ads.ScrollResult
+import com.mmlab.oztok.core.domain.repo.AdBreakRepository
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import javax.inject.Inject
 
@@ -10,11 +11,11 @@ sealed interface Decision {
     /** لا شيء: زر غير معروف، أو OzTok متوقف، أو TikTok ليس في المقدمة. */
     data object Ignore : Decision
 
-    /** تنفيذ الإيماءة. [remaining] لتحديث شاشة السيارة (null = بلا حد أو مجاني). */
-    data class Perform(val action: ControlAction, val remaining: Int?, val counted: Boolean) : Decision
+    /** تنفيذ الإيماءة. [untilBreak] لتحديث شاشة السيارة (null = لا عدّ: تشغيل/إيقاف أو الجلسة الأولى). */
+    data class Perform(val action: ControlAction, val untilBreak: Int?, val counted: Boolean) : Decision
 
-    /** نفد الرصيد: لا تمرير، وتُفتح شاشة الإعلان بمكافأة. */
-    data object Exhausted : Decision
+    /** حان وقت الإعلان: لا تمرير، وتُفتح شاشة الاستراحة الإعلانية. */
+    data object AdBreak : Decision
 }
 
 /** حالة الاستقبال: مصدر الحالة لكل ضغطة. */
@@ -26,16 +27,17 @@ fun interface ForegroundCheck {
 /**
  * قلب OzTok: يحوّل الزر إلى قرار. يُستدعى لكل ضغطة (لا تأخير ولا منع للضغطات السريعة).
  */
-class ControlEngine @Inject constructor(private val settings: SettingsRepository, private val balance: BalanceRepository) {
+class ControlEngine @Inject constructor(private val settings: SettingsRepository, private val adBreaks: AdBreakRepository) {
     suspend fun onKey(keyCode: Int, foreground: ForegroundCheck): Decision {
         val s = settings.current()
         val action = KeyMapper.map(keyCode, s.reversed)?.takeIf { s.enabled }
-        // فحص التطبيق الظاهر قبل كل إجراء: لا خصم ولا إيماءة خارج TikTok
+        // فحص التطبيق الظاهر قبل كل إجراء: لا عدّ ولا إيماءة خارج TikTok
         if (action == null || !foreground.isTikTokInForeground()) return Decision.Ignore
-        if (!action.consumesBalance) return Decision.Perform(action, remaining = null, counted = false)
-        return when (val r = balance.deduct()) {
-            is DeductResult.Allowed -> Decision.Perform(action, r.remaining, counted = true)
-            DeductResult.Exhausted -> Decision.Exhausted
+        // التشغيل/الإيقاف لا يُحتسب، ولا إعلانات في الجلسة الأولى الكاملة
+        if (!action.isScroll || !AdBreakSchedule.adsAllowed(s.sessionCount)) return Decision.Perform(action, untilBreak = null, counted = false)
+        return when (val r = adBreaks.onScroll()) {
+            is ScrollResult.Allowed -> Decision.Perform(action, r.untilBreak, counted = true)
+            ScrollResult.BreakDue -> Decision.AdBreak
         }
     }
 }

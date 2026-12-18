@@ -1,7 +1,6 @@
 package com.mmlab.oztok.core.domain.repo
 
-import com.mmlab.oztok.core.domain.balance.DeductResult
-import com.mmlab.oztok.core.domain.plan.PlanCatalog
+import com.mmlab.oztok.core.domain.ads.ScrollResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -39,58 +38,33 @@ interface SettingsRepository {
     suspend fun setDarkStyle(style: DarkStyle)
     suspend fun incrementSession()
 
-    /** مسح بيانات هذا الهاتف (الإعدادات والاختيارات). الرصيد على الخادم لا يتأثر. */
+    /** مسح بيانات هذا الهاتف (الإعدادات والاختيارات). */
     suspend fun clear()
 }
 
-/** ما تعرضه الشاشة الرئيسية عن الرصيد. remaining = null ⇒ بلا حد. */
-data class BalanceView(val loaded: Boolean, val planId: String, val remaining: Int?, val quota: Int, val nextResetMillis: Long?, val isSubscriber: Boolean)
+/**
+ * عدّاد الاستراحات الإعلانية: في الذاكرة للاستجابة الفورية، ومحفوظ على الجهاز كي لا يُصفَّر بإغلاق التطبيق.
+ */
+interface AdBreakRepository {
+    /** التمريرات المتبقية قبل الإعلان القادم (0 ⇒ الإعلان مستحق الآن). */
+    val untilBreak: StateFlow<Int>
 
-interface BalanceRepository {
-    val balance: StateFlow<BalanceView>
+    /** تسجيل تمريرة (فورًا في الذاكرة، ثم حفظ في الخلفية). */
+    suspend fun onScroll(): ScrollResult
 
-    /** خصم ضغطة (محليًا فورًا، ثم مزامنة في الخلفية). */
-    suspend fun deduct(): DeductResult
-
-    /** إرسال الخصومات المنتظرة للخادم. يُرجع true عند النجاح. */
-    suspend fun sync(): Boolean
+    /** انتهت الاستراحة الإعلانية (عُرض الإعلان أو تعذّر): يبدأ العد للفترة التالية. */
+    suspend fun complete()
 }
 
-interface PlanRepository {
-    val catalog: StateFlow<PlanCatalog>
-    suspend fun refresh()
-}
+/** حالة الإعلان الإجباري في شاشة الاستراحة. */
+enum class InterstitialState { LOADING, READY, SHOWING, DONE, UNAVAILABLE }
 
-/** الحساب: تسجيل الدخول بحساب Google إلزامي (عبر Credential Manager ثم Firebase Auth). */
-interface AuthRepository {
-    val userId: StateFlow<String?>
-    suspend fun signInWithGoogle(): AppResult<Unit>
-    suspend fun signOut()
-}
-
-/** منتج اشتراك من Google Play بسعره المحلي. */
-data class ProductPrice(val productId: String, val formattedPrice: String, val billingPeriod: String)
-
-/** حالة آخر عملية شراء تظهر للمستخدم. */
-enum class PurchaseStatus { IDLE, PENDING, VERIFYING, ACTIVE, FAILED }
-
-/** اشتراكات Google Play: الأسعار، والشراء، والاستعادة. التحقق والمنح على الخادم فقط. */
-interface BillingRepository {
-    val prices: StateFlow<Map<String, ProductPrice>>
-    val status: StateFlow<PurchaseStatus>
-    suspend fun loadPrices(productIds: List<String>)
-    suspend fun purchase(productId: String): AppResult<Unit>
-
-    /** إعادة إرسال الاشتراكات النشطة للخادم (عند كل تشغيل، وبعد إعادة التثبيت). */
-    suspend fun restore(): AppResult<Unit>
-}
-
-/** حالة الإعلان بمكافأة. */
-enum class RewardedState { LOADING, READY, SHOWING, REWARDED, UNAVAILABLE }
-
-/** الإعلان بمكافأة: اختياري دائمًا، ويبدأ فقط بعد نقرة المستخدم. المكافأة يمنحها الخادم (SSV). */
-interface RewardedAds {
-    val state: StateFlow<RewardedState>
+/**
+ * الإعلان الإجباري (بيني) لشاشة الاستراحة: يُحمَّل عند فتح الشاشة، ويُعرض بعد نقرة المستخدم على "متابعة"
+ * داخل تطبيقنا، فلا يظهر فوق TikTok مباشرة.
+ */
+interface InterstitialAds {
+    val state: StateFlow<InterstitialState>
     fun load()
     fun show()
 }

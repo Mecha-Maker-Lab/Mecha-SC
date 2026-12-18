@@ -32,8 +32,8 @@ class KeyMapperTest {
     }
 
     @Test fun onlySwipesConsumeBalance() {
-        assertThat(ControlAction.NEXT_VIDEO.consumesBalance).isTrue()
-        assertThat(ControlAction.PREVIOUS_VIDEO.consumesBalance).isTrue()
-        assertThat(ControlAction.TOGGLE_PLAY.consumesBalance).isFalse()
+        assertThat(ControlAction.NEXT_VIDEO.isScroll).isTrue()
+        assertThat(ControlAction.PREVIOUS_VIDEO.isScroll).isTrue()
+        assertThat(ControlAction.TOGGLE_PLAY.isScroll).isFalse()
     }
 }

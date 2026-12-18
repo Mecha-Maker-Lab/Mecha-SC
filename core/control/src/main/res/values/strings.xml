@@ -6,8 +6,8 @@
     <string name="session_channel_name">Car connection</string>
     <string name="session_notification_title">OzTok is connected to your car</string>
     <string name="session_notification_text">Car buttons control TikTok while it is open.</string>
-    <plurals name="head_unit_left">
-        <item quantity="one">OzTok — %d left</item>
-        <item quantity="other">OzTok — %d left</item>
+    <plurals name="head_unit_until_ad">
+        <item quantity="one">OzTok — ad in %d scroll</item>
+        <item quantity="other">OzTok — ad in %d scrolls</item>
     </plurals>
 </resources>

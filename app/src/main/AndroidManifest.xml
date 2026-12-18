@@ -63,17 +63,13 @@
                 android:value="true" />
         </service>
 
-        <!-- WorkManager يُهيَّأ يدويًا عبر Hilt (Configuration.Provider) -->
-        <provider
-            android:name="androidx.startup.InitializationProvider"
-            android:authorities="${applicationId}.androidx-startup"
-            android:exported="false"
-            tools:node="merge">
-            <meta-data
-                android:name="androidx.work.WorkManagerInitializer"
-                android:value="androidx.startup"
-                tools:node="remove" />
-        </provider>
+        <!-- Analytics بلا معرّف الإعلانات وبلا إشارات تخصيص الإعلانات -->
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_personalization_signals"
+            android:value="false" />
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

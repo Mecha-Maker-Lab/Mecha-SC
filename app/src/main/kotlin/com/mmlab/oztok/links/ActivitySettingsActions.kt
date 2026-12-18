@@ -19,10 +19,6 @@ class ActivitySettingsActions(private val activity: Activity, private val ads: A
     override val versionName: String = BuildConfig.VERSION_NAME
     override val adPrivacyRequired: Boolean get() = ads.privacyOptionsRequired.value
 
-    override fun manageSubscription() = open(
-        "https://play.google.com/store/account/subscriptions?package=${activity.packageName}".toUri(),
-    )
-
     override fun contact(attachCrashReport: Boolean) {
         val info = activity.getString(R.string.contact_body_info, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE, "${Build.MANUFACTURER} ${Build.MODEL}")
         val report = if (attachCrashReport) crashLog.report()?.let { "\n\n$it" }.orEmpty() else ""

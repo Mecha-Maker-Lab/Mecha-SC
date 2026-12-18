@@ -5,10 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mmlab.oztok.core.control.CarConnectionMonitor
 import com.mmlab.oztok.core.control.PairedDevice
-import com.mmlab.oztok.core.domain.config.AppFeatures
-import com.mmlab.oztok.core.domain.repo.AppResult
-import com.mmlab.oztok.core.domain.repo.AuthRepository
-import com.mmlab.oztok.core.domain.repo.ErrorKind
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -19,25 +15,19 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** خطوات أول تشغيل بالترتيب المطلوب. */
-enum class OnboardingStep { SAFETY, SIGN_IN, ACCESSIBILITY, DEVICE }
+enum class OnboardingStep { SAFETY, ACCESSIBILITY, DEVICE }
 
 data class OnboardingUiState(
     val step: OnboardingStep = OnboardingStep.SAFETY,
-    val signingIn: Boolean = false,
-    val error: ErrorKind? = null,
     val accessibilityEnabled: Boolean = false,
     val bluetoothPermission: Boolean = false,
     val devices: List<PairedDevice> = emptyList(),
     val selectedAddress: String? = null,
     val finished: Boolean = false,
-    /** نسخة التجربة فقط: يمكن تخطي تسجيل الدخول. */
-    val canSkipSignIn: Boolean = false,
 )
 
 sealed interface OnboardingEvent {
     data object AcceptSafety : OnboardingEvent
-    data object SignIn : OnboardingEvent
-    data object SkipSignIn : OnboardingEvent
     data object ContinueFromAccessibility : OnboardingEvent
 
     /** عند العودة للشاشة من إعدادات النظام أو بعد نتيجة الإذن. */
@@ -49,16 +39,11 @@ sealed interface OnboardingEvent {
 @HiltViewModel
 class OnboardingViewModel @Inject constructor(
     private val settings: SettingsRepository,
-    private val auth: AuthRepository,
     private val car: CarConnectionMonitor,
     private val saved: SavedStateHandle,
-    private val features: AppFeatures,
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(
-        OnboardingUiState(
-            step = saved.get<String>(KEY_STEP)?.let(OnboardingStep::valueOf) ?: OnboardingStep.SAFETY,
-            canSkipSignIn = features.guestMode,
-        ),
+        OnboardingUiState(step = saved.get<String>(KEY_STEP)?.let { runCatching { OnboardingStep.valueOf(it) }.getOrNull() } ?: OnboardingStep.SAFETY),
     )
     val uiState: StateFlow<OnboardingUiState> = mutableState.asStateFlow()
 
@@ -68,7 +53,6 @@ class OnboardingViewModel @Inject constructor(
             val s = settings.current()
             val first = when {
                 !s.safetyAccepted -> OnboardingStep.SAFETY
-                auth.userId.value == null && mutableState.value.step <= OnboardingStep.SIGN_IN -> OnboardingStep.SIGN_IN
                 else -> mutableState.value.step.coerceAtLeast(OnboardingStep.ACCESSIBILITY)
             }
             go(first)
@@ -80,22 +64,8 @@ class OnboardingViewModel @Inject constructor(
         when (event) {
             OnboardingEvent.AcceptSafety -> viewModelScope.launch {
                 settings.setSafetyAccepted()
-                go(if (auth.userId.value == null) OnboardingStep.SIGN_IN else OnboardingStep.ACCESSIBILITY)
+                go(OnboardingStep.ACCESSIBILITY)
             }
-
-            OnboardingEvent.SignIn -> viewModelScope.launch {
-                mutableState.update { it.copy(signingIn = true, error = null) }
-                when (val r = auth.signInWithGoogle()) {
-                    is AppResult.Success -> {
-                        mutableState.update { it.copy(signingIn = false) }
-                        go(OnboardingStep.ACCESSIBILITY)
-                    }
-
-                    is AppResult.Failure -> mutableState.update { it.copy(signingIn = false, error = r.kind) }
-                }
-            }
-
-            OnboardingEvent.SkipSignIn -> if (features.guestMode) go(OnboardingStep.ACCESSIBILITY)
 
             OnboardingEvent.ContinueFromAccessibility -> if (mutableState.value.accessibilityEnabled) go(OnboardingStep.DEVICE)
 
@@ -123,7 +93,7 @@ class OnboardingViewModel @Inject constructor(
 
     private fun go(step: OnboardingStep) {
         saved[KEY_STEP] = step.name
-        mutableState.update { it.copy(step = step, error = null) }
+        mutableState.update { it.copy(step = step) }
     }
 
     private companion object {

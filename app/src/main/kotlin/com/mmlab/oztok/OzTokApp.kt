@@ -3,31 +3,26 @@ package com.mmlab.oztok
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
-import androidx.hilt.work.HiltWorkerFactory
-import androidx.work.Configuration
 import com.mmlab.oztok.core.data.CurrentActivity
 import com.mmlab.oztok.crash.CrashGuard
+import com.mmlab.oztok.crash.Telemetry
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 
-/** نقطة البداية: معالج الأعطال أولًا، وWorkManager عبر Hilt، وتتبع النشاط الظاهر لواجهات Google. */
+/** نقطة البداية: معالج الأعطال أولًا، ثم Crashlytics والتحليلات، ثم تتبع النشاط الظاهر لواجهات Google. */
 @HiltAndroidApp
-class OzTokApp :
-    Application(),
-    Configuration.Provider {
-    @Inject lateinit var workerFactory: HiltWorkerFactory
-
+class OzTokApp : Application() {
     @Inject lateinit var crashGuard: CrashGuard
 
-    @Inject lateinit var currentActivity: CurrentActivity
+    @Inject lateinit var telemetry: Telemetry
 
-    override val workManagerConfiguration: Configuration
-        get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
+    @Inject lateinit var currentActivity: CurrentActivity
 
     override fun onCreate() {
         super.onCreate()
         crashGuard.install()
         crashGuard.onProcessStart()
+        telemetry.init()
         registerActivityLifecycleCallbacks(
             object : ActivityLifecycleCallbacks {
                 override fun onActivityResumed(activity: Activity) = currentActivity.set(activity)

@@ -3,9 +3,8 @@ package com.mmlab.oztok.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mmlab.oztok.core.control.CarConnectionMonitor
-import com.mmlab.oztok.core.domain.repo.BalanceRepository
-import com.mmlab.oztok.core.domain.repo.BalanceView
-import com.mmlab.oztok.core.domain.repo.PlanRepository
+import com.mmlab.oztok.core.domain.ads.AdBreakSchedule
+import com.mmlab.oztok.core.domain.repo.AdBreakRepository
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -18,15 +17,13 @@ import kotlinx.coroutines.launch
 
 data class HomeUiState(
     val enabled: Boolean = true,
-    val balance: BalanceView = BalanceView(false, "free", 0, 0, null, false),
-    /** اسم الخطة بالعربية والإنجليزية؛ الشاشة تختار حسب اللغة. */
-    val planNames: Map<String, String> = emptyMap(),
-    val planId: String = "free",
-    val rewardScrolls: Int = 0,
+    /** التمريرات المتبقية قبل الإعلان القادم. */
+    val untilBreak: Int = AdBreakSchedule.INTERVALS.first(),
+    /** false في الجلسة الأولى الكاملة: لا إعلانات ولا عدّ. */
+    val adsAllowed: Boolean = false,
     val accessibilityEnabled: Boolean = true,
     val carName: String? = null,
     val carConnected: Boolean = false,
-    val showBanner: Boolean = false,
 )
 
 sealed interface HomeEvent {
@@ -35,33 +32,18 @@ sealed interface HomeEvent {
 }
 
 @HiltViewModel
-class HomeViewModel @Inject constructor(
-    private val settings: SettingsRepository,
-    balance: BalanceRepository,
-    plans: PlanRepository,
-    private val car: CarConnectionMonitor,
-) : ViewModel() {
+class HomeViewModel @Inject constructor(private val settings: SettingsRepository, adBreaks: AdBreakRepository, private val car: CarConnectionMonitor) :
+    ViewModel() {
     private val accessibility = MutableStateFlow(true)
 
-    val uiState: StateFlow<HomeUiState> = combine(settings.settings, balance.balance, plans.catalog, accessibility, car.carConnected) {
-            s,
-            b,
-            catalog,
-            access,
-            connected,
-        ->
-        val plan = catalog.plan(b.planId)
+    val uiState: StateFlow<HomeUiState> = combine(settings.settings, adBreaks.untilBreak, accessibility, car.carConnected) { s, left, access, connected ->
         HomeUiState(
             enabled = s.enabled,
-            balance = b,
-            planNames = plan.name.ifEmpty { mapOf("en" to plan.id) },
-            planId = plan.id,
-            rewardScrolls = catalog.rewardScrolls,
+            untilBreak = left,
+            adsAllowed = AdBreakSchedule.adsAllowed(s.sessionCount),
             accessibilityEnabled = access,
             carName = s.carDeviceName,
             carConnected = connected,
-            // لا إعلانات للمشتركين، ولا في الجلسة الأولى الكاملة
-            showBanner = b.loaded && !b.isSubscriber && s.sessionCount >= 2,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), HomeUiState())
 

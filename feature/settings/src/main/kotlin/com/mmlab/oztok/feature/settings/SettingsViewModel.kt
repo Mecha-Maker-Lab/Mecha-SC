@@ -6,8 +6,6 @@ import com.mmlab.oztok.core.control.ButtonTestEvent
 import com.mmlab.oztok.core.control.CarConnectionMonitor
 import com.mmlab.oztok.core.control.ControlBus
 import com.mmlab.oztok.core.control.PairedDevice
-import com.mmlab.oztok.core.domain.repo.AuthRepository
-import com.mmlab.oztok.core.domain.repo.BillingRepository
 import com.mmlab.oztok.core.domain.repo.CrashLogRepository
 import com.mmlab.oztok.core.domain.repo.DarkStyle
 import com.mmlab.oztok.core.domain.repo.Settings
@@ -41,7 +39,6 @@ sealed interface SettingsEvent {
     data class SetDarkStyle(val style: DarkStyle) : SettingsEvent
     data object RefreshDevices : SettingsEvent
     data class SetTesting(val active: Boolean) : SettingsEvent
-    data object Restore : SettingsEvent
     data object ClearData : SettingsEvent
 }
 
@@ -50,8 +47,6 @@ class SettingsViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val car: CarConnectionMonitor,
     private val bus: ControlBus,
-    private val billing: BillingRepository,
-    private val auth: AuthRepository,
     private val crashLog: CrashLogRepository,
 ) : ViewModel() {
     private val devices = MutableStateFlow(car.pairedDevices())
@@ -94,13 +89,10 @@ class SettingsViewModel @Inject constructor(
                 if (event.active) car.startButtonTest(bus) else car.endButtonTest(bus)
             }
 
-            SettingsEvent.Restore -> viewModelScope.launch { billing.restore() }
-
             SettingsEvent.ClearData -> viewModelScope.launch {
                 car.endButtonTest(bus)
                 settings.clear()
                 crashLog.clear()
-                auth.signOut()
             }
         }
     }

@@ -4,10 +4,6 @@
     <string name="onb_safety_title">السلامة أولًا</string>
     <string name="onb_safety_body">لا يُستخدم OzTok أثناء القيادة. يتحكم الراكب في الفيديوهات، أو يُستخدم والسيارة متوقفة فقط.</string>
     <string name="onb_safety_accept">مفهوم</string>
-    <string name="onb_signin_title">الدخول بحساب Google</string>
-    <string name="onb_signin_body">يحفظ OzTok رصيد التمرير والاشتراك في حساب Google، فيبقيان معك على أي هاتف.</string>
-    <string name="onb_signin_button">المتابعة بحساب Google</string>
-    <string name="onb_signin_skip">تخطٍّ (وضع التجربة بلا حد)</string>
     <string name="onb_access_title">السماح بالتحكم من السيارة</string>
     <string name="onb_access_body">يحتاج OzTok خدمة Accessibility للانتقال بين فيديوهات TikTok عند الضغط على أزرار السيارة.</string>
     <string name="onb_access_disclosure_title">كيف يستخدم OzTok خدمة Accessibility</string>
@@ -25,11 +21,5 @@
     <string name="onb_device_selected">مختار</string>
     <string name="onb_finish">إنهاء</string>
     <string name="onb_continue">متابعة</string>
-    <string name="err_no_network">لا يوجد اتصال بالإنترنت. تحقق من الاتصال ثم أعد المحاولة.</string>
-    <string name="err_cancelled">أُلغي الدخول.</string>
-    <string name="err_not_configured">هذه النسخة غير مربوطة بخادم OzTok بعد.</string>
-    <string name="err_no_account">لا يوجد حساب Google على هذا الهاتف. يمكن إضافته من إعدادات النظام.</string>
-    <string name="err_generic">حدث خطأ. أعد المحاولة.</string>
-    <string name="retry">إعادة المحاولة</string>
     <string name="oz_explaining">Oz روبوت MMLab يشرح</string>
 </resources>

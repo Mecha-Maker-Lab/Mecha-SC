@@ -3,25 +3,28 @@ package com.mmlab.oztok.core.data
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
-import com.mmlab.oztok.core.data.balance.DataStoreLedgerStore
+import com.mmlab.oztok.core.data.ads.DataStoreAdBreakRepository
 import com.mmlab.oztok.core.data.settings.DataStoreSettingsRepository
-import com.mmlab.oztok.core.domain.balance.LedgerState
-import com.mmlab.oztok.core.domain.balance.PendingOp
+import com.mmlab.oztok.core.domain.ads.AdBreakSchedule
+import com.mmlab.oztok.core.domain.ads.AdBreakState
+import com.mmlab.oztok.core.domain.ads.ScrollResult
 import com.mmlab.oztok.core.domain.repo.DarkStyle
 import com.mmlab.oztok.core.domain.repo.ThemeMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** الحفظ المحلي الحقيقي في DataStore: الإعدادات ونسخة الرصيد دون إنترنت. */
+/** الحفظ المحلي الحقيقي في DataStore: الإعدادات وعدّاد الاستراحات الإعلانية. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], application = Application::class)
 class DataStoreTest {
@@ -79,12 +82,38 @@ class DataStoreTest {
         assertThat(s.onboardingDone).isFalse()
     }
 
-    @Test(timeout = 20_000)
-    fun ledgerSurvivesRestart() = runBlocking {
-        val store = DataStoreLedgerStore(context)
-        assertThat(store.load()).isEqualTo(LedgerState())
-        val state = LedgerState(pending = listOf(PendingOp("op-1", 42L)))
-        store.save(state)
-        assertThat(DataStoreLedgerStore(context).load()).isEqualTo(state)
+    /** نسخة جديدة من المستودع (كأن التطبيق أُعيد تشغيله) بعد أن يصل الحفظ إلى القرص. */
+    private suspend fun reopenedWith(expected: AdBreakState): DataStoreAdBreakRepository = withTimeout(10_000) {
+        var repo = DataStoreAdBreakRepository(context, scope)
+        while (repo.snapshot() != expected) {
+            delay(20)
+            repo = DataStoreAdBreakRepository(context, scope)
+        }
+        repo
+    }
+
+    @Test(timeout = 30_000)
+    fun adBreakCounterSurvivesRestartAndAlternates() = runBlocking {
+        val repo = DataStoreAdBreakRepository(context, scope)
+        // نصل إلى بداية فترة الخمسين أيًا كانت الحالة المحفوظة من اختبار سابق
+        var s = repo.snapshot()
+        while (AdBreakSchedule.threshold(s) != 50 || s.scrollsSinceBreak != 0) {
+            while (repo.onScroll() != ScrollResult.BreakDue) Unit
+            repo.complete()
+            s = repo.snapshot()
+        }
+        repeat(10) { repo.onScroll() }
+        assertThat(repo.untilBreak.first { it == 40 }).isEqualTo(40)
+
+        // بعد "إعادة التشغيل" يكمل العدّ من حيث توقف
+        val again = reopenedWith(AdBreakState(scrollsSinceBreak = 10, intervalIndex = s.intervalIndex))
+        repeat(40) { assertThat(again.onScroll()).isInstanceOf(ScrollResult.Allowed::class.java) }
+        assertThat(again.onScroll()).isEqualTo(ScrollResult.BreakDue)
+
+        // الاستراحة المستحقة تبقى مستحقة بعد إعادة التشغيل، ثم تأتي فترة الثلاثين
+        val due = reopenedWith(AdBreakState(scrollsSinceBreak = 50, intervalIndex = s.intervalIndex))
+        assertThat(due.onScroll()).isEqualTo(ScrollResult.BreakDue)
+        due.complete()
+        assertThat(due.untilBreak.first { it == 30 }).isEqualTo(30)
     }
 }

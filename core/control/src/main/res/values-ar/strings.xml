@@ -6,12 +6,12 @@
     <string name="session_channel_name">الاتصال بالسيارة</string>
     <string name="session_notification_title">OzTok متصل بالسيارة</string>
     <string name="session_notification_text">أزرار السيارة تتحكم في TikTok أثناء فتحه.</string>
-    <plurals name="head_unit_left">
-        <item quantity="zero">OzTok — لا تمريرات متبقية</item>
-        <item quantity="one">OzTok — تمريرة واحدة متبقية</item>
-        <item quantity="two">OzTok — تمريرتان متبقيتان</item>
-        <item quantity="few">OzTok — %d تمريرات متبقية</item>
-        <item quantity="many">OzTok — %d تمريرة متبقية</item>
-        <item quantity="other">OzTok — %d تمريرة متبقية</item>
+    <plurals name="head_unit_until_ad">
+        <item quantity="zero">OzTok — الإعلان الآن</item>
+        <item quantity="one">OzTok — إعلان بعد تمريرة واحدة</item>
+        <item quantity="two">OzTok — إعلان بعد تمريرتين</item>
+        <item quantity="few">OzTok — إعلان بعد %d تمريرات</item>
+        <item quantity="many">OzTok — إعلان بعد %d تمريرة</item>
+        <item quantity="other">OzTok — إعلان بعد %d تمريرة</item>
     </plurals>
 </resources>

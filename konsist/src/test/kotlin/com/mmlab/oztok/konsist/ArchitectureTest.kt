@@ -9,7 +9,7 @@ import org.junit.Test
 /** قواعد البنية: المجال خالص، الطبقات لا تعرف ما فوقها، الميزات مستقلة، وكل ViewModel له حالة واحدة. */
 class ArchitectureTest {
     private val scope = Konsist.scopeFromProduction()
-    private val features = listOf("onboarding", "home", "settings", "subscription", "rewarded")
+    private val features = listOf("onboarding", "home", "settings", "adbreak")
 
     private fun filesIn(path: String) = scope.files.filter { it.path.contains(path) }
 

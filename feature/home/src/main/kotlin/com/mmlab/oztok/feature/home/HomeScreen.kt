@@ -3,7 +3,6 @@ package com.mmlab.oztok.feature.home
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -31,50 +29,32 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.oztok.core.control.TikTokAccessibilityService
 import com.mmlab.oztok.designsystem.R as DsR
-import com.mmlab.oztok.designsystem.component.MechanicalLoader
 import com.mmlab.oztok.designsystem.component.OzTopBar
 import com.mmlab.oztok.designsystem.component.PatternBackground
 import com.mmlab.oztok.designsystem.component.PillButton
 import com.mmlab.oztok.designsystem.component.RivetedCard
-import com.mmlab.oztok.designsystem.component.SegmentedProgress
 import com.mmlab.oztok.designsystem.component.StatusLine
 import com.mmlab.oztok.designsystem.component.SwitchRow
-import com.mmlab.oztok.designsystem.format.Dates
 import com.mmlab.oztok.designsystem.format.latinQuantity
 import com.mmlab.oztok.designsystem.theme.Oz
 import com.mmlab.oztok.designsystem.theme.Spacing
-import com.mmlab.oztok.designsystem.theme.TechValueStyle
 
 @Composable
-fun HomeRoute(
-    onSettings: () -> Unit,
-    onSubscribe: () -> Unit,
-    onWatchAd: () -> Unit,
-    banner: @Composable () -> Unit,
-    viewModel: HomeViewModel = hiltViewModel(),
-) {
+fun HomeRoute(onSettings: () -> Unit, banner: @Composable () -> Unit, viewModel: HomeViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.onEvent(HomeEvent.Resumed(TikTokAccessibilityService.isEnabled(context)))
     }
-    HomeScreen(state, viewModel::onEvent, onSettings, onSubscribe, onWatchAd, banner)
+    HomeScreen(state, viewModel::onEvent, onSettings, banner)
 }
 
-/** الشاشة الرئيسية: المفتاح، الرصيد، الخطة وموعد التجديد، وزرا الاشتراك والإعلان، وشريط إعلان لغير المشتركين. */
+/** الشاشة الرئيسية: المفتاح، والسيارة، وموعد الإعلان القادم، وشريط إعلان من الجلسة الثانية. */
 @Composable
-fun HomeScreen(
-    state: HomeUiState,
-    onEvent: (HomeEvent) -> Unit,
-    onSettings: () -> Unit,
-    onSubscribe: () -> Unit,
-    onWatchAd: () -> Unit,
-    banner: @Composable () -> Unit,
-) {
+fun HomeScreen(state: HomeUiState, onEvent: (HomeEvent) -> Unit, onSettings: () -> Unit, banner: @Composable () -> Unit) {
     val c = Oz.colors
     val context = LocalContext.current
     val res = context.resources
-    val locale = LocalConfiguration.current.locales[0]
     Column(Modifier.fillMaxSize().background(c.background)) {
         OzTopBar(stringResource(R.string.home_title)) {
             IconButton(onClick = onSettings) {
@@ -115,56 +95,21 @@ fun HomeScreen(
                         }
                     }
                     RivetedCard(Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.home_balance), style = MaterialTheme.typography.titleMedium, color = c.ink)
+                        Text(stringResource(R.string.home_ads), style = MaterialTheme.typography.titleMedium, color = c.ink)
                         Spacer(Modifier.height(Spacing.sm))
-                        val b = state.balance
-                        val remaining = b.remaining
-                        when {
-                            !b.loaded -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                                MechanicalLoader(stringResource(R.string.home_loading))
-                            }
-
-                            remaining == null -> Text(stringResource(R.string.home_unlimited), style = MaterialTheme.typography.headlineMedium, color = c.ink)
-
-                            else -> {
-                                Text(
-                                    res.latinQuantity(R.plurals.home_scrolls_left, remaining),
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    color = c.ink,
-                                )
-                                if (b.quota > 0) {
-                                    Text(res.latinQuantity(R.plurals.home_scrolls_quota, b.quota), style = TechValueStyle, color = c.inkMuted)
-                                    Spacer(Modifier.height(Spacing.sm))
-                                    SegmentedProgress(remaining.toFloat() / b.quota, stringResource(R.string.home_progress))
-                                }
-                            }
+                        if (state.adsAllowed) {
+                            Text(res.latinQuantity(R.plurals.home_until_ad, state.untilBreak), style = MaterialTheme.typography.headlineSmall, color = c.ink)
+                        } else {
+                            Text(stringResource(R.string.home_ads_first_session), style = MaterialTheme.typography.bodyLarge, color = c.ink)
                         }
                         Spacer(Modifier.height(Spacing.sm))
-                        val planName = state.planNames[locale.language] ?: state.planNames["en"] ?: state.planId
-                        Text(stringResource(R.string.home_plan, planName), style = MaterialTheme.typography.bodyMedium, color = c.ink)
-                        b.nextResetMillis?.let {
-                            Text(
-                                stringResource(R.string.home_reset, Dates.both(it, locale)),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = c.inkMuted,
-                            )
-                        }
-                    }
-                    if (!state.balance.isSubscriber) {
-                        PillButton(stringResource(R.string.home_subscribe), onSubscribe, Modifier.fillMaxWidth())
-                        PillButton(
-                            res.latinQuantity(R.plurals.home_watch_ad, state.rewardScrolls),
-                            onWatchAd,
-                            Modifier.fillMaxWidth(),
-                            filled = false,
-                            icon = DsR.drawable.ic_ads_click,
-                        )
+                        Text(stringResource(R.string.home_ads_rule), style = MaterialTheme.typography.bodySmall, color = c.inkMuted)
                     }
                 }
             }
         }
         // مساحة آمنة بين المحتوى والإعلان حتى لا يُنقر بالخطأ؛ تختفي المساحة إن لم يظهر إعلان
-        if (state.showBanner) {
+        if (state.adsAllowed) {
             Spacer(Modifier.height(Spacing.bannerGap))
             banner()
         }

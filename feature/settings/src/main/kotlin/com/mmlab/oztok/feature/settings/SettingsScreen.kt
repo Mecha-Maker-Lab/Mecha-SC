@@ -151,12 +151,6 @@ fun SettingsScreen(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, onB
                 }
             }
 
-            SectionTitle(stringResource(R.string.st_section_account))
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                LinkItem(DsR.drawable.ic_storefront, stringResource(R.string.st_manage_sub), actions::manageSubscription)
-                LinkItem(DsR.drawable.ic_restart_alt, stringResource(R.string.st_restore)) { onEvent(SettingsEvent.Restore) }
-            }
-
             SectionTitle(stringResource(R.string.st_section_about))
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 LinkItem(DsR.drawable.ic_mail, stringResource(R.string.st_contact)) {

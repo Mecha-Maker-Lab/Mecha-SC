@@ -10,11 +10,10 @@ Choose your car once. When your phone connects to it and TikTok is open in front
 Built for safety
 OzTok is for passengers and for when you are parked. Do not interact with your screen while driving, and always follow your local traffic laws.
 
-Balance and plans
-• The free plan gives you scrolls that refill every period.
-• Each Next or Previous press uses one scroll; Play/Pause is always free.
-• Out of scrolls? Watch a short ad and get more right away.
-• Subscribe for a bigger balance, or unlimited scrolls with no ads.
+Completely free
+• No subscriptions and no sign-in.
+• A short ad break after every 50 scrolls, then 30, then 50 and so on; Play/Pause never counts.
+• No ads on first use, and never an ad over TikTok: scrolling stops, you tap to show the ad, then you go back.
 
 Features
 • Works with TikTok and TikTok Lite.
@@ -28,6 +27,6 @@ Why does OzTok need the Accessibility service?
 OzTok uses the AccessibilityService API only to perform a swipe or tap gesture inside TikTok when you press a button in your car. It does not read screen content, does not collect what you type, and does not act in any other app.
 
 Privacy
-Google sign-in is used only to keep and sync your balance. We do not sell your data or share it for advertising beyond what AdMob ads need, after your consent.
+No account and no sign-in; your settings stay on your phone. We do not sell your data or share it for advertising beyond what AdMob ads need, after your consent.
 
 OzTok is an independent app and is not affiliated with TikTok or ByteDance.

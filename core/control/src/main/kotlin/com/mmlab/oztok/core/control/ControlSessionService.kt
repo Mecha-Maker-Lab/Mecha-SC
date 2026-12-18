@@ -18,13 +18,14 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
+import com.mmlab.oztok.core.domain.ads.AdBreakSchedule
 import com.mmlab.oztok.core.domain.control.ControlEngine
 import com.mmlab.oztok.core.domain.control.Decision
 import com.mmlab.oztok.core.domain.control.GestureSpec
 import com.mmlab.oztok.core.domain.control.KeyMapper
 import com.mmlab.oztok.core.domain.control.MediaKeyCodes
 import com.mmlab.oztok.core.domain.control.SupportedApps
-import com.mmlab.oztok.core.domain.repo.BalanceRepository
+import com.mmlab.oztok.core.domain.repo.AdBreakRepository
 import com.mmlab.oztok.core.domain.repo.SettingsRepository
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -51,7 +52,7 @@ class ControlSessionService : LifecycleService() {
 
     @Inject lateinit var settings: SettingsRepository
 
-    @Inject lateinit var balance: BalanceRepository
+    @Inject lateinit var adBreaks: AdBreakRepository
 
     @Inject lateinit var links: AppLinks
 
@@ -75,8 +76,9 @@ class ControlSessionService : LifecycleService() {
         combine(settings.settings.map { it.enabled }, bus.buttonTestMode) { enabled, test -> enabled || test }
             .distinctUntilChanged().onEach { if (!it) stopSelf() }.launchIn(lifecycleScope)
 
-        // عنوان شاشة السيارة يتبع الرصيد دائمًا
-        balance.balance.map { it.remaining }.distinctUntilChanged().onEach { updateTitle(it) }.launchIn(lifecycleScope)
+        // عنوان شاشة السيارة: التمريرات المتبقية قبل الإعلان القادم (لا عدّ في الجلسة الأولى)
+        combine(adBreaks.untilBreak, settings.settings.map { AdBreakSchedule.adsAllowed(it.sessionCount) }) { left, ads -> left.takeIf { ads } }
+            .distinctUntilChanged().onEach { updateTitle(it) }.launchIn(lifecycleScope)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -111,8 +113,8 @@ class ControlSessionService : LifecycleService() {
         .setState(state, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1f)
         .build()
 
-    private fun updateTitle(remaining: Int?) {
-        val title = if (remaining == null) "OzTok" else resources.latinQuantity(R.plurals.head_unit_left, remaining)
+    private fun updateTitle(untilBreak: Int?) {
+        val title = if (untilBreak == null) "OzTok" else resources.latinQuantity(R.plurals.head_unit_until_ad, untilBreak)
         session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, title).build())
     }
 
@@ -133,12 +135,12 @@ class ControlSessionService : LifecycleService() {
     }
 
     /**
-     * معالجة الضغطة على الخيط الرئيسي فورًا (UNDISPATCHED): الإعدادات والرصيد في الذاكرة،
+     * معالجة الضغطة على الخيط الرئيسي فورًا (UNDISPATCHED): الإعدادات والعدّاد في الذاكرة،
      * فتبدأ الإيماءة في نفس دورة الحدث. نسجل زمن الاستجابة من لحظة الحدث حتى إرسال الإيماءة.
      */
     private fun handle(keyCode: Int, eventTime: Long) {
         controlScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            // وضع اختبار الأزرار: نعرض الزر والإجراء المقابل فقط، بلا إيماءة ولا خصم
+            // وضع اختبار الأزرار: نعرض الزر والإجراء المقابل فقط، بلا إيماءة ولا عدّ
             if (bus.buttonTestMode.value) {
                 val action = KeyMapper.map(keyCode, settings.current().reversed)
                 bus.emitTest(ButtonTestEvent(keyCode, KeyEvent.keyCodeToString(keyCode), action))
@@ -149,10 +151,11 @@ class ControlSessionService : LifecycleService() {
                     performer.perform(d.action)
                     val latency = SystemClock.uptimeMillis() - eventTime
                     Log.i(LATENCY_TAG, "action=${d.action} latencyMs=$latency target=${GestureSpec.LATENCY_TARGET_MS}")
-                    if (d.counted) updateTitle(d.remaining)
+                    if (d.counted) updateTitle(d.untilBreak)
                 }
 
-                Decision.Exhausted -> performer.startActivity(links.rewardedIntent())
+                // حان الإعلان: تُفتح شاشة الاستراحة في تطبيقنا، والإعلان يبدأ بعد نقرة المستخدم هناك
+                Decision.AdBreak -> performer.startActivity(links.adBreakIntent())
 
                 Decision.Ignore -> Unit
             }

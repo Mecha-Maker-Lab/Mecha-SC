@@ -12,10 +12,9 @@
 | **Hilt** | يُنشئ الكائنات ويمررها تلقائيًا (حقن الاعتماديات) | `@HiltViewModel`, `DataModule`, `AppModule` |
 | **Dispatchers المحقونة** | خيوط التنفيذ تُمرَّر بدل كتابتها مباشرة، ليسهل الاختبار | `DispatchersModule`, `@IoDispatcher` |
 | **Clean Architecture** | المنطق في `domain` بلا Android، والتنفيذ في `data` | `core/domain`, `core/data` |
-| **Repository** | واجهة في المجال تخفي مصدر البيانات | `BalanceRepository`, `SettingsRepository` |
+| **Repository** | واجهة في المجال تخفي مصدر البيانات | `AdBreakRepository`, `SettingsRepository` |
 | **AppResult** | نتيجة مغلقة (نجاح/فشل بنوع خطأ) بدل رمي الاستثناءات بين الطبقات | `AppResult.kt` |
-| **DataStore** | تخزين إعدادات صغير وآمن للخيوط | `DataStoreSettingsRepository`, `LedgerStore` |
-| **WorkManager** | عمل مؤجل يعمل حين يتوفر الاتصال (المزامنة) | `SyncWorker` |
+| **DataStore** | تخزين إعدادات صغير وآمن للخيوط | `DataStoreSettingsRepository`, `DataStoreAdBreakRepository` |
 | **MediaSession** | الطريقة التي يستقبل بها تطبيق أزرار الوسائط من السيارة والسماعات | `ControlSessionService` |
 | **AccessibilityService** | خدمة يفعّلها المستخدم؛ تقرأ التطبيق الظاهر وترسل إيماءات | `TikTokAccessibilityService`, `GesturePerformer` |
 | **Foreground Service** | خدمة بإشعار ظاهر تبقى أثناء القيادة | `ControlSessionService` |
@@ -23,11 +22,8 @@
 | **SplashScreen API** | شاشة البداية الرسمية ثم الحركة المخصصة | `MainActivity`, `AnimatedSplash` |
 | **Per-app language** | تبديل اللغة داخل التطبيق | `AppCompatDelegate.setApplicationLocales` في الإعدادات |
 | **plurals** | صيغ العدد العربية الست | `res/values-ar/strings.xml` |
-| **Play Billing** | الاشتراكات عبر Google Play | `PlayBillingRepository` |
-| **Credential Manager** | تسجيل الدخول بحساب Google | `FirebaseAuthRepository` |
-| **Cloud Functions** | شيفرة على الخادم يستدعيها التطبيق | `functions/src/index.ts` |
-| **Firestore rules** | من يقرأ ويكتب ماذا في قاعدة البيانات | `firestore.rules` |
-| **Remote Config** | قيم تتغير من لوحة Firebase بلا تحديث (الخطط والمكافأة) | `RemoteConfigPlanRepository` |
+| **Interstitial ad** | إعلان بملء الشاشة يُعرض في الفاصل الإعلاني | `AdMobInterstitialAds` |
+| **Crashlytics / Analytics** | تقارير الأعطال وأسماء الشاشات عبر Firebase | `Telemetry` |
 | **UMP** | نموذج موافقة الإعلانات (أوروبا) | `AdsManager.gatherConsent` |
 | **R8** | يصغّر الشيفرة ويحذف السجلات من نسخة الإصدار | `app/proguard-rules.pro` |
 | **Robolectric + Roborazzi** | تشغيل الواجهة على الحاسوب وتصويرها ومقارنة اللقطات | `app/src/test/.../ScreenshotTest.kt` |
