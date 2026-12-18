@@ -57,6 +57,10 @@ allprojects {
                 useVersion(rootProject.libs.versions.guava.get())
                 because("CVE-2023-2976 وCVE-2020-8908 في الإصدارات القديمة")
             }
+            if (requested.group == "androidx.work") {
+                useVersion(rootProject.libs.versions.work.get())
+                because("AdMob يسحب work-runtime 2.7.0 وفيه protobuf-javalite 3.10.0 (CVE-2022-3171 وCVE-2024-7254)")
+            }
             if (requested.group == "org.jetbrains.kotlin" && requested.name in setOf("kotlin-stdlib-jdk7", "kotlin-stdlib-jdk8")) {
                 useVersion(rootProject.libs.versions.kotlin.get())
                 because("توحيد إصدار Kotlin وتجنّب إصدارات قديمة فيها ثغرات")

@@ -98,7 +98,9 @@ class DataStoreTest {
         // نصل إلى بداية فترة الخمسين أيًا كانت الحالة المحفوظة من اختبار سابق
         var s = repo.snapshot()
         while (AdBreakSchedule.threshold(s) != 50 || s.scrollsSinceBreak != 0) {
-            while (repo.onScroll() != ScrollResult.BreakDue) Unit
+            do {
+                val result = repo.onScroll()
+            } while (result != ScrollResult.BreakDue)
             repo.complete()
             s = repo.snapshot()
         }
