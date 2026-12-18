@@ -23,15 +23,25 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
-      # مخزن المفاتيح وملف Firebase من الأسرار (base64) إلى ملفات مؤقتة؛ لا يُطبع شيء منها
+      # مخزن المفاتيح (base64) وملف Firebase من الأسرار إلى ملفات مؤقتة؛ لا يُطبع شيء منها
       - name: Restore secrets to files
         env:
           KEYSTORE_B64: ${{ secrets.OZTOK_KEYSTORE_BASE64 }}
-          GOOGLE_SERVICES_B64: ${{ secrets.OZTOK_GOOGLE_SERVICES_JSON_BASE64 }}
+          GOOGLE_SERVICES: ${{ secrets.OZTOK_GOOGLE_SERVICES_JSON_BASE64 }}
         run: |
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/oztok-upload.p12"
           echo "OZTOK_KEYSTORE_PATH=$RUNNER_TEMP/oztok-upload.p12" >> "$GITHUB_ENV"
-          if [ -n "$GOOGLE_SERVICES_B64" ]; then echo "$GOOGLE_SERVICES_B64" | base64 -d > app/google-services.json; fi
+          # ملف Firebase اختياري: نقبل محتوى google-services.json كما هو، أو مرمّزًا بـ base64
+          if [ -n "$GOOGLE_SERVICES" ]; then
+            if printf '%s' "$GOOGLE_SERVICES" | jq -e . > /dev/null 2>&1; then
+              printf '%s' "$GOOGLE_SERVICES" > app/google-services.json
+            elif printf '%s' "$GOOGLE_SERVICES" | base64 -d 2> /dev/null | jq -e . > /dev/null 2>&1; then
+              printf '%s' "$GOOGLE_SERVICES" | base64 -d > app/google-services.json
+            else
+              echo "::error::السر OZTOK_GOOGLE_SERVICES_JSON_BASE64 ليس ملف JSON صحيحًا: الصق محتوى google-services.json كاملًا كما هو"
+              exit 1
+            fi
+          fi
       - name: Build signed APK and AAB
         env:
           OZTOK_KEYSTORE_PASSWORD: ${{ secrets.OZTOK_KEYSTORE_PASSWORD }}
