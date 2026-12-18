@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OzTok</string>
+    <string name="splash_description">OzTok by MMLab</string>
+    <string name="welcome_title">Hi, I am Oz</string>
+    <string name="welcome_subtitle">Your car buttons will scroll TikTok for you. Eyes on the road.</string>
+    <string name="welcome_skip">Skip</string>
+    <string name="oz_description">Oz the robot waving with a media remote</string>
+    <string name="share_title">Share OzTok</string>
+    <string name="share_text">OzTok lets the buttons in your car scroll TikTok: next, previous and pause.</string>
+    <string name="contact_subject">OzTok feedback</string>
+    <string name="contact_body_info">App version: %1$s\nAndroid: %2$s\nDevice: %3$s\n\n</string>
+    <string name="no_app_to_open">No app can open this. Install a browser or an email app.</string>
+    <string name="safe_mode_message">OzTok closed unexpectedly twice. Ads and sync are paused for this session.</string>
+    <string name="ad_label">Ad</string>
+    <string name="update_restart">Restart</string>
+</resources>

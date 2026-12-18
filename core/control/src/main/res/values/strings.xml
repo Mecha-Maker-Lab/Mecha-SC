@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_label">OzTok car buttons</string>
+    <string name="accessibility_summary">Moves between TikTok videos when you press your car\'s media buttons.</string>
+    <string name="accessibility_description">OzTok uses this service only to: (1) know whether TikTok or TikTok Lite is the app on screen, and (2) perform a swipe or a tap on TikTok when you press Next, Previous or Play/Pause on your car. It does not read, store or send any text or content from your screen.</string>
+    <string name="session_channel_name">Car connection</string>
+    <string name="session_notification_title">OzTok is connected to your car</string>
+    <string name="session_notification_text">Car buttons control TikTok while it is open.</string>
+    <plurals name="head_unit_left">
+        <item quantity="one">OzTok — %d left</item>
+        <item quantity="other">OzTok — %d left</item>
+    </plurals>
+</resources>

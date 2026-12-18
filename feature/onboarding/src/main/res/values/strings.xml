@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onb_step">Step %1$s of %2$s</string>
+    <string name="onb_safety_title">Safety first</string>
+    <string name="onb_safety_body">Do not use OzTok while driving. Let a passenger control the videos, or use it only while the car is parked.</string>
+    <string name="onb_safety_accept">I understand</string>
+    <string name="onb_signin_title">Sign in with Google</string>
+    <string name="onb_signin_body">OzTok keeps your scroll balance and subscription on your Google account, so they stay with you on any phone.</string>
+    <string name="onb_signin_button">Continue with Google</string>
+    <string name="onb_signin_skip">Skip (unlimited test mode)</string>
+    <string name="onb_access_title">Allow car control</string>
+    <string name="onb_access_body">OzTok needs the Accessibility service to move between TikTok videos when you press your car buttons.</string>
+    <string name="onb_access_disclosure_title">How OzTok uses Accessibility</string>
+    <string name="onb_access_disclosure">• It checks only whether TikTok or TikTok Lite is the app on screen.\n• It performs a swipe (next or previous video) or a tap (play/pause) on TikTok when you press a car button.\n• It does not read, collect, store or share any text, content or personal data from your screen.\n• It does nothing in any other app.</string>
+    <string name="onb_access_button">Agree and open settings</string>
+    <string name="onb_access_hint">In settings, open \"Installed apps\" or \"Downloaded apps\", choose \"OzTok car buttons\" and turn it on.</string>
+    <string name="onb_access_done">Accessibility is on</string>
+    <string name="onb_device_title">Choose your car</string>
+    <string name="onb_device_body">Pick your car from the Bluetooth devices paired with this phone. OzTok works only with this device.</string>
+    <string name="onb_device_permission">Allow Bluetooth access</string>
+    <string name="onb_device_permission_body">OzTok needs permission to see your paired Bluetooth devices and know when your car connects.</string>
+    <string name="onb_device_empty_title">No paired devices</string>
+    <string name="onb_device_empty_body">Pair your phone with your car from the Bluetooth settings, then come back.</string>
+    <string name="onb_device_open_bt">Open Bluetooth settings</string>
+    <string name="onb_device_selected">Selected</string>
+    <string name="onb_finish">Finish</string>
+    <string name="onb_continue">Continue</string>
+    <string name="err_no_network">No internet connection. Check your connection and try again.</string>
+    <string name="err_cancelled">Sign-in was cancelled.</string>
+    <string name="err_not_configured">This build is not connected to the OzTok server yet.</string>
+    <string name="err_no_account">No Google account found on this phone. Add one in system settings.</string>
+    <string name="err_generic">Something went wrong. Try again.</string>
+    <string name="retry">Try again</string>
+    <string name="oz_explaining">Oz, the MMLab robot, explaining</string>
+</resources>

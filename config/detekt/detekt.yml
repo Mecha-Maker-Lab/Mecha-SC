@@ -1,0 +1,51 @@
+# إعداد Detekt: القواعد الافتراضية مع تعديلات تناسب Compose وAndroid
+complexity:
+  LongParameterList:
+    functionThreshold: 10
+    # منشئات حقن Hilt تجمع تبعيات كثيرة بطبيعتها
+    constructorThreshold: 9
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  LongMethod:
+    threshold: 80
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    thresholdInFiles: 25
+    thresholdInClasses: 20
+    thresholdInInterfaces: 20
+    thresholdInObjects: 20
+  CyclomaticComplexMethod:
+    threshold: 18
+    ignoreSimpleWhenEntries: true
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable', 'Test']
+  MatchingDeclarationName:
+    active: false
+style:
+  ThrowsCount:
+    max: 3
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated: ['Composable', 'Preview']
+    excludes: ['**/test/**', '**/designsystem/**', '**/daemon/**']
+  MaxLineLength:
+    maxLineLength: 160
+  ReturnCount:
+    max: 4
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']
+  WildcardImport:
+    active: true
+  ForbiddenComment:
+    active: false
+exceptions:
+  TooGenericExceptionCaught:
+    active: false
+  SwallowedException:
+    active: false
+performance:
+  SpreadOperator:
+    # الخادم الخفي يستدعي واجهات النظام بالانعكاس (reflection) وتلك تتطلب مصفوفات
+    excludes: ['**/daemon/**']

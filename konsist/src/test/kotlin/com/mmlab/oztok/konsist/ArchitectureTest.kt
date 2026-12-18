@@ -1,0 +1,55 @@
+package com.mmlab.oztok.konsist
+
+import com.lemonappdev.konsist.api.Konsist
+import com.lemonappdev.konsist.api.ext.list.withNameEndingWith
+import com.lemonappdev.konsist.api.verify.assertFalse
+import com.lemonappdev.konsist.api.verify.assertTrue
+import org.junit.Test
+
+/** قواعد البنية: المجال خالص، الطبقات لا تعرف ما فوقها، الميزات مستقلة، وكل ViewModel له حالة واحدة. */
+class ArchitectureTest {
+    private val scope = Konsist.scopeFromProduction()
+    private val features = listOf("onboarding", "home", "settings", "subscription", "rewarded")
+
+    private fun filesIn(path: String) = scope.files.filter { it.path.contains(path) }
+
+    @Test fun `domain has no android or data imports`() {
+        filesIn("/core/domain/").assertFalse { file ->
+            file.imports.any { it.name.startsWith("android.") || it.name.startsWith("androidx.") || it.name.startsWith("com.mmlab.oztok.core.data") }
+        }
+    }
+
+    @Test fun `core layers never import features or app`() {
+        filesIn("/core/").assertFalse { f ->
+            f.imports.any { it.name.startsWith("com.mmlab.oztok.feature") || it.name == "com.mmlab.oztok.MainActivity" }
+        }
+    }
+
+    @Test fun `features do not import each other`() {
+        features.forEach { feature ->
+            filesIn("/feature/$feature/").assertFalse { f ->
+                f.imports.any { imp -> features.any { other -> other != feature && imp.name.startsWith("com.mmlab.oztok.feature.$other") } }
+            }
+        }
+    }
+
+    @Test fun `view models are hilt view models exposing one ui state`() {
+        scope.classes().withNameEndingWith("ViewModel").assertTrue { vm ->
+            vm.hasAnnotationWithName("HiltViewModel") && vm.properties().count { it.name == "uiState" || it.name == "state" } == 1 &&
+                vm.functions().any { it.name == "onEvent" || it.name == "welcomeDone" }
+        }
+    }
+
+    @Test fun `no hardcoded io or default dispatchers outside di`() {
+        scope.files.filterNot { it.path.contains("/di/") }
+            .assertFalse { f -> f.text.contains("Dispatchers.IO") || f.text.contains("Dispatchers.Default") }
+    }
+
+    @Test fun `tiktok package names live only in SupportedApps`() {
+        scope.files.filterNot { it.name == "SupportedApps" }.assertFalse { f -> f.text.contains("\"com.zhiliaoapp.musically\"") }
+    }
+
+    @Test fun `gesture geometry lives only in GestureSpec`() {
+        scope.files.filterNot { it.name == "GestureSpec" }.assertFalse { f -> f.text.contains("SWIPE_DURATION_MS =") }
+    }
+}

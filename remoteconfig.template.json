@@ -1,0 +1,16 @@
+{
+  "parameters": {
+    "oztok_plans": {
+      "defaultValue": {
+        "value": "{\"freePlanId\":\"free\",\"plans\":[{\"id\":\"free\",\"quota\":50,\"period\":\"WEEKLY\",\"productId\":null,\"name\":{\"en\":\"Free\",\"ar\":\"مجانية\"}},{\"id\":\"plus\",\"quota\":1000,\"period\":\"MONTHLY\",\"productId\":\"oztok_plus_monthly\",\"name\":{\"en\":\"Plus\",\"ar\":\"بلس\"}},{\"id\":\"pro\",\"quota\":null,\"period\":\"MONTHLY\",\"productId\":\"oztok_pro_monthly\",\"name\":{\"en\":\"Unlimited\",\"ar\":\"بلا حد\"}}]}"
+      },
+      "description": "Plans, quotas and reset periods. quota null = unlimited. productId null = free plan.",
+      "valueType": "JSON"
+    },
+    "oztok_reward_scrolls": {
+      "defaultValue": { "value": "10" },
+      "description": "Scrolls granted per completed rewarded ad (server-side via AdMob SSV).",
+      "valueType": "NUMBER"
+    }
+  }
+}

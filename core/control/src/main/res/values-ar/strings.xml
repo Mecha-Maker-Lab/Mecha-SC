@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_label">أزرار السيارة في OzTok</string>
+    <string name="accessibility_summary">ينتقل بين فيديوهات TikTok عند الضغط على أزرار الوسائط في السيارة.</string>
+    <string name="accessibility_description">يستخدم OzTok هذه الخدمة لأمرين فقط: (1) معرفة هل TikTok أو TikTok Lite هو التطبيق الظاهر على الشاشة، و(2) تنفيذ سحبة أو نقرة على TikTok عند الضغط على التالي أو السابق أو التشغيل/الإيقاف في السيارة. لا تقرأ الخدمة أي نص أو محتوى من الشاشة ولا تحفظه ولا ترسله.</string>
+    <string name="session_channel_name">الاتصال بالسيارة</string>
+    <string name="session_notification_title">OzTok متصل بالسيارة</string>
+    <string name="session_notification_text">أزرار السيارة تتحكم في TikTok أثناء فتحه.</string>
+    <plurals name="head_unit_left">
+        <item quantity="zero">OzTok — لا تمريرات متبقية</item>
+        <item quantity="one">OzTok — تمريرة واحدة متبقية</item>
+        <item quantity="two">OzTok — تمريرتان متبقيتان</item>
+        <item quantity="few">OzTok — %d تمريرات متبقية</item>
+        <item quantity="many">OzTok — %d تمريرة متبقية</item>
+        <item quantity="other">OzTok — %d تمريرة متبقية</item>
+    </plurals>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_description">OzTok من MMLab</string>
+    <string name="welcome_title">أهلًا، أنا Oz</string>
+    <string name="welcome_subtitle">أزرار سيارتك تقلّب TikTok عنك. عيناك على الطريق.</string>
+    <string name="welcome_skip">تخطٍّ</string>
+    <string name="oz_description">الروبوت Oz يلوّح بجهاز تحكم</string>
+    <string name="share_title">مشاركة OzTok</string>
+    <string name="share_text">OzTok يجعل أزرار سيارتك تقلّب TikTok: التالي والسابق والإيقاف المؤقت.</string>
+    <string name="contact_subject">ملاحظات حول OzTok</string>
+    <string name="contact_body_info">إصدار التطبيق: %1$s\nAndroid: %2$s\nالجهاز: %3$s\n\n</string>
+    <string name="no_app_to_open">لا يوجد تطبيق يفتح هذا. يلزم تثبيت متصفح أو تطبيق بريد.</string>
+    <string name="safe_mode_message">أُغلق OzTok فجأة مرتين. الإعلانات والمزامنة متوقفة في هذه الجلسة.</string>
+    <string name="ad_label">إعلان</string>
+    <string name="update_restart">إعادة التشغيل</string>
+</resources>
