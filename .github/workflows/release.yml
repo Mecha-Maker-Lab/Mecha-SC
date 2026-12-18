@@ -61,7 +61,9 @@ jobs:
           "$BT/zipalign" -c -P 16 4 "$APK"
           jarsigner -verify app/build/outputs/bundle/release/app-release.aab > /dev/null
       - name: Check store files
-        run: python3 tools/check_store.py
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 tools/check_store.py
       # الرفع إلى Play internal مع ملفات المتجر؛ يُتخطّى إن لم يُضبط سر حساب الخدمة بعد
       - name: Publish to Play internal testing
         env:
