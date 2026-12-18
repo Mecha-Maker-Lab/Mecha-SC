@@ -117,9 +117,9 @@ printf '%s' "$OZTOK_KEYSTORE_PASSWORD" | gh secret set OZTOK_KEYSTORE_PASSWORD -
 ```
 يرفع كلمة مرور المخزن دون أن تظهر.
 ```bash
-base64 -w0 app/google-services.json | gh secret set OZTOK_GOOGLE_SERVICES_JSON_BASE64 -R Mecha-Maker-Lab/OzTok
+gh secret set OZTOK_GOOGLE_SERVICES_JSON_BASE64 -R Mecha-Maker-Lab/OzTok < app/google-services.json
 ```
-يرفع ملف Firebase (بعد تنزيله في القسم 3) كي تتضمن نسخ CI تقارير الأعطال.
+يرفع ملف Firebase (بعد تنزيله في القسم 3) كي تتضمن نسخ CI تقارير الأعطال. أو من المتصفح: Settings ← Secrets and variables ← Actions، والصق محتوى الملف كما هو (يُقبل أيضًا مرمّزًا بـ base64).
 ```bash
 gh secret set OZTOK_PLAY_SERVICE_ACCOUNT_JSON -R Mecha-Maker-Lab/OzTok < ~/Downloads/oztok-play-publisher.json
 ```
