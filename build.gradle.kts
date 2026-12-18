@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.google.services) apply false
+    alias(libs.plugins.crashlytics) apply false
     alias(libs.plugins.oss.licenses) apply false
     alias(libs.plugins.kover) apply false
     alias(libs.plugins.roborazzi) apply false
@@ -55,6 +56,10 @@ allprojects {
             if (requested.group == "com.google.guava" && requested.name == "guava") {
                 useVersion(rootProject.libs.versions.guava.get())
                 because("CVE-2023-2976 وCVE-2020-8908 في الإصدارات القديمة")
+            }
+            if (requested.group == "androidx.work") {
+                useVersion(rootProject.libs.versions.work.get())
+                because("AdMob يسحب work-runtime 2.7.0 وفيه protobuf-javalite 3.10.0 (CVE-2022-3171 وCVE-2024-7254)")
             }
             if (requested.group == "org.jetbrains.kotlin" && requested.name in setOf("kotlin-stdlib-jdk7", "kotlin-stdlib-jdk8")) {
                 useVersion(rootProject.libs.versions.kotlin.get())

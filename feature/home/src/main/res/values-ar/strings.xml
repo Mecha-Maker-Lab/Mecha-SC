@@ -5,40 +5,20 @@
     <string name="home_switch">OzTok يعمل</string>
     <string name="home_switch_sub_on">أزرار السيارة تتحكم في TikTok أثناء فتحه.</string>
     <string name="home_switch_sub_off">أزرار السيارة تعمل كالمعتاد.</string>
-    <string name="home_balance">الرصيد</string>
-    <string name="home_unlimited">تمرير بلا حد</string>
-    <plurals name="home_scrolls_left">
-        <item quantity="zero">لا تمريرات متبقية</item>
-        <item quantity="one">تمريرة واحدة متبقية</item>
-        <item quantity="two">تمريرتان متبقيتان</item>
-        <item quantity="few">%d تمريرات متبقية</item>
-        <item quantity="many">%d تمريرة متبقية</item>
-        <item quantity="other">%d تمريرة متبقية</item>
+    <plurals name="home_until_ad">
+        <item quantity="zero">الإعلان القادم الآن</item>
+        <item quantity="one">الإعلان القادم بعد تمريرة واحدة</item>
+        <item quantity="two">الإعلان القادم بعد تمريرتين</item>
+        <item quantity="few">الإعلان القادم بعد %d تمريرات</item>
+        <item quantity="many">الإعلان القادم بعد %d تمريرة</item>
+        <item quantity="other">الإعلان القادم بعد %d تمريرة</item>
     </plurals>
-    <plurals name="home_scrolls_quota">
-        <item quantity="zero">من 0 تمريرة</item>
-        <item quantity="one">من تمريرة واحدة</item>
-        <item quantity="two">من تمريرتين</item>
-        <item quantity="few">من %d تمريرات</item>
-        <item quantity="many">من %d تمريرة</item>
-        <item quantity="other">من %d تمريرة</item>
-    </plurals>
-    <string name="home_plan">الخطة: %1$s</string>
-    <string name="home_reset">يتجدد في %1$s</string>
-    <string name="home_subscribe">الاشتراك</string>
-    <plurals name="home_watch_ad">
-        <item quantity="zero">مشاهدة إعلان مقابل 0 تمريرة</item>
-        <item quantity="one">مشاهدة إعلان مقابل تمريرة واحدة</item>
-        <item quantity="two">مشاهدة إعلان مقابل تمريرتين</item>
-        <item quantity="few">مشاهدة إعلان مقابل %d تمريرات</item>
-        <item quantity="many">مشاهدة إعلان مقابل %d تمريرة</item>
-        <item quantity="other">مشاهدة إعلان مقابل %d تمريرة</item>
-    </plurals>
-    <string name="home_loading">جارٍ تحميل الرصيد</string>
+    <string name="home_ads">الإعلانات</string>
+    <string name="home_ads_rule">إعلان قصير بعد 50 تمريرة، ثم بعد 30، وهكذا بالتناوب. التشغيل والإيقاف لا يُحتسبان.</string>
+    <string name="home_ads_first_session">لا إعلانات في الجلسة الأولى.</string>
     <string name="home_access_off">التحكم من السيارة متوقف. يلزم تفعيل خدمة Accessibility الخاصة بـ OzTok.</string>
     <string name="home_access_fix">فتح الإعدادات</string>
     <string name="home_car">السيارة: %1$s</string>
     <string name="home_car_connected">متصلة</string>
     <string name="home_car_disconnected">غير متصلة</string>
-    <string name="home_progress">المستخدم من الرصيد</string>
 </resources>

@@ -37,6 +37,7 @@ import com.mmlab.oztok.core.domain.repo.CrashLogRepository
 import com.mmlab.oztok.core.domain.repo.DarkStyle
 import com.mmlab.oztok.core.domain.repo.ThemeMode
 import com.mmlab.oztok.crash.CrashGuard
+import com.mmlab.oztok.crash.Telemetry
 import com.mmlab.oztok.designsystem.component.AnimatedSplash
 import com.mmlab.oztok.designsystem.component.OzWelcomeScreen
 import com.mmlab.oztok.designsystem.component.PillButton
@@ -44,9 +45,9 @@ import com.mmlab.oztok.designsystem.theme.Oz
 import com.mmlab.oztok.designsystem.theme.OzTheme
 import com.mmlab.oztok.designsystem.theme.Spacing
 import com.mmlab.oztok.links.ActivitySettingsActions
+import com.mmlab.oztok.nav.AdBreakRoute
 import com.mmlab.oztok.nav.OnboardingRoute
 import com.mmlab.oztok.nav.OzTokNavHost
-import com.mmlab.oztok.nav.RewardedRoute
 import com.mmlab.oztok.play.PlayEngagement
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -54,7 +55,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
  * النشاط الوحيد: شاشة البداية المتحركة، ترحيب Oz لأول مرة، ثم التنقل.
- * يفتح شاشة الإعلان بمكافأة إن جاء من خدمة الجلسة عند نفاد الرصيد.
+ * يفتح شاشة الاستراحة الإعلانية إن جاء من خدمة الجلسة عند حلول موعد الإعلان.
  */
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -64,11 +65,13 @@ class MainActivity : AppCompatActivity() {
 
     @Inject lateinit var crashGuard: CrashGuard
 
+    @Inject lateinit var telemetry: Telemetry
+
     @Inject lateinit var play: PlayEngagement
 
     private val viewModel: MainViewModel by viewModels()
 
-    // وجهة مطلوبة من نية خارجية (فقط "rewarded" من خدمة الجلسة)
+    // وجهة مطلوبة من نية خارجية (فقط "ad_break" من خدمة الجلسة)
     private val pendingDestination = MutableStateFlow<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,10 +80,10 @@ class MainActivity : AppCompatActivity() {
         splash.setKeepOnScreenCondition { viewModel.state.value == null }
         if (savedInstanceState == null) consumeIntent(intent)
         val actions = ActivitySettingsActions(this, ads, crashLog)
-        val openedForReward = savedInstanceState == null && pendingDestination.value != null
+        val openedForAdBreak = savedInstanceState == null && pendingDestination.value != null
         setContent {
             val state by viewModel.state.collectAsStateWithLifecycle()
-            state?.let { AppRoot(it, actions, openedForReward) }
+            state?.let { AppRoot(it, actions, openedForAdBreak) }
         }
     }
 
@@ -90,11 +93,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun consumeIntent(intent: Intent?) {
-        if (intent?.getStringExtra(EXTRA_DESTINATION) == DESTINATION_REWARDED) pendingDestination.value = DESTINATION_REWARDED
+        if (intent?.getStringExtra(EXTRA_DESTINATION) == DESTINATION_AD_BREAK) pendingDestination.value = DESTINATION_AD_BREAK
     }
 
     @Composable
-    private fun AppRoot(state: MainUiState, actions: ActivitySettingsActions, openedForReward: Boolean) {
+    private fun AppRoot(state: MainUiState, actions: ActivitySettingsActions, openedForAdBreak: Boolean) {
         val s = state.settings
         val dark = when (s.themeMode) {
             ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -102,8 +105,8 @@ class MainActivity : AppCompatActivity() {
             ThemeMode.DARK -> true
         }
         OzTheme(dark = dark, softBlack = s.darkStyle == DarkStyle.SOFT_BLACK) {
-            // شاشة البداية المتحركة لا تُعاد عند الفتح لأجل الإعلان بمكافأة
-            var splashDone by rememberSaveable { mutableStateOf(openedForReward) }
+            // شاشة البداية المتحركة لا تُعاد عند الفتح لأجل الاستراحة الإعلانية
+            var splashDone by rememberSaveable { mutableStateOf(openedForAdBreak) }
             var topBarShown by remember { mutableStateOf(false) }
             SystemBars(dark, topBar = topBarShown && splashDone && s.welcomeShown)
             when {
@@ -117,13 +120,13 @@ class MainActivity : AppCompatActivity() {
                     onDone = viewModel::welcomeDone,
                 )
 
-                else -> MainContent(state, actions, openedForReward) { topBarShown = it }
+                else -> MainContent(state, actions, openedForAdBreak) { topBarShown = it }
             }
         }
     }
 
     @Composable
-    private fun MainContent(state: MainUiState, actions: ActivitySettingsActions, openedForReward: Boolean, onTopBar: (Boolean) -> Unit) {
+    private fun MainContent(state: MainUiState, actions: ActivitySettingsActions, openedForAdBreak: Boolean, onTopBar: (Boolean) -> Unit) {
         val nav = rememberNavController()
         // كل الشاشات عدا الإعداد الأولي تبدأ بالشريط العلوي، فتحتاج أيقونات شريط الحالة لونًا فاتحًا فوقه
         val entry by nav.currentBackStackEntryAsState()
@@ -136,23 +139,23 @@ class MainActivity : AppCompatActivity() {
         val startOnboarding = remember { state.needsOnboarding }
 
         TrackScreens(nav)
-        // بعد مسح البيانات أو تسجيل الخروج: نعود إلى الإعداد الأولي
+        // بعد مسح البيانات: نعود إلى الإعداد الأولي
         LaunchedEffect(state.needsOnboarding) {
             if (state.needsOnboarding && nav.currentDestination?.hasRoute(OnboardingRoute::class) == false) {
                 nav.navigate(OnboardingRoute) { popUpTo(nav.graph.id) { inclusive = true } }
             }
         }
         LaunchedEffect(pending, state.needsOnboarding) {
-            if (pending == DESTINATION_REWARDED && !state.needsOnboarding) {
-                nav.navigate(RewardedRoute) { launchSingleTop = true }
+            if (pending == DESTINATION_AD_BREAK && !state.needsOnboarding) {
+                nav.navigate(AdBreakRoute) { launchSingleTop = true }
                 pendingDestination.value = null
             }
         }
-        // الإعلانات: الموافقة ثم البيني مرة عند الفتح، ليس في الجلسة الأولى ولا للمشترك ولا في الوضع الآمن
+        // الإعلانات: الموافقة ثم البيني مرة عند الفتح، ليس في الجلسة الأولى ولا في الوضع الآمن
         LaunchedEffect(state.adsAllowed, safeMode) {
             if (state.adsAllowed && !safeMode) {
                 ads.gatherConsent(this@MainActivity)
-                if (!openedForReward && !interstitialShownThisProcess) {
+                if (!openedForAdBreak && !interstitialShownThisProcess) {
                     interstitialShownThisProcess = true
                     ads.showInterstitial(this@MainActivity, INTERSTITIAL_TIMEOUT_MS)
                 }
@@ -163,7 +166,8 @@ class MainActivity : AppCompatActivity() {
             if (!safeMode) play.maybeAskForReview(this@MainActivity, state.settings.sessionCount)
         }
 
-        OzTokNavHost(nav, startOnboarding, actions) {
+        // بعد الاستراحة الإعلانية نعيد المستخدم إلى TikTok (التطبيق الذي كان ظاهرًا قبلنا)
+        OzTokNavHost(nav, startOnboarding, actions, onAdBreakFinished = { moveTaskToBack(true) }) {
             Column {
                 if (updateReady) {
                     PillButton(
@@ -184,7 +188,10 @@ class MainActivity : AppCompatActivity() {
     private fun TrackScreens(nav: NavController) {
         DisposableEffect(nav) {
             val listener = NavController.OnDestinationChangedListener { _, dest, _ ->
-                crashGuard.recordScreen(dest.route?.substringAfterLast('.')?.substringBefore('?') ?: "unknown")
+                // اسم عام للشاشة فقط: لسجل الأعطال المحلي وللتحليلات
+                val name = dest.route?.substringAfterLast('.')?.substringBefore('?') ?: "unknown"
+                crashGuard.recordScreen(name)
+                telemetry.screen(name)
             }
             nav.addOnDestinationChangedListener(listener)
             onDispose { nav.removeOnDestinationChangedListener(listener) }
@@ -216,7 +223,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_DESTINATION = "com.mmlab.oztok.extra.DESTINATION"
-        const val DESTINATION_REWARDED = "rewarded"
+        const val DESTINATION_AD_BREAK = "ad_break"
         private const val INTERSTITIAL_TIMEOUT_MS = 5_000L
 
         // البيني مرة واحدة لكل تشغيل للعملية

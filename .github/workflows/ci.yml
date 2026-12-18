@@ -54,24 +54,6 @@ jobs:
       - name: Check store text limits and image sizes
         run: python3 tools/check_store.py
 
-  functions:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: functions
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: functions/package-lock.json
-      - run: npm ci
-      # بناء TypeScript واختبارات الرصيد والتحقق من توقيع SSV
-      - run: npm test
-      - run: npm audit --omit=dev --audit-level=high
-
   security:
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -129,7 +111,7 @@ jobs:
             adb shell am start -W -n com.mmlab.oztok/.MainActivity
             sleep 8
             adb shell pidof com.mmlab.oztok
-            adb shell am start -W -n com.mmlab.oztok/.MainActivity --es com.mmlab.oztok.extra.DESTINATION rewarded
+            adb shell am start -W -n com.mmlab.oztok/.MainActivity --es com.mmlab.oztok.extra.DESTINATION ad_break
             sleep 4
             adb shell pidof com.mmlab.oztok
       - uses: reactivecircus/android-emulator-runner@v2

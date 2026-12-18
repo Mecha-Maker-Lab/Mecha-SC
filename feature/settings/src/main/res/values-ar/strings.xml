@@ -36,9 +36,6 @@
     <string name="st_language_system">لغة الهاتف</string>
     <string name="st_language_ar">العربية</string>
     <string name="st_language_en">English</string>
-    <string name="st_section_account">الاشتراك والحساب</string>
-    <string name="st_manage_sub">إدارة الاشتراك</string>
-    <string name="st_restore">استعادة المشتريات</string>
     <string name="st_section_about">حول التطبيق</string>
     <string name="st_contact">تواصل معنا</string>
     <string name="st_contact_attach">إرفاق تقرير الأعطال التقني</string>
@@ -50,7 +47,7 @@
     <string name="st_privacy_ads">خيارات خصوصية الإعلانات</string>
     <string name="st_clear">مسح بياناتي من هذا الهاتف</string>
     <string name="st_clear_title">مسح البيانات؟</string>
-    <string name="st_clear_body">ستُحذف الإعدادات واختيار السيارة من هذا الهاتف ويُسجَّل الخروج. يبقى الرصيد والاشتراك في الحساب.</string>
+    <string name="st_clear_body">ستُحذف الإعدادات واختيار السيارة من هذا الهاتف.</string>
     <string name="st_clear_confirm">مسح</string>
     <string name="st_cancel">إلغاء</string>
     <string name="st_version">%1$s · by MMLab</string>

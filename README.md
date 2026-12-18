@@ -9,9 +9,11 @@
 | تشغيل/إيقاف (Play/Pause) | نقرة في منتصف الشاشة |
 
 - يعمل فقط مع جهاز Bluetooth السيارة الذي تختاره، وفقط حين يكون TikTok ظاهرًا على الشاشة.
-- عنوان شاشة السيارة: «OzTok — {المتبقي} left»، أو «OzTok» في الخطط بلا حد.
-- الرصيد على الخادم (Firebase). التالي والسابق يخصمان وحدة لكل ضغطة؛ التشغيل/الإيقاف مجاني.
-- عند نفاد الرصيد يتوقف التمرير وتُفتح شاشة «مشاهدة إعلان مقابل N تمريرة» تلقائيًا.
+- مجاني بالكامل، يعتمد على الإعلانات فقط: لا حساب ولا رصيد ولا اشتراك.
+- إعلان إجباري بعد **50** تمريرة، ثم بعد **30**، ثم 50، وهكذا بالتناوب. التالي والسابق يُحتسبان؛ التشغيل/الإيقاف لا يُحتسب. لا إعلانات في الجلسة الأولى.
+- عند حلول الإعلان يتوقف التمرير وتُفتح شاشة «استراحة إعلانية» في OzTok؛ نقرة على «مشاهدة الإعلان والمتابعة» تعرض الإعلان، ثم يعود المستخدم إلى TikTok تلقائيًا. الإعلان لا يُعرض فوق TikTok مباشرة. إن تعذّر الإعلان (لا إنترنت مثلًا) تكتمل الاستراحة دون إعلان.
+- عنوان شاشة السيارة: «OzTok — إعلان بعد N تمريرة».
+- العدّاد محفوظ على الجهاز، فلا يُصفَّر بإغلاق التطبيق أو بمسح الإعدادات.
 - لغتان: العربية والإنجليزية حسب لغة الهاتف (مع خيار داخل التطبيق)، واتجاه RTL كامل.
 
 الحزمة: `com.mmlab.oztok` · minSdk 29 · targetSdk 37 · Kotlin + Jetpack Compose.
@@ -22,12 +24,11 @@
 
 ```
 app/                  نقطة الدخول: شاشة البداية، التنقل، الإعلانات، سجل الأعطال
-core/domain/          منطق خالص: تحويل الأزرار، الرصيد، الخطط، التجديد (بلا Android)
-core/data/            Firebase (الدخول، Firestore، Functions، Remote Config)، Play Billing، DataStore، WorkManager
+core/domain/          منطق خالص: تحويل الأزرار، وجدول الإعلانات 50/30 (بلا Android)
+core/data/            DataStore: الإعدادات وعدّاد الإعلانات
 core/control/         MediaSession + صوت صامت، خدمة Accessibility للإيماءات، مراقبة السيارة، الخدمة الأمامية
 designsystem/         هوية MMLab: الألوان، الخط، البطاقات المبرشمة، Oz
-feature/*             onboarding · home · settings · subscription · rewarded
-functions/            Cloud Functions (TypeScript): الرصيد، التحقق من الاشتراكات، مكافآت AdMob (SSV)
+feature/*             onboarding · home · settings · adbreak
 konsist/              اختبارات البنية والنصوص
 ```
 
@@ -38,9 +39,9 @@ konsist/              اختبارات البنية والنصوص
 ## 2. التجهيز على Fedora
 
 ```bash
-sudo dnf install java-21-openjdk-devel android-tools nodejs git
+sudo dnf install java-21-openjdk-devel android-tools git
 ```
-يثبّت JDK 21 وأداة adb وNode.js (لـ Cloud Functions) وgit.
+يثبّت JDK 21 وأداة adb وgit.
 
 ثبّت Android SDK (أسهل طريق: Android Studio من Flathub):
 ```bash
@@ -54,38 +55,14 @@ echo "sdk.dir=$HOME/Android/Sdk" > local.properties
 
 ---
 
-## 3. Firebase (مطلوب للتشغيل الحقيقي)
+## 3. Firebase (اختياري: Crashlytics + Analytics)
 
-بدون Firebase يُبنى التطبيق ويعمل، لكن الدخول بـ Google يعرض «غير مهيأ» ولا يوجد رصيد.
+يعمل التطبيق كاملًا بدون Firebase. مع Firebase تصلك تقارير الأعطال (Crashlytics) وإحصاءات بسيطة (أسماء الشاشات فقط، بلا بيانات شخصية). الخطة المجانية **Spark** تكفي، ولا حاجة لـ Blaze.
 
-1. أنشئ مشروعًا في <https://console.firebase.google.com> (خطة **Blaze** لازمة لـ Cloud Functions).
-2. أضف تطبيق Android بالحزمة `com.mmlab.oztok`، وأضف بصمة SHA-1 و SHA-256 لمفتاح الرفع ولمفتاح توقيع Google Play (من Play Console ← App integrity).
-3. فعّل **Authentication ← Google**.
-4. فعّل **Firestore** (الوضع الإنتاجي، منطقة `europe-west1` أو الأقرب لك).
-5. نزّل `google-services.json` وضعه في `app/google-services.json` (مُستثنى من git).
-6. انشر الخادم والقواعد والقالب:
-```bash
-npm install -g firebase-tools
-```
-يثبّت أداة Firebase.
-```bash
-firebase login && firebase use --add
-```
-يسجّل الدخول ويربط المجلد بمشروعك.
-```bash
-cd functions && npm ci && npm test && cd .. && firebase deploy --only functions,firestore:rules,remoteconfig
-```
-يختبر الخادم ثم ينشر الدوال وقواعد Firestore وقالب Remote Config.
-
-7. **Play Developer API** (للتحقق من الاشتراكات): في Google Cloud لنفس المشروع فعّل *Google Play Android Developer API*، ثم في Play Console ← Users and permissions ادعُ حساب الخدمة `PROJECT_ID@appspot.gserviceaccount.com` بصلاحية *View financial data* و*Manage orders and subscriptions*.
-8. **AdMob SSV**: في AdMob ← وحدة الإعلان بمكافأة ← Server-side verification ضع رابط الدالة `admobSsv` (يظهر بعد النشر، مثل `https://europe-west1-PROJECT_ID.cloudfunctions.net/admobSsv`).
-
-### الخطط (Remote Config)
-- `oztok_plans` (JSON): الخطط والحصص وفترات التجديد. `quota: null` = بلا حد، `productId: null` = الخطة المجانية.
-- `oztok_reward_scrolls` (رقم): عدد التمريرات لكل إعلان بمكافأة.
-
-القيم الافتراضية في [`remoteconfig.template.json`](remoteconfig.template.json): مجانية 50/أسبوع، Plus 1000/شهر، Unlimited بلا حد، والمكافأة 10.
-معرّفات المنتجات في Play Console يجب أن تطابق `productId` (مثل `oztok_plus_monthly`).
+كل الخطوات من لوحة التحكم <https://console.firebase.google.com>:
+1. في مشروعك اضغط **Add app** ← Android، واكتب الحزمة `com.mmlab.oztok` (لا حاجة لبصمة SHA-1).
+2. نزّل `google-services.json` وضعه في `app/google-services.json` (مُستثنى من git)، ثم أعد البناء. بدون الملف لا تُفعَّل إضافات Firebase أصلًا.
+3. افتح **Crashlytics** من القائمة؛ يظهر أول تقرير بعد تشغيل نسخة **release** (نسخ debug لا ترسل شيئًا كي لا تختلط بيانات الاختبار).
 
 ---
 
@@ -142,18 +119,18 @@ printf '%s' "$OZTOK_KEYSTORE_PASSWORD" | gh secret set OZTOK_KEYSTORE_PASSWORD -
 ```bash
 base64 -w0 app/google-services.json | gh secret set OZTOK_GOOGLE_SERVICES_JSON_BASE64 -R Mecha-Maker-Lab/OzTok
 ```
-يرفع ملف Firebase (بعد تنزيله في الخطوة 3).
+يرفع ملف Firebase (بعد تنزيله في القسم 3) كي تتضمن نسخ CI تقارير الأعطال.
 ```bash
 gh secret set OZTOK_PLAY_SERVICE_ACCOUNT_JSON -R Mecha-Maker-Lab/OzTok < ~/Downloads/oztok-play-publisher.json
 ```
 يرفع مفتاح حساب خدمة النشر في Play (انظر أدناه). غيّر المسار لمكان الملف عندك ثم احذف الملف.
 ```bash
-for k in OZTOK_ADMOB_APP_ID OZTOK_ADMOB_BANNER_ID OZTOK_ADMOB_INTERSTITIAL_ID OZTOK_ADMOB_REWARDED_ID OZTOK_CONTACT_EMAIL; do printf '%s' "${!k}" | gh secret set "$k" -R Mecha-Maker-Lab/OzTok; done
+for k in OZTOK_ADMOB_APP_ID OZTOK_ADMOB_BANNER_ID OZTOK_ADMOB_INTERSTITIAL_ID OZTOK_CONTACT_EMAIL; do printf '%s' "${!k}" | gh secret set "$k" -R Mecha-Maker-Lab/OzTok; done
 ```
 يرفع معرّفات AdMob الحقيقية وبريد التواصل من `.env` (أضفها هناك أولًا).
 
 ### حساب خدمة Play (للنشر الآلي)
-1. Google Cloud Console (نفس مشروع Firebase) ← IAM ← Service accounts ← Create باسم `oztok-play-publisher` ← Keys ← Add key ← JSON.
+1. Google Cloud Console ← IAM ← Service accounts ← Create باسم `oztok-play-publisher` ← Keys ← Add key ← JSON.
 2. Play Console ← Users and permissions ← Invite new users ← بريد حساب الخدمة ← صلاحية التطبيق OzTok: *Release to testing tracks* و*Manage store presence*.
 
 ---
@@ -201,7 +178,7 @@ adb logcat -s OzTokLatency
 
 ### ملاحظات التصميم التي تخدم الزمن
 - جلسة الوسائط نشطة (`STATE_PLAYING`) فقط و TikTok ظاهر، مع صوت صامت بلا طلب Audio Focus، فلا تُسرق أزرار التطبيقات الأخرى.
-- الإيماءة تُرسل في نفس دورة الخيط الرئيسي التي وصل فيها الزر (`Dispatchers.Main.immediate` + `UNDISPATCHED`)؛ الخصم يحدث في الذاكرة ثم يُحفظ ويُزامن في الخلفية.
+- الإيماءة تُرسل في نفس دورة الخيط الرئيسي التي وصل فيها الزر (`Dispatchers.Main.immediate` + `UNDISPATCHED`)؛ عدّاد الإعلانات يُحدَّث في الذاكرة ثم يُحفظ في الخلفية.
 - لا تأخير ولا منع للضغطات السريعة؛ الضغط المطوّل يُحسب ضغطة واحدة.
 
 ---

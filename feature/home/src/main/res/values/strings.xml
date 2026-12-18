@@ -5,28 +5,16 @@
     <string name="home_switch">OzTok is on</string>
     <string name="home_switch_sub_on">Car buttons control TikTok when it is open.</string>
     <string name="home_switch_sub_off">Car buttons work as usual.</string>
-    <string name="home_balance">Balance</string>
-    <string name="home_unlimited">Unlimited scrolls</string>
-    <plurals name="home_scrolls_left">
-        <item quantity="one">%d scroll left</item>
-        <item quantity="other">%d scrolls left</item>
+    <plurals name="home_until_ad">
+        <item quantity="one">Next ad in %d scroll</item>
+        <item quantity="other">Next ad in %d scrolls</item>
     </plurals>
-    <plurals name="home_scrolls_quota">
-        <item quantity="one">of %d scroll</item>
-        <item quantity="other">of %d scrolls</item>
-    </plurals>
-    <string name="home_plan">Plan: %1$s</string>
-    <string name="home_reset">Resets on %1$s</string>
-    <string name="home_subscribe">Subscribe</string>
-    <plurals name="home_watch_ad">
-        <item quantity="one">Watch an ad for %d scroll</item>
-        <item quantity="other">Watch an ad for %d scrolls</item>
-    </plurals>
-    <string name="home_loading">Loading your balance</string>
+    <string name="home_ads">Ads</string>
+    <string name="home_ads_rule">A short ad after 50 scrolls, then after 30, alternating. Play and pause don\'t count.</string>
+    <string name="home_ads_first_session">No ads during your first session.</string>
     <string name="home_access_off">Car control is off. Turn on the OzTok Accessibility service.</string>
     <string name="home_access_fix">Open settings</string>
     <string name="home_car">Car: %1$s</string>
     <string name="home_car_connected">Connected</string>
     <string name="home_car_disconnected">Not connected</string>
-    <string name="home_progress">Balance used</string>
 </resources>

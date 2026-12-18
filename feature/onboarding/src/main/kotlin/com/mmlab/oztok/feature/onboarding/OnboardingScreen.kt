@@ -39,9 +39,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.oztok.core.control.TikTokAccessibilityService
-import com.mmlab.oztok.core.domain.repo.ErrorKind
 import com.mmlab.oztok.designsystem.R as DsR
-import com.mmlab.oztok.designsystem.component.MechanicalLoader
 import com.mmlab.oztok.designsystem.component.OzMood
 import com.mmlab.oztok.designsystem.component.OzRobot
 import com.mmlab.oztok.designsystem.component.PillButton
@@ -51,7 +49,7 @@ import com.mmlab.oztok.designsystem.component.StatusLine
 import com.mmlab.oztok.designsystem.theme.Oz
 import com.mmlab.oztok.designsystem.theme.Spacing
 
-/** شاشة أول تشغيل: السلامة ← الدخول ← Accessibility ← اختيار السيارة. */
+/** شاشة أول تشغيل: السلامة ← Accessibility ← اختيار السيارة. */
 @Composable
 fun OnboardingRoute(onDone: () -> Unit, viewModel: OnboardingViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -79,7 +77,6 @@ fun OnboardingScreen(state: OnboardingUiState, onEvent: (OnboardingEvent) -> Uni
             Spacer(Modifier.height(Spacing.md))
             when (state.step) {
                 OnboardingStep.SAFETY -> SafetyStep(onEvent)
-                OnboardingStep.SIGN_IN -> SignInStep(state, onEvent)
                 OnboardingStep.ACCESSIBILITY -> AccessibilityStep(state, onEvent)
                 OnboardingStep.DEVICE -> DeviceStep(state, onEvent)
             }
@@ -105,28 +102,6 @@ private fun SafetyStep(onEvent: (OnboardingEvent) -> Unit) {
     StatusLine(DsR.drawable.ic_warning, stringResource(R.string.onb_safety_body), Oz.colors.warning)
     Spacer(Modifier.height(Spacing.lg))
     PillButton(stringResource(R.string.onb_safety_accept), { onEvent(OnboardingEvent.AcceptSafety) }, Modifier.fillMaxWidth())
-}
-
-@Composable
-private fun SignInStep(state: OnboardingUiState, onEvent: (OnboardingEvent) -> Unit) {
-    StepHeader(stringResource(R.string.onb_signin_title), stringResource(R.string.onb_signin_body), OzMood.WAVING)
-    state.error?.let {
-        StatusLine(DsR.drawable.ic_error, errorText(it), Oz.colors.error)
-        Spacer(Modifier.height(Spacing.md))
-    }
-    if (state.signingIn) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) { MechanicalLoader(stringResource(R.string.onb_signin_title)) }
-    } else {
-        PillButton(
-            stringResource(if (state.error == null) R.string.onb_signin_button else R.string.retry),
-            { onEvent(OnboardingEvent.SignIn) },
-            Modifier.fillMaxWidth(),
-        )
-        if (state.canSkipSignIn) {
-            Spacer(Modifier.height(Spacing.sm))
-            PillButton(stringResource(R.string.onb_signin_skip), { onEvent(OnboardingEvent.SkipSignIn) }, Modifier.fillMaxWidth(), filled = false)
-        }
-    }
 }
 
 @Composable
@@ -211,14 +186,3 @@ fun DeviceItem(name: String, selected: Boolean, onClick: () -> Unit) {
         }
     }
 }
-
-@Composable
-private fun errorText(kind: ErrorKind): String = stringResource(
-    when (kind) {
-        ErrorKind.NO_NETWORK -> R.string.err_no_network
-        ErrorKind.CANCELLED -> R.string.err_cancelled
-        ErrorKind.NOT_CONFIGURED -> R.string.err_not_configured
-        ErrorKind.NOT_AVAILABLE -> R.string.err_no_account
-        else -> R.string.err_generic
-    },
-)

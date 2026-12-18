@@ -72,7 +72,7 @@ class AdsManager @Inject constructor(@ApplicationContext private val context: Co
         UserMessagingPlatform.showPrivacyOptionsForm(activity) { }
     }
 
-    /** ننتظر جاهزية الحزمة مدة محدودة (للإعلان بمكافأة الذي يطلبه المستخدم بنفسه). */
+    /** ننتظر جاهزية الحزمة مدة محدودة. */
     suspend fun awaitReady(timeoutMs: Long): Boolean = withTimeoutOrNull(timeoutMs) {
         ready.first { it }
     } ?: false
@@ -93,14 +93,13 @@ class AdsManager @Inject constructor(@ApplicationContext private val context: Co
     }
 
     val bannerUnitId: String get() = BuildConfig.ADMOB_BANNER_ID
-    val rewardedUnitId: String get() = BuildConfig.ADMOB_REWARDED_ID
 
     fun request(): AdRequest = AdRequest.Builder().build()
 
-    /** إعلان بيني عند فتح التطبيق: يُحمَّل ويُعرض مرة واحدة إن جهز خلال المهلة، وإلا نتخطاه بصمت. */
-    suspend fun showInterstitial(activity: Activity, timeoutMs: Long) {
-        if (!awaitReady(timeoutMs)) return
-        val ad = withTimeoutOrNull(timeoutMs) {
+    /** تحميل إعلان بيني خلال مهلة محدودة. null إن لم تجهز الحزمة أو فشل التحميل أو انتهت المهلة. */
+    suspend fun loadInterstitial(activity: Activity, timeoutMs: Long): InterstitialAd? {
+        if (!awaitReady(timeoutMs)) return null
+        return withTimeoutOrNull(timeoutMs) {
             suspendCancellableCoroutine<InterstitialAd?> { cont ->
                 InterstitialAd.load(
                     activity,
@@ -112,7 +111,12 @@ class AdsManager @Inject constructor(@ApplicationContext private val context: Co
                     },
                 )
             }
-        } ?: return
+        }
+    }
+
+    /** إعلان بيني عند فتح التطبيق: يُعرض مرة واحدة إن جهز خلال المهلة، وإلا نتخطاه بصمت. */
+    suspend fun showInterstitial(activity: Activity, timeoutMs: Long) {
+        val ad = loadInterstitial(activity, timeoutMs) ?: return
         if (activity.isFinishing || activity.isDestroyed) return
         ad.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdFailedToShowFullScreenContent(error: AdError) = Unit

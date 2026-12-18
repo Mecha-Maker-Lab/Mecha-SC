@@ -11,9 +11,10 @@ plugins {
     alias(libs.plugins.play.publisher)
 }
 
-// Firebase اختياري وقت البناء: لا نفعّل الإضافة إلا إن وُضع ملف google-services.json (لا يُرفع إلى git)
+// Firebase اختياري وقت البناء (Crashlytics + Analytics فقط): لا نفعّل الإضافتين إلا إن وُضع ملف google-services.json (لا يُرفع إلى git)
 if (file("google-services.json").exists()) {
     apply(plugin = libs.plugins.google.services.get().pluginId)
+    apply(plugin = libs.plugins.crashlytics.get().pluginId)
 }
 
 // أسرار التوقيع: من متغيرات البيئة أولًا، ثم من ملف .env في جذر المشروع (لا يُرفع إلى git أبدًا)
@@ -27,7 +28,6 @@ fun secret(name: String): String? = System.getenv(name)?.takeIf { it.isNotBlank(
 val admobAppId = secret("OZTOK_ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
 val admobBanner = secret("OZTOK_ADMOB_BANNER_ID") ?: "ca-app-pub-3940256099942544/9214589741"
 val admobInterstitial = secret("OZTOK_ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-3940256099942544/1033173712"
-val admobRewarded = secret("OZTOK_ADMOB_REWARDED_ID") ?: "ca-app-pub-3940256099942544/5224354917"
 
 android {
     namespace = "com.mmlab.oztok"
@@ -41,8 +41,6 @@ android {
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBanner\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitial\"")
-        buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewarded\"")
-        buildConfigField("boolean", "GUEST_MODE", "false")
         buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/oztok/\"")
         buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL").orEmpty()}\"")
         buildConfigField("String", "MORE_APPS_URL", "\"https://play.google.com/store/apps/dev?id=MMLab\"")
@@ -68,15 +66,6 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             val release = signingConfigs.getByName("release")
             if (release.storeFile != null) signingConfig = release
-        }
-        // نسخة المطوّر الشخصية للتجربة: مثل release لكن تسجيل الدخول اختياري ورصيد بلا حد دون حساب.
-        // معرّف مختلف فتُثبَّت بجانب نسخة المتجر، ولا تُرفع إلى Play أبدًا.
-        create("personal") {
-            initWith(getByName("release"))
-            applicationIdSuffix = ".personal"
-            versionNameSuffix = "-personal"
-            matchingFallbacks += "release"
-            buildConfigField("boolean", "GUEST_MODE", "true")
         }
     }
 
@@ -105,8 +94,7 @@ dependencies {
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:home"))
     implementation(project(":feature:settings"))
-    implementation(project(":feature:subscription"))
-    implementation(project(":feature:rewarded"))
+    implementation(project(":feature:adbreak"))
 
     implementation(libs.core.ktx)
     implementation(libs.appcompat)
@@ -116,13 +104,12 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.navigation.compose)
     implementation(libs.hilt.navigation.compose)
-    implementation(libs.hilt.work)
-    ksp(libs.hilt.work.compiler)
-    implementation(libs.work.runtime)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.play.ads)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.analytics)
     implementation(libs.ump)
     implementation(libs.play.review)
     implementation(libs.play.update)

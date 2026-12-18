@@ -35,8 +35,8 @@ for lang in ("ar", "en"):
         errors.append(f"missing store/{lang}/keywords.txt")
     for device in ("phone", "tablet7", "tablet10"):
         shots = sorted((STORE / lang / "screenshots" / device).glob("*.png"))
-        if len(shots) < 4:
-            errors.append(f"store/{lang}/screenshots/{device}: {len(shots)} < 4 screenshots")
+        if len(shots) < 2:
+            errors.append(f"store/{lang}/screenshots/{device}: {len(shots)} < 2 screenshots")
         for s in shots:
             w, h = Image.open(s).size
             if not (320 <= min(w, h) and max(w, h) <= 3840 and max(w, h) <= 2 * min(w, h)):

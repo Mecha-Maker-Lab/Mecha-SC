@@ -4,10 +4,6 @@
     <string name="onb_safety_title">Safety first</string>
     <string name="onb_safety_body">Do not use OzTok while driving. Let a passenger control the videos, or use it only while the car is parked.</string>
     <string name="onb_safety_accept">I understand</string>
-    <string name="onb_signin_title">Sign in with Google</string>
-    <string name="onb_signin_body">OzTok keeps your scroll balance and subscription on your Google account, so they stay with you on any phone.</string>
-    <string name="onb_signin_button">Continue with Google</string>
-    <string name="onb_signin_skip">Skip (unlimited test mode)</string>
     <string name="onb_access_title">Allow car control</string>
     <string name="onb_access_body">OzTok needs the Accessibility service to move between TikTok videos when you press your car buttons.</string>
     <string name="onb_access_disclosure_title">How OzTok uses Accessibility</string>
@@ -25,11 +21,5 @@
     <string name="onb_device_selected">Selected</string>
     <string name="onb_finish">Finish</string>
     <string name="onb_continue">Continue</string>
-    <string name="err_no_network">No internet connection. Check your connection and try again.</string>
-    <string name="err_cancelled">Sign-in was cancelled.</string>
-    <string name="err_not_configured">This build is not connected to the OzTok server yet.</string>
-    <string name="err_no_account">No Google account found on this phone. Add one in system settings.</string>
-    <string name="err_generic">Something went wrong. Try again.</string>
-    <string name="retry">Try again</string>
     <string name="oz_explaining">Oz, the MMLab robot, explaining</string>
 </resources>

@@ -7,8 +7,8 @@ enum class ControlAction {
     TOGGLE_PLAY,
     ;
 
-    /** فقط التالي والسابق يستهلكان من الرصيد؛ التشغيل/الإيقاف مجاني. */
-    val consumesBalance: Boolean get() = this != TOGGLE_PLAY
+    /** فقط التالي والسابق تمريرات تُحتسب للإعلان القادم؛ التشغيل/الإيقاف لا يُحتسب. */
+    val isScroll: Boolean get() = this != TOGGLE_PLAY
 }
 
 /**

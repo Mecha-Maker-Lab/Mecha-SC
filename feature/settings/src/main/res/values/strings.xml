@@ -36,9 +36,6 @@
     <string name="st_language_system">Phone language</string>
     <string name="st_language_ar">العربية</string>
     <string name="st_language_en">English</string>
-    <string name="st_section_account">Subscription and account</string>
-    <string name="st_manage_sub">Manage subscription</string>
-    <string name="st_restore">Restore purchases</string>
     <string name="st_section_about">About</string>
     <string name="st_contact">Contact us</string>
     <string name="st_contact_attach">Attach the technical crash report</string>
@@ -50,7 +47,7 @@
     <string name="st_privacy_ads">Ad privacy choices</string>
     <string name="st_clear">Clear my data from this phone</string>
     <string name="st_clear_title">Clear data?</string>
-    <string name="st_clear_body">Your settings and car choice on this phone will be deleted and you will be signed out. Your balance and subscription stay on your account.</string>
+    <string name="st_clear_body">Your settings and car choice on this phone will be deleted.</string>
     <string name="st_clear_confirm">Clear</string>
     <string name="st_cancel">Cancel</string>
     <string name="st_version">%1$s · by MMLab</string>
