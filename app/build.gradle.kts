@@ -2,9 +2,9 @@
 import java.util.Properties
 
 plugins {
-    id("oztok.android.application")
-    id("oztok.android.compose")
-    id("oztok.hilt")
+    id("supercontroller.android.application")
+    id("supercontroller.android.compose")
+    id("supercontroller.hilt")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.oss.licenses)
     alias(libs.plugins.roborazzi)
@@ -30,18 +30,18 @@ val admobBanner = secret("OZTOK_ADMOB_BANNER_ID") ?: "ca-app-pub-394025609994254
 val admobInterstitial = secret("OZTOK_ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-3940256099942544/1033173712"
 
 android {
-    namespace = "com.mmlab.oztok"
+    namespace = "com.mmlab.supercontroller"
 
     defaultConfig {
         // معرّف الحزمة ثابت بعد الإصدار الأول ولا يتغير أبدًا
-        applicationId = "com.mmlab.oztok"
+        applicationId = "com.mmlab.supercontroller"
         // في CI يأتي رقم الإصدار من رقم التشغيل حتى يزيد مع كل رفع إلى Play
         versionCode = System.getenv("OZTOK_VERSION_CODE")?.toIntOrNull() ?: 1
         versionName = "1.0.0"
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBanner\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitial\"")
-        buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/oztok/\"")
+        buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/supercontroller/\"")
         buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL").orEmpty()}\"")
         buildConfigField("String", "MORE_APPS_URL", "\"https://play.google.com/store/apps/dev?id=MMLab\"")
     }
@@ -59,6 +59,18 @@ android {
         }
     }
 
+    // نسختان: play للمتجر، وowner للمالك (كل الميزات مفتوحة، بلا إعلانات ولا شراء). كود الفتح في src/owner فقط
+    flavorDimensions += "edition"
+    productFlavors {
+        create("play") {
+            dimension = "edition"
+        }
+        create("owner") {
+            dimension = "edition"
+            applicationIdSuffix = ".owner"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -69,9 +81,9 @@ android {
         }
     }
 
-    // لغتان فقط، ولا نقسّم اللغات في AAB حتى يعمل تبديل اللغة داخل التطبيق دون تنزيل
+    // عشر لغات، ولا نقسّم اللغات في AAB حتى يعمل تبديل اللغة داخل التطبيق دون تنزيل
     androidResources {
-        localeFilters += setOf("ar", "en")
+        localeFilters += setOf("ar", "en", "fr", "es", "tr", "ur", "in", "pt", "zh", "ja")
     }
     bundle {
         language { enableSplit = false }

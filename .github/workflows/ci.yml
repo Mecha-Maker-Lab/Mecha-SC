@@ -26,14 +26,14 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
       - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: ./gradlew :app:assemblePlayDebug --stacktrace
       # اختبارات الوحدة + Konsist (البنية والنصوص) + التباين وعمى الألوان + اللقطات
       - name: Unit, architecture and screenshot tests
-        run: ./gradlew test verifyRoborazziDebug --stacktrace
+        run: ./gradlew test verifyRoborazziPlayDebug --stacktrace
       - name: Coverage (Kover) and mutation (Pitest)
         run: ./gradlew :core:domain:koverVerify :core:data:koverVerify :core:domain:pitest --stacktrace
       - name: Detekt, ktlint, Lint
-        run: ./gradlew detekt spotlessCheck :app:lintDebug --stacktrace
+        run: ./gradlew detekt spotlessCheck :app:lintPlayDebug --stacktrace
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -107,20 +107,20 @@ jobs:
           arch: x86_64
           target: google_apis
           script: |
-            ./gradlew :app:installDebug
-            adb shell am start -W -n com.mmlab.oztok/.MainActivity
+            ./gradlew :app:installPlayDebug
+            adb shell am start -W -n com.mmlab.supercontroller/.MainActivity
             sleep 8
-            adb shell pidof com.mmlab.oztok
-            adb shell am start -W -n com.mmlab.oztok/.MainActivity --es com.mmlab.oztok.extra.DESTINATION ad_break
+            adb shell pidof com.mmlab.supercontroller
+            adb shell am start -W -n com.mmlab.supercontroller/.MainActivity --es com.mmlab.supercontroller.extra.DESTINATION ad_break
             sleep 4
-            adb shell pidof com.mmlab.oztok
+            adb shell pidof com.mmlab.supercontroller
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 29
           arch: x86_64
           target: google_apis
           script: |
-            ./gradlew :app:installDebug
-            adb shell am start -W -n com.mmlab.oztok/.MainActivity
+            ./gradlew :app:installPlayDebug
+            adb shell am start -W -n com.mmlab.supercontroller/.MainActivity
             sleep 8
-            adb shell pidof com.mmlab.oztok
+            adb shell pidof com.mmlab.supercontroller
