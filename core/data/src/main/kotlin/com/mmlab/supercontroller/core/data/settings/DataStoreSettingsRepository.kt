@@ -1,0 +1,89 @@
+package com.mmlab.supercontroller.core.data.settings
+
+import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import com.mmlab.supercontroller.core.data.AppScope
+import com.mmlab.supercontroller.core.domain.repo.DarkStyle
+import com.mmlab.supercontroller.core.domain.repo.Settings
+import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
+import com.mmlab.supercontroller.core.domain.repo.ThemeMode
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+
+private val Context.settingsStore by preferencesDataStore("settings")
+
+/**
+ * الإعدادات في DataStore، مع نسخة في الذاكرة كي تُقرأ عند كل ضغطة زر دون انتظار القرص
+ * (جزء من هدف الاستجابة خلال 150ms).
+ */
+@Singleton
+class DataStoreSettingsRepository @Inject constructor(@ApplicationContext private val context: Context, @AppScope scope: CoroutineScope) : SettingsRepository {
+    private object Keys {
+        val enabled = booleanPreferencesKey("enabled")
+        val carAddress = stringPreferencesKey("car_address")
+        val carName = stringPreferencesKey("car_name")
+        val reversed = booleanPreferencesKey("reversed")
+        val safety = booleanPreferencesKey("safety_accepted")
+        val onboarding = booleanPreferencesKey("onboarding_done")
+        val welcome = booleanPreferencesKey("welcome_shown")
+        val theme = stringPreferencesKey("theme_mode")
+        val darkStyle = stringPreferencesKey("dark_style")
+        val sessions = intPreferencesKey("session_count")
+    }
+
+    private val cached: StateFlow<Settings?> = context.settingsStore.data.map { p ->
+        Settings(
+            enabled = p[Keys.enabled] ?: true,
+            carDeviceAddress = p[Keys.carAddress],
+            carDeviceName = p[Keys.carName],
+            reversed = p[Keys.reversed] ?: false,
+            safetyAccepted = p[Keys.safety] ?: false,
+            onboardingDone = p[Keys.onboarding] ?: false,
+            welcomeShown = p[Keys.welcome] ?: false,
+            themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
+            darkStyle = p[Keys.darkStyle]?.let { runCatching { DarkStyle.valueOf(it) }.getOrNull() } ?: DarkStyle.PURE_BLACK,
+            sessionCount = p[Keys.sessions] ?: 0,
+        )
+    }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    override val settings: Flow<Settings> = cached.filterNotNull()
+
+    override suspend fun current(): Settings = cached.value ?: settings.first()
+
+    override suspend fun setEnabled(value: Boolean) = edit { it[Keys.enabled] = value }
+    override suspend fun setCarDevice(address: String, name: String) = edit {
+        it[Keys.carAddress] = address
+        it[Keys.carName] = name
+    }
+    override suspend fun setReversed(value: Boolean) = edit { it[Keys.reversed] = value }
+    override suspend fun setSafetyAccepted() = edit { it[Keys.safety] = true }
+    override suspend fun setOnboardingDone() = edit { it[Keys.onboarding] = true }
+    override suspend fun setWelcomeShown() = edit { it[Keys.welcome] = true }
+    override suspend fun setThemeMode(mode: ThemeMode) = edit { it[Keys.theme] = mode.name }
+    override suspend fun setDarkStyle(style: DarkStyle) = edit { it[Keys.darkStyle] = style.name }
+    override suspend fun incrementSession() = edit { it[Keys.sessions] = (it[Keys.sessions] ?: 0) + 1 }
+
+    // نبقي عدّاد الجلسات كي لا تظهر الإعلانات في جلسة "أولى" جديدة بعد المسح
+    override suspend fun clear() = edit { prefs ->
+        val sessions = prefs[Keys.sessions]
+        prefs.clear()
+        if (sessions != null) prefs[Keys.sessions] = sessions
+    }
+
+    private suspend fun edit(block: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
+        context.settingsStore.edit { block(it) }
+    }
+}

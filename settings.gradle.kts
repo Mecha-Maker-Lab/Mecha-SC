@@ -14,7 +14,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "OzTok"
+rootProject.name = "SuperController"
 include(":app")
 include(":core:domain")
 include(":core:data")

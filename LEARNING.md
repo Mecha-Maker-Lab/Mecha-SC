@@ -18,7 +18,7 @@
 | **MediaSession** | الطريقة التي يستقبل بها تطبيق أزرار الوسائط من السيارة والسماعات | `ControlSessionService` |
 | **AccessibilityService** | خدمة يفعّلها المستخدم؛ تقرأ التطبيق الظاهر وترسل إيماءات | `TikTokAccessibilityService`, `GesturePerformer` |
 | **Foreground Service** | خدمة بإشعار ظاهر تبقى أثناء القيادة | `ControlSessionService` |
-| **Navigation Compose (type-safe)** | التنقل بمسارات `@Serializable` بدل نصوص | `nav/Routes.kt`, `OzTokNavHost` |
+| **Navigation Compose (type-safe)** | التنقل بمسارات `@Serializable` بدل نصوص | `nav/Routes.kt`, `SuperControllerNavHost` |
 | **SplashScreen API** | شاشة البداية الرسمية ثم الحركة المخصصة | `MainActivity`, `AnimatedSplash` |
 | **Per-app language** | تبديل اللغة داخل التطبيق | `AppCompatDelegate.setApplicationLocales` في الإعدادات |
 | **plurals** | صيغ العدد العربية الست | `res/values-ar/strings.xml` |

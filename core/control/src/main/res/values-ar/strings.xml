@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_label">أزرار السيارة في OzTok</string>
+    <string name="accessibility_label">أزرار السيارة في Super Controller</string>
     <string name="accessibility_summary">ينتقل بين فيديوهات TikTok عند الضغط على أزرار الوسائط في السيارة.</string>
-    <string name="accessibility_description">يستخدم OzTok هذه الخدمة لأمرين فقط: (1) معرفة هل TikTok أو TikTok Lite هو التطبيق الظاهر على الشاشة، و(2) تنفيذ سحبة أو نقرة على TikTok عند الضغط على التالي أو السابق أو التشغيل/الإيقاف في السيارة. لا تقرأ الخدمة أي نص أو محتوى من الشاشة ولا تحفظه ولا ترسله.</string>
+    <string name="accessibility_description">يستخدم Super Controller هذه الخدمة لأمرين فقط: (1) معرفة هل TikTok أو TikTok Lite هو التطبيق الظاهر على الشاشة، و(2) تنفيذ سحبة أو نقرة على TikTok عند الضغط على التالي أو السابق أو التشغيل/الإيقاف في السيارة. لا تقرأ الخدمة أي نص أو محتوى من الشاشة ولا تحفظه ولا ترسله.</string>
     <string name="session_channel_name">الاتصال بالسيارة</string>
-    <string name="session_notification_title">OzTok متصل بالسيارة</string>
+    <string name="session_notification_title">Super Controller متصل بالسيارة</string>
     <string name="session_notification_text">أزرار السيارة تتحكم في TikTok أثناء فتحه.</string>
     <plurals name="head_unit_until_ad">
-        <item quantity="zero">OzTok — الإعلان الآن</item>
-        <item quantity="one">OzTok — إعلان بعد تمريرة واحدة</item>
-        <item quantity="two">OzTok — إعلان بعد تمريرتين</item>
-        <item quantity="few">OzTok — إعلان بعد %d تمريرات</item>
-        <item quantity="many">OzTok — إعلان بعد %d تمريرة</item>
-        <item quantity="other">OzTok — إعلان بعد %d تمريرة</item>
+        <item quantity="zero">Super Controller — الإعلان الآن</item>
+        <item quantity="one">Super Controller — إعلان بعد تمريرة واحدة</item>
+        <item quantity="two">Super Controller — إعلان بعد تمريرتين</item>
+        <item quantity="few">Super Controller — إعلان بعد %d تمريرات</item>
+        <item quantity="many">Super Controller — إعلان بعد %d تمريرة</item>
+        <item quantity="other">Super Controller — إعلان بعد %d تمريرة</item>
     </plurals>
 </resources>

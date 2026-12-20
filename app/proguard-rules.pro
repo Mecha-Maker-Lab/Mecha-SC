@@ -1,7 +1,7 @@
 # قواعد R8 لتطبيق OzTok
 
 # نحذف كل سجلات Log من نسخة الإصدار حتى لا يتسرب أي شيء إلى logcat
-# (قياس زمن الاستجابة OzTokLatency يعمل في نسخة debug فقط لهذا السبب)
+# (قياس زمن الاستجابة ControlLatency يعمل في نسخة debug فقط لهذا السبب)
 -assumenosideeffects class android.util.Log {
     public static int v(...);
     public static int d(...);

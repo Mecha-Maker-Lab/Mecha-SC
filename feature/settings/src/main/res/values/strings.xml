@@ -3,7 +3,7 @@
     <string name="st_title">Settings</string>
     <string name="st_back">Back</string>
     <string name="st_section_control">Car control</string>
-    <string name="st_enabled">OzTok is on</string>
+    <string name="st_enabled">Super Controller is on</string>
     <string name="st_enabled_sub">Turn off to stop everything.</string>
     <string name="st_car">Car Bluetooth device</string>
     <string name="st_car_none">Not chosen</string>
@@ -23,7 +23,7 @@
     <string name="st_action_next">Next video</string>
     <string name="st_action_previous">Previous video</string>
     <string name="st_action_toggle">Play / pause</string>
-    <string name="st_action_none">Not used by OzTok</string>
+    <string name="st_action_none">Not used by Super Controller</string>
     <string name="st_section_look">Appearance and language</string>
     <string name="st_theme">Theme</string>
     <string name="st_theme_system">System</string>

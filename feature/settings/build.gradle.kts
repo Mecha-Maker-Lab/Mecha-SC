@@ -1,12 +1,12 @@
 // ميزة: settings
 plugins {
-    id("oztok.android.library")
-    id("oztok.android.compose")
-    id("oztok.hilt")
+    id("supercontroller.android.library")
+    id("supercontroller.android.compose")
+    id("supercontroller.hilt")
 }
 
 android {
-    namespace = "com.mmlab.oztok.feature.settings"
+    namespace = "com.mmlab.supercontroller.feature.settings"
 }
 
 dependencies {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""يولّد docs/privacy/oztok/index.html من privacy_policy.md (عربي ثم إنجليزي، مفصولان بـ ---)."""
+"""يولّد docs/privacy/supercontroller/index.html من privacy_policy.md (عربي ثم إنجليزي، مفصولان بـ ---)."""
 import html
 import pathlib
 import re
@@ -61,7 +61,7 @@ if __name__ == "__main__":
 </section>
 </main></body></html>
 """
-    out = ROOT / "docs/privacy/oztok/index.html"
+    out = ROOT / "docs/privacy/supercontroller/index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
     print(out.relative_to(ROOT))

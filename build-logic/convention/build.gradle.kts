@@ -15,23 +15,23 @@ dependencies {
 gradlePlugin {
     plugins {
         register("androidApplication") {
-            id = "oztok.android.application"
+            id = "supercontroller.android.application"
             implementationClass = "AndroidApplicationConventionPlugin"
         }
         register("androidLibrary") {
-            id = "oztok.android.library"
+            id = "supercontroller.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
         register("androidCompose") {
-            id = "oztok.android.compose"
+            id = "supercontroller.android.compose"
             implementationClass = "AndroidComposeConventionPlugin"
         }
         register("jvmLibrary") {
-            id = "oztok.jvm.library"
+            id = "supercontroller.jvm.library"
             implementationClass = "JvmLibraryConventionPlugin"
         }
         register("hilt") {
-            id = "oztok.hilt"
+            id = "supercontroller.hilt"
             implementationClass = "HiltConventionPlugin"
         }
     }

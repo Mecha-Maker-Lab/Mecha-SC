@@ -16,7 +16,7 @@
 - العدّاد محفوظ على الجهاز، فلا يُصفَّر بإغلاق التطبيق أو بمسح الإعدادات.
 - لغتان: العربية والإنجليزية حسب لغة الهاتف (مع خيار داخل التطبيق)، واتجاه RTL كامل.
 
-الحزمة: `com.mmlab.oztok` · minSdk 29 · targetSdk 37 · Kotlin + Jetpack Compose.
+الحزمة: `com.mmlab.supercontroller` · minSdk 29 · targetSdk 37 · Kotlin + Jetpack Compose.
 
 ---
 
@@ -60,7 +60,7 @@ echo "sdk.dir=$HOME/Android/Sdk" > local.properties
 يعمل التطبيق كاملًا بدون Firebase. مع Firebase تصلك تقارير الأعطال (Crashlytics) وإحصاءات بسيطة (أسماء الشاشات فقط، بلا بيانات شخصية). الخطة المجانية **Spark** تكفي، ولا حاجة لـ Blaze.
 
 كل الخطوات من لوحة التحكم <https://console.firebase.google.com>:
-1. في مشروعك اضغط **Add app** ← Android، واكتب الحزمة `com.mmlab.oztok` (لا حاجة لبصمة SHA-1).
+1. في مشروعك اضغط **Add app** ← Android، واكتب الحزمة `com.mmlab.supercontroller` (لا حاجة لبصمة SHA-1).
 2. نزّل `google-services.json` وضعه في `app/google-services.json` (مُستثنى من git)، ثم أعد البناء. بدون الملف لا تُفعَّل إضافات Firebase أصلًا.
 3. افتح **Crashlytics** من القائمة؛ يظهر أول تقرير بعد تشغيل نسخة **release** (نسخ debug لا ترسل شيئًا كي لا تختلط بيانات الاختبار).
 
@@ -165,7 +165,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ### ب. قياس الزمن (الهدف: بدء الإيماءة خلال 150ms من وصول الزر)
 ```bash
-adb logcat -s OzTokLatency
+adb logcat -s ControlLatency
 ```
 يعرض سطرًا لكل ضغطة: الزمن من حدث الزر (`KeyEvent.eventTime`) حتى استدعاء `dispatchGesture`.
 السجل موجود في نسخة debug فقط (R8 يحذف كل السجلات من نسخة الإصدار).
@@ -184,8 +184,8 @@ adb logcat -s OzTokLatency
 ---
 
 ## 8. ملفات مهمة
-- المتجر: [`store/`](store/) · الخصوصية: [`privacy_policy.md`](privacy_policy.md) و[`docs/privacy/oztok/index.html`](docs/privacy/oztok/index.html)
+- المتجر: [`store/`](store/) · الخصوصية: [`privacy_policy.md`](privacy_policy.md) و[`docs/privacy/supercontroller/index.html`](docs/privacy/supercontroller/index.html)
 - إجابات Play Console: [`store/play_console_answers.md`](store/play_console_answers.md) · دليل الإصدار: [`store/release_guide.md`](store/release_guide.md)
-- `docs/app-ads.txt` ← يُنقل إلى جذر `mecha-maker-lab.github.io`. صفحة الخصوصية تُنشر على `https://mecha-maker-lab.github.io/privacy/oztok/`.
+- `docs/app-ads.txt` ← يُنقل إلى جذر `mecha-maker-lab.github.io`. صفحة الخصوصية تُنشر على `https://mecha-maker-lab.github.io/privacy/supercontroller/`.
 - أدوات: `python3 tools/store_assets.py` (يعيد توليد صور المتجر من لقطات `StoreScreenshotTest`)، `python3 tools/privacy_page.py`، `python3 tools/check_store.py`.
 - [`LEARNING.md`](LEARNING.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md)

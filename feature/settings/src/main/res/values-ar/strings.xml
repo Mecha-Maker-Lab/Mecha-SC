@@ -3,7 +3,7 @@
     <string name="st_title">الإعدادات</string>
     <string name="st_back">رجوع</string>
     <string name="st_section_control">التحكم من السيارة</string>
-    <string name="st_enabled">OzTok يعمل</string>
+    <string name="st_enabled">Super Controller يعمل</string>
     <string name="st_enabled_sub">الإيقاف يعطّل كل شيء.</string>
     <string name="st_car">جهاز Bluetooth الخاص بالسيارة</string>
     <string name="st_car_none">غير مختار</string>
@@ -23,7 +23,7 @@
     <string name="st_action_next">الفيديو التالي</string>
     <string name="st_action_previous">الفيديو السابق</string>
     <string name="st_action_toggle">تشغيل / إيقاف</string>
-    <string name="st_action_none">لا يستخدمه OzTok</string>
+    <string name="st_action_none">لا يستخدمه Super Controller</string>
     <string name="st_section_look">المظهر واللغة</string>
     <string name="st_theme">المظهر</string>
     <string name="st_theme_system">حسب النظام</string>

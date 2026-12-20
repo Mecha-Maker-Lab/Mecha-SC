@@ -1,12 +1,12 @@
 // طبقة البيانات: الإعدادات المحلية وعدّاد الاستراحات الإعلانية (DataStore)
 plugins {
-    id("oztok.android.library")
-    id("oztok.hilt")
+    id("supercontroller.android.library")
+    id("supercontroller.hilt")
     alias(libs.plugins.kover)
 }
 
 android {
-    namespace = "com.mmlab.oztok.core.data"
+    namespace = "com.mmlab.supercontroller.core.data"
 }
 
 dependencies {
@@ -26,8 +26,8 @@ kover {
         filters {
             excludes {
                 classes(
-                    "com.mmlab.oztok.core.data.di.*",
-                    "com.mmlab.oztok.core.data.CurrentActivity*",
+                    "com.mmlab.supercontroller.core.data.di.*",
+                    "com.mmlab.supercontroller.core.data.CurrentActivity*",
                     "hilt_aggregated_deps.*",
                     "*_Factory*",
                     "*_HiltModules*",

@@ -1,6 +1,6 @@
 // اختبارات البنية: تفحص الشيفرة المصدرية لكل الوحدات وتمنع كسر طبقات Clean Architecture
 plugins {
-    id("oztok.jvm.library")
+    id("supercontroller.jvm.library")
 }
 
 dependencies {

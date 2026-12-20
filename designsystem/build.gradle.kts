@@ -1,11 +1,11 @@
-// نظام تصميم عائلة MMLab لتطبيق OzTok: الرموز (ألوان، خطوط، أشكال، حركة) والمكوّنات المشتركة
+// نظام تصميم عائلة MMLab لتطبيق Super Controller: الرموز (ألوان، خطوط، أشكال، حركة) والمكوّنات المشتركة
 plugins {
-    id("oztok.android.library")
-    id("oztok.android.compose")
+    id("supercontroller.android.library")
+    id("supercontroller.android.compose")
 }
 
 android {
-    namespace = "com.mmlab.oztok.designsystem"
+    namespace = "com.mmlab.supercontroller.designsystem"
 }
 
 dependencies {

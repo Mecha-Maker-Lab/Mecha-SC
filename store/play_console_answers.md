@@ -63,7 +63,7 @@
 ## 8. موقع المطوّر وapp-ads.txt
 - موقع المطوّر في Play Console: `https://mecha-maker-lab.github.io/`
 - ملف `docs/app-ads.txt` يُنقل إلى جذر ذلك الموقع.
-- سياسة الخصوصية: `https://mecha-maker-lab.github.io/privacy/oztok/`
+- سياسة الخصوصية: `https://mecha-maker-lab.github.io/privacy/supercontroller/`
 
 ## 9. العلامة التجارية
 - الاسم والوصف يذكران TikTok بصيغة وصفية («لـ TikTok») مع عبارة «غير تابع لـ TikTok أو ByteDance» في الوصف الكامل. لا يُستخدم شعار TikTok في أي صورة.

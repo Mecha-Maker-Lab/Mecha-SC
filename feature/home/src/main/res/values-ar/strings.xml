@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_title">OzTok</string>
+    <string name="home_title">Super Controller</string>
     <string name="home_settings">الإعدادات</string>
-    <string name="home_switch">OzTok يعمل</string>
+    <string name="home_switch">Super Controller يعمل</string>
     <string name="home_switch_sub_on">أزرار السيارة تتحكم في TikTok أثناء فتحه.</string>
     <string name="home_switch_sub_off">أزرار السيارة تعمل كالمعتاد.</string>
     <plurals name="home_until_ad">
@@ -16,7 +16,7 @@
     <string name="home_ads">الإعلانات</string>
     <string name="home_ads_rule">إعلان قصير بعد 50 تمريرة، ثم بعد 30، وهكذا بالتناوب. التشغيل والإيقاف لا يُحتسبان.</string>
     <string name="home_ads_first_session">لا إعلانات في الجلسة الأولى.</string>
-    <string name="home_access_off">التحكم من السيارة متوقف. يلزم تفعيل خدمة Accessibility الخاصة بـ OzTok.</string>
+    <string name="home_access_off">التحكم من السيارة متوقف. يلزم تفعيل خدمة Accessibility الخاصة بـ Super Controller.</string>
     <string name="home_access_fix">فتح الإعدادات</string>
     <string name="home_car">السيارة: %1$s</string>
     <string name="home_car_connected">متصلة</string>

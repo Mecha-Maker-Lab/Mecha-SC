@@ -1,12 +1,12 @@
 // وحدة التحكم: استقبال أزرار السيارة (MediaSession)، وتنفيذ الإيماءات على TikTok (AccessibilityService)،
 // والتشغيل التلقائي عند اتصال سيارة المستخدم عبر Bluetooth
 plugins {
-    id("oztok.android.library")
-    id("oztok.hilt")
+    id("supercontroller.android.library")
+    id("supercontroller.hilt")
 }
 
 android {
-    namespace = "com.mmlab.oztok.core.control"
+    namespace = "com.mmlab.supercontroller.core.control"
 }
 
 dependencies {
