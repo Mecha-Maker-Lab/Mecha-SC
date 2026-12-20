@@ -1,0 +1,13 @@
+# سجل الأخطاء — Super Controller
+
+كل خطأ مرّ به المشروع (منذ أن كان OzTok) مع سببه الجذري وإصلاحه والاختبار أو الفحص الذي يمنع تكراره.
+قبل أي تغيير: راجع هذا الملف وسجلات `docs/ERRORS.md` في مستودعات MMLab الأخرى.
+
+| # | التاريخ | العَرَض | السبب الجذري | الإصلاح | الحارس (اختبار/فحص) |
+|---|---|---|---|---|---|
+| 1 | 2026-12 | فشل فحص لقطات الشاشة في CI | مراجع Roborazzi قديمة بعد تغيير شاشة | إعادة تسجيل المراجع في نفس المهمة عند تغيّر أي شاشة | `./gradlew verifyRoborazziPlayDebug` في `ci.yml` |
+| 2 | 2026-12 | فشل OWASP Dependency-Check | AdMob يسحب `work-runtime` قديمًا وفيه `protobuf-javalite` بثغرات CVE-2022-3171 وCVE-2024-7254 | قاعدة `resolutionStrategy` ترفع `androidx.work` إلى إصدار الكتالوج | `dependencyCheckAnalyze` في `ci.yml` + القاعدة في `build.gradle.kts` |
+| 3 | 2026-12 | فشل الإصدار بسبب سر Firebase | السر يحمل قيمة خاطئة (ليست JSON) | سير العمل يقبل JSON خامًا أو base64 ويتحقق بـ `jq` ويوقف البناء برسالة واضحة | خطوة «Restore secrets to files» في `release.yml` |
+| 4 | 2026-12 | فشل الإصدار بخطأ «Tag number over 30» | سر مخزن المفاتيح (keystore) خاطئ أو فيه مسافات | فك base64 بعد حذف المسافات، ثم `keytool -list` قبل البناء | خطوة «Restore secrets to files» في `release.yml` |
+| 5 | 2026-12 | `check_store.py` فشل في CI: «No module named PIL» | Pillow غير مثبت في خطوة CI | تثبيت Pillow في الخطوة نفسها | `pip install pillow` في `ci.yml` و`release.yml` |
+| 6 | 2026-12 | Maven Central أعاد 429 (أو حجب التحويل إلى مرآته) عند تنزيل Robolectric | حدود المعدّل أو شبكة لا تسمح بمضيف التحويل | مرآة Google الرسمية لـ Maven Central (`maven-central.storage-download.googleapis.com`) عبر init script محلي، **بموافقة المالك فقط**، دون تعديل المشروع | موثّق في `README.md` (قسم «مشاكل البناء») |
