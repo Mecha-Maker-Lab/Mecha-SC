@@ -118,7 +118,11 @@ fun AnimatedSplash(description: String, onFinished: () -> Unit) {
 }
 
 /** يرسم الرمز في مربع بالحجم المطلوب. */
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawIntoSymbol(c: com.mmlab.supercontroller.designsystem.theme.OzColors, s: Float, progress: Float) {
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawIntoSymbol(
+    c: com.mmlab.supercontroller.designsystem.theme.OzColors,
+    s: Float,
+    progress: Float,
+) {
     val saved = drawContext.size
     drawContext.size = Size(s, s)
     drawAppSymbol(c, progress)

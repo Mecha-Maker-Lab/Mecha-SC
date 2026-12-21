@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import android.widget.Toast
 import androidx.core.net.toUri
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity
@@ -19,8 +20,13 @@ class ActivitySettingsActions(private val activity: Activity, private val ads: A
     override val versionName: String = BuildConfig.VERSION_NAME
     override val adPrivacyRequired: Boolean get() = ads.privacyOptionsRequired.value
 
-    override fun contact(attachCrashReport: Boolean) {
-        val info = activity.getString(R.string.contact_body_info, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE, "${Build.MANUFACTURER} ${Build.MODEL}")
+    override fun contact(attachDeviceInfo: Boolean, attachCrashReport: Boolean) {
+        // معلومات الجهاز اختيارية: يختارها المستخدم قبل الإرسال
+        val info = if (attachDeviceInfo) {
+            activity.getString(R.string.contact_body_info, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE, "${Build.MANUFACTURER} ${Build.MODEL}")
+        } else {
+            ""
+        }
         val report = if (attachCrashReport) crashLog.report()?.let { "\n\n$it" }.orEmpty() else ""
         val intent = Intent(Intent.ACTION_SENDTO, "mailto:".toUri())
             .putExtra(Intent.EXTRA_EMAIL, arrayOf(BuildConfig.CONTACT_EMAIL))
@@ -33,6 +39,20 @@ class ActivitySettingsActions(private val activity: Activity, private val ads: A
         val text = activity.getString(R.string.share_text) + "\nhttps://play.google.com/store/apps/details?id=${activity.packageName}"
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
         start(Intent.createChooser(send, activity.getString(R.string.share_title)))
+    }
+
+    override fun rate() {
+        // صفحة التطبيق في Play (نافذة التقييم الداخلية لها حصة ولا تظهر دائمًا عند الطلب)
+        val market = Intent(Intent.ACTION_VIEW, "market://details?id=${activity.packageName}".toUri())
+        if (runCatching { activity.startActivity(market) }.isFailure) open("https://play.google.com/store/apps/details?id=${activity.packageName}".toUri())
+    }
+
+    override fun notificationSettings() {
+        start(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName))
+    }
+
+    override fun batteryOptimizationSettings() {
+        start(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
     }
 
     override fun moreApps() = open(BuildConfig.MORE_APPS_URL.toUri())

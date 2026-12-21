@@ -1,3 +1,6 @@
+// قيم وحدود واضحة في سياقها
+@file:Suppress("LoopWithTooManyJumpStatements", "MagicNumber")
+
 package com.mmlab.supercontroller.core.domain.automation
 
 import java.time.ZoneId

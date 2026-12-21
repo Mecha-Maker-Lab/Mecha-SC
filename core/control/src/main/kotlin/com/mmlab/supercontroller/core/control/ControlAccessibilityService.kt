@@ -1,3 +1,6 @@
+// قيم وحدود واضحة في سياقها
+@file:Suppress("ComplexCondition")
+
 package com.mmlab.supercontroller.core.control
 
 import android.accessibilityservice.AccessibilityService

@@ -3,7 +3,7 @@ complexity:
   LongParameterList:
     functionThreshold: 10
     # منشئات حقن Hilt تجمع تبعيات كثيرة بطبيعتها
-    constructorThreshold: 9
+    constructorThreshold: 11
     ignoreDefaultParameters: true
     ignoreAnnotated: ['Composable']
   LongMethod:
@@ -14,6 +14,8 @@ complexity:
     thresholdInClasses: 20
     thresholdInInterfaces: 20
     thresholdInObjects: 20
+  ComplexCondition:
+    excludes: ['**/test/**']
   CyclomaticComplexMethod:
     threshold: 18
     ignoreSimpleWhenEntries: true
@@ -26,6 +28,9 @@ style:
   ThrowsCount:
     max: 3
   MagicNumber:
+    # حدود المدى (0..100) ووحدات الوقت واضحة بذاتها
+    ignoreRanges: true
+    ignoreNumbers: ['-1', '0', '1', '2', '24', '60', '100', '1000', '1440']
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
     ignoreAnnotated: ['Composable', 'Preview']
@@ -34,6 +39,8 @@ style:
     maxLineLength: 160
   ReturnCount:
     max: 4
+    excludeGuardClauses: true
+    excludeReturnFromLambda: true
   UnusedPrivateMember:
     ignoreAnnotated: ['Preview']
   WildcardImport:

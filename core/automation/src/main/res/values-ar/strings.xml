@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="au_ch_service">خدمة الأتمتة</string>
+    <string name="au_ch_runs">نتائج الأتمتة</string>
+    <string name="au_ch_user">إشعارات أتمتتك</string>
+    <string name="au_running">الأتمتة تعمل</string>
+    <string name="au_tap_to_open">المس للفتح</string>
+    <string name="au_no_tokens">تم التخطي: نفدت رموز اليوم. افتح المتجر لتحصل على المزيد.</string>
+    <string name="au_failed">لم يكتمل: %1$s</string>
+    <string name="au_done">تم</string>
+    <string name="au_r_permission">ينقص إذن. افتح التطبيق لإصلاحه.</string>
+    <string name="au_r_device">الجهاز لم يستجب.</string>
+    <string name="au_r_network">لا شبكة أو لم يرد الخادم.</string>
+    <string name="au_r_url">الرابط غير مسموح (HTTP يعمل على شبكة البيت فقط).</string>
+    <string name="au_r_shizuku">هذا الإجراء يحتاج Shizuku.</string>
+    <string name="au_r_background">منع Android فتحه من الخلفية.</string>
+    <string name="au_r_unknown">حدث خطأ ما.</string>
+    <string name="au_notification_access">أتمتة Super Controller</string>
+    <plurals name="au_running_count"><item quantity="zero">لا أتمتة مفعّلة</item><item quantity="one">أتمتة واحدة مفعّلة</item><item quantity="two">أتمتتان مفعّلتان</item><item quantity="few">%d أتمتات مفعّلة</item><item quantity="many">%d أتمتة مفعّلة</item><item quantity="other">%d أتمتة مفعّلة</item></plurals>
+</resources>

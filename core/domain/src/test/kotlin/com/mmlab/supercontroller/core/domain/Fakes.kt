@@ -37,6 +37,7 @@ class FakeSettings(var s: Settings = Settings(enabled = true, sessionCount = 2))
     override suspend fun setCommandSound(enabled: Boolean) {
         s = s.copy(commandSound = enabled)
     }
+    override suspend fun apply(change: com.mmlab.supercontroller.core.domain.repo.SettingsChange) = Unit
     override suspend fun clear() = Unit
 }
 

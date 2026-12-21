@@ -23,13 +23,7 @@ data class AutomationEntity(
 
 /** سجل التشغيل (30 يومًا). */
 @Entity(tableName = "run_history", indices = [Index("automationId"), Index("at")])
-data class RunEntity(
-    @PrimaryKey val id: String,
-    val automationId: String,
-    val at: Long,
-    val outcome: String,
-    val reason: String,
-)
+data class RunEntity(@PrimaryKey val id: String, val automationId: String, val at: Long, val outcome: String, val reason: String)
 
 /** إحصاءات الأوامر اليومية (على الهاتف فقط). */
 @Entity(tableName = "command_stats", primaryKeys = ["day", "app", "method"])

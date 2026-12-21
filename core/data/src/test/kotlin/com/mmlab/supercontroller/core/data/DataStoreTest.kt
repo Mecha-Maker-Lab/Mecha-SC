@@ -7,7 +7,9 @@ import com.mmlab.supercontroller.core.data.ads.DataStoreAdBreakRepository
 import com.mmlab.supercontroller.core.data.settings.DataStoreSettingsRepository
 import com.mmlab.supercontroller.core.domain.ads.AdBreakState
 import com.mmlab.supercontroller.core.domain.ads.CommandResult
+import com.mmlab.supercontroller.core.domain.repo.ControlGoal
 import com.mmlab.supercontroller.core.domain.repo.DarkStyle
+import com.mmlab.supercontroller.core.domain.repo.SettingsChange
 import com.mmlab.supercontroller.core.domain.repo.ThemeMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -37,12 +39,12 @@ class DataStoreTest {
     }
 
     @Test(timeout = 20_000)
-    fun settingsDefaultsAndRoundTrip() = runBlocking {
+    fun settingsDefaultsAndRoundTrip() = runBlocking<Unit> {
         val repo = DataStoreSettingsRepository(context, scope)
         val defaults = repo.current()
         assertThat(defaults.enabled).isTrue()
         assertThat(defaults.themeMode).isEqualTo(ThemeMode.SYSTEM)
-        assertThat(defaults.darkStyle).isEqualTo(DarkStyle.PURE_BLACK)
+        assertThat(defaults.darkStyle).isEqualTo(DarkStyle.NAVY_NIGHT)
         // عدّاد الجلسات يبقى بعد المسح عمدًا، لذلك نقيس الزيادة لا القيمة المطلقة
         val before = defaults.sessionCount
 
@@ -53,9 +55,12 @@ class DataStoreTest {
         repo.setOnboardingDone()
         repo.setWelcomeShown()
         repo.setThemeMode(ThemeMode.DARK)
-        repo.setDarkStyle(DarkStyle.SOFT_BLACK)
+        repo.setDarkStyle(DarkStyle.PURE_BLACK)
         repo.incrementSession()
         repo.incrementSession()
+        repo.apply(SettingsChange.HighContrast(true))
+        repo.apply(SettingsChange.Goal(ControlGoal.HOME))
+        repo.apply(SettingsChange.TipSeen("home"))
 
         val s = repo.settings.first { it.sessionCount == before + 2 }
         assertThat(s.enabled).isFalse()
@@ -66,7 +71,10 @@ class DataStoreTest {
         assertThat(s.onboardingDone).isTrue()
         assertThat(s.welcomeShown).isTrue()
         assertThat(s.themeMode).isEqualTo(ThemeMode.DARK)
-        assertThat(s.darkStyle).isEqualTo(DarkStyle.SOFT_BLACK)
+        assertThat(s.darkStyle).isEqualTo(DarkStyle.PURE_BLACK)
+        assertThat(s.highContrast).isTrue()
+        assertThat(s.goal).isEqualTo(ControlGoal.HOME)
+        assertThat(s.seenTips).containsExactly("home")
     }
 
     @Test(timeout = 20_000)

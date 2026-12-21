@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_owner">Owner edition: every feature is unlocked, with no ads and no purchases.</string>
+    <string name="sx_loading">Loading the store…</string>
+    <string name="sx_unavailable">The store is not available right now. Check your connection and Google Play.</string>
+    <string name="sx_subscriptions">Subscriptions</string>
+    <string name="sx_packs">Token packs</string>
+    <string name="sx_tokens_rule">Each automation run uses 1 token. You get 20 free tokens every day.</string>
+    <string name="sx_link_notice">Link your Google account in Settings first, or your balance could be lost if you reinstall or change phones.</string>
+    <string name="sx_rewards">Watch an ad (optional)</string>
+    <string name="sx_rewards_note">Rewards are confirmed by our server after the ad finishes.</string>
+    <string name="sx_reward_hour">One ad-free hour</string>
+    <string name="sx_reward_tokens">+30 tokens</string>
+    <string name="sx_reward_slot">+1 automation slot</string>
+    <string name="sx_restore">Restore purchases</string>
+    <string name="sx_manage">Manage subscription</string>
+    <string name="sx_legal">Payments are handled by Google Play. Subscriptions renew until cancelled in Google Play.</string>
+    <string name="sx_active">Active</string>
+    <string name="sx_trial">7 days free, then %1$s / month</string>
+    <string name="sx_per_month">%1$s / month</string>
+    <string name="sx_basic">Basic</string>
+    <string name="sx_advanced">Advanced</string>
+    <string name="sx_pro">Pro</string>
+    <string name="sx_basic_b">No ads, and double the daily tokens.</string>
+    <string name="sx_advanced_b">Everything in Basic, unlimited automations, and 1000 tokens every month.</string>
+    <string name="sx_pro_b">Everything, with unlimited runs (fair use about 2000 per day).</string>
+    <string name="sx_pack_500">500 tokens</string>
+    <string name="sx_pack_2000">2000 tokens</string>
+    <string name="sx_pack_10000">10000 tokens</string>
+    <string name="sx_verified">Done. Thank you!</string>
+    <string name="sx_pending">Waiting for confirmation…</string>
+    <string name="sx_cancelled">Cancelled</string>
+    <string name="sx_offline">You are offline. It will be confirmed when you connect.</string>
+    <string name="sx_failed">Something went wrong. Nothing was charged twice; try again.</string>
+</resources>

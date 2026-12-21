@@ -8,8 +8,14 @@ import kotlinx.coroutines.flow.StateFlow
 /** المظهر: يتبع النظام افتراضيًا. */
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
-/** نمط الداكن: أسود خالص (افتراضي) أو أسود ناعم. */
-enum class DarkStyle { PURE_BLACK, SOFT_BLACK }
+/** نمط الداكن: ليل كحلي (افتراضي) أو أسود خالص. */
+enum class DarkStyle { NAVY_NIGHT, PURE_BLACK }
+
+/** هدف المستخدم من سؤال البداية الوحيد: «وش تبي تتحكم فيه؟». */
+enum class ControlGoal { CAR, HOME, APPS }
+
+/** الأوضاع السريعة في شاشة التحكم (كل وضع حزمة إعدادات وأتمتة يعدّلها المستخدم). */
+enum class QuickMode { CAR, HOME, SLEEP, READING }
 
 /** إعدادات المستخدم المحفوظة على الجهاز. */
 data class Settings(
@@ -21,7 +27,9 @@ data class Settings(
     val onboardingDone: Boolean = false,
     val welcomeShown: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val darkStyle: DarkStyle = DarkStyle.PURE_BLACK,
+    val darkStyle: DarkStyle = DarkStyle.NAVY_NIGHT,
+    /** تباين عالٍ (نص ≥ 7:1). */
+    val highContrast: Boolean = false,
     /** عدد مرات فتح التطبيق: لا إعلانات في الجلسة الأولى الكاملة. */
     val sessionCount: Int = 0,
     /** طرق التحكم التي فعّلها المستخدم (كل طريقة لها شاشة إعداد). */
@@ -30,7 +38,32 @@ data class Settings(
     val haptics: Boolean = true,
     /** صوت قصير عند تنفيذ أمر (مفتاح في الإعدادات). */
     val commandSound: Boolean = true,
+    /** تقارير الأعطال والتحليلات (يمكن إيقافها من الإعدادات). */
+    val diagnostics: Boolean = true,
+    val goal: ControlGoal? = null,
+    val quickMode: QuickMode? = null,
+    /** التطبيق المفضّل الذي يُفتح عند بدء التحكم (اختياري). */
+    val preferredApp: String? = null,
+    /** التلميحات التي ظهرت مرة (لا تظهر مجددًا). */
+    val seenTips: Set<String> = emptySet(),
+    /** تشغيل الأتمتة عبر Shizuku (متقدم، اختياري). */
+    val shizuku: Boolean = false,
+    /** التمرير التلقائي: بعد انتهاء الفيديو (إن أمكن) أو بمؤقت، والفاصل بالثواني. */
+    val autoScrollAfterEnd: Boolean = true,
+    val autoScrollSeconds: Int = 15,
 )
+
+/** تغييرات الإعدادات الإضافية في دالة واحدة بدل دالة لكل مفتاح. */
+sealed interface SettingsChange {
+    data class HighContrast(val on: Boolean) : SettingsChange
+    data class Diagnostics(val on: Boolean) : SettingsChange
+    data class Goal(val goal: ControlGoal) : SettingsChange
+    data class Mode(val mode: QuickMode?) : SettingsChange
+    data class PreferredApp(val pkg: String?) : SettingsChange
+    data class TipSeen(val tip: String) : SettingsChange
+    data class Shizuku(val on: Boolean) : SettingsChange
+    data class AutoScroll(val afterEnd: Boolean, val seconds: Int) : SettingsChange
+}
 
 interface SettingsRepository {
     val settings: Flow<Settings>
@@ -47,6 +80,7 @@ interface SettingsRepository {
     suspend fun setMethodEnabled(method: ControlMethod, enabled: Boolean)
     suspend fun setHaptics(enabled: Boolean)
     suspend fun setCommandSound(enabled: Boolean)
+    suspend fun apply(change: SettingsChange)
 
     /** مسح بيانات هذا الهاتف (الإعدادات والاختيارات). */
     suspend fun clear()

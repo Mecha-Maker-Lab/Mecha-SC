@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- لا اتصالات نصية غير مشفرة، وشهادات النظام فقط -->
+<!--
+  الإنترنت: HTTPS فقط. HTTP مسموح على مستوى النظام لأن أجهزة البيت (Hue وHome Assistant وWebhook محلي)
+  لا تدعم TLS، ولا يمكن هنا حصر العناوين الخاصة. الحارس الفعلي في الكود: UrlPolicy يرفض HTTP لأي عنوان عام،
+  ويُتحقق من العنوان بعد حل الاسم قبل الإرسال. شهادات النظام فقط.
+-->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="false">
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>

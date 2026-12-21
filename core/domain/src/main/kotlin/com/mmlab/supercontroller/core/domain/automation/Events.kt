@@ -1,3 +1,6 @@
+// قيم وحدود واضحة في سياقها
+@file:Suppress("CyclomaticComplexMethod")
+
 package com.mmlab.supercontroller.core.domain.automation
 
 /**
@@ -25,18 +28,31 @@ sealed interface TriggerEvent {
 object TriggerMatcher {
     fun matches(automationId: String, trigger: Trigger, event: TriggerEvent): Boolean = when (trigger) {
         is Trigger.TimeOfDay, is Trigger.Sun, is Trigger.Countdown -> event is TriggerEvent.Alarm && event.automationId == automationId
-        is Trigger.BluetoothDevice -> event is TriggerEvent.BluetoothChanged &&
-            event.address.equals(trigger.address, ignoreCase = true) && event.connected == trigger.connected
+
+        is Trigger.BluetoothDevice ->
+            event is TriggerEvent.BluetoothChanged &&
+                event.address.equals(trigger.address, ignoreCase = true) && event.connected == trigger.connected
+
         is Trigger.WifiNetwork -> event is TriggerEvent.WifiChanged && event.ssid == trigger.ssid && event.joined == trigger.joined
+
         is Trigger.Charging -> event is TriggerEvent.ChargingChanged && event.charging == trigger.started
+
         is Trigger.Battery -> event is TriggerEvent.BatteryChanged && crosses(trigger, event)
+
         is Trigger.NfcTag -> event is TriggerEvent.NfcScanned && event.tagId == trigger.tagId
+
         is Trigger.AppEvent -> event is TriggerEvent.AppChanged && event.packageName == trigger.packageName && event.opened == trigger.opened
+
         is Trigger.NotificationFrom -> event is TriggerEvent.NotificationPosted && event.packageName == trigger.packageName
+
         is Trigger.Screen -> event is TriggerEvent.ScreenChanged && event.on == trigger.on
+
         Trigger.IncomingCall -> event is TriggerEvent.CallRinging
-        is Trigger.DeviceState -> event is TriggerEvent.DeviceStateChanged && event.deviceId == trigger.deviceId &&
-            event.attribute == trigger.attribute && event.value.equals(trigger.value, ignoreCase = true)
+
+        is Trigger.DeviceState ->
+            event is TriggerEvent.DeviceStateChanged && event.deviceId == trigger.deviceId &&
+                event.attribute == trigger.attribute && event.value.equals(trigger.value, ignoreCase = true)
+
         is Trigger.BleProximity -> event is TriggerEvent.BeaconChanged && event.beaconId == trigger.beaconId && event.near == trigger.near
     }
 

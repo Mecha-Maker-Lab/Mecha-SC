@@ -102,3 +102,8 @@ class AutomationRunner(
         return RunReport(a, rec)
     }
 }
+
+/** تشغيل أتمتة الآن من الواجهة أو ميكا أو زر تحكم (التنفيذ في طبقة التشغيل). */
+fun interface AutomationLauncher {
+    suspend fun runNow(id: String): RunReport?
+}

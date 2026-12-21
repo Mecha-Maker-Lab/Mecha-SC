@@ -14,21 +14,31 @@ object Templates {
 
     val all: List<Template> = listOf(
         Template("car_mode", { id, n ->
-            Automation(id, n, Trigger.BluetoothDevice("", "", connected = true), actions = listOf(
-                ActionStep(Action.ControlService(start = true)),
-                ActionStep(Action.EnableMethod(ControlMethod.BLUETOOTH_MEDIA, true)),
-                ActionStep(Action.SetVolume(VolumeStream.MEDIA, 70)),
-            ))
+            Automation(
+                id,
+                n,
+                Trigger.BluetoothDevice("", "", connected = true),
+                actions = listOf(
+                    ActionStep(Action.ControlService(start = true)),
+                    ActionStep(Action.EnableMethod(ControlMethod.BLUETOOTH_MEDIA, true)),
+                    ActionStep(Action.SetVolume(VolumeStream.MEDIA, 70)),
+                ),
+            )
         }, needs = setOf("bluetooth_device")),
         Template("car_off", { id, n ->
             Automation(id, n, Trigger.BluetoothDevice("", "", connected = false), actions = listOf(ActionStep(Action.ControlService(start = false))))
         }, needs = setOf("bluetooth_device")),
         Template("sleep_mode", { id, n ->
-            Automation(id, n, Trigger.TimeOfDay(23, 0), actions = listOf(
-                ActionStep(Action.DoNotDisturb(true)),
-                ActionStep(Action.SetVolume(VolumeStream.MEDIA, 10)),
-                ActionStep(Action.ControlService(start = false)),
-            ))
+            Automation(
+                id,
+                n,
+                Trigger.TimeOfDay(23, 0),
+                actions = listOf(
+                    ActionStep(Action.DoNotDisturb(true)),
+                    ActionStep(Action.SetVolume(VolumeStream.MEDIA, 10)),
+                    ActionStep(Action.ControlService(start = false)),
+                ),
+            )
         }),
         Template("wake_up", { id, n ->
             Automation(id, n, Trigger.TimeOfDay(6, 30, weekdays), actions = listOf(ActionStep(Action.DoNotDisturb(false))))
@@ -37,29 +47,49 @@ object Templates {
             Automation(id, n, Trigger.WifiNetwork("", joined = true), actions = listOf(ActionStep(Action.RunScene(""))), cooldownMinutes = 60)
         }, needs = setOf("wifi_ssid", "scene")),
         Template("reading_mode", { id, n ->
-            Automation(id, n, Trigger.AppEvent("", opened = true), actions = listOf(
-                ActionStep(Action.EnableMethod(ControlMethod.VOLUME_BUTTONS, true)),
-                ActionStep(Action.DoNotDisturb(true)),
-            ))
+            Automation(
+                id,
+                n,
+                Trigger.AppEvent("", opened = true),
+                actions = listOf(
+                    ActionStep(Action.EnableMethod(ControlMethod.VOLUME_BUTTONS, true)),
+                    ActionStep(Action.DoNotDisturb(true)),
+                ),
+            )
         }, needs = setOf("app")),
         Template("low_battery", { id, n ->
-            Automation(id, n, Trigger.Battery(below = true, percent = 20), actions = listOf(
-                ActionStep(Action.ShowNotification("", "")),
-                ActionStep(Action.ControlService(start = false)),
-            ))
+            Automation(
+                id,
+                n,
+                Trigger.Battery(below = true, percent = 20),
+                actions = listOf(
+                    ActionStep(Action.ShowNotification("", "")),
+                    ActionStep(Action.ControlService(start = false)),
+                ),
+            )
         }),
         Template("charging_lights", { id, n ->
-            Automation(id, n, Trigger.Charging(started = true), conditions = listOf(Condition.TimeWindow(21 * 60, 6 * 60)),
-                actions = listOf(ActionStep(Action.DevicePower("", on = false))))
+            Automation(
+                id,
+                n,
+                Trigger.Charging(started = true),
+                conditions = listOf(Condition.TimeWindow(21 * 60, 6 * 60)),
+                actions = listOf(ActionStep(Action.DevicePower("", on = false))),
+            )
         }, needs = setOf("device")),
         Template("sunset_lights", { id, n ->
             Automation(id, n, Trigger.Sun(SunEventType.SUNSET, "riyadh"), actions = listOf(ActionStep(Action.DevicePower("", on = true))))
         }, needs = setOf("device", "city")),
         Template("presentation", { id, n ->
-            Automation(id, n, Trigger.AppEvent("com.google.android.apps.docs.editors.slides", opened = true), actions = listOf(
-                ActionStep(Action.ControlService(start = true)),
-                ActionStep(Action.DoNotDisturb(true)),
-            ))
+            Automation(
+                id,
+                n,
+                Trigger.AppEvent("com.google.android.apps.docs.editors.slides", opened = true),
+                actions = listOf(
+                    ActionStep(Action.ControlService(start = true)),
+                    ActionStep(Action.DoNotDisturb(true)),
+                ),
+            )
         }),
     )
 

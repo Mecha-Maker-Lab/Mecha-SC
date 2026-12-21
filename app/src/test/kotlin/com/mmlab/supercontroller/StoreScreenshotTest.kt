@@ -7,13 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.mmlab.supercontroller.core.domain.repo.Settings
 import com.mmlab.supercontroller.designsystem.theme.OzTheme
-import com.mmlab.supercontroller.feature.home.HomeScreen
-import com.mmlab.supercontroller.feature.home.HomeUiState
-import com.mmlab.supercontroller.feature.settings.SettingsActions
-import com.mmlab.supercontroller.feature.settings.SettingsScreen
-import com.mmlab.supercontroller.feature.settings.SettingsUiState
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,39 +25,21 @@ import org.robolectric.annotation.GraphicsMode
 class StoreScreenshotTest {
     @get:Rule val compose = createComposeRule()
 
-    private object NoActions : SettingsActions {
-        override val versionName = "1.0.0"
-        override val adPrivacyRequired = false
-        override fun contact(attachCrashReport: Boolean) = Unit
-        override fun share() = Unit
-        override fun moreApps() = Unit
-        override fun licenses() = Unit
-        override fun privacyPolicy() = Unit
-        override fun adPrivacyChoices() = Unit
-    }
+    private val screens = listOf("1_control", "2_automations", "3_store", "4_settings")
 
     private fun capture(lang: String, device: String) {
         var screen by mutableIntStateOf(0)
         compose.setContent {
             OzTheme(dark = false, reducedMotion = true) {
                 when (screen) {
-                    0 -> HomeScreen(
-                        HomeUiState(untilBreak = 42, adsAllowed = true, carName = "My Car", carConnected = true),
-                        {},
-                        {},
-                        {},
-                    )
-
-                    else -> SettingsScreen(
-                        SettingsUiState(settings = Settings(carDeviceAddress = "00:11", carDeviceName = "My Car", onboardingDone = true)),
-                        {},
-                        {},
-                        NoActions,
-                    )
+                    0 -> Shots.Home()
+                    1 -> Shots.Automations()
+                    2 -> Shots.Store()
+                    else -> Shots.Settings()
                 }
             }
         }
-        listOf("1_home", "2_settings").forEachIndexed { i, name ->
+        screens.forEachIndexed { i, name ->
             screen = i
             compose.waitForIdle()
             compose.onNode(isRoot()).captureRoboImage("src/test/store/$lang/$device/$name.png")

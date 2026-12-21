@@ -1,3 +1,6 @@
+// قيم وحدود واضحة في سياقها
+@file:Suppress("MagicNumber")
+
 package com.mmlab.supercontroller.core.control
 
 import android.accessibilityservice.AccessibilityService
@@ -43,6 +46,7 @@ class GesturePerformer @Inject constructor() : ForegroundApp {
         val s = service?.get() ?: return false
         return when (gesture) {
             is Gesture.Global -> global(s, gesture.action)
+
             is Gesture.Swipe -> {
                 val (w, h) = screenSize(s)
                 val path = Path().apply {
@@ -51,6 +55,7 @@ class GesturePerformer @Inject constructor() : ForegroundApp {
                 }
                 dispatch(s, GestureDescription.StrokeDescription(path, 0L, gesture.durationMs))
             }
+
             is Gesture.Tap -> {
                 val (w, h) = screenSize(s)
                 // النقر المتعدد: ضربات متتالية في وصف واحد بفاصل قصير (أقل من مهلة النقر المزدوج)

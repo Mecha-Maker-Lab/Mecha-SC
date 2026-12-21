@@ -64,9 +64,12 @@ class ControlDispatcher @Inject constructor(
                     stats.record(input.method.name, performer.packageName().orEmpty(), System.currentTimeMillis())
                 }
             }
+
             // حان الإعلان: تأتي شاشة الاستراحة في تطبيقنا إلى المقدمة، ثم تعود للتطبيق المتحكَّم به
             Decision.AdBreak -> performer.startActivity(links.adBreakIntent()) || startFromApp(links.adBreakIntent())
+
             is Decision.Assigned -> assigned(d.assignment)
+
             Decision.Ignore -> Unit
         }
     }
@@ -74,21 +77,24 @@ class ControlDispatcher @Inject constructor(
     private fun assigned(a: Assignment) {
         when (a) {
             is Assignment.OpenApp -> context.packageManager.getLaunchIntentForPackage(a.packageName)?.let { startFromApp(it) }
+
             Assignment.StartMika -> bus.request(ControlRequest.StartMika)
+
             is Assignment.System -> performer.global(a.action)
+
             // الرسالة تترك الهاتف: ميكا يسأل «أكيد؟» قبل الإرسال
             is Assignment.QuickMessage -> bus.request(ControlRequest.ConfirmQuickMessage(a))
+
             is Assignment.RunAutomation -> bus.request(ControlRequest.RunAutomation(a.automationId))
+
             is Assignment.Control -> Unit
         }
     }
 
-    private fun startFromApp(intent: Intent): Boolean =
-        runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+    private fun startFromApp(intent: Intent): Boolean = runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
 
     /** اسم مقروء للمُدخل في منطقة الاختبار. */
-    private fun readable(input: ControlInput): String =
-        input.key.toIntOrNull()?.let { KeyEvent.keyCodeToString(it).removePrefix("KEYCODE_") } ?: input.key
+    private fun readable(input: ControlInput): String = input.key.toIntOrNull()?.let { KeyEvent.keyCodeToString(it).removePrefix("KEYCODE_") } ?: input.key
 
     companion object {
         const val LATENCY_TAG = "ControlLatency"

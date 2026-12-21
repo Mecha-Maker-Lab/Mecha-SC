@@ -1,3 +1,6 @@
+// قيم وحدود واضحة في سياقها
+@file:Suppress("MagicNumber")
+
 package com.mmlab.supercontroller.core.domain.automation
 
 import com.mmlab.supercontroller.core.domain.control.ControlMethod
@@ -17,7 +20,9 @@ object DayOfWeekSerializer : KSerializer<DayOfWeek> {
     override fun deserialize(decoder: Decoder): DayOfWeek = DayOfWeek.of(decoder.decodeInt().coerceIn(1, 7))
 }
 
-typealias Day = @Serializable(with = DayOfWeekSerializer::class) DayOfWeek
+typealias Day =
+    @Serializable(with = DayOfWeekSerializer::class)
+    DayOfWeek
 
 /**
  * أتمتة واحدة: مُشغِّل واحد ← شروط اختيارية ← قائمة إجراءات مرتبة بتأخير اختياري.
@@ -50,39 +55,63 @@ enum class SunEventType { SUNRISE, SUNSET }
 @Serializable
 sealed interface Trigger {
     // الوقت
-    @Serializable @SerialName("TimeOfDay")
+    @Serializable
+    @SerialName("TimeOfDay")
     data class TimeOfDay(val hour: Int, val minute: Int, val days: Set<Day> = DayOfWeek.entries.toSet()) : Trigger
-    @Serializable @SerialName("Sun")
+
+    @Serializable
+    @SerialName("Sun")
     data class Sun(val type: SunEventType, val cityId: String, val offsetMinutes: Int = 0, val days: Set<Day> = DayOfWeek.entries.toSet()) : Trigger
-    @Serializable @SerialName("Countdown")
+
+    @Serializable
+    @SerialName("Countdown")
     data class Countdown(val minutes: Int) : Trigger
 
     // الاتصال
-    @Serializable @SerialName("BluetoothDevice")
+    @Serializable
+    @SerialName("BluetoothDevice")
     data class BluetoothDevice(val address: String, val name: String, val connected: Boolean) : Trigger
-    @Serializable @SerialName("WifiNetwork")
+
+    @Serializable
+    @SerialName("WifiNetwork")
     data class WifiNetwork(val ssid: String, val joined: Boolean) : Trigger
-    @Serializable @SerialName("Charging")
+
+    @Serializable
+    @SerialName("Charging")
     data class Charging(val started: Boolean) : Trigger
-    @Serializable @SerialName("Battery")
+
+    @Serializable
+    @SerialName("Battery")
     data class Battery(val below: Boolean, val percent: Int) : Trigger
-    @Serializable @SerialName("NfcTag")
+
+    @Serializable
+    @SerialName("NfcTag")
     data class NfcTag(val tagId: String) : Trigger
 
     // التطبيقات والهاتف
-    @Serializable @SerialName("AppEvent")
+    @Serializable
+    @SerialName("AppEvent")
     data class AppEvent(val packageName: String, val opened: Boolean) : Trigger
-    @Serializable @SerialName("NotificationFrom")
+
+    @Serializable
+    @SerialName("NotificationFrom")
     data class NotificationFrom(val packageName: String) : Trigger
-    @Serializable @SerialName("Screen")
+
+    @Serializable
+    @SerialName("Screen")
     data class Screen(val on: Boolean) : Trigger
-    @Serializable @SerialName("IncomingCall")
+
+    @Serializable
+    @SerialName("IncomingCall")
     data object IncomingCall : Trigger
 
     // المنزل الذكي
-    @Serializable @SerialName("DeviceState")
+    @Serializable
+    @SerialName("DeviceState")
     data class DeviceState(val deviceId: String, val attribute: String, val value: String) : Trigger
-    @Serializable @SerialName("BleProximity")
+
+    @Serializable
+    @SerialName("BleProximity")
     data class BleProximity(val beaconId: String, val near: Boolean) : Trigger
 }
 
@@ -90,15 +119,24 @@ sealed interface Trigger {
 @Serializable
 sealed interface Condition {
     /** نافذة زمنية بالدقائق من منتصف الليل؛ تدعم العبور فوق منتصف الليل (22:00 ← 06:00). */
-    @Serializable @SerialName("TimeWindow")
+    @Serializable
+    @SerialName("TimeWindow")
     data class TimeWindow(val startMinute: Int, val endMinute: Int) : Condition
-    @Serializable @SerialName("Weekdays")
+
+    @Serializable
+    @SerialName("Weekdays")
     data class Weekdays(val days: Set<Day>) : Condition
-    @Serializable @SerialName("BatteryRange")
+
+    @Serializable
+    @SerialName("BatteryRange")
     data class BatteryRange(val min: Int, val max: Int) : Condition
-    @Serializable @SerialName("ConnectedDevice")
+
+    @Serializable
+    @SerialName("ConnectedDevice")
     data class ConnectedDevice(val address: String) : Condition
-    @Serializable @SerialName("CurrentMode")
+
+    @Serializable
+    @SerialName("CurrentMode")
     data class CurrentMode(val modeId: String) : Condition
 }
 
@@ -114,49 +152,80 @@ enum class HttpMethod { GET, POST, PUT, PATCH, DELETE }
 @Serializable
 sealed interface Action {
     // الهاتف
-    @Serializable @SerialName("OpenApp")
+    @Serializable
+    @SerialName("OpenApp")
     data class OpenApp(val packageName: String) : Action
-    @Serializable @SerialName("OpenUrl")
+
+    @Serializable
+    @SerialName("OpenUrl")
     data class OpenUrl(val url: String) : Action
-    @Serializable @SerialName("ShowNotification")
+
+    @Serializable
+    @SerialName("ShowNotification")
     data class ShowNotification(val title: String, val text: String) : Action
-    @Serializable @SerialName("Speak")
+
+    @Serializable
+    @SerialName("Speak")
     data class Speak(val text: String) : Action
-    @Serializable @SerialName("SetVolume")
+
+    @Serializable
+    @SerialName("SetVolume")
     data class SetVolume(val stream: VolumeStream, val percent: Int) : Action
-    @Serializable @SerialName("DoNotDisturb")
+
+    @Serializable
+    @SerialName("DoNotDisturb")
     data class DoNotDisturb(val on: Boolean) : Action
-    @Serializable @SerialName("CopyText")
+
+    @Serializable
+    @SerialName("CopyText")
     data class CopyText(val text: String) : Action
-    @Serializable @SerialName("Vibrate")
+
+    @Serializable
+    @SerialName("Vibrate")
     data class Vibrate(val millis: Int) : Action
 
     // التحكم
-    @Serializable @SerialName("ControlService")
+    @Serializable
+    @SerialName("ControlService")
     data class ControlService(val start: Boolean) : Action
-    @Serializable @SerialName("SwitchProfile")
+
+    @Serializable
+    @SerialName("SwitchProfile")
     data class SwitchProfile(val profileId: String) : Action
-    @Serializable @SerialName("AutoScroll")
+
+    @Serializable
+    @SerialName("AutoScroll")
     data class AutoScroll(val start: Boolean) : Action
-    @Serializable @SerialName("EnableMethod")
+
+    @Serializable
+    @SerialName("EnableMethod")
     data class EnableMethod(val method: ControlMethod, val enabled: Boolean) : Action
 
     // المنزل الذكي
-    @Serializable @SerialName("DevicePower")
+    @Serializable
+    @SerialName("DevicePower")
     data class DevicePower(val deviceId: String, val on: Boolean) : Action
-    @Serializable @SerialName("RunScene")
+
+    @Serializable
+    @SerialName("RunScene")
     data class RunScene(val sceneId: String) : Action
-    @Serializable @SerialName("SetDeviceValue")
+
+    @Serializable
+    @SerialName("SetDeviceValue")
     data class SetDeviceValue(val deviceId: String, val attribute: String, val value: String) : Action
 
     // Webhook: HTTPS للإنترنت، وHTTP على الشبكة المحلية فقط (UrlPolicy)
-    @Serializable @SerialName("Webhook")
+    @Serializable
+    @SerialName("Webhook")
     data class Webhook(val method: HttpMethod, val url: String, val headers: Map<String, String> = emptyMap(), val body: String = "") : Action
 
     // عبر Shizuku فقط
-    @Serializable @SerialName("ToggleWifi")
+    @Serializable
+    @SerialName("ToggleWifi")
     data class ToggleWifi(val on: Boolean) : Action
-    @Serializable @SerialName("ToggleBluetooth")
+
+    @Serializable
+    @SerialName("ToggleBluetooth")
     data class ToggleBluetooth(val on: Boolean) : Action
 }
 

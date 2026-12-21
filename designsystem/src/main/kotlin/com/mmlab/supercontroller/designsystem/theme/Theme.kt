@@ -27,20 +27,22 @@ fun reducedMotion(ctx: Context): Boolean {
 
 /**
  * سمة Super Controller: ألوان ثابتة للعلامة (بلا Material You)، وبلا ظلال Material (الارتفاع صفر في كل مكان).
- * @param dark سمة داكنة؟ @param softBlack نمط "أسود ناعم" بدل "أسود خالص".
+ * @param dark سمة داكنة؟ @param navy نمط "ليل كحلي" بدل "أسود خالص". @param highContrast تباين عالٍ (نص ≥ 7:1).
  */
 @Composable
 fun OzTheme(
     dark: Boolean = isSystemInDarkTheme(),
-    softBlack: Boolean = false,
+    navy: Boolean = true,
+    highContrast: Boolean = false,
     reducedMotion: Boolean = systemReducedMotion(),
     content: @Composable () -> Unit,
 ) {
-    val c = when {
+    val base0 = when {
         !dark -> LightOzColors
-        softBlack -> SoftBlackOzColors
+        navy -> NavyNightOzColors
         else -> PureBlackOzColors
     }
+    val c = if (highContrast) base0.highContrast() else base0
     val base = if (dark) darkColorScheme() else lightColorScheme()
     val scheme = base.copy(
         primary = c.accent, onPrimary = c.onAccent, primaryContainer = c.accentSoft, onPrimaryContainer = c.ink,

@@ -38,11 +38,8 @@ import kotlinx.serialization.builtins.serializer
  * فلا تصل أبدًا إلى قاعدة البيانات أو النسخ الاحتياطي أو المزامنة أو ملف المشاركة.
  */
 @Singleton
-class RoomAutomationRepository @Inject constructor(
-    private val db: AppDatabase,
-    private val credentials: CredentialRepository,
-    private val clock: Clock,
-) : AutomationRepository {
+class RoomAutomationRepository @Inject constructor(private val db: AppDatabase, private val credentials: CredentialRepository, private val clock: Clock) :
+    AutomationRepository {
     private val dao get() = db.automations()
     private val headersSerializer = MapSerializer(String.serializer(), String.serializer())
 
@@ -97,10 +94,7 @@ private val Context.automationState by preferencesDataStore("automation_state")
 
 /** سجل التشغيل في Room، والإيقاف العام في DataStore. */
 @Singleton
-class RoomRunHistoryRepository @Inject constructor(
-    private val db: AppDatabase,
-    @ApplicationContext private val context: Context,
-) : RunHistoryRepository {
+class RoomRunHistoryRepository @Inject constructor(private val db: AppDatabase, @ApplicationContext private val context: Context) : RunHistoryRepository {
     private object Keys {
         val pauseUntil = longPreferencesKey("pause_until")
         val pauseIndefinite = booleanPreferencesKey("pause_indefinite")
@@ -139,8 +133,7 @@ class RoomRunHistoryRepository @Inject constructor(
 /** الإحصاءات المحلية بالأيام (المنطقة الزمنية الحالية للجهاز). */
 @Singleton
 class RoomCommandStatsRepository @Inject constructor(private val db: AppDatabase) : CommandStatsRepository {
-    override suspend fun record(method: String, app: String, atUtcMs: Long) =
-        db.stats().increment(dayOf(atUtcMs), app, method)
+    override suspend fun record(method: String, app: String, atUtcMs: Long) = db.stats().increment(dayOf(atUtcMs), app, method)
 
     override fun lastDays(days: Int): Flow<List<DailyStats>> {
         val from = LocalDate.now().minusDays((days - 1).toLong()).toString()

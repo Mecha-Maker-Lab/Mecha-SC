@@ -44,8 +44,14 @@ class UrlPolicyTest {
         assertThat(UrlPolicy.isLocalAddress(byteArrayOf(192.toByte(), 168.toByte(), 0, 2))).isTrue()
         assertThat(UrlPolicy.isLocalAddress(byteArrayOf(8, 8, 8, 8))).isFalse()
         val ula = ByteArray(16).also { it[0] = 0xFD.toByte() }
-        val global = ByteArray(16).also { it[0] = 0x20; it[1] = 0x01 }
-        val linkLocal = ByteArray(16).also { it[0] = 0xFE.toByte(); it[1] = 0x80.toByte() }
+        val global = ByteArray(16).also {
+            it[0] = 0x20
+            it[1] = 0x01
+        }
+        val linkLocal = ByteArray(16).also {
+            it[0] = 0xFE.toByte()
+            it[1] = 0x80.toByte()
+        }
         assertThat(UrlPolicy.isLocalAddress(ula)).isTrue()
         assertThat(UrlPolicy.isLocalAddress(linkLocal)).isTrue()
         assertThat(UrlPolicy.isLocalAddress(global)).isFalse()

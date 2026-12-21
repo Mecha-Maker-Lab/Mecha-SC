@@ -3,9 +3,10 @@ package com.mmlab.supercontroller.designsystem
 import androidx.compose.ui.graphics.Color
 import com.google.common.truth.Truth.assertWithMessage
 import com.mmlab.supercontroller.designsystem.theme.LightOzColors
+import com.mmlab.supercontroller.designsystem.theme.NavyNightOzColors
 import com.mmlab.supercontroller.designsystem.theme.OzColors
 import com.mmlab.supercontroller.designsystem.theme.PureBlackOzColors
-import com.mmlab.supercontroller.designsystem.theme.SoftBlackOzColors
+import com.mmlab.supercontroller.designsystem.theme.highContrast
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -17,7 +18,8 @@ import org.junit.Test
  * وألوان الحالات تبقى مميزة لمن لديهم عمى ألوان (أحمر/أخضر).
  */
 class ContrastTest {
-    private val themes = mapOf("light" to LightOzColors, "pureBlack" to PureBlackOzColors, "softBlack" to SoftBlackOzColors)
+    private val base = mapOf("light" to LightOzColors, "pureBlack" to PureBlackOzColors, "navyNight" to NavyNightOzColors)
+    private val themes = base + base.map { (k, v) -> "$k+hc" to v.highContrast() }
 
     private fun lin(c: Float) = if (c <= 0.03928f) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)
     private fun lum(c: Color) = 0.2126 * lin(c.red) + 0.7152 * lin(c.green) + 0.0722 * lin(c.blue)
@@ -41,6 +43,15 @@ class ContrastTest {
         themes.forEach { (name, c) ->
             textPairs(c).forEach { (pair, colors) ->
                 assertWithMessage("$name $pair").that(ratio(colors.first, colors.second)).isAtLeast(4.5)
+            }
+        }
+    }
+
+    @Test fun `high contrast text reaches 7 to 1`() {
+        base.forEach { (name, c0) ->
+            val c = c0.highContrast()
+            listOf(c.ink to c.background, c.inkMuted to c.surface, c.ink to c.surfaceMuted).forEach { (a, b) ->
+                assertWithMessage("$name hc").that(ratio(a, b)).isAtLeast(7.0)
             }
         }
     }

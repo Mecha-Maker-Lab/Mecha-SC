@@ -1,25 +1,15 @@
 package com.mmlab.supercontroller.feature.onboarding
 
-import android.Manifest
 import android.content.Intent
-import android.os.Build
-import android.provider.Settings
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,10 +18,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -39,150 +27,107 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.supercontroller.core.control.ControlAccessibilityService
+import com.mmlab.supercontroller.core.domain.repo.ControlGoal
 import com.mmlab.supercontroller.designsystem.R as DsR
-import com.mmlab.supercontroller.designsystem.component.OzMood
-import com.mmlab.supercontroller.designsystem.component.OzRobot
+import com.mmlab.supercontroller.designsystem.component.MikaFace
+import com.mmlab.supercontroller.designsystem.component.MikaState
 import com.mmlab.supercontroller.designsystem.component.PillButton
-import com.mmlab.supercontroller.designsystem.component.PlainItem
 import com.mmlab.supercontroller.designsystem.component.RivetedCard
 import com.mmlab.supercontroller.designsystem.component.StatusLine
+import com.mmlab.supercontroller.designsystem.component.filterTouchesWhenObscured
 import com.mmlab.supercontroller.designsystem.theme.Oz
 import com.mmlab.supercontroller.designsystem.theme.Spacing
 
-/** شاشة أول تشغيل: السلامة ← Accessibility ← اختيار السيارة. */
 @Composable
-fun OnboardingRoute(onDone: () -> Unit, viewModel: OnboardingViewModel = hiltViewModel()) {
+fun OnboardingRoute(onDone: (ControlGoal?) -> Unit, viewModel: OnboardingViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.onEvent(OnboardingEvent.Refresh(ControlAccessibilityService.isEnabled(context)))
     }
-    LaunchedEffect(state.finished) { if (state.finished) onDone() }
+    LaunchedEffect(state.finished) { if (state.finished) onDone(state.goal) }
     OnboardingScreen(state, viewModel::onEvent)
 }
 
 @Composable
 fun OnboardingScreen(state: OnboardingUiState, onEvent: (OnboardingEvent) -> Unit) {
     val c = Oz.colors
+    val context = LocalContext.current
     Column(
-        Modifier.fillMaxSize().background(c.background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(Spacing.screen),
+        Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(Spacing.screen),
         horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        Column(Modifier.widthIn(max = Spacing.contentMaxWidth).fillMaxWidth()) {
-            Text(
-                stringResource(R.string.onb_step, (state.step.ordinal + 1).toString(), OnboardingStep.entries.size.toString()),
-                style = MaterialTheme.typography.labelMedium,
-                color = c.inkMuted,
+        Column(
+            Modifier.widthIn(max = Spacing.contentMaxWidth).fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(Spacing.md),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            MikaFace(
+                if (state.step == OnboardingStep.WELCOME) MikaState.WAVING else MikaState.IDLE,
+                Modifier.widthIn(max = 200.dp).fillMaxWidth(0.5f),
+                stringResource(R.string.onb_mika),
             )
-            Spacer(Modifier.height(Spacing.md))
             when (state.step) {
-                OnboardingStep.SAFETY -> SafetyStep(onEvent)
-                OnboardingStep.ACCESSIBILITY -> AccessibilityStep(state, onEvent)
-                OnboardingStep.DEVICE -> DeviceStep(state, onEvent)
+                OnboardingStep.WELCOME -> {
+                    Title(stringResource(R.string.onb_welcome_title))
+                    Body(stringResource(R.string.onb_welcome_body))
+                    PillButton(stringResource(R.string.onb_continue), { onEvent(OnboardingEvent.Next) })
+                }
+
+                OnboardingStep.GOAL -> {
+                    Title(stringResource(R.string.onb_goal_title))
+                    listOf(
+                        ControlGoal.CAR to (R.string.onb_goal_car to R.string.onb_goal_car_sub),
+                        ControlGoal.HOME to (R.string.onb_goal_home to R.string.onb_goal_home_sub),
+                        ControlGoal.APPS to (R.string.onb_goal_apps to R.string.onb_goal_apps_sub),
+                    ).forEach { (g, l) ->
+                        RivetedCard(Modifier.fillMaxWidth(), onClick = { onEvent(OnboardingEvent.ChooseGoal(g)) }) {
+                            Text(stringResource(l.first), style = MaterialTheme.typography.titleMedium, color = c.ink)
+                            Text(stringResource(l.second), style = MaterialTheme.typography.bodyMedium, color = c.inkMuted)
+                        }
+                    }
+                }
+
+                OnboardingStep.ACCESSIBILITY -> {
+                    Title(stringResource(R.string.onb_access_title))
+                    // الإفصاح البارز قبل فتح الإعدادات (سياسة Google Play)
+                    RivetedCard(Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.onb_access_disclosure_title), style = MaterialTheme.typography.titleSmall, color = c.ink)
+                        Text(stringResource(R.string.onb_access_disclosure), style = MaterialTheme.typography.bodyMedium, color = c.ink)
+                    }
+                    if (state.accessibilityEnabled) {
+                        StatusLine(DsR.drawable.ic_check_circle, stringResource(R.string.onb_access_done), c.success)
+                    } else {
+                        PillButton(
+                            stringResource(R.string.onb_access_button),
+                            { context.startActivity(ControlAccessibilityService.settingsIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+                            Modifier.filterTouchesWhenObscured(),
+                            icon = DsR.drawable.ic_open_in_new,
+                        )
+                        Body(stringResource(R.string.onb_access_hint))
+                        Body(stringResource(R.string.onb_restricted))
+                    }
+                    PillButton(
+                        stringResource(if (state.accessibilityEnabled) R.string.onb_continue else R.string.onb_later),
+                        { onEvent(OnboardingEvent.Next) },
+                        filled = state.accessibilityEnabled,
+                    )
+                    if (!state.accessibilityEnabled) Body(stringResource(R.string.onb_partial))
+                }
+
+                OnboardingStep.SAFETY -> {
+                    Title(stringResource(R.string.onb_safety_title))
+                    Body(stringResource(R.string.onb_safety_body))
+                    PillButton(stringResource(R.string.onb_safety_accept), { onEvent(OnboardingEvent.AcceptSafety) }, Modifier.filterTouchesWhenObscured())
+                }
             }
         }
     }
 }
 
 @Composable
-private fun StepHeader(title: String, body: String, mood: OzMood) {
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        OzRobot(mood, Modifier.size(width = 120.dp, height = 144.dp), description = stringResource(R.string.oz_explaining))
-        Spacer(Modifier.height(Spacing.md))
-        Text(title, style = MaterialTheme.typography.headlineSmall, color = Oz.colors.ink, modifier = Modifier.semantics { heading() })
-        Spacer(Modifier.height(Spacing.sm))
-        Text(body, style = MaterialTheme.typography.bodyLarge, color = Oz.colors.inkMuted)
-        Spacer(Modifier.height(Spacing.lg))
-    }
-}
+private fun Title(text: String) = Text(text, style = MaterialTheme.typography.headlineSmall, color = Oz.colors.ink, modifier = Modifier.semantics { heading() })
 
 @Composable
-private fun SafetyStep(onEvent: (OnboardingEvent) -> Unit) {
-    StepHeader(stringResource(R.string.onb_safety_title), stringResource(R.string.onb_safety_body), OzMood.EXPLAINING)
-    StatusLine(DsR.drawable.ic_warning, stringResource(R.string.onb_safety_body), Oz.colors.warning)
-    Spacer(Modifier.height(Spacing.lg))
-    PillButton(stringResource(R.string.onb_safety_accept), { onEvent(OnboardingEvent.AcceptSafety) }, Modifier.fillMaxWidth())
-}
-
-@Composable
-private fun AccessibilityStep(state: OnboardingUiState, onEvent: (OnboardingEvent) -> Unit) {
-    val context = LocalContext.current
-    StepHeader(stringResource(R.string.onb_access_title), stringResource(R.string.onb_access_body), OzMood.EXPLAINING)
-    // الإفصاح البارز المطلوب من Google Play قبل فتح إعدادات Accessibility
-    RivetedCard(Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.onb_access_disclosure_title), style = MaterialTheme.typography.titleMedium, color = Oz.colors.ink)
-        Spacer(Modifier.height(Spacing.sm))
-        Text(stringResource(R.string.onb_access_disclosure), style = MaterialTheme.typography.bodyMedium, color = Oz.colors.ink)
-    }
-    Spacer(Modifier.height(Spacing.md))
-    if (state.accessibilityEnabled) {
-        StatusLine(DsR.drawable.ic_check_circle, stringResource(R.string.onb_access_done), Oz.colors.success)
-        Spacer(Modifier.height(Spacing.md))
-        PillButton(stringResource(R.string.onb_continue), { onEvent(OnboardingEvent.ContinueFromAccessibility) }, Modifier.fillMaxWidth())
-    } else {
-        Text(stringResource(R.string.onb_access_hint), style = MaterialTheme.typography.bodySmall, color = Oz.colors.inkMuted)
-        Spacer(Modifier.height(Spacing.md))
-        PillButton(
-            stringResource(R.string.onb_access_button),
-            { context.startActivity(ControlAccessibilityService.settingsIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
-            Modifier.fillMaxWidth(),
-            icon = DsR.drawable.ic_open_in_new,
-        )
-    }
-}
-
-@Composable
-private fun DeviceStep(state: OnboardingUiState, onEvent: (OnboardingEvent) -> Unit) {
-    val context = LocalContext.current
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        onEvent(OnboardingEvent.Refresh(ControlAccessibilityService.isEnabled(context)))
-    }
-    StepHeader(stringResource(R.string.onb_device_title), stringResource(R.string.onb_device_body), OzMood.POINTING)
-    when {
-        !state.bluetoothPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            Text(stringResource(R.string.onb_device_permission_body), style = MaterialTheme.typography.bodyMedium, color = Oz.colors.ink)
-            Spacer(Modifier.height(Spacing.md))
-            PillButton(stringResource(R.string.onb_device_permission), { permission.launch(Manifest.permission.BLUETOOTH_CONNECT) }, Modifier.fillMaxWidth())
-        }
-
-        state.devices.isEmpty() -> {
-            StatusLine(DsR.drawable.ic_info, stringResource(R.string.onb_device_empty_title), Oz.colors.info)
-            Text(stringResource(R.string.onb_device_empty_body), style = MaterialTheme.typography.bodyMedium, color = Oz.colors.inkMuted)
-            Spacer(Modifier.height(Spacing.md))
-            PillButton(
-                stringResource(R.string.onb_device_open_bt),
-                { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
-                Modifier.fillMaxWidth(),
-                icon = DsR.drawable.ic_open_in_new,
-            )
-        }
-
-        else -> {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                state.devices.forEach { d -> DeviceItem(d.name, d.address == state.selectedAddress) { onEvent(OnboardingEvent.SelectDevice(d)) } }
-            }
-            Spacer(Modifier.height(Spacing.lg))
-            PillButton(
-                stringResource(R.string.onb_finish),
-                { onEvent(OnboardingEvent.Finish) },
-                Modifier.fillMaxWidth(),
-                enabled =
-                    state.selectedAddress != null,
-            )
-        }
-    }
-}
-
-/** عنصر جهاز: الاختيار يظهر بأيقونة ونص وليس باللون وحده. */
-@Composable
-fun DeviceItem(name: String, selected: Boolean, onClick: () -> Unit) {
-    val c = Oz.colors
-    PlainItem(Modifier.fillMaxWidth().semantics { this.selected = selected }.background(if (selected) c.selected else c.surface), onClick = onClick) {
-        Icon(painterResource(DsR.drawable.ic_directions_car), contentDescription = null, tint = c.ink)
-        Text(name, style = MaterialTheme.typography.bodyLarge, color = c.ink, modifier = Modifier.weight(1f).padding(horizontal = Spacing.md), maxLines = 2)
-        if (selected) {
-            Icon(painterResource(DsR.drawable.ic_check_circle), contentDescription = null, tint = c.success)
-            Text(stringResource(R.string.onb_device_selected), style = MaterialTheme.typography.labelMedium, color = c.ink)
-        }
-    }
-}
+private fun Body(text: String) = Text(text, style = MaterialTheme.typography.bodyLarge, color = Oz.colors.ink)

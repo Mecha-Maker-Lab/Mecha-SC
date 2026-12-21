@@ -1,3 +1,6 @@
+// أرقام نطاقات عناوين IP المحلية
+@file:Suppress("MagicNumber")
+
 package com.mmlab.supercontroller.core.domain.automation
 
 import java.net.URI
@@ -75,10 +78,12 @@ object UrlPolicy {
     /** للعنوان المحلول فعلًا (بايتات): نفس القاعدة. */
     fun isLocalAddress(bytes: ByteArray): Boolean = when (bytes.size) {
         4 -> isPrivateIpv4(IntArray(4) { bytes[it].toInt() and 0xFF })
+
         16 -> {
             val v = ((bytes[0].toInt() and 0xFF) shl 8) or (bytes[1].toInt() and 0xFF)
             (v and 0xFE00) == 0xFC00 || (v and 0xFFC0) == 0xFE80
         }
+
         else -> false
     }
 }

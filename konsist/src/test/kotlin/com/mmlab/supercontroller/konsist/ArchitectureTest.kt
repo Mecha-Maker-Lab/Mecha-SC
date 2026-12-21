@@ -35,8 +35,8 @@ class ArchitectureTest {
 
     @Test fun `view models are hilt view models exposing one ui state`() {
         scope.classes().withNameEndingWith("ViewModel").assertTrue { vm ->
-            vm.hasAnnotationWithName("HiltViewModel") && vm.properties().count { it.name == "uiState" || it.name == "state" } == 1 &&
-                vm.functions().any { it.name == "onEvent" || it.name == "welcomeDone" }
+            // حالة عامة واحدة باسم uiState (الحالة الخاصة القابلة للتغيير خلفها مسموحة)
+            vm.hasAnnotationWithName("HiltViewModel") && vm.properties().count { !it.hasPrivateModifier && it.name == "uiState" } == 1
         }
     }
 

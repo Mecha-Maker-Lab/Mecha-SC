@@ -1,3 +1,6 @@
+// محلل أوامر صوتية يرجع مبكرًا عند أول تطابق
+@file:Suppress("MagicNumber", "ReturnCount")
+
 package com.mmlab.supercontroller.core.domain.mika
 
 import com.mmlab.supercontroller.core.domain.control.Command
@@ -137,9 +140,8 @@ object MikaParser {
         return MikaIntent.RunAutomation(a.id)
     }
 
-    private fun faqIntent(text: String, ctx: MikaContext): MikaIntent? =
-        ctx.faq.map { it to it.allNames.maxOf { q -> Fuzzy.score(text, q) } }
-            .filter { it.second >= NAME_THRESHOLD }.maxByOrNull { it.second }?.let { MikaIntent.Faq(it.first.id) }
+    private fun faqIntent(text: String, ctx: MikaContext): MikaIntent? = ctx.faq.map { it to it.allNames.maxOf { q -> Fuzzy.score(text, q) } }
+        .filter { it.second >= NAME_THRESHOLD }.maxByOrNull { it.second }?.let { MikaIntent.Faq(it.first.id) }
 
     /** يطابق الاسم مع الأسماء المعروفة: الأفضل أولًا، فوق العتبة فقط. */
     private fun matchNames(query: String, items: List<Named>): List<Pair<Named, Double>> {
@@ -166,9 +168,13 @@ object MikaParser {
         return if (changed) out else null
     }
 
-    private fun startsWithAny(text: String, words: List<String>): Boolean =
-        words.any { val w = TextNormalizer.normalize(it); text == w || text.startsWith("$w ") }
+    private fun startsWithAny(text: String, words: List<String>): Boolean = words.any {
+        val w = TextNormalizer.normalize(it)
+        text == w || text.startsWith("$w ")
+    }
 
-    private fun containsAny(text: String, words: List<String>): Boolean =
-        words.any { val w = TextNormalizer.normalize(it); text == w || text.startsWith("$w ") || text.contains(" $w") }
+    private fun containsAny(text: String, words: List<String>): Boolean = words.any {
+        val w = TextNormalizer.normalize(it)
+        text == w || text.startsWith("$w ") || text.contains(" $w")
+    }
 }

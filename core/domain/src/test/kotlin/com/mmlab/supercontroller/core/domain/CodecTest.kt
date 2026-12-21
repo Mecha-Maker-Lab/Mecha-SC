@@ -15,10 +15,13 @@ import org.junit.Test
 
 class CodecTest {
     private val a = Automation(
-        "id1", "Night", Trigger.TimeOfDay(22, 0, setOf(DayOfWeek.FRIDAY, DayOfWeek.SATURDAY)),
+        "id1",
+        "Night",
+        Trigger.TimeOfDay(22, 0, setOf(DayOfWeek.FRIDAY, DayOfWeek.SATURDAY)),
         listOf(Condition.BatteryRange(10, 90), Condition.Weekdays(setOf(DayOfWeek.SUNDAY))),
         listOf(ActionStep(Action.Webhook(HttpMethod.POST, "https://example.com/h", mapOf("Authorization" to "Bearer secret"), "{}"), 5)),
-        cooldownMinutes = 15, oncePerDay = true,
+        cooldownMinutes = 15,
+        oncePerDay = true,
     )
 
     @Test fun roundTripEveryTemplateAndTrigger() {

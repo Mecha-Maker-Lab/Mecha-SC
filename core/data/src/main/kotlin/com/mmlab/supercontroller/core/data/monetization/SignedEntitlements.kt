@@ -3,11 +3,14 @@ package com.mmlab.supercontroller.core.data.monetization
 import android.content.Context
 import android.util.Base64
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.google.crypto.tink.subtle.Ed25519Verify
 import com.mmlab.supercontroller.core.domain.automation.Clock
 import com.mmlab.supercontroller.core.domain.monetization.Entitlement
+import com.mmlab.supercontroller.core.domain.monetization.EntitlementRepository
 import com.mmlab.supercontroller.core.domain.monetization.Lease
 import com.mmlab.supercontroller.core.domain.monetization.LeaseLedger
 import com.mmlab.supercontroller.core.domain.monetization.Spend
@@ -96,7 +99,8 @@ class EntitlementStore @Inject constructor(
     @ApplicationContext private val context: Context,
     @Named("entitlementPublicKey") publicKey: ByteArray,
     private val clock: Clock,
-) : TokenWallet {
+) : TokenWallet,
+    EntitlementRepository {
     private val verifier = SignatureVerifier(publicKey)
     private val json = SignatureVerifier.json
     private val lock = Mutex()
@@ -106,10 +110,12 @@ class EntitlementStore @Inject constructor(
         val entitlement = stringPreferencesKey("entitlement")
         val lease = stringPreferencesKey("lease")
         val pending = stringPreferencesKey("pending_spends")
+        val freeDay = longPreferencesKey("free_day")
+        val freeUsed = intPreferencesKey("free_used")
     }
 
     /** معرّف التثبيت (يُنشأ مرة واحدة). */
-    suspend fun installId(): String {
+    override suspend fun installId(): String {
         context.entitlementStore.data.first()[Keys.installId]?.let { return it }
         val id = UUID.randomUUID().toString()
         context.entitlementStore.edit { if (it[Keys.installId] == null) it[Keys.installId] = id }
@@ -117,7 +123,7 @@ class EntitlementStore @Inject constructor(
     }
 
     /** الاستحقاق الموثوق الحالي (null إن لم يوجد أو فشل التحقق). */
-    val entitlement: Flow<Entitlement?> = context.entitlementStore.data.map { p -> p[Keys.entitlement]?.let(::parseEntitlement) }
+    override val entitlement: Flow<Entitlement?> = context.entitlementStore.data.map { p -> p[Keys.entitlement]?.let(::parseEntitlement) }
 
     suspend fun current(): Entitlement? = entitlement.first()
 
@@ -136,6 +142,18 @@ class EntitlementStore @Inject constructor(
 
     suspend fun lease(): Lease? = context.entitlementStore.data.first()[Keys.lease]?.let(::parseLease)
 
+    override suspend fun leaseRemaining(): Int? {
+        val l = lease()?.takeIf { LeaseLedger.usable(it, installId(), clock.nowUtcMs()) }
+        if (l != null) return if (l.unlimited) null else LeaseLedger.remaining(l, pending())
+        // بلا إيجار من الخادم: المنحة المجانية اليومية المحلية
+        val p = context.entitlementStore.data.first()
+        val used = if (p[Keys.freeDay] == dayStart(clock.nowUtcMs())) p[Keys.freeUsed] ?: 0 else 0
+        return (FREE_DAILY - used).coerceAtLeast(0)
+    }
+
+    private fun dayStart(now: Long): Long =
+        Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).toLocalDate().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+
     suspend fun pending(): List<Spend> = readPending(context.entitlementStore.data.first()[Keys.pending])
 
     /** بعد تسوية ناجحة مع الخادم. */
@@ -149,14 +167,25 @@ class EntitlementStore @Inject constructor(
     /** الصرف يُحفظ قبل التنفيذ؛ نفس runId لا يُخصم مرتين. */
     override suspend fun spend(runId: String): SpendResult = lock.withLock {
         val now = clock.nowUtcMs()
-        val dayStart = Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).toLocalDate().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val dayStart = dayStart(now)
         val id = installId()
         var result = SpendResult.Empty
         context.entitlementStore.edit { p ->
             val lease = p[Keys.lease]?.let(::parseLease)
-            val (next, r) = LeaseLedger.spend(lease, id, readPending(p[Keys.pending]), runId, now, dayStart)
-            p[Keys.pending] = writePending(next)
-            result = r
+            val pending = readPending(p[Keys.pending])
+            if (LeaseLedger.usable(lease, id, now) || pending.any { it.runId == runId }) {
+                val (next, r) = LeaseLedger.spend(lease, id, pending, runId, now, dayStart)
+                p[Keys.pending] = writePending(next)
+                result = r
+            } else {
+                // المنحة المجانية (20 يوميًا) لا تحتاج الخادم: تُعدّ محليًا وتتجدد كل يوم
+                val used = if (p[Keys.freeDay] == dayStart) p[Keys.freeUsed] ?: 0 else 0
+                if (used < FREE_DAILY) {
+                    p[Keys.freeDay] = dayStart
+                    p[Keys.freeUsed] = used + 1
+                    result = SpendResult.Spent
+                }
+            }
         }
         result
     }
@@ -180,3 +209,6 @@ class EntitlementStore @Inject constructor(
     private fun writePending(list: List<Spend>): String =
         json.encodeToString(ListSerializer(SpendDto.serializer()), list.map { SpendDto(it.runId, it.leaseId, it.atUtcMs) })
 }
+
+/** المنحة المجانية اليومية بلا اشتراك. */
+const val FREE_DAILY = 20

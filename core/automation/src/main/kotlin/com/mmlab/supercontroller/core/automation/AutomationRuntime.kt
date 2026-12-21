@@ -1,0 +1,88 @@
+package com.mmlab.supercontroller.core.automation
+
+import android.content.Context
+import com.mmlab.supercontroller.core.control.ControlBus
+import com.mmlab.supercontroller.core.control.ControlRequest
+import com.mmlab.supercontroller.core.domain.automation.Automation
+import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
+import com.mmlab.supercontroller.core.domain.automation.RunHistoryRepository
+import com.mmlab.supercontroller.core.domain.automation.Trigger
+import com.mmlab.supercontroller.core.domain.automation.TriggerEvent
+import com.mmlab.supercontroller.core.domain.devices.DeviceHub
+import com.mmlab.supercontroller.core.domain.di.DefaultDispatcher
+import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.Optional
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.jvm.optionals.getOrNull
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
+
+/**
+ * يربط كل شيء عند بدء العملية: يراقب قائمة الأتمتات ليعيد المنبّهات ويشغّل/يوقف خدمة المراقبة،
+ * ويحوّل أحداث التحكم والأجهزة (التطبيق الظاهر، زر «شغّل أتمتة»، حالة الأجهزة) إلى أحداث مُشغِّل.
+ */
+@Singleton
+class AutomationRuntime @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val repo: AutomationRepository,
+    private val history: RunHistoryRepository,
+    private val planner: AlarmPlanner,
+    private val hub: AutomationHub,
+    private val bus: ControlBus,
+    private val notifier: RunNotifier,
+    private val devices: Optional<DeviceHub>,
+    @DefaultDispatcher dispatcher: CoroutineDispatcher,
+) {
+    private val scope = CoroutineScope(SupervisorJob() + dispatcher)
+    private val started = AtomicBoolean(false)
+
+    fun start() {
+        if (!started.compareAndSet(false, true)) return
+        notifier.ensureChannels()
+        repo.automations.onEach { list ->
+            planner.rescheduleAll()
+            AutomationService.sync(context, needsMonitoring(list))
+        }.launchIn(scope)
+        // فتح/إغلاق التطبيقات (من خدمة Accessibility: اسم الحزمة فقط)
+        var last: String? = null
+        bus.foregroundPackage.drop(1).distinctUntilChanged().onEach { pkg ->
+            last?.let { hub.dispatch(TriggerEvent.AppChanged(it, opened = false)) }
+            pkg?.let { hub.dispatch(TriggerEvent.AppChanged(it, opened = true)) }
+            last = pkg
+        }.launchIn(scope)
+        bus.requests.filterIsInstance<ControlRequest.RunAutomation>().onEach { hub.runNow(it.automationId) }.launchIn(scope)
+        devices.getOrNull()?.events?.onEach { hub.dispatch(it) }?.launchIn(scope)
+        scope.launch { history.purgeOlderThan(System.currentTimeMillis() - HISTORY_MS) }
+    }
+
+    suspend fun refresh(fromBoot: Boolean) {
+        start()
+        planner.rescheduleAll()
+        if (fromBoot) AutomationService.sync(context, needsMonitoring(repo.all()))
+    }
+
+    companion object {
+        /** سجل التشغيل يُحفظ 30 يومًا. */
+        const val HISTORY_MS = 30L * 24 * 60 * 60 * 1000
+
+        /** المُشغِّلات التي تحتاج خدمة مقدمة تستمع للنظام (الوقت يكفيه المنبّه). */
+        fun needsMonitoring(list: List<Automation>): Boolean = list.any { a ->
+            a.enabled && when (a.trigger) {
+                is Trigger.BluetoothDevice, is Trigger.WifiNetwork, is Trigger.Charging, is Trigger.Battery,
+                is Trigger.Screen, Trigger.IncomingCall,
+                -> true
+
+                else -> false
+            }
+        }
+    }
+}

@@ -13,6 +13,7 @@ import com.mmlab.supercontroller.core.data.control.DataStoreBindingRepository
 import com.mmlab.supercontroller.core.data.db.AppDatabase
 import com.mmlab.supercontroller.core.data.monetization.DefaultAdsPolicy
 import com.mmlab.supercontroller.core.data.monetization.EntitlementStore
+import com.mmlab.supercontroller.core.data.monetization.FREE_DAILY
 import com.mmlab.supercontroller.core.data.monetization.SignatureVerifier
 import com.mmlab.supercontroller.core.data.monetization.SignedEnvelope
 import com.mmlab.supercontroller.core.data.settings.DataStoreSettingsRepository
@@ -36,13 +37,13 @@ import com.mmlab.supercontroller.core.domain.monetization.SpendResult
 import com.mmlab.supercontroller.core.domain.repo.CredentialRepository
 import com.mmlab.supercontroller.core.domain.repo.Settings
 import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -54,10 +55,16 @@ import org.robolectric.annotation.Config
 /** مخزن اعتماد وهمي (Keystore غير متاح في Robolectric)؛ التشفير الحقيقي يُختبر على الجهاز. */
 private class MemoryCredentials : CredentialRepository {
     val map = mutableMapOf<String, String>()
-    override suspend fun put(key: String, secret: String) { map[key] = secret }
+    override suspend fun put(key: String, secret: String) {
+        map[key] = secret
+    }
     override suspend fun get(key: String) = map[key]
-    override suspend fun remove(key: String) { map.remove(key) }
-    override suspend fun removePrefix(prefix: String) { map.keys.removeAll { it.startsWith(prefix) } }
+    override suspend fun remove(key: String) {
+        map.remove(key)
+    }
+    override suspend fun removePrefix(prefix: String) {
+        map.keys.removeAll { it.startsWith(prefix) }
+    }
     override suspend fun clear() = map.clear()
 }
 
@@ -185,14 +192,19 @@ class DataLayerTest {
         assertThat(store.current()!!.tier.name).isEqualTo("BASIC")
 
         // مفتاح عام مفقود ⇒ لا يُقبل أي شيء
-        assertThat(SignatureVerifier(ByteArray(0)).open(SignatureVerifier.json.decodeFromString(SignedEnvelope.serializer(), sign(good)), "entitlement")).isNull()
+        assertThat(
+            SignatureVerifier(ByteArray(0)).open(SignatureVerifier.json.decodeFromString(SignedEnvelope.serializer(), sign(good)), "entitlement"),
+        ).isNull()
     }
 
     @Test(timeout = 30_000)
     fun leaseSpendIsIdempotentAndReconciles() = runBlocking<Unit> {
         val store = EntitlementStore(context, keys.publicKey, clock)
         val id = store.installId()
-        assertThat(store.spend("run-0")).isEqualTo(SpendResult.Empty)
+        // بلا إيجار: المنحة المجانية اليومية (20) تُصرف محليًا ثم تنفد
+        repeat(FREE_DAILY) { assertThat(store.spend("free-$it")).isEqualTo(SpendResult.Spent) }
+        assertThat(store.spend("free-extra")).isEqualTo(SpendResult.Empty)
+        assertThat(store.leaseRemaining()).isEqualTo(0)
 
         val lease = """{"kind":"lease","leaseId":"L1","installId":"$id","allowance":2,"issuedAt":$now,"expiresAt":${now + 60_000}}"""
         assertThat(store.acceptLease(sign(lease))).isTrue()
@@ -214,8 +226,24 @@ class DataLayerTest {
             override val settings = flowOf(Settings(sessionCount = 3))
         }
         val store = EntitlementStore(context, keys.publicKey, clock)
-        val owner = DefaultAdsPolicy(context, object : Edition { override val ownerUnlocked = true }, settings, store, clock)
-        val play = DefaultAdsPolicy(context, object : Edition { override val ownerUnlocked = false }, settings, store, clock)
+        val owner = DefaultAdsPolicy(
+            context,
+            object : Edition {
+                override val ownerUnlocked = true
+            },
+            settings,
+            store,
+            clock,
+        )
+        val play = DefaultAdsPolicy(
+            context,
+            object : Edition {
+                override val ownerUnlocked = false
+            },
+            settings,
+            store,
+            clock,
+        )
         assertThat(owner.adsActive()).isFalse()
         // نتجاوز صلاحية أي استحقاق محفوظ من اختبار سابق بتقديم الساعة
         now += 1_000_000

@@ -39,8 +39,7 @@ object LeaseLedger {
         lease != null && lease.installId == installId && nowUtcMs < lease.expiresAtUtcMs && nowUtcMs >= lease.issuedAtUtcMs - CLOCK_SKEW_MS
 
     /** المتبقي من الإيجار بعد الصرف المحلي غير المُسوّى. */
-    fun remaining(lease: Lease, pending: List<Spend>): Int =
-        (lease.allowance - pending.count { it.leaseId == lease.leaseId }).coerceAtLeast(0)
+    fun remaining(lease: Lease, pending: List<Spend>): Int = (lease.allowance - pending.count { it.leaseId == lease.leaseId }).coerceAtLeast(0)
 
     /** محاولة صرف: تُرجع الدفتر الجديد ونتيجة الصرف. نفس runId مرتين ⇒ لا خصم ثانٍ. */
     fun spend(lease: Lease?, installId: String, pending: List<Spend>, runId: String, nowUtcMs: Long, dayStartUtcMs: Long): Pair<List<Spend>, SpendResult> {
@@ -84,17 +83,24 @@ object EntitlementRules {
         if (e == null || e.installId != installId || nowUtcMs >= e.expiresAtUtcMs) Tier.NONE else e.tier
 
     /** أي اشتراك يزيل الإعلانات؛ وكذلك ساعة المكافأة. */
-    fun adsRemoved(e: Entitlement?, installId: String, nowUtcMs: Long): Boolean =
-        effectiveTier(e, installId, nowUtcMs) != Tier.NONE ||
-            (e != null && e.installId == installId && nowUtcMs < e.adFreeUntilUtcMs)
+    fun adsRemoved(e: Entitlement?, installId: String, nowUtcMs: Long): Boolean = effectiveTier(e, installId, nowUtcMs) != Tier.NONE ||
+        (e != null && e.installId == installId && nowUtcMs < e.adFreeUntilUtcMs)
 
     /** خانات الأتمتة: 5 مجانًا + المكافآت؛ Advanced وPro بلا حد. */
-    fun automationSlots(e: Entitlement?, installId: String, nowUtcMs: Long, freeSlots: Int): Int? =
-        when (effectiveTier(e, installId, nowUtcMs)) {
-            Tier.ADVANCED, Tier.PRO -> null
-            else -> freeSlots + (e?.takeIf { it.installId == installId }?.extraSlots ?: 0)
-        }
+    fun automationSlots(e: Entitlement?, installId: String, nowUtcMs: Long, freeSlots: Int): Int? = when (effectiveTier(e, installId, nowUtcMs)) {
+        Tier.ADVANCED, Tier.PRO -> null
+        else -> freeSlots + (e?.takeIf { it.installId == installId }?.extraSlots ?: 0)
+    }
 
     /** المنحة اليومية: 20 مجانًا، ومضاعفة في Basic وما فوق. */
     fun dailyGrant(tier: Tier, base: Int): Int = if (tier == Tier.NONE) base else base * 2
+}
+
+/** حالة الاستحقاق والرصيد للواجهة (التنفيذ يتحقق من التوقيع قبل أي قيمة). */
+interface EntitlementRepository {
+    val entitlement: kotlinx.coroutines.flow.Flow<Entitlement?>
+    suspend fun installId(): String
+
+    /** المتبقي من الإيجار الحالي (null إن لم يوجد إيجار صالح). */
+    suspend fun leaseRemaining(): Int?
 }

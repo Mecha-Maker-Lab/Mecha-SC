@@ -1,3 +1,6 @@
+// ثوابت معادلات موقع الشمس الفلكية
+@file:Suppress("MagicNumber")
+
 package com.mmlab.supercontroller.core.domain.automation
 
 import java.time.LocalDate

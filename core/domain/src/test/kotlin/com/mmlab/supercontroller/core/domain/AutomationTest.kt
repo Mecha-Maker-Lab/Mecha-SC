@@ -73,7 +73,11 @@ class AutomationTest {
         // كل حدث لا يطابق إلا مُشغِّله
         triggerCases.forEachIndexed { i, (t, _) ->
             triggerCases.forEachIndexed { j, (_, e) ->
-                if (i != j && t::class != triggerCases[j].first::class && !(isAlarm(t) && isAlarm(triggerCases[j].first))) assertWithMessage("$t vs $e").that(TriggerMatcher.matches("a1", t, e)).isFalse()
+                if (i != j && t::class != triggerCases[j].first::class &&
+                    !(isAlarm(t) && isAlarm(triggerCases[j].first))
+                ) {
+                    assertWithMessage("$t vs $e").that(TriggerMatcher.matches("a1", t, e)).isFalse()
+                }
             }
         }
     }
@@ -111,7 +115,9 @@ class AutomationTest {
         assertThat(AutomationRules.evaluate(auto(t), ev, ctx, PauseState.forOneHour(nowMs - 61 * 60_000), null)).isEqualTo(Verdict.Run)
         assertThat(AutomationRules.evaluate(auto(t, cooldown = 10), ev, ctx, PauseState.None, nowMs - 5 * 60_000)).isEqualTo(Verdict.Skip(RunReason.COOLDOWN))
         assertThat(AutomationRules.evaluate(auto(t, cooldown = 10), ev, ctx, PauseState.None, nowMs - 11 * 60_000)).isEqualTo(Verdict.Run)
-        assertThat(AutomationRules.evaluate(auto(t, once = true), ev, ctx, PauseState.None, nowMs - 2 * 3600_000)).isEqualTo(Verdict.Skip(RunReason.ALREADY_RAN_TODAY))
+        assertThat(
+            AutomationRules.evaluate(auto(t, once = true), ev, ctx, PauseState.None, nowMs - 2 * 3600_000),
+        ).isEqualTo(Verdict.Skip(RunReason.ALREADY_RAN_TODAY))
         assertThat(AutomationRules.evaluate(auto(t, once = true), ev, ctx, PauseState.None, nowMs - 12 * 3600_000)).isEqualTo(Verdict.Run)
     }
 
@@ -129,7 +135,13 @@ class AutomationTest {
         assertThat(c(Condition.ConnectedDevice("cc"))).isFalse()
         assertThat(c(Condition.CurrentMode("car"))).isTrue()
         assertThat(c(Condition.CurrentMode("home"))).isFalse()
-        val v = AutomationRules.evaluate(auto(Trigger.Charging(true), Condition.CurrentMode("home")), TriggerEvent.ChargingChanged(true), ctx, PauseState.None, null)
+        val v = AutomationRules.evaluate(
+            auto(Trigger.Charging(true), Condition.CurrentMode("home")),
+            TriggerEvent.ChargingChanged(true),
+            ctx,
+            PauseState.None,
+            null,
+        )
         assertThat(v).isEqualTo(Verdict.Skip(RunReason.CONDITIONS_NOT_MET))
     }
 
@@ -205,7 +217,15 @@ class AutomationTest {
         }
     }
 
-    private fun runner(repo: Repo, history: History, wallet: TokenWallet = TokenWallet { SpendResult.Spent }, executor: ActionExecutor = ActionExecutor { ActionResult.Done }, delays: MutableList<Int> = mutableListOf()): AutomationRunner {
+    private fun runner(
+        repo: Repo,
+        history: History,
+        wallet: TokenWallet = TokenWallet {
+            SpendResult.Spent
+        },
+        executor: ActionExecutor = ActionExecutor { ActionResult.Done },
+        delays: MutableList<Int> = mutableListOf(),
+    ): AutomationRunner {
         var id = 0
         return AutomationRunner(repo, history, wallet, executor, { delays += it }, { nowMs }, { "r${id++}" })
     }
@@ -213,13 +233,21 @@ class AutomationTest {
     @Test fun runsActionsInOrderWithDelays() = runTest {
         val executed = mutableListOf<Action>()
         val delays = mutableListOf<Int>()
-        val a = Automation("a1", "A", Trigger.Charging(true), actions = listOf(
-            ActionStep(Action.Vibrate(10)),
-            ActionStep(Action.DoNotDisturb(true), delaySeconds = 5),
-            ActionStep(Action.EnableMethod(ControlMethod.MOTION, true)),
-        ))
+        val a = Automation(
+            "a1",
+            "A",
+            Trigger.Charging(true),
+            actions = listOf(
+                ActionStep(Action.Vibrate(10)),
+                ActionStep(Action.DoNotDisturb(true), delaySeconds = 5),
+                ActionStep(Action.EnableMethod(ControlMethod.MOTION, true)),
+            ),
+        )
         val h = History()
-        val r = runner(Repo(listOf(a)), h, executor = { executed += it; ActionResult.Done }, delays = delays).onEvent(TriggerEvent.ChargingChanged(true), ctx)
+        val r = runner(Repo(listOf(a)), h, executor = {
+            executed += it
+            ActionResult.Done
+        }, delays = delays).onEvent(TriggerEvent.ChargingChanged(true), ctx)
         assertThat(r.single().record.outcome).isEqualTo(RunOutcome.SUCCESS)
         assertThat(executed).containsExactly(Action.Vibrate(10), Action.DoNotDisturb(true), Action.EnableMethod(ControlMethod.MOTION, true)).inOrder()
         assertThat(delays).containsExactly(5)
@@ -229,7 +257,10 @@ class AutomationTest {
     @Test fun failureStopsAndRecordsReason() = runTest {
         val executed = mutableListOf<Action>()
         val a = Automation("a1", "A", Trigger.Charging(true), actions = listOf(ActionStep(Action.ToggleWifi(true)), ActionStep(Action.Vibrate(10))))
-        val r = runner(Repo(listOf(a)), History(), executor = { executed += it; if (it is Action.ToggleWifi) ActionResult.Failed(RunReason.SHIZUKU_REQUIRED) else ActionResult.Done })
+        val r = runner(Repo(listOf(a)), History(), executor = {
+            executed += it
+            if (it is Action.ToggleWifi) ActionResult.Failed(RunReason.SHIZUKU_REQUIRED) else ActionResult.Done
+        })
             .onEvent(TriggerEvent.ChargingChanged(true), ctx)
         assertThat(r.single().record.outcome).isEqualTo(RunOutcome.FAILED)
         assertThat(r.single().record.reason).isEqualTo(RunReason.SHIZUKU_REQUIRED)

@@ -1,3 +1,6 @@
+// رموز مفاتيح النظام ومنطق المطابقة
+@file:Suppress("MagicNumber", "ReturnCount")
+
 package com.mmlab.supercontroller.core.domain.control
 
 /**
@@ -106,11 +109,7 @@ object DefaultBindings {
  * الضغط الطويل يُعلن فور تجاوز المدة؛ الضغط المتعدد يُعلن بعد مهلة الفاصل أو فور الضغطة الثالثة.
  * إن لم يكن للمفتاح ربط متعدد ([waitsForMulti] = false) تُعلن الضغطة المفردة عند الرفع مباشرة.
  */
-class PressDetector(
-    val waitsForMulti: Boolean,
-    private val longPressMs: Long = LONG_PRESS_MS,
-    private val multiGapMs: Long = MULTI_GAP_MS,
-) {
+class PressDetector(val waitsForMulti: Boolean, private val longPressMs: Long = LONG_PRESS_MS, private val multiGapMs: Long = MULTI_GAP_MS) {
     private var downAt: Long? = null
     private var longFired = false
     private var taps = 0
@@ -211,16 +210,23 @@ object Bindings {
         val rest = s.substringAfter(':', "")
         val a: Assignment? = when (type) {
             "none" -> return true to null
+
             "control" -> Command.entries.firstOrNull { it.name == rest }?.let { Assignment.Control(it) }
+
             "app" -> rest.takeIf { PACKAGE.matches(it) }?.let { Assignment.OpenApp(it) }
+
             "mika" -> Assignment.StartMika
+
             "system" -> GlobalAction.entries.firstOrNull { it.name == rest }?.let { Assignment.System(it) }
+
             "automation" -> rest.takeIf { it.isNotEmpty() && it.length <= 64 }?.let { Assignment.RunAutomation(it) }
+
             "message" -> {
                 val pkg = rest.substringBefore(':')
                 val text = runCatching { String(java.util.Base64.getDecoder().decode(rest.substringAfter(':'))) }.getOrNull()
                 if (PACKAGE.matches(pkg) && text != null) runCatching { Assignment.QuickMessage(pkg, text) }.getOrNull() else null
             }
+
             else -> null
         }
         return (a != null) to a

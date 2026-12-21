@@ -3,6 +3,7 @@ plugins {
     id("supercontroller.android.library")
     id("supercontroller.android.compose")
     id("supercontroller.hilt")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {

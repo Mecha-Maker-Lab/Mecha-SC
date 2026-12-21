@@ -1,0 +1,152 @@
+package com.mmlab.supercontroller.feature.automations
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.mmlab.supercontroller.core.domain.automation.Action
+import com.mmlab.supercontroller.core.domain.automation.ActionStep
+import com.mmlab.supercontroller.core.domain.automation.Automation
+import com.mmlab.supercontroller.core.domain.automation.AutomationLimits
+import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
+import com.mmlab.supercontroller.core.domain.automation.Condition
+import com.mmlab.supercontroller.core.domain.automation.IdGenerator
+import com.mmlab.supercontroller.core.domain.automation.Trigger
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+/** خطوات المحرر بالترتيب: المُشغِّل ← الشروط ← الإجراءات ← الحفظ. */
+enum class EditorStep { TRIGGER, CONDITIONS, ACTIONS, SAVE }
+
+data class EditorUiState(
+    val loaded: Boolean = false,
+    val isNew: Boolean = true,
+    val step: EditorStep = EditorStep.TRIGGER,
+    val name: String = "",
+    val trigger: Trigger? = null,
+    val conditions: List<Condition> = emptyList(),
+    val actions: List<ActionStep> = emptyList(),
+    val cooldownMinutes: Int = 0,
+    val oncePerDay: Boolean = false,
+    val notifyOnRun: Boolean = false,
+    /** أخطاء التحقق (مفاتيح من AutomationLimits.validate). */
+    val errors: List<String> = emptyList(),
+)
+
+sealed interface EditorEvent {
+    data class Go(val step: EditorStep) : EditorEvent
+    data class Name(val value: String) : EditorEvent
+    data class SetTrigger(val trigger: Trigger) : EditorEvent
+    data class AddCondition(val condition: Condition) : EditorEvent
+    data class RemoveCondition(val index: Int) : EditorEvent
+    data class AddAction(val action: Action, val delaySeconds: Int) : EditorEvent
+    data class RemoveAction(val index: Int) : EditorEvent
+    data class MoveAction(val from: Int, val to: Int) : EditorEvent
+    data class Cooldown(val minutes: Int) : EditorEvent
+    data class OncePerDay(val on: Boolean) : EditorEvent
+    data class Notify(val on: Boolean) : EditorEvent
+    data object Save : EditorEvent
+}
+
+/** نتيجة الحفظ: [isNew] يحدد عرض الإعلان البيني بعد حفظ أتمتة جديدة. */
+data class Saved(val id: String, val isNew: Boolean)
+
+@HiltViewModel
+class EditorViewModel @Inject constructor(handle: SavedStateHandle, private val repo: AutomationRepository, private val ids: IdGenerator) : ViewModel() {
+    private val id: String? = handle.get<String>(ARG)?.takeIf { it.isNotBlank() }
+    private var original: Automation? = null
+    private val state = MutableStateFlow(EditorUiState())
+    val uiState: StateFlow<EditorUiState> = state.asStateFlow()
+    private val savedFlow = MutableSharedFlow<Saved>(extraBufferCapacity = 1)
+    val saved: SharedFlow<Saved> = savedFlow
+
+    init {
+        viewModelScope.launch {
+            val a = id?.let { repo.get(it) }
+            original = a
+            state.value = if (a == null) {
+                EditorUiState(loaded = true)
+            } else {
+                EditorUiState(
+                    loaded = true, isNew = false, name = a.name, trigger = a.trigger, conditions = a.conditions, actions = a.actions,
+                    cooldownMinutes = a.cooldownMinutes, oncePerDay = a.oncePerDay, notifyOnRun = a.notifyOnRun,
+                )
+            }
+        }
+    }
+
+    fun onEvent(e: EditorEvent) {
+        val s = state.value
+        state.value = when (e) {
+            is EditorEvent.Go -> s.copy(step = e.step)
+
+            is EditorEvent.Name -> s.copy(name = e.value.take(AutomationLimits.MAX_NAME))
+
+            is EditorEvent.SetTrigger -> s.copy(trigger = e.trigger, step = EditorStep.CONDITIONS)
+
+            is EditorEvent.AddCondition -> s.copy(conditions = s.conditions + e.condition)
+
+            is EditorEvent.RemoveCondition -> s.copy(conditions = s.conditions.filterIndexed { i, _ -> i != e.index })
+
+            is EditorEvent.AddAction -> if (s.actions.size >=
+                AutomationLimits.MAX_ACTIONS
+            ) {
+                s
+            } else {
+                s.copy(actions = s.actions + ActionStep(e.action, e.delaySeconds))
+            }
+
+            is EditorEvent.RemoveAction -> s.copy(actions = s.actions.filterIndexed { i, _ -> i != e.index })
+
+            is EditorEvent.MoveAction -> s.copy(actions = s.actions.toMutableList().apply { if (e.to in indices) add(e.to, removeAt(e.from)) })
+
+            is EditorEvent.Cooldown -> s.copy(cooldownMinutes = e.minutes.coerceIn(0, AutomationLimits.MAX_COOLDOWN_MINUTES))
+
+            is EditorEvent.OncePerDay -> s.copy(oncePerDay = e.on)
+
+            is EditorEvent.Notify -> s.copy(notifyOnRun = e.on)
+
+            EditorEvent.Save -> {
+                save()
+                s
+            }
+        }
+    }
+
+    /** الحفظ بعد التحقق؛ رابط Webhook يُرفض إن خالف سياسة الشبكة المحلية. */
+    private fun save() {
+        val s = state.value
+        val trigger = s.trigger ?: return run { state.value = s.copy(errors = listOf("trigger")) }
+        val a = Automation(
+            id = original?.id ?: ids.newId(),
+            name = s.name.trim(),
+            trigger = trigger,
+            conditions = s.conditions,
+            actions = s.actions,
+            enabled = original?.enabled ?: true,
+            cooldownMinutes = s.cooldownMinutes,
+            oncePerDay = s.oncePerDay,
+            notifyOnRun = s.notifyOnRun,
+            createdAt = original?.createdAt ?: 0,
+        )
+        // التحقق يشمل سياسة الروابط: HTTP على الشبكة المحلية فقط
+        val errors = AutomationLimits.validate(a)
+        if (errors.isNotEmpty()) {
+            state.value = s.copy(errors = errors)
+            return
+        }
+        viewModelScope.launch {
+            repo.save(a)
+            savedFlow.emit(Saved(a.id, original == null))
+        }
+    }
+
+    companion object {
+        const val ARG = "id"
+    }
+}

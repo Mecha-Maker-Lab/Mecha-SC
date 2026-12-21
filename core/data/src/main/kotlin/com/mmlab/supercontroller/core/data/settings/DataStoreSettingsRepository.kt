@@ -1,3 +1,6 @@
+// قيم وحدود واضحة في سياقها
+@file:Suppress("MagicNumber")
+
 package com.mmlab.supercontroller.core.data.settings
 
 import android.content.Context
@@ -5,12 +8,15 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.mmlab.supercontroller.core.data.AppScope
-import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.mmlab.supercontroller.core.domain.control.ControlMethod
+import com.mmlab.supercontroller.core.domain.repo.ControlGoal
 import com.mmlab.supercontroller.core.domain.repo.DarkStyle
+import com.mmlab.supercontroller.core.domain.repo.QuickMode
 import com.mmlab.supercontroller.core.domain.repo.Settings
+import com.mmlab.supercontroller.core.domain.repo.SettingsChange
 import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
 import com.mmlab.supercontroller.core.domain.repo.ThemeMode
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -47,6 +53,15 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
         val methods = stringSetPreferencesKey("enabled_methods")
         val haptics = booleanPreferencesKey("haptics")
         val sound = booleanPreferencesKey("command_sound")
+        val contrast = booleanPreferencesKey("high_contrast")
+        val diagnostics = booleanPreferencesKey("diagnostics")
+        val goal = stringPreferencesKey("goal")
+        val mode = stringPreferencesKey("quick_mode")
+        val preferredApp = stringPreferencesKey("preferred_app")
+        val tips = stringSetPreferencesKey("seen_tips")
+        val shizuku = booleanPreferencesKey("shizuku")
+        val scrollAfterEnd = booleanPreferencesKey("auto_scroll_after_end")
+        val scrollSeconds = intPreferencesKey("auto_scroll_seconds")
     }
 
     private val cached: StateFlow<Settings?> = context.settingsStore.data.map { p ->
@@ -59,13 +74,22 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
             onboardingDone = p[Keys.onboarding] ?: false,
             welcomeShown = p[Keys.welcome] ?: false,
             themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
-            darkStyle = p[Keys.darkStyle]?.let { runCatching { DarkStyle.valueOf(it) }.getOrNull() } ?: DarkStyle.PURE_BLACK,
+            darkStyle = p[Keys.darkStyle]?.let { runCatching { DarkStyle.valueOf(it) }.getOrNull() } ?: DarkStyle.NAVY_NIGHT,
+            highContrast = p[Keys.contrast] ?: false,
             sessionCount = p[Keys.sessions] ?: 0,
             // قيم محفوظة غير معروفة (من إصدار أحدث مثلًا) تُتجاهل بدل أن تُعطل التطبيق
             enabledMethods = p[Keys.methods]?.mapNotNull { runCatching { ControlMethod.valueOf(it) }.getOrNull() }?.toSet()
                 ?: setOf(ControlMethod.BLUETOOTH_MEDIA),
             haptics = p[Keys.haptics] ?: true,
             commandSound = p[Keys.sound] ?: true,
+            diagnostics = p[Keys.diagnostics] ?: true,
+            goal = p[Keys.goal]?.let { runCatching { ControlGoal.valueOf(it) }.getOrNull() },
+            quickMode = p[Keys.mode]?.let { runCatching { QuickMode.valueOf(it) }.getOrNull() },
+            preferredApp = p[Keys.preferredApp],
+            seenTips = p[Keys.tips].orEmpty(),
+            shizuku = p[Keys.shizuku] ?: false,
+            autoScrollAfterEnd = p[Keys.scrollAfterEnd] ?: true,
+            autoScrollSeconds = (p[Keys.scrollSeconds] ?: 15).coerceIn(3, 300),
         )
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
@@ -91,6 +115,29 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
     }
     override suspend fun setHaptics(enabled: Boolean) = edit { it[Keys.haptics] = enabled }
     override suspend fun setCommandSound(enabled: Boolean) = edit { it[Keys.sound] = enabled }
+
+    override suspend fun apply(change: SettingsChange) = edit { p ->
+        when (change) {
+            is SettingsChange.HighContrast -> p[Keys.contrast] = change.on
+
+            is SettingsChange.Diagnostics -> p[Keys.diagnostics] = change.on
+
+            is SettingsChange.Goal -> p[Keys.goal] = change.goal.name
+
+            is SettingsChange.Mode -> change.mode.let { m -> if (m == null) p.remove(Keys.mode) else p[Keys.mode] = m.name }
+
+            is SettingsChange.PreferredApp -> change.pkg.let { v -> if (v == null) p.remove(Keys.preferredApp) else p[Keys.preferredApp] = v }
+
+            is SettingsChange.TipSeen -> p[Keys.tips] = p[Keys.tips].orEmpty() + change.tip
+
+            is SettingsChange.Shizuku -> p[Keys.shizuku] = change.on
+
+            is SettingsChange.AutoScroll -> {
+                p[Keys.scrollAfterEnd] = change.afterEnd
+                p[Keys.scrollSeconds] = change.seconds.coerceIn(3, 300)
+            }
+        }
+    }
 
     // نبقي عدّاد الجلسات كي لا تظهر الإعلانات في جلسة "أولى" جديدة بعد المسح
     override suspend fun clear() = edit { prefs ->

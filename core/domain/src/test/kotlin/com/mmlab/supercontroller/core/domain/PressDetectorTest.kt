@@ -26,9 +26,16 @@ class PressDetectorTest {
 
     @Test fun doubleAndTriple() {
         val d = PressDetector(waitsForMulti = true)
-        d.onDown(0); d.onUp(40); d.onDown(150); d.onUp(190)
+        d.onDown(0)
+        d.onUp(40)
+        d.onDown(150)
+        d.onUp(190)
         assertThat(d.tick(600)).isEqualTo(PressType.DOUBLE)
-        d.onDown(1000); d.onUp(1040); d.onDown(1100); d.onUp(1140); d.onDown(1200)
+        d.onDown(1000)
+        d.onUp(1040)
+        d.onDown(1100)
+        d.onUp(1140)
+        d.onDown(1200)
         assertThat(d.onUp(1240)).isEqualTo(PressType.TRIPLE)
     }
 
@@ -57,7 +64,8 @@ class PressDetectorTest {
 
     @Test fun pendingChainFlushedByNewPressAfterGap() {
         val d = PressDetector(waitsForMulti = true)
-        d.onDown(0); d.onUp(40)
+        d.onDown(0)
+        d.onUp(40)
         assertThat(d.onDown(1000)).isEqualTo(PressType.SINGLE)
     }
 

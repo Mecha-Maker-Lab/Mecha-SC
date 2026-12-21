@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dv_title">My devices</string>
+    <string name="dv_empty">No devices yet. Add a smart home account, a TV or a computer to control it here, from automations and with Mika.</string>
+</resources>

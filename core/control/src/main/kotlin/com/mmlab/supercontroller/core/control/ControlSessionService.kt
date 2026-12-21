@@ -60,7 +60,13 @@ class ControlSessionService : LifecycleService() {
         session = MediaSession(this, "Super Controller").apply { setCallback(callback) }
 
         // نشّط الجلسة فقط والتطبيق الظاهر مدعوم وطريقة Bluetooth مفعّلة، أو في وضع الاختبار
-        combine(bus.foregroundPackage, bus.buttonTestMode, settings.settings.map { it.enabled && ControlMethod.BLUETOOTH_MEDIA in it.enabledMethods }) { pkg, test, enabled ->
+        combine(
+            bus.foregroundPackage,
+            bus.buttonTestMode,
+            settings.settings.map {
+                it.enabled && ControlMethod.BLUETOOTH_MEDIA in it.enabledMethods
+            },
+        ) { pkg, test, enabled ->
             test || (enabled && SupportedApps.isSupported(pkg))
         }.distinctUntilChanged().onEach { setActive(it) }.launchIn(lifecycleScope)
 

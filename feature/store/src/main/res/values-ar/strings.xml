@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_owner">نسخة المالك: كل الميزات مفتوحة، بلا إعلانات ولا مشتريات.</string>
+    <string name="sx_loading">جارٍ تحميل المتجر…</string>
+    <string name="sx_unavailable">المتجر غير متاح الآن. تحقق من الاتصال ومن Google Play.</string>
+    <string name="sx_subscriptions">الاشتراكات</string>
+    <string name="sx_packs">حزم الرموز</string>
+    <string name="sx_tokens_rule">كل تشغيل أتمتة يستخدم رمزًا واحدًا، ولك 20 رمزًا مجانًا كل يوم.</string>
+    <string name="sx_link_notice">اربط حساب Google من الإعدادات أولًا، وإلا قد يضيع رصيدك عند إعادة التثبيت أو تغيير الهاتف.</string>
+    <string name="sx_rewards">شاهد إعلانًا (اختياري)</string>
+    <string name="sx_rewards_note">المكافأة يؤكدها خادمنا بعد انتهاء الإعلان.</string>
+    <string name="sx_reward_hour">ساعة بلا إعلانات</string>
+    <string name="sx_reward_tokens">+30 رمزًا</string>
+    <string name="sx_reward_slot">+1 خانة أتمتة</string>
+    <string name="sx_restore">استعادة المشتريات</string>
+    <string name="sx_manage">إدارة الاشتراك</string>
+    <string name="sx_legal">الدفع عبر Google Play، والاشتراك يتجدد حتى تلغيه من Google Play.</string>
+    <string name="sx_active">مفعّل</string>
+    <string name="sx_trial">7 أيام مجانًا ثم %1$s شهريًا</string>
+    <string name="sx_per_month">%1$s شهريًا</string>
+    <string name="sx_basic">الأساسي</string>
+    <string name="sx_advanced">المتقدم</string>
+    <string name="sx_pro">الاحترافي</string>
+    <string name="sx_basic_b">بلا إعلانات، وضعف الرموز اليومية.</string>
+    <string name="sx_advanced_b">كل ما في الأساسي، وأتمتة بلا حد، و1000 رمز كل شهر.</string>
+    <string name="sx_pro_b">كل شيء، مع تشغيل بلا حد (استخدام عادل نحو 2000 يوميًا).</string>
+    <string name="sx_pack_500">500 رمز</string>
+    <string name="sx_pack_2000">2000 رمز</string>
+    <string name="sx_pack_10000">10000 رمز</string>
+    <string name="sx_verified">تم، شكرًا لك!</string>
+    <string name="sx_pending">بانتظار التأكيد…</string>
+    <string name="sx_cancelled">أُلغي</string>
+    <string name="sx_offline">أنت غير متصل، وسيُؤكَّد عند الاتصال.</string>
+    <string name="sx_failed">حدث خطأ. لم يُخصم شيء مرتين، حاول مرة أخرى.</string>
+</resources>

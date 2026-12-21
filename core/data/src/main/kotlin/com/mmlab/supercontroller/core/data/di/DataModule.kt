@@ -22,7 +22,6 @@ import com.mmlab.supercontroller.core.domain.control.BindingRepository
 import com.mmlab.supercontroller.core.domain.control.BindingSource
 import com.mmlab.supercontroller.core.domain.di.DefaultDispatcher
 import com.mmlab.supercontroller.core.domain.monetization.AdsPolicy
-import com.mmlab.supercontroller.core.domain.monetization.TokenWallet
 import com.mmlab.supercontroller.core.domain.repo.AdBreakRepository
 import com.mmlab.supercontroller.core.domain.repo.CommandStatsRepository
 import com.mmlab.supercontroller.core.domain.repo.CredentialRepository
@@ -59,7 +58,7 @@ abstract class DataModule {
 
     @Binds abstract fun bindingSource(impl: DataStoreBindingRepository): BindingSource
 
-    @Binds abstract fun wallet(impl: EntitlementStore): TokenWallet
+    @Binds abstract fun entitlements(impl: EntitlementStore): com.mmlab.supercontroller.core.domain.monetization.EntitlementRepository
 
     @Binds abstract fun adsPolicy(impl: DefaultAdsPolicy): AdsPolicy
 
@@ -69,8 +68,7 @@ abstract class DataModule {
 
         // قاعدة البيانات: أي تغيير مستقبلي في المخطط يحتاج ترحيلًا مختبرًا، فلا نسمح بالمسح الصامت
         @Provides @Singleton
-        fun database(@ApplicationContext context: Context): AppDatabase =
-            Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME).build()
+        fun database(@ApplicationContext context: Context): AppDatabase = Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME).build()
 
         @Provides fun clock(): Clock = Clock { System.currentTimeMillis() }
 

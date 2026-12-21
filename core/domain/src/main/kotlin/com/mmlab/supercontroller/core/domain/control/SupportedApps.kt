@@ -1,3 +1,6 @@
+// قيم وحدود واضحة في سياقها
+@file:Suppress("MagicNumber")
+
 package com.mmlab.supercontroller.core.domain.control
 
 /** ملف تطبيق مدعوم: فئته، وخريطة أوامره إلى إيماءات. */

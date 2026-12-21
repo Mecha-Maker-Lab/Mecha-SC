@@ -19,10 +19,7 @@ import kotlinx.coroutines.launch
  * إن لم يكن للزر ربط متعدد يُرسل المفرد فور الرفع، فلا تأخير على المستخدم العادي.
  */
 @Singleton
-class PressRouter @Inject constructor(
-    private val bindings: BindingSource,
-    @ControlScope private val scope: CoroutineScope,
-) {
+class PressRouter @Inject constructor(private val bindings: BindingSource, @ControlScope private val scope: CoroutineScope) {
     private data class Slot(val detector: PressDetector, var ticker: Job? = null)
 
     private val slots = HashMap<Pair<ControlMethod, String>, Slot>()

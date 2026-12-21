@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="onb_step">Step %1$s of %2$s</string>
-    <string name="onb_safety_title">Safety first</string>
-    <string name="onb_safety_body">Do not use Super Controller while driving. Let a passenger control the videos, or use it only while the car is parked.</string>
-    <string name="onb_safety_accept">I understand</string>
-    <string name="onb_access_title">Allow car control</string>
-    <string name="onb_access_body">Super Controller needs the Accessibility service to move between TikTok videos when you press your car buttons.</string>
-    <string name="onb_access_disclosure_title">How Super Controller uses Accessibility</string>
-    <string name="onb_access_disclosure">• It checks only whether TikTok or TikTok Lite is the app on screen.\n• It performs a swipe (next or previous video) or a tap (play/pause) on TikTok when you press a car button.\n• It does not read, collect, store or share any text, content or personal data from your screen.\n• It does nothing in any other app.</string>
-    <string name="onb_access_button">Agree and open settings</string>
-    <string name="onb_access_hint">In settings, open \"Installed apps\" or \"Downloaded apps\", choose \"Super Controller car buttons\" and turn it on.</string>
-    <string name="onb_access_done">Accessibility is on</string>
-    <string name="onb_device_title">Choose your car</string>
-    <string name="onb_device_body">Pick your car from the Bluetooth devices paired with this phone. Super Controller works only with this device.</string>
-    <string name="onb_device_permission">Allow Bluetooth access</string>
-    <string name="onb_device_permission_body">Super Controller needs permission to see your paired Bluetooth devices and know when your car connects.</string>
-    <string name="onb_device_empty_title">No paired devices</string>
-    <string name="onb_device_empty_body">Pair your phone with your car from the Bluetooth settings, then come back.</string>
-    <string name="onb_device_open_bt">Open Bluetooth settings</string>
-    <string name="onb_device_selected">Selected</string>
-    <string name="onb_finish">Finish</string>
+    <string name="onb_mika">Mika, the Super Controller robot</string>
+    <string name="onb_welcome_title">Hi, I’m Mika</string>
+    <string name="onb_welcome_body">I help you control your apps, your home and your automations with the buttons you already have, your voice or a phone motion.</string>
     <string name="onb_continue">Continue</string>
-    <string name="oz_explaining">Oz, the MMLab robot, explaining</string>
+    <string name="onb_goal_title">What do you want to control?</string>
+    <string name="onb_goal_car">The car</string>
+    <string name="onb_goal_car_sub">Use the car’s buttons for videos and reading.</string>
+    <string name="onb_goal_home">My home</string>
+    <string name="onb_goal_home_sub">Lights, TVs and smart devices.</string>
+    <string name="onb_goal_apps">My apps</string>
+    <string name="onb_goal_apps_sub">Remotes, headphones and the volume buttons.</string>
+    <string name="onb_access_title">Allow app control</string>
+    <string name="onb_access_disclosure_title">How Super Controller uses the Accessibility service</string>
+    <string name="onb_access_disclosure">• It checks which app is on screen, so it acts only inside the supported apps.
+• It performs a swipe, a tap, or back/home/recents when you use a control you set up.
+• It receives presses of the volume and Bluetooth buttons you enabled, only while a supported app is open.
+• It does not read, collect, store or share any text, content or personal data from your screen.</string>
+    <string name="onb_access_button">Agree and open settings</string>
+    <string name="onb_access_hint">In settings, open "Installed apps" or "Downloaded apps", choose "Super Controller" and turn it on. Then come back.</string>
+    <string name="onb_restricted">If the switch is greyed out ("Restricted setting"): open App info for Super Controller, tap ⋮ at the top, choose "Allow restricted settings", then try again.</string>
+    <string name="onb_access_done">App control is on</string>
+    <string name="onb_later">Later</string>
+    <string name="onb_partial">Without it, smart home, automations, Mika and TVs still work. Only app control needs it.</string>
+    <string name="onb_safety_title">Safety first</string>
+    <string name="onb_safety_body">Do not operate the phone while driving. Let a passenger use it, or use it only while the car is parked.</string>
+    <string name="onb_safety_accept">I understand</string>
 </resources>

@@ -27,10 +27,7 @@ private val Context.bindingStore by preferencesDataStore("bindings")
  * القيم التالفة تُتجاهل بدل أن تعطل التحكم.
  */
 @Singleton
-class DataStoreBindingRepository @Inject constructor(
-    @ApplicationContext private val context: Context,
-    @AppScope scope: CoroutineScope,
-) : BindingRepository {
+class DataStoreBindingRepository @Inject constructor(@ApplicationContext private val context: Context, @AppScope scope: CoroutineScope) : BindingRepository {
     override val overrides: Flow<Map<BindingKey, Assignment?>> = context.bindingStore.data.map { prefs ->
         prefs.asMap().mapNotNull { (k, v) ->
             val key = Bindings.decodeKey(k.name) ?: return@mapNotNull null

@@ -28,6 +28,7 @@ fun secret(name: String): String? = System.getenv(name)?.takeIf { it.isNotBlank(
 val admobAppId = secret("OZTOK_ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
 val admobBanner = secret("OZTOK_ADMOB_BANNER_ID") ?: "ca-app-pub-3940256099942544/9214589741"
 val admobInterstitial = secret("OZTOK_ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-3940256099942544/1033173712"
+val admobRewarded = secret("OZTOK_ADMOB_REWARDED_ID") ?: "ca-app-pub-3940256099942544/5224354917"
 
 android {
     namespace = "com.mmlab.supercontroller"
@@ -41,6 +42,9 @@ android {
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBanner\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitial\"")
+        buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewarded\"")
+        // عنوان خادم Firebase Functions (ليس سرًا)؛ فارغ ⇒ التطبيق يعمل دون خادم بالمنحة المجانية فقط
+        buildConfigField("String", "SERVER_URL", "\"${secret("SC_SERVER_URL").orEmpty()}\"")
         buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/supercontroller/\"")
         buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL") ?: "osam4hyazea@gmail.com"}\"")
         // المفتاح العام لتوقيع الاستحقاقات (ليس سرًا)؛ فارغ ⇒ لا امتيازات مدفوعة تُقبل
@@ -109,6 +113,10 @@ dependencies {
     implementation(project(":feature:home"))
     implementation(project(":feature:settings"))
     implementation(project(":feature:adbreak"))
+    implementation(project(":feature:automations"))
+    implementation(project(":feature:store"))
+    implementation(project(":feature:devices"))
+    implementation(project(":core:automation"))
 
     implementation(libs.core.ktx)
     implementation(libs.appcompat)
@@ -129,6 +137,12 @@ dependencies {
     implementation(libs.play.update)
     implementation(libs.oss.licenses)
     implementation(libs.profileinstaller)
+    implementation(libs.compose.material3.navigation.suite)
+    implementation(libs.kotlinx.coroutines.play.services)
+    // الشراء والخادم في نسخة المتجر فقط؛ نسخة المالك لا تحملها
+    "playImplementation"(libs.billing)
+    "playImplementation"(libs.firebase.auth)
+    "playImplementation"(libs.firebase.appcheck.playintegrity)
 
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)

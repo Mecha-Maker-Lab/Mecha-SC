@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="onb_step">الخطوة %1$s من %2$s</string>
-    <string name="onb_safety_title">السلامة أولًا</string>
-    <string name="onb_safety_body">لا يُستخدم Super Controller أثناء القيادة. يتحكم الراكب في الفيديوهات، أو يُستخدم والسيارة متوقفة فقط.</string>
-    <string name="onb_safety_accept">مفهوم</string>
-    <string name="onb_access_title">السماح بالتحكم من السيارة</string>
-    <string name="onb_access_body">يحتاج Super Controller خدمة Accessibility للانتقال بين فيديوهات TikTok عند الضغط على أزرار السيارة.</string>
-    <string name="onb_access_disclosure_title">كيف يستخدم Super Controller خدمة Accessibility</string>
-    <string name="onb_access_disclosure">• يتحقق فقط هل TikTok أو TikTok Lite هو التطبيق الظاهر على الشاشة.\n• ينفّذ سحبة (الفيديو التالي أو السابق) أو نقرة (تشغيل/إيقاف) على TikTok عند الضغط على زر في السيارة.\n• لا يقرأ أي نص أو محتوى أو بيانات شخصية من الشاشة، ولا يجمعها ولا يحفظها ولا يشاركها.\n• لا يفعل شيئًا في أي تطبيق آخر.</string>
-    <string name="onb_access_button">موافقة وفتح الإعدادات</string>
-    <string name="onb_access_hint">في الإعدادات: افتح \"التطبيقات المثبتة\" أو \"التطبيقات التي تم تنزيلها\"، واختر \"أزرار السيارة في Super Controller\" وفعّلها.</string>
-    <string name="onb_access_done">خدمة Accessibility مفعّلة</string>
-    <string name="onb_device_title">اختيار السيارة</string>
-    <string name="onb_device_body">اختيار السيارة من أجهزة Bluetooth المقترنة بهذا الهاتف. يعمل Super Controller مع هذا الجهاز فقط.</string>
-    <string name="onb_device_permission">السماح بالوصول إلى Bluetooth</string>
-    <string name="onb_device_permission_body">يحتاج Super Controller هذا الإذن لرؤية أجهزة Bluetooth المقترنة ومعرفة وقت اتصال السيارة.</string>
-    <string name="onb_device_empty_title">لا أجهزة مقترنة</string>
-    <string name="onb_device_empty_body">إقران الهاتف بالسيارة من إعدادات Bluetooth، ثم العودة إلى هنا.</string>
-    <string name="onb_device_open_bt">فتح إعدادات Bluetooth</string>
-    <string name="onb_device_selected">مختار</string>
-    <string name="onb_finish">إنهاء</string>
+    <string name="onb_mika">ميكا، روبوت Super Controller</string>
+    <string name="onb_welcome_title">أهلًا، أنا ميكا</string>
+    <string name="onb_welcome_body">أساعدك تتحكم في تطبيقاتك وبيتك وأتمتتك بالأزرار التي عندك، أو بصوتك، أو بحركة الهاتف.</string>
     <string name="onb_continue">متابعة</string>
-    <string name="oz_explaining">Oz روبوت MMLab يشرح</string>
+    <string name="onb_goal_title">وش تبي تتحكم فيه؟</string>
+    <string name="onb_goal_car">السيارة</string>
+    <string name="onb_goal_car_sub">أزرار السيارة للفيديو والقراءة.</string>
+    <string name="onb_goal_home">البيت</string>
+    <string name="onb_goal_home_sub">الإضاءة والتلفاز والأجهزة الذكية.</string>
+    <string name="onb_goal_apps">التطبيقات</string>
+    <string name="onb_goal_apps_sub">الريموت والسماعات وأزرار الصوت.</string>
+    <string name="onb_access_title">اسمح بالتحكم في التطبيقات</string>
+    <string name="onb_access_disclosure_title">كيف يستخدم Super Controller خدمة إمكانية الوصول</string>
+    <string name="onb_access_disclosure">• يعرف التطبيق الظاهر على الشاشة ليعمل داخل التطبيقات المدعومة فقط.
+• ينفّذ سحبة أو نقرة أو رجوع/الرئيسية/الأخيرة عند استخدام تحكم ضبطته.
+• يستقبل ضغطات أزرار الصوت وBluetooth التي فعّلتها أثناء فتح تطبيق مدعوم فقط.
+• لا يقرأ أي نص أو محتوى أو بيانات شخصية من الشاشة ولا يجمعها ولا يحفظها ولا يشاركها.</string>
+    <string name="onb_access_button">أوافق، افتح الإعدادات</string>
+    <string name="onb_access_hint">في الإعدادات افتح «التطبيقات المثبتة» أو «التطبيقات المنزّلة»، واختر «Super Controller» وفعّله، ثم ارجع.</string>
+    <string name="onb_restricted">إن كان المفتاح رماديًا («إعداد مقيّد»): افتح معلومات تطبيق Super Controller، واضغط ⋮ في الأعلى، واختر «السماح بالإعدادات المقيّدة»، ثم حاول مجددًا.</string>
+    <string name="onb_access_done">التحكم في التطبيقات مفعّل</string>
+    <string name="onb_later">لاحقًا</string>
+    <string name="onb_partial">بدونها يعمل المنزل الذكي والأتمتة وميكا والتلفاز، وفقط التحكم في التطبيقات يحتاجها.</string>
+    <string name="onb_safety_title">السلامة أولًا</string>
+    <string name="onb_safety_body">لا تستخدم الهاتف أثناء القيادة. دع الراكب يستخدمه، أو استخدمه فقط والسيارة متوقفة.</string>
+    <string name="onb_safety_accept">فهمت</string>
 </resources>

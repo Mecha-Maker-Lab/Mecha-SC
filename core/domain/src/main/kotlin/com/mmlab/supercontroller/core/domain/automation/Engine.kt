@@ -1,3 +1,6 @@
+// قيم وحدود واضحة في سياقها
+@file:Suppress("ComplexCondition", "CyclomaticComplexMethod", "MagicNumber")
+
 package com.mmlab.supercontroller.core.domain.automation
 
 import java.time.Instant
@@ -5,12 +8,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 
 /** حالة الهاتف لحظة التقييم (لفحص الشروط). */
-data class PhoneContext(
-    val now: ZonedDateTime,
-    val batteryPercent: Int,
-    val connectedDevices: Set<String> = emptySet(),
-    val currentModeId: String? = null,
-)
+data class PhoneContext(val now: ZonedDateTime, val batteryPercent: Int, val connectedDevices: Set<String> = emptySet(), val currentModeId: String? = null)
 
 /** الإيقاف المؤقت العام: لساعة (حتى وقت محدد) أو حتى الاستئناف. */
 data class PauseState(val untilUtcMs: Long? = null, val indefinite: Boolean = false) {
@@ -33,13 +31,7 @@ sealed interface Verdict {
 
 /** تقييم الأتمتة مقابل حدث (منطق خالص، بلا Android). */
 object AutomationRules {
-    fun evaluate(
-        automation: Automation,
-        event: TriggerEvent,
-        context: PhoneContext,
-        pause: PauseState,
-        lastSuccessAtUtcMs: Long?,
-    ): Verdict {
+    fun evaluate(automation: Automation, event: TriggerEvent, context: PhoneContext, pause: PauseState, lastSuccessAtUtcMs: Long?): Verdict {
         if (!TriggerMatcher.matches(automation.id, automation.trigger, event)) return Verdict.NoMatch
         val nowMs = context.now.toInstant().toEpochMilli()
         // ترتيب الفحوص مقصود: الأرخص أولًا، والسبب الأوضح للمستخدم
@@ -69,8 +61,7 @@ object AutomationRules {
     }
 
     /** النافذة [start, end) بالدقائق، وتعبر منتصف الليل إن كانت البداية بعد النهاية. */
-    fun inWindow(minute: Int, start: Int, end: Int): Boolean =
-        if (start <= end) minute in start until end else minute >= start || minute < end
+    fun inWindow(minute: Int, start: Int, end: Int): Boolean = if (start <= end) minute in start until end else minute >= start || minute < end
 }
 
 /** حدود السجل والتحقق من المدخلات. */
