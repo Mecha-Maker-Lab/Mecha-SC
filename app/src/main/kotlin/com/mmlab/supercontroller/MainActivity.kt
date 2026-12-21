@@ -34,6 +34,7 @@ import com.mmlab.supercontroller.ads.AdsManager
 import com.mmlab.supercontroller.ads.BannerAd
 import com.mmlab.supercontroller.core.automation.AutomationRuntime
 import com.mmlab.supercontroller.core.control.CarConnectionMonitor
+import com.mmlab.supercontroller.core.devices.cloud.CloudSetup
 import com.mmlab.supercontroller.core.domain.repo.CrashLogRepository
 import com.mmlab.supercontroller.core.domain.repo.DarkStyle
 import com.mmlab.supercontroller.core.domain.repo.ThemeMode
@@ -48,6 +49,7 @@ import com.mmlab.supercontroller.designsystem.theme.Spacing
 import com.mmlab.supercontroller.links.ActivitySettingsActions
 import com.mmlab.supercontroller.nav.AdBreakRoute
 import com.mmlab.supercontroller.nav.AutomationsTab
+import com.mmlab.supercontroller.nav.DevicesRoute
 import com.mmlab.supercontroller.nav.DrivingRoute
 import com.mmlab.supercontroller.nav.EditorRoute
 import com.mmlab.supercontroller.nav.OnboardingRoute
@@ -81,6 +83,8 @@ class MainActivity : AppCompatActivity() {
 
     @Inject lateinit var google: GoogleAuth
 
+    @Inject lateinit var cloud: CloudSetup
+
     private val viewModel: MainViewModel by viewModels()
 
     // وجهة مطلوبة من نية: الاستراحة الإعلانية من خدمة التحكم، أو اختصارات التطبيق
@@ -108,6 +112,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun consumeIntent(intent: Intent?) {
         intent?.getStringExtra(EXTRA_DESTINATION)?.takeIf { it in DESTINATIONS }?.let { pendingDestination.value = it }
+        // العودة من صفحة دخول منصة سحابية: نسلّم النتيجة لشاشة الأجهزة ونفتحها
+        val data = intent?.data
+        if (data?.scheme == CLOUD_SCHEME && data.host == CLOUD_HOST) {
+            cloud.onReturn(data.getQueryParameter("result"), data.getQueryParameter("platform"), data.getQueryParameter("code"))
+            pendingDestination.value = DESTINATION_DEVICES
+        }
     }
 
     @Composable
@@ -155,6 +165,7 @@ class MainActivity : AppCompatActivity() {
                 DESTINATION_DRIVING -> nav.navigate(DrivingRoute) { launchSingleTop = true }
                 DESTINATION_AUTOMATIONS -> nav.navigate(AutomationsTab) { launchSingleTop = true }
                 DESTINATION_NEW_AUTOMATION -> nav.navigate(EditorRoute())
+                DESTINATION_DEVICES -> nav.navigate(DevicesRoute) { launchSingleTop = true }
             }
             pendingDestination.value = null
         }
@@ -239,6 +250,9 @@ class MainActivity : AppCompatActivity() {
         const val DESTINATION_DRIVING = "driving"
         const val DESTINATION_AUTOMATIONS = "automations"
         const val DESTINATION_NEW_AUTOMATION = "new_automation"
+        private const val DESTINATION_DEVICES = "devices"
+        private const val CLOUD_SCHEME = "supercontroller"
+        private const val CLOUD_HOST = "cloud"
         private val DESTINATIONS = setOf(DESTINATION_AD_BREAK, DESTINATION_DRIVING, DESTINATION_AUTOMATIONS, DESTINATION_NEW_AUTOMATION)
         private const val INTERSTITIAL_TIMEOUT_MS = 5_000L
     }

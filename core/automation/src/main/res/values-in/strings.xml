@@ -13,6 +13,7 @@
     <string name="au_r_device">perangkat tidak merespons.</string>
     <string name="au_r_network">tidak ada jaringan atau server tidak menjawab.</string>
     <string name="au_r_url">tautan tidak diizinkan (HTTP hanya berfungsi di jaringan rumah).</string>
+    <string name="au_r_relink">tautan platform cloud kedaluwarsa (masuk lagi dari Perangkat).</string>
     <string name="au_r_shizuku">tindakan ini memerlukan Shizuku.</string>
     <string name="au_r_background">Android memblokir pembukaan dari latar belakang.</string>
     <string name="au_r_unknown">terjadi kesalahan.</string>

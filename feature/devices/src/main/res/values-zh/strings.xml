@@ -105,6 +105,15 @@
     <string name="dv_e_bluetooth">无法打开设备列表或连接设备。请打开蓝牙，让设备靠近后重试。</string>
     <string name="dv_e_ble_permission">请允许访问附近的设备以进行连接。</string>
     <string name="dv_p_pc">电脑（蓝牙）</string>
+    <string name="dv_p_smartthings">SmartThings</string>
+    <string name="dv_p_tuya">涂鸦 / Smart Life</string>
+    <string name="dv_g_cloud">你将在浏览器中平台自己的页面登录，因此密码绝不会经过本应用。访问密钥加密保存在我们的服务器上，只用于控制你选择的设备。移除这些设备即会删除它。</string>
+    <string name="dv_cloud_signin">登录</string>
+    <string name="dv_cloud_waiting">登录后请回到这里。如果设备没有出现，请点按“继续”。</string>
+    <string name="dv_cloud_continue">继续</string>
+    <string name="dv_e_cloud_denied">登录已取消或失败，请重试。</string>
+    <string name="dv_google_title">Google Home</string>
+    <string name="dv_google_body">Google 供其他应用控制 Google Home 设备的工具包仍处于预览阶段，因此未包含。Matter 设备可通过 Home Assistant 或 SmartThings 使用。</string>
     <string name="dv_g_pc">你的手机将变成蓝牙键盘和鼠标，电脑上无需安装任何东西。首次使用时，点按“让手机可被发现”，然后在电脑的蓝牙设置中添加这部手机。之后在下方选择电脑。</string>
     <string name="dv_pc_visible">让手机可被发现</string>
     <string name="dv_pc_none">还没有已配对的设备。</string>

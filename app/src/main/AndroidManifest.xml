@@ -66,6 +66,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
+            <!-- العودة من صفحة دخول SmartThings أو Tuya عبر الخادم (لا تحمل أي رمز) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="cloud"
+                    android:scheme="supercontroller" />
+            </intent-filter>
             <!-- اختصارات التطبيق (الضغط المطوّل على الأيقونة) -->
             <meta-data
                 android:name="android.app.shortcuts"

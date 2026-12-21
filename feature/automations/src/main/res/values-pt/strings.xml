@@ -151,6 +151,7 @@
     <string name="r_device">O dispositivo não respondeu</string>
     <string name="r_network">Sem rede</string>
     <string name="r_url">Link não permitido</string>
+    <string name="r_relink">Entre de novo na plataforma</string>
     <string name="r_shizuku">Precisa do Shizuku</string>
     <string name="r_background">O Android bloqueou um início em segundo plano; toque na notificação</string>
     <string name="r_unknown">Erro desconhecido</string>

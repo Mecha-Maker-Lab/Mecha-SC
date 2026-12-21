@@ -151,6 +151,7 @@
     <string name="r_device">Perangkat tidak merespons</string>
     <string name="r_network">Tidak ada jaringan</string>
     <string name="r_url">Tautan tidak diizinkan</string>
+    <string name="r_relink">Masuk lagi ke platform</string>
     <string name="r_shizuku">Memerlukan Shizuku</string>
     <string name="r_background">Android memblokir mulai dari latar belakang; ketuk notifikasi</string>
     <string name="r_unknown">Kesalahan tidak diketahui</string>

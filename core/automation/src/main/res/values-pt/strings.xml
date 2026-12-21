@@ -13,6 +13,7 @@
     <string name="au_r_device">o dispositivo não respondeu.</string>
     <string name="au_r_network">sem rede ou o servidor não respondeu.</string>
     <string name="au_r_url">o link não é permitido (HTTP só funciona na rede de casa).</string>
+    <string name="au_r_relink">a ligação à plataforma na nuvem expirou (entre de novo em Dispositivos).</string>
     <string name="au_r_shizuku">esta ação precisa do Shizuku.</string>
     <string name="au_r_background">O Android bloqueou a abertura em segundo plano.</string>
     <string name="au_r_unknown">algo deu errado.</string>

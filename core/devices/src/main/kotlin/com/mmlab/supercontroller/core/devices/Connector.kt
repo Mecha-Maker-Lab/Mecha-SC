@@ -18,6 +18,9 @@ interface Connector {
     suspend fun scenes(link: Link, secret: String?): List<Remote> = emptyList()
 
     suspend fun runScene(link: Link, secret: String?, sceneId: String): ActionResult = ActionResult.Failed(RunReason.UNKNOWN)
+
+    /** حُذف الاتصال: تنظيف خارج الهاتف إن لزم (المنصات السحابية تلغي الربط على الخادم). */
+    suspend fun forget(link: Link) = Unit
 }
 
 /** تحويل نتيجة HTTP إلى نتيجة إجراء. */

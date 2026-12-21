@@ -79,6 +79,7 @@ object AutoLabels {
         RunReason.DEVICE_UNREACHABLE -> R.string.r_device
         RunReason.NETWORK -> R.string.r_network
         RunReason.URL_NOT_ALLOWED -> R.string.r_url
+        RunReason.ACCOUNT_RELINK -> R.string.r_relink
         RunReason.SHIZUKU_REQUIRED -> R.string.r_shizuku
         RunReason.BACKGROUND_START_BLOCKED -> R.string.r_background
         RunReason.UNKNOWN -> R.string.r_unknown

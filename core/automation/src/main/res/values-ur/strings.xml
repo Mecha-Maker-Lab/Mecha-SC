@@ -13,6 +13,7 @@
     <string name="au_r_device">ڈیوائس نے جواب نہیں دیا۔</string>
     <string name="au_r_network">نیٹ ورک نہیں یا سرور نے جواب نہیں دیا۔</string>
     <string name="au_r_url">یہ لنک اجازت یافتہ نہیں (HTTP صرف گھر کے نیٹ ورک پر چلتا ہے)۔</string>
+    <string name="au_r_relink">کلاؤڈ پلیٹ فارم کا ربط ختم ہو گیا (ڈیوائسز سے دوبارہ سائن ان کریں)۔</string>
     <string name="au_r_shizuku">اس عمل کے لیے Shizuku ضروری ہے۔</string>
     <string name="au_r_background">Android نے پس منظر سے کھولنا روک دیا۔</string>
     <string name="au_r_unknown">کچھ غلط ہو گیا۔</string>

@@ -32,6 +32,14 @@
 | `POST /v1/purchases/verify` | `{"productId","purchaseToken"}` | غلاف الاستحقاق بعد التحديث |
 | `POST /v1/config` | — | غلاف `kind:"config"` بالقيم البعيدة |
 | `GET /v1/rewards/ssv` | استدعاء AdMob SSV | `{"granted":true/false}`، أو 400 للتوقيع غير الصالح |
+| `POST /v1/cloud/platforms` | — | `{"platforms":["smartthings","tuya"]}` (المهيّأة فقط) |
+| `POST /v1/cloud/start` | `{"platform"}` | `{"url"}` صفحة تسجيل الدخول لدى المنصة |
+| `GET /v1/cloud/callback` | `code`, `state` من المنصة | تحويل 302 إلى `supercontroller://cloud?result=ok&platform=…` أو `?result=error&code=…` |
+| `POST /v1/cloud/devices` | `{"platform"}` | `{"devices":[{"id","name","kind","on"}]}` |
+| `POST /v1/cloud/scenes` | `{"platform"}` | `{"scenes":[{"id","name"}]}` |
+| `POST /v1/cloud/command` | `{"platform","deviceId","attribute","value"}` | `{"ok":true}` |
+| `POST /v1/cloud/scene` | `{"platform","sceneId"}` | `{"ok":true}` |
+| `POST /v1/cloud/unlink` | `{"platform"}` | `{"ok":true}` |
 
 ## قواعد الرموز
 
@@ -56,15 +64,25 @@
   - السحب (12) يلغي الاشتراك فورًا.
   - الاسترداد يخصم الحزمة أو يلغي الاشتراك.
 
+## المنصات السحابية
+
+- **الربط:** OAuth بكود تفويض. يُنشئ الخادم `state` لمرة واحدة صالحًا 10 دقائق، ويبادل الكود بنفسه.
+- **الرموز:** مشفّرة بـ AES-256-GCM بمفتاح `tokenKey`، مربوطة بالمستخدم والمنصة. لا تصل إلى التطبيق أبدًا.
+- **التجديد:** قبل الانتهاء بدقيقة، ومرة واحدة بعد خطأ مصادقة. إن فشل يرجع `cloud_relink`.
+- **أسرار المنصات:** في السر `CLOUD_CREDENTIALS` فقط، ولا تُشحن في الـ APK.
+- **Google Home:** لا تكامل، لأن الـ SDK العام ما زال تجريبيًا. **Alexa:** عبر Webhook فقط.
+
 ## رموز الأخطاء
 
 `app_check_failed`, `unauthenticated`, `invalid_install`, `install_conflict`, `rate_limited`, `invalid_request`,
 `unknown_product`, `purchase_invalid`, `purchase_pending`, `purchase_owned_elsewhere`, `subscription_inactive`,
-`not_found`, `invalid_signature`, `internal`.
+`not_found`, `invalid_signature`, `internal`,
+`invalid_platform`, `cloud_not_configured`, `cloud_not_linked`, `cloud_relink`, `cloud_unreachable`, `cloud_denied`, `invalid_command`.
 
 ## البيانات (Firestore)
 
 قواعد Firestore ترفض كل وصول من العملاء، والكتابة عبر Admin SDK فقط. المجموعات:
 
 - **دائمة:** `users`, `installs`, `purchases` (المفتاح بصمة SHA-256 للرمز، لا الرمز نفسه), `config/app`.
-- **مؤقتة:** `leases`, `spends`, `rewards`, `ratelimits`. لكل منها حقل `expireAt` لسياسة TTL.
+- **دائمة أيضًا:** `cloudLinks` (رموز مشفّرة فقط، المفتاح `{uid}_{platform}`).
+- **مؤقتة:** `leases`, `spends`, `rewards`, `ratelimits`, `cloudStates`. لكل منها حقل `expireAt` لسياسة TTL.

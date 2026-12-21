@@ -13,6 +13,7 @@
     <string name="au_r_device">デバイスが応答しませんでした。</string>
     <string name="au_r_network">ネットワークがないか、サーバーが応答しませんでした。</string>
     <string name="au_r_url">このリンクは許可されていません（HTTP は自宅のネットワークでのみ使えます）。</string>
+    <string name="au_r_relink">クラウドプラットフォームの連携が切れました（「デバイス」から再ログインしてください）。</string>
     <string name="au_r_shizuku">このアクションには Shizuku が必要です。</string>
     <string name="au_r_background">Android がバックグラウンドからの起動をブロックしました。</string>
     <string name="au_r_unknown">問題が発生しました。</string>

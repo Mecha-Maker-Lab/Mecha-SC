@@ -42,6 +42,12 @@ firebase functions:secrets:set ENTITLEMENT_SIGNING_KEY --data-file signing-key.l
 shred -u signing-key.local
 ```
 
+السر `CLOUD_CREDENTIALS` مطلوب للنشر. إن لم تستخدم المنصات السحابية الآن، ضع فيه `{}`، فتختفي المنصات من التطبيق:
+
+```bash
+printf '{}' | firebase functions:secrets:set CLOUD_CREDENTIALS --data-file -
+```
+
 ## 3. النشر
 
 ```bash
@@ -81,7 +87,7 @@ gcloud pubsub topics add-iam-policy-binding play-rtdn --member=serviceAccount:go
 ## 7. TTL (تنظيف تلقائي)
 
 افتح Firestore ← TTL، وأضف سياسة على الحقل `expireAt` لكل مجموعة من هذه المجموعات:
-`leases`، `spends`، `rewards`، `ratelimits`.
+`leases`، `spends`، `rewards`، `ratelimits`، `cloudStates`.
 
 ## 8. القيم البعيدة (اختياري)
 
@@ -115,6 +121,53 @@ gcloud pubsub topics add-iam-policy-binding play-rtdn --member=serviceAccount:go
 3. عدّل اسم الأتمتة على أ ومفتاحها على ب، ثم زامن الاثنين: يبقى التعديلان معًا.
 4. من myaccount.google.com ← Security ← Third-party access: أزل وصول التطبيق. على الهاتف «زامن الآن»:
    تظهر رسالة وزر «أعد الربط»، والبيانات المحلية سليمة.
+
+## 10. المنصات السحابية: SmartThings وTuya (اختياري)
+
+يبادل الخادم رموز الدخول ويحفظها مشفّرة. أسرار المنصات لا تدخل التطبيق ولا المستودع.
+عنوان العودة (Redirect URL) لكل منصة هو: `<SC_SERVER_URL>/v1/cloud/callback`
+
+1. **مفتاح التشفير:** 32 بايت عشوائية، تُولَّد مرة واحدة ولا تتغير، وإلا يلزم إعادة ربط كل المستخدمين:
+
+```bash
+openssl rand -base64 32
+```
+
+2. **SmartThings:** ثبّت SmartThings CLI، ثم أنشئ تطبيق OAuth-In:
+
+```bash
+smartthings apps:create
+```
+
+   - اختر النوع OAuth-In App، وضع عنوان العودة أعلاه.
+   - النطاقات: `r:devices:*`، `x:devices:*`، `r:scenes:*`، `x:scenes:*`، `r:locations:*`.
+   - انسخ Client ID وClient Secret (يظهر السر مرة واحدة).
+3. **Tuya:** في Tuya IoT Platform أنشئ مشروع Cloud من نوع Smart Home، واختر مركز البيانات الأقرب لمستخدميك.
+   - انسخ Access ID وAccess Secret وعنوان API لمركز البيانات (مثل `https://openapi.tuyaeu.com`).
+   - فعّل تفويض OAuth للمستخدمين، وضع عنوان العودة أعلاه، وانسخ رابط صفحة التفويض كما تعرضه المنصة.
+4. **اكتب الملف** `cloud.local` (محذوف من git بقاعدة `*.local`). احذف أي منصة لا تستخدمها:
+
+```json
+{
+  "tokenKey": "<ناتج الخطوة 1>",
+  "smartthings": { "clientId": "<...>", "clientSecret": "<...>" },
+  "tuya": { "clientId": "<...>", "clientSecret": "<...>", "host": "https://openapi.tuyaeu.com", "authUrl": "<رابط صفحة التفويض>" }
+}
+```
+
+```bash
+firebase functions:secrets:set CLOUD_CREDENTIALS --data-file cloud.local && shred -u cloud.local
+```
+
+```bash
+cd server && firebase deploy --only functions
+```
+
+5. **اختبر بحساب حقيقي:** التطبيق ← الأجهزة ← أضف ← SmartThings أو Tuya ← سجّل الدخول. تظهر أجهزتك خلال ثوانٍ.
+   - رابط تبادل Tuya لم يُختبر بحساب حقيقي بعد، فهذه الخطوة ضرورية قبل الإصدار.
+
+**Google Home:** لا تكامل مباشر، لأن الـ SDK الرسمي ما زال تجريبيًا. أجهزة Matter تعمل عبر Home Assistant أو SmartThings.
+**Alexa:** لا توجد واجهة رسمية للتحكم من تطبيقات أخرى. يمكن استخدام جهاز Webhook مع خدمة وسيطة تشغّل روتين Alexa.
 
 ## الاختبار محليًا
 

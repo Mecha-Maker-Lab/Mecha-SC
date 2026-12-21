@@ -105,6 +105,15 @@
     <string name="dv_e_bluetooth">آلات کی فہرست نہیں کھل سکی یا آلے تک رسائی نہیں ہوئی۔ بلوٹوتھ آن کریں، آلہ قریب رکھیں اور دوبارہ کوشش کریں۔</string>
     <string name="dv_e_ble_permission">جڑنے کے لیے قریبی آلات تک رسائی کی اجازت دیں۔</string>
     <string name="dv_p_pc">کمپیوٹر (بلوٹوتھ)</string>
+    <string name="dv_p_smartthings">SmartThings</string>
+    <string name="dv_p_tuya">Tuya / Smart Life</string>
+    <string name="dv_g_cloud">آپ براؤزر میں پلیٹ فارم کے اپنے صفحے پر سائن ان کرتے ہیں، اس لیے آپ کا پاس ورڈ کبھی ایپ تک نہیں پہنچتا۔ رسائی کی کلید ہمارے سرور پر خفیہ شدہ محفوظ ہوتی ہے اور صرف آپ کے منتخب کردہ آلات کو کنٹرول کرنے کے لیے استعمال ہوتی ہے۔ آلات ہٹانے سے یہ حذف ہو جاتی ہے۔</string>
+    <string name="dv_cloud_signin">سائن ان کریں</string>
+    <string name="dv_cloud_waiting">سائن ان کے بعد یہاں واپس آئیں۔ اگر آپ کے آلات نظر نہ آئیں تو «جاری رکھیں» پر ٹیپ کریں۔</string>
+    <string name="dv_cloud_continue">جاری رکھیں</string>
+    <string name="dv_e_cloud_denied">سائن ان منسوخ ہو گیا یا ناکام رہا۔ دوبارہ کوشش کریں۔</string>
+    <string name="dv_google_title">Google Home</string>
+    <string name="dv_google_body">دوسری ایپس کو Google Home آلات کنٹرول کرنے دینے والی Google کی کٹ ابھی آزمائشی ہے، اس لیے شامل نہیں کی گئی۔ Matter آلات Home Assistant یا SmartThings کے ذریعے کام کرتے ہیں۔</string>
     <string name="dv_g_pc">آپ کا فون بلوٹوتھ کی بورڈ اور ماؤس بن جاتا ہے؛ کمپیوٹر پر کچھ انسٹال نہیں ہوتا۔ پہلی بار «فون کو نظر آنے والا بنائیں» دبائیں، پھر کمپیوٹر کی بلوٹوتھ ترتیبات میں یہ فون شامل کریں۔ پھر نیچے سے کمپیوٹر منتخب کریں۔</string>
     <string name="dv_pc_visible">فون کو نظر آنے والا بنائیں</string>
     <string name="dv_pc_none">ابھی کوئی جوڑا گیا آلہ نہیں۔</string>

@@ -151,6 +151,7 @@
     <string name="r_device">设备没有响应</string>
     <string name="r_network">没有网络</string>
     <string name="r_url">链接不被允许</string>
+    <string name="r_relink">请重新登录该平台</string>
     <string name="r_shizuku">需要 Shizuku</string>
     <string name="r_background">Android 阻止了后台启动；请点按通知</string>
     <string name="r_unknown">未知错误</string>

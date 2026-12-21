@@ -12,6 +12,7 @@
     <string name="au_r_device">the device did not respond.</string>
     <string name="au_r_network">no network or the server did not answer.</string>
     <string name="au_r_url">the link is not allowed (HTTP works on the home network only).</string>
+    <string name="au_r_relink">the cloud platform link expired (sign in again from Devices).</string>
     <string name="au_r_shizuku">this action needs Shizuku.</string>
     <string name="au_r_background">Android blocked opening it from the background.</string>
     <string name="au_r_unknown">something went wrong.</string>

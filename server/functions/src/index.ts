@@ -11,12 +11,16 @@ import { loadPrivateKey } from "./envelope";
 import { makeApi } from "./http";
 import { GooglePlayApi } from "./play";
 import { RtdnMessage, Service } from "./service";
+import { CloudCredentials, CloudService, platformsFrom, tokenKeyFrom } from "./cloudService";
 import { googleKeys } from "./ssv";
 
 initializeApp();
 
 /** مفتاح التوقيع الخاص في Secret Manager فقط. */
 const signingKey = defineSecret("ENTITLEMENT_SIGNING_KEY");
+
+/** بيانات اعتماد SmartThings وTuya ومفتاح تشفير الرموز (JSON). يكفي "{}" حتى يجهّز المالك المنصات. */
+const cloudCredentials = defineSecret("CLOUD_CREDENTIALS");
 
 let service: Service | null = null;
 const getService = () => {
@@ -25,6 +29,22 @@ const getService = () => {
     service = new Service(getFirestore(), new GooglePlayApi(), () => key);
   }
   return service;
+};
+
+let cloud: CloudService | null = null;
+const getCloud = () => {
+  if (!cloud) {
+    let creds: CloudCredentials = {};
+    try {
+      creds = JSON.parse(cloudCredentials.value() || "{}") as CloudCredentials;
+    } catch {
+      console.error("cloud_credentials_invalid");
+    }
+    const project = process.env.GCLOUD_PROJECT ?? "";
+    const redirect = `https://${REGION}-${project}.cloudfunctions.net/api/v1/cloud/callback`;
+    cloud = new CloudService(getFirestore(), platformsFrom(creds, redirect), tokenKeyFrom(creds));
+  }
+  return cloud;
 };
 
 const verifiers = {
@@ -47,8 +67,8 @@ const verifiers = {
 };
 
 export const api = onRequest(
-  { region: REGION, secrets: [signingKey], maxInstances: 10, concurrency: 40, memory: "256MiB", timeoutSeconds: 30 },
-  (req, res) => makeApi(getService(), verifiers, googleKeys)(req, res),
+  { region: REGION, secrets: [signingKey, cloudCredentials], maxInstances: 10, concurrency: 40, memory: "256MiB", timeoutSeconds: 30 },
+  (req, res) => makeApi(getService(), verifiers, googleKeys, getCloud())(req, res),
 );
 
 /** الموضوع الذي يربطه المالك في Play Console ‏(Monetization setup ← Real-time notifications). */

@@ -1,5 +1,7 @@
 package com.mmlab.supercontroller.edition
 
+import com.mmlab.supercontroller.core.domain.devices.CloudApi
+import com.mmlab.supercontroller.core.domain.devices.NoCloud
 import com.mmlab.supercontroller.core.domain.edition.Edition
 import com.mmlab.supercontroller.core.domain.monetization.PurchaseResult
 import com.mmlab.supercontroller.core.domain.monetization.RewardKind
@@ -33,6 +35,9 @@ object EditionModule {
 
     @Provides
     fun linker(): AccountLinker = NoLinker
+
+    @Provides
+    fun cloud(): CloudApi = NoCloud
 }
 
 /** فتح المالك: موجود في مصدر owner وحده، ويتحقق اختبار من غيابه عن APK المتجر. */

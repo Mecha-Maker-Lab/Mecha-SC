@@ -104,6 +104,15 @@
     <string name="dv_e_bluetooth">Could not open the device list or reach the device. Turn on Bluetooth, keep the device close and try again.</string>
     <string name="dv_e_ble_permission">Allow access to nearby devices to connect to it.</string>
     <string name="dv_p_pc">Computer (Bluetooth)</string>
+    <string name="dv_p_smartthings">SmartThings</string>
+    <string name="dv_p_tuya">Tuya / Smart Life</string>
+    <string name="dv_g_cloud">You sign in on the platform’s own page in your browser, so your password never reaches this app. The access key is stored encrypted on our server and used only to control the devices you choose. Removing the devices deletes it.</string>
+    <string name="dv_cloud_signin">Sign in</string>
+    <string name="dv_cloud_waiting">After signing in, return here. If your devices don’t appear, tap Continue.</string>
+    <string name="dv_cloud_continue">Continue</string>
+    <string name="dv_e_cloud_denied">Sign-in was cancelled or failed. Try again.</string>
+    <string name="dv_google_title">Google Home</string>
+    <string name="dv_google_body">Google’s kit for other apps to control Google Home devices is still in preview, so it isn’t included. Matter devices work through Home Assistant or SmartThings.</string>
     <string name="dv_g_pc">Your phone becomes a Bluetooth keyboard and mouse; nothing is installed on the computer. The first time, tap “Make phone visible”, then add this phone in the computer’s Bluetooth settings. Then choose the computer below.</string>
     <string name="dv_pc_visible">Make phone visible</string>
     <string name="dv_pc_none">No paired devices yet.</string>

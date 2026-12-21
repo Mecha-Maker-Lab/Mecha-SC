@@ -105,6 +105,15 @@
     <string name="dv_e_bluetooth">Cihaz listesi açılamadı veya cihaza ulaşılamadı. Bluetooth’u açın, cihazı yakın tutun ve yeniden deneyin.</string>
     <string name="dv_e_ble_permission">Bağlanmak için yakındaki cihazlara erişime izin verin.</string>
     <string name="dv_p_pc">Bilgisayar (Bluetooth)</string>
+    <string name="dv_p_smartthings">SmartThings</string>
+    <string name="dv_p_tuya">Tuya / Smart Life</string>
+    <string name="dv_g_cloud">Platformun kendi sayfasında tarayıcıda giriş yaparsınız; şifreniz uygulamaya hiç ulaşmaz. Erişim anahtarı sunucumuzda şifreli saklanır ve yalnızca seçtiğiniz cihazları kontrol etmek için kullanılır. Cihazları kaldırmak onu siler.</string>
+    <string name="dv_cloud_signin">Giriş yap</string>
+    <string name="dv_cloud_waiting">Giriş yaptıktan sonra buraya dönün. Cihazlarınız görünmezse Devam’a dokunun.</string>
+    <string name="dv_cloud_continue">Devam</string>
+    <string name="dv_e_cloud_denied">Giriş iptal edildi veya başarısız oldu. Tekrar deneyin.</string>
+    <string name="dv_google_title">Google Home</string>
+    <string name="dv_google_body">Google’ın diğer uygulamaların Google Home cihazlarını kontrol etmesine yönelik kiti hâlâ önizlemede olduğundan dahil edilmedi. Matter cihazları Home Assistant veya SmartThings üzerinden çalışır.</string>
     <string name="dv_g_pc">Telefonunuz Bluetooth klavye ve fareye dönüşür; bilgisayara hiçbir şey yüklenmez. İlk seferde “Telefonu görünür yap”a dokunun, sonra bu telefonu bilgisayarın Bluetooth ayarlarından ekleyin. Ardından aşağıdan bilgisayarı seçin.</string>
     <string name="dv_pc_visible">Telefonu görünür yap</string>
     <string name="dv_pc_none">Henüz eşlenmiş cihaz yok.</string>

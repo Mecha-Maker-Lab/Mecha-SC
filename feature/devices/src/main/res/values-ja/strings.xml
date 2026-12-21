@@ -105,6 +105,15 @@
     <string name="dv_e_bluetooth">機器の一覧を開けないか、機器に接続できませんでした。Bluetoothをオンにし、機器を近づけてもう一度お試しください。</string>
     <string name="dv_e_ble_permission">接続するには付近のデバイスへのアクセスを許可してください。</string>
     <string name="dv_p_pc">パソコン（Bluetooth）</string>
+    <string name="dv_p_smartthings">SmartThings</string>
+    <string name="dv_p_tuya">Tuya / Smart Life</string>
+    <string name="dv_g_cloud">ブラウザでプラットフォーム自身のページにログインするため、パスワードがこのアプリに届くことはありません。アクセスキーは当社サーバーに暗号化して保存され、選んだデバイスの操作にのみ使われます。デバイスを削除するとキーも削除されます。</string>
+    <string name="dv_cloud_signin">ログイン</string>
+    <string name="dv_cloud_waiting">ログイン後、ここに戻ってください。デバイスが表示されない場合は「続ける」をタップします。</string>
+    <string name="dv_cloud_continue">続ける</string>
+    <string name="dv_e_cloud_denied">ログインがキャンセルされたか失敗しました。もう一度お試しください。</string>
+    <string name="dv_google_title">Google Home</string>
+    <string name="dv_google_body">他のアプリから Google Home デバイスを操作するための Google のキットはまだプレビュー版のため、含めていません。Matter デバイスは Home Assistant または SmartThings 経由で使えます。</string>
     <string name="dv_g_pc">スマートフォンがBluetoothキーボードとマウスになります。パソコンには何もインストールしません。初回は「スマートフォンを検出可能にする」をタップし、パソコンのBluetooth設定でこのスマートフォンを追加してから、下でパソコンを選んでください。</string>
     <string name="dv_pc_visible">スマートフォンを検出可能にする</string>
     <string name="dv_pc_none">ペアリング済みの機器はまだありません。</string>

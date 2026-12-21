@@ -8,6 +8,8 @@ import com.mmlab.supercontroller.core.devices.ble.BleScanner
 import com.mmlab.supercontroller.core.devices.ble.FakeGatt
 import com.mmlab.supercontroller.core.devices.ble.Gatt
 import com.mmlab.supercontroller.core.devices.ble.GattOpener
+import com.mmlab.supercontroller.core.devices.cloud.CloudReturn
+import com.mmlab.supercontroller.core.devices.cloud.CloudSetup
 import com.mmlab.supercontroller.core.devices.hid.HidHost
 import com.mmlab.supercontroller.core.devices.hid.PcConnector
 import com.mmlab.supercontroller.core.devices.ir.IrConnector
@@ -16,6 +18,9 @@ import com.mmlab.supercontroller.core.devices.ir.IrEmitter
 import com.mmlab.supercontroller.core.devices.ir.IrTransmission
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.automation.RunReason
+import com.mmlab.supercontroller.core.domain.devices.CloudApi
+import com.mmlab.supercontroller.core.domain.devices.CloudDevice
+import com.mmlab.supercontroller.core.domain.devices.CloudReply
 import com.mmlab.supercontroller.core.domain.devices.DeviceKind
 import com.mmlab.supercontroller.core.domain.devices.Platform
 import com.mmlab.supercontroller.core.domain.devices.TvKey
@@ -58,6 +63,25 @@ class DeviceHubTest {
         override fun transmit(t: IrTransmission) = sent.add(t)
     }
 
+    // خادم سحابي وهمي: مصباح SmartThings، ويسجّل الأوامر وإلغاء الربط
+    private object FakeCloud : CloudApi {
+        var relink = false
+        val commands = mutableListOf<String>()
+        val unlinked = mutableListOf<Platform>()
+        override val available = true
+        override suspend fun platforms() = setOf(Platform.SMARTTHINGS)
+        override suspend fun start(platform: Platform) = "https://example.com/auth"
+        override suspend fun devices(platform: Platform): CloudReply<List<CloudDevice>> =
+            if (relink) CloudReply.Relink else CloudReply.Ok(listOf(CloudDevice("lamp1", "Desk lamp", "LIGHT", false)))
+        override suspend fun scenes(platform: Platform): CloudReply<List<Pair<String, String>>> = CloudReply.Ok(listOf("s1" to "Movie"))
+        override suspend fun command(platform: Platform, deviceId: String, attribute: String, value: String): CloudReply<Unit> {
+            commands += "$deviceId:$attribute=$value"
+            return if (relink) CloudReply.Relink else CloudReply.Ok(Unit)
+        }
+        override suspend fun runScene(platform: Platform, sceneId: String): CloudReply<Unit> = CloudReply.Ok(Unit)
+        override suspend fun unlink(platform: Platform): Boolean = unlinked.add(platform)
+    }
+
     // جهاز Bluetooth وهمي: تنبيه وبطارية
     private val gatt = GattOpener { FakeGatt(listOf(Gatt.IMMEDIATE_ALERT, Gatt.BATTERY), mapOf(Gatt.BATTERY_LEVEL to byteArrayOf(77))) }
     private val devicesStore = DevicesStore(context)
@@ -74,6 +98,7 @@ class DeviceHubTest {
         WakeOnLanConnector(io),
         TvSetup(context, secrets, SamsungConnector(http, io), WebOsConnector(io), AndroidTvConnector(FakeIdentity, io), FireTvConnector(FakeIdentity, io)),
         PhoneConnectors(ir, BleConnector(gatt), BleScanner(context), PcConnector(hid, devicesStore), hid),
+        CloudSetup(FakeCloud, devicesStore),
     )
 
     // هوية بلا Keystore (لا تُستعمل في هذه الاختبارات)
@@ -87,6 +112,41 @@ class DeviceHubTest {
         shadowOf(ApplicationProvider.getApplicationContext<android.app.Application>()).grantPermissions(LocalNetwork.PERMISSION)
         // مخزن DataStore واحد للعملية كلها: نبدأ كل اختبار فارغًا
         runBlocking { hub.forgetAll() }
+        FakeCloud.relink = false
+        FakeCloud.commands.clear()
+        FakeCloud.unlinked.clear()
+    }
+
+    @Test fun cloudReturnLinkTrustsOnlyKnownValues() {
+        val setup = CloudSetup(FakeCloud, devicesStore)
+        setup.onReturn("ok", "smartthings", null)
+        assertThat(setup.returns.value).isEqualTo(CloudReturn(Platform.SMARTTHINGS, true))
+        // رابط من خارج التطبيق بمنصة غير معروفة لا يُعد نجاحًا
+        setup.onReturn("ok", "evil", "x".repeat(500))
+        assertThat(setup.returns.value?.ok).isFalse()
+        assertThat(setup.returns.value?.code?.length).isEqualTo(40)
+        setup.consumed()
+        assertThat(setup.returns.value).isNull()
+    }
+
+    @Test fun cloudDevicesWorkThroughTheServerAndUnlinkWhenRemoved() = runBlocking {
+        val setup = CloudSetup(FakeCloud, devicesStore)
+        val r = setup.finish(Platform.SMARTTHINGS) as LinkResult.Ready
+        assertThat(r.remotes.single().kind).isEqualTo(DeviceKind.LIGHT)
+        hub.confirm(r.link, r.remotes)
+        val lamp = hub.devices.first().single()
+        assertThat(hub.power(lamp.id, true)).isEqualTo(ActionResult.Done)
+        assertThat(hub.setValue(lamp.id, "brightness", "40")).isEqualTo(ActionResult.Done)
+        assertThat(FakeCloud.commands).containsExactly("lamp1:power=on", "lamp1:level=40").inOrder()
+        // انتهاء الربط على الخادم يصبح سببًا واضحًا للمستخدم
+        FakeCloud.relink = true
+        assertThat(hub.power(lamp.id, false)).isEqualTo(ActionResult.Failed(RunReason.ACCOUNT_RELINK))
+        // إعادة الربط تستخدم الاتصال نفسه، وحذف آخر جهاز يلغي الربط على الخادم
+        FakeCloud.relink = false
+        assertThat((setup.finish(Platform.SMARTTHINGS) as LinkResult.Ready).link.id).isEqualTo(r.link.id)
+        hub.remove(lamp.id)
+        assertThat(FakeCloud.unlinked).containsExactly(Platform.SMARTTHINGS)
+        assertThat(secrets.map).isEmpty()
     }
 
     @Test fun localNetworkPermissionIsRequiredOnNewAndroid() = runBlocking {

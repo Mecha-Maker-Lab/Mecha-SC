@@ -104,6 +104,15 @@
     <string name="dv_e_bluetooth">تعذّر فتح قائمة الأجهزة أو الوصول إلى الجهاز. شغّل Bluetooth وقرّب الجهاز وحاول مرة أخرى.</string>
     <string name="dv_e_ble_permission">اسمح بالوصول إلى الأجهزة القريبة للاتصال به.</string>
     <string name="dv_p_pc">كمبيوتر (Bluetooth)</string>
+    <string name="dv_p_smartthings">SmartThings</string>
+    <string name="dv_p_tuya">Tuya / Smart Life</string>
+    <string name="dv_g_cloud">تسجّل الدخول في صفحة المنصة نفسها داخل المتصفح، فكلمة مرورك لا تصل إلى التطبيق أبدًا. مفتاح الوصول يُحفظ مشفّرًا على خادمنا ويُستخدم فقط للتحكم بالأجهزة التي تختارها. حذف الأجهزة يحذفه.</string>
+    <string name="dv_cloud_signin">سجّل الدخول</string>
+    <string name="dv_cloud_waiting">بعد تسجيل الدخول عُد إلى هنا. إن لم تظهر أجهزتك، اضغط «متابعة».</string>
+    <string name="dv_cloud_continue">متابعة</string>
+    <string name="dv_e_cloud_denied">أُلغي تسجيل الدخول أو فشل. حاول مرة أخرى.</string>
+    <string name="dv_google_title">Google Home</string>
+    <string name="dv_google_body">أدوات Google التي تتيح للتطبيقات الأخرى التحكم بأجهزة Google Home ما زالت تجريبية، لذلك لم تُضمَّن. أجهزة Matter تعمل عبر Home Assistant أو SmartThings.</string>
     <string name="dv_g_pc">يصبح هاتفك لوحة مفاتيح وفأرة عبر Bluetooth، بلا تثبيت أي شيء على الكمبيوتر. أول مرة: اضغط «اجعل الهاتف مرئيًا» ثم أضف هذا الهاتف من إعدادات Bluetooth في الكمبيوتر، ثم اختر الكمبيوتر أدناه.</string>
     <string name="dv_pc_visible">اجعل الهاتف مرئيًا</string>
     <string name="dv_pc_none">لا توجد أجهزة مقترنة بعد.</string>

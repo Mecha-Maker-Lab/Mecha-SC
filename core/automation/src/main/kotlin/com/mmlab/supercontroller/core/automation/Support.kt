@@ -83,6 +83,7 @@ class RunNotifier @Inject constructor(@ApplicationContext private val context: C
             RunReason.DEVICE_UNREACHABLE -> R.string.au_r_device
             RunReason.NETWORK -> R.string.au_r_network
             RunReason.URL_NOT_ALLOWED -> R.string.au_r_url
+            RunReason.ACCOUNT_RELINK -> R.string.au_r_relink
             RunReason.SHIZUKU_REQUIRED -> R.string.au_r_shizuku
             RunReason.BACKGROUND_START_BLOCKED -> R.string.au_r_background
             else -> R.string.au_r_unknown

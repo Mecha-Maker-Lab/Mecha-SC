@@ -3,6 +3,10 @@ import type { Request, Response } from "express";
 import { ApiError, Service } from "./service";
 import { REWARD_KINDS } from "./config";
 import { KeySource, verifySsv } from "./ssv";
+import { CloudService } from "./cloudService";
+
+/** التطبيق يُفتح بعد الربط بهذا الرابط (لا يحمل أي سر). */
+export const APP_RETURN = "supercontroller://cloud";
 
 /** ما يلزم للتحقق من الطلب (يُستبدل في الاختبارات). */
 export interface Verifiers {
@@ -13,7 +17,11 @@ export interface Verifiers {
 
 type Handler = (uid: string, installId: string, body: Record<string, unknown>) => Promise<unknown>;
 
-export function routes(service: Service): Record<string, Handler> {
+export function routes(service: Service, cloud?: CloudService): Record<string, Handler> {
+  const c = () => {
+    if (!cloud) throw new ApiError(503, "cloud_not_configured");
+    return cloud;
+  };
   return {
     "/v1/entitlement": async (uid, install) => ({ envelope: await service.entitlement(uid, install) }),
     "/v1/lease": async (uid, install) => ({ envelope: await service.lease(uid, install) }),
@@ -22,6 +30,23 @@ export function routes(service: Service): Record<string, Handler> {
       envelope: await service.verifyPurchase(uid, install, body.productId as string, body.purchaseToken as string),
     }),
     "/v1/config": async () => ({ envelope: await service.signedConfig() }),
+    // المنصات السحابية: الرموز تبقى في الخادم مشفّرة، والتطبيق يطلب العمليات فقط
+    "/v1/cloud/platforms": async () => ({ platforms: cloud?.configured() ?? [] }),
+    "/v1/cloud/start": async (uid, _install, body) => ({ url: await c().start(uid, body.platform) }),
+    "/v1/cloud/devices": async (uid, _install, body) => ({ devices: await c().devices(uid, body.platform) }),
+    "/v1/cloud/scenes": async (uid, _install, body) => ({ scenes: await c().scenes(uid, body.platform) }),
+    "/v1/cloud/command": async (uid, _install, body) => {
+      await c().command(uid, body.platform, body.deviceId, body.attribute, body.value);
+      return { done: true };
+    },
+    "/v1/cloud/scene": async (uid, _install, body) => {
+      await c().runScene(uid, body.platform, body.sceneId);
+      return { done: true };
+    },
+    "/v1/cloud/unlink": async (uid, _install, body) => {
+      await c().unlink(uid, body.platform);
+      return { done: true };
+    },
   };
 }
 
@@ -30,8 +55,8 @@ const send = (res: Response, status: number, body: unknown) => {
 };
 
 /** المعالج الرئيسي لكل مسارات /v1. لا يُسجَّل أي رمز أو بيانات شخصية. */
-export function makeApi(service: Service, verifiers: Verifiers, ssvKeys: KeySource) {
-  const table = routes(service);
+export function makeApi(service: Service, verifiers: Verifiers, ssvKeys: KeySource, cloud?: CloudService) {
+  const table = routes(service, cloud);
   return async (req: Request, res: Response): Promise<void> => {
     try {
       // AdMob يستدعي هذا المسار مباشرة (GET) والتوقيع هو الحماية
@@ -41,6 +66,20 @@ export function makeApi(service: Service, verifiers: Verifiers, ssvKeys: KeySour
         if (!r) return send(res, 400, { error: "invalid_signature" });
         if (!REWARD_KINDS.includes(r.customData as never)) return send(res, 200, { granted: false });
         return send(res, 200, { granted: await service.reward(r.transactionId, r.userId, r.customData) });
+      }
+      // عودة المستخدم من صفحة دخول المنصة: الحالة لمرة واحدة هي الحماية، ثم يُعاد فتح التطبيق
+      if (req.method === "GET" && req.path === "/v1/cloud/callback") {
+        const q = req.query as Record<string, unknown>;
+        let to = `${APP_RETURN}?result=error`;
+        try {
+          if (!cloud) throw new ApiError(503, "cloud_not_configured");
+          const platform = await cloud.callback(String(q.state ?? ""), String(q.code ?? ""));
+          to = `${APP_RETURN}?result=ok&platform=${platform}`;
+        } catch (e) {
+          to = `${APP_RETURN}?result=error&code=${e instanceof ApiError ? e.code : "internal"}`;
+        }
+        res.set("Cache-Control", "no-store").redirect(302, to);
+        return;
       }
       const handler = table[req.path];
       if (req.method !== "POST" || !handler) return send(res, 404, { error: "not_found" });

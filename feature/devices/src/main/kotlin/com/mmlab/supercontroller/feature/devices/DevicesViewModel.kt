@@ -10,6 +10,7 @@ import com.mmlab.supercontroller.core.devices.LinkResult
 import com.mmlab.supercontroller.core.devices.PhoneConnectors
 import com.mmlab.supercontroller.core.devices.Remote
 import com.mmlab.supercontroller.core.devices.TvSetup
+import com.mmlab.supercontroller.core.devices.cloud.CloudSetup
 import com.mmlab.supercontroller.core.devices.hid.BondedComputer
 import com.mmlab.supercontroller.core.devices.hid.Hid
 import com.mmlab.supercontroller.core.devices.hid.HidState
@@ -26,6 +27,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -58,6 +60,9 @@ sealed interface Setup {
 
     /** لوحة الكمبيوتر: لمس، لوحة مفاتيح، ريموت. */
     data class Pc(val device: Device, val tab: PcTab = PcTab.TOUCHPAD) : Setup
+
+    /** منصة سحابية: شرح، ثم [url] لتفتحه الشاشة في المتصفح، ثم انتظار العودة ([waiting]). */
+    data class Cloud(val platform: Platform, val url: String? = null, val waiting: Boolean = false) : Setup
 }
 
 enum class PcTab { TOUCHPAD, KEYBOARD, REMOTE }
@@ -82,9 +87,23 @@ data class DevicesUiState(
     val pc: HidState = HidState.Unavailable,
     /** حروف لم تُكتب في آخر إرسال (ليست على لوحة US). */
     val pcSkipped: String = "",
+    /** المنصات السحابية المهيّأة على الخادم (فارغة بلا خادم). */
+    val cloudPlatforms: Set<Platform> = emptySet(),
 )
 
-enum class SetupError { PRESS_BUTTON, BAD_CREDENTIALS, UNREACHABLE, NOT_ALLOWED, INVALID, NEEDS_PERMISSION, WRONG_CODE, NO_GATT, BLUETOOTH, BLE_PERMISSION }
+enum class SetupError {
+    PRESS_BUTTON,
+    BAD_CREDENTIALS,
+    UNREACHABLE,
+    NOT_ALLOWED,
+    INVALID,
+    NEEDS_PERMISSION,
+    WRONG_CODE,
+    NO_GATT,
+    BLUETOOTH,
+    BLE_PERMISSION,
+    CLOUD_DENIED,
+}
 
 sealed interface DevicesEvent {
     data object Scan : DevicesEvent
@@ -120,6 +139,11 @@ sealed interface DevicesEvent {
     data class Pc(val command: PcCommand) : DevicesEvent
     data class PcType(val text: String) : DevicesEvent
     data object PcDenied : DevicesEvent
+
+    /** المنصات السحابية: طلب رابط الدخول، وفتحه في المتصفح، والمتابعة يدويًا إن لم تصل العودة. */
+    data object CloudSignIn : DevicesEvent
+    data object CloudOpened : DevicesEvent
+    data object CloudContinue : DevicesEvent
 }
 
 @HiltViewModel
@@ -128,6 +152,7 @@ class DevicesViewModel @Inject constructor(
     private val tvs: TvSetup,
     private val phone: PhoneConnectors,
     private val discovery: Discovery,
+    private val cloud: CloudSetup,
 ) : ViewModel() {
     private val ir: IrConnector get() = phone.ir
     private val local = MutableStateFlow(
@@ -141,6 +166,20 @@ class DevicesViewModel @Inject constructor(
 
     init {
         viewModelScope.launch { runCatching { hub.refresh() } }
+        viewModelScope.launch { cloud.platforms().let { p -> local.update { it.copy(cloudPlatforms = p) } } }
+        // العودة من صفحة الدخول (رابط supercontroller://cloud): نجلب الأجهزة أو نعرض السبب
+        viewModelScope.launch {
+            cloud.returns.filterNotNull().collect { r ->
+                cloud.consumed()
+                val platform = r.platform
+                if (r.ok && platform != null) {
+                    cloudFinish(platform)
+                } else {
+                    val error = if (r.code == "cloud_denied") SetupError.CLOUD_DENIED else SetupError.UNREACHABLE
+                    local.update { it.copy(busy = false, error = error) }
+                }
+            }
+        }
     }
 
     fun onEvent(e: DevicesEvent) {
@@ -151,6 +190,7 @@ class DevicesViewModel @Inject constructor(
                 Platform.IR -> searchIr("")
                 Platform.BLE -> local.update { it.copy(setup = Setup.Ble, error = null) }
                 Platform.PC_HID -> pcStart()
+                Platform.SMARTTHINGS, Platform.TUYA -> local.update { it.copy(setup = Setup.Cloud(e.platform), error = null) }
                 else -> local.update { it.copy(setup = Setup.Form(e.platform, e.host, e.name), error = null) }
             }
 
@@ -204,6 +244,14 @@ class DevicesViewModel @Inject constructor(
             is DevicesEvent.PcType -> pcType(e.text)
 
             DevicesEvent.PcDenied -> local.update { it.copy(error = SetupError.BLE_PERMISSION) }
+
+            DevicesEvent.CloudSignIn -> cloudSignIn()
+
+            DevicesEvent.CloudOpened -> local.update { s ->
+                (s.setup as? Setup.Cloud)?.let { s.copy(setup = it.copy(url = null, waiting = true)) } ?: s
+            }
+
+            DevicesEvent.CloudContinue -> (local.value.setup as? Setup.Cloud)?.let { cloudFinish(it.platform) }
         }
     }
 
@@ -373,6 +421,32 @@ class DevicesViewModel @Inject constructor(
         local.update { it.copy(pcSkipped = Hid.unsupported(text).joinToString(" ")) }
     }
 
+    // الخادم يعطي رابط صفحة الدخول لدى المنصة؛ الشاشة تفتحه في المتصفح
+    private fun cloudSignIn() {
+        val c = local.value.setup as? Setup.Cloud ?: return
+        local.update { it.copy(busy = true, error = null) }
+        viewModelScope.launch {
+            val url = runCatching { cloud.signInUrl(c.platform) }.getOrNull()
+            local.update { s ->
+                if (url == null) s.copy(busy = false, error = SetupError.UNREACHABLE) else s.copy(busy = false, setup = c.copy(url = url))
+            }
+        }
+    }
+
+    private fun cloudFinish(platform: Platform) {
+        local.update { it.copy(busy = true, error = null, setup = it.setup as? Setup.Cloud ?: Setup.Cloud(platform, waiting = true)) }
+        viewModelScope.launch {
+            val r = cloud.finish(platform)
+            local.update { s ->
+                if (r is LinkResult.Ready) {
+                    s.copy(busy = false, setup = Setup.Choose(r.link, r.remotes, r.remotes.map { it.remoteId }.toSet()))
+                } else {
+                    s.copy(busy = false, error = r.toError())
+                }
+            }
+        }
+    }
+
     /** زر من لوحة التلفاز أو ريموت الأشعة؛ الفشل يظهر سطرًا تحت اللوحة. */
     private fun send(attribute: String, value: String) {
         val d = when (val s = local.value.setup) {
@@ -398,6 +472,6 @@ class DevicesViewModel @Inject constructor(
 
     private companion object {
         const val STOP_TIMEOUT = 5_000L
-        const val SCAN_MS = 8_000L
+        const val SCAN_MS = 12_000L
     }
 }

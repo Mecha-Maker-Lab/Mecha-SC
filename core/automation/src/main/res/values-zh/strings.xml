@@ -13,6 +13,7 @@
     <string name="au_r_device">设备没有响应。</string>
     <string name="au_r_network">没有网络或服务器未响应。</string>
     <string name="au_r_url">不允许该链接（HTTP 仅在家庭网络中可用）。</string>
+    <string name="au_r_relink">云平台连接已过期（请在“设备”中重新登录）。</string>
     <string name="au_r_shizuku">此操作需要 Shizuku。</string>
     <string name="au_r_background">Android 阻止了从后台打开。</string>
     <string name="au_r_unknown">出了点问题。</string>

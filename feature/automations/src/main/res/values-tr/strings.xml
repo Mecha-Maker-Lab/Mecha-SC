@@ -151,6 +151,7 @@
     <string name="r_device">Cihaz yanıt vermedi</string>
     <string name="r_network">Ağ yok</string>
     <string name="r_url">Bağlantıya izin verilmiyor</string>
+    <string name="r_relink">Platforma yeniden giriş yapın</string>
     <string name="r_shizuku">Shizuku gerekir</string>
     <string name="r_background">Android arka planda başlatmayı engelledi; bildirime dokun</string>
     <string name="r_unknown">Bilinmeyen hata</string>

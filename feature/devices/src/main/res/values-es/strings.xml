@@ -105,6 +105,15 @@
     <string name="dv_e_bluetooth">No se pudo abrir la lista de dispositivos ni conectar con el dispositivo. Activa el Bluetooth, acércalo y vuelve a intentarlo.</string>
     <string name="dv_e_ble_permission">Permite el acceso a dispositivos cercanos para conectarte.</string>
     <string name="dv_p_pc">Computadora (Bluetooth)</string>
+    <string name="dv_p_smartthings">SmartThings</string>
+    <string name="dv_p_tuya">Tuya / Smart Life</string>
+    <string name="dv_g_cloud">Inicias sesión en la página de la propia plataforma en tu navegador, así que tu contraseña nunca llega a la app. La clave de acceso se guarda cifrada en nuestro servidor y solo se usa para controlar los dispositivos que elijas. Quitar los dispositivos la borra.</string>
+    <string name="dv_cloud_signin">Iniciar sesión</string>
+    <string name="dv_cloud_waiting">Después de iniciar sesión, vuelve aquí. Si tus dispositivos no aparecen, toca Continuar.</string>
+    <string name="dv_cloud_continue">Continuar</string>
+    <string name="dv_e_cloud_denied">El inicio de sesión se canceló o falló. Inténtalo de nuevo.</string>
+    <string name="dv_google_title">Google Home</string>
+    <string name="dv_google_body">El kit de Google para que otras apps controlen dispositivos Google Home sigue en versión preliminar, así que no se incluye. Los dispositivos Matter funcionan mediante Home Assistant o SmartThings.</string>
     <string name="dv_g_pc">Tu teléfono se convierte en teclado y ratón Bluetooth; no se instala nada en la computadora. La primera vez, toca «Hacer visible el teléfono» y añade este teléfono en los ajustes Bluetooth de la computadora. Luego elige la computadora abajo.</string>
     <string name="dv_pc_visible">Hacer visible el teléfono</string>
     <string name="dv_pc_none">Aún no hay dispositivos vinculados.</string>

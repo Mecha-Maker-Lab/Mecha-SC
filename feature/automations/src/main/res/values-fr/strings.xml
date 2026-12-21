@@ -151,6 +151,7 @@
     <string name="r_device">L’appareil n’a pas répondu</string>
     <string name="r_network">Pas de réseau</string>
     <string name="r_url">Lien non autorisé</string>
+    <string name="r_relink">Reconnectez-vous à la plateforme</string>
     <string name="r_shizuku">Nécessite Shizuku</string>
     <string name="r_background">Android a bloqué un démarrage en arrière-plan ; touchez la notification</string>
     <string name="r_unknown">Erreur inconnue</string>

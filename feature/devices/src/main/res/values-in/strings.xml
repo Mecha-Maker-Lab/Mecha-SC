@@ -105,6 +105,15 @@
     <string name="dv_e_bluetooth">Tidak dapat membuka daftar perangkat atau menjangkau perangkat. Aktifkan Bluetooth, dekatkan perangkat, lalu coba lagi.</string>
     <string name="dv_e_ble_permission">Izinkan akses ke perangkat di sekitar untuk terhubung.</string>
     <string name="dv_p_pc">Komputer (Bluetooth)</string>
+    <string name="dv_p_smartthings">SmartThings</string>
+    <string name="dv_p_tuya">Tuya / Smart Life</string>
+    <string name="dv_g_cloud">Anda masuk di halaman platform itu sendiri di browser, jadi kata sandi Anda tidak pernah sampai ke aplikasi. Kunci akses disimpan terenkripsi di server kami dan hanya dipakai untuk mengontrol perangkat yang Anda pilih. Menghapus perangkat akan menghapusnya.</string>
+    <string name="dv_cloud_signin">Masuk</string>
+    <string name="dv_cloud_waiting">Setelah masuk, kembali ke sini. Jika perangkat Anda tidak muncul, ketuk Lanjutkan.</string>
+    <string name="dv_cloud_continue">Lanjutkan</string>
+    <string name="dv_e_cloud_denied">Proses masuk dibatalkan atau gagal. Coba lagi.</string>
+    <string name="dv_google_title">Google Home</string>
+    <string name="dv_google_body">Kit Google agar aplikasi lain dapat mengontrol perangkat Google Home masih berupa pratinjau, jadi tidak disertakan. Perangkat Matter berfungsi melalui Home Assistant atau SmartThings.</string>
     <string name="dv_g_pc">Ponsel Anda menjadi keyboard dan mouse Bluetooth; tidak ada yang dipasang di komputer. Pertama kali, ketuk “Buat ponsel terlihat”, lalu tambahkan ponsel ini di pengaturan Bluetooth komputer. Kemudian pilih komputer di bawah.</string>
     <string name="dv_pc_visible">Buat ponsel terlihat</string>
     <string name="dv_pc_none">Belum ada perangkat yang disandingkan.</string>

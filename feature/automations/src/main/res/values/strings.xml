@@ -150,6 +150,7 @@
     <string name="r_device">The device did not respond</string>
     <string name="r_network">No network</string>
     <string name="r_url">Link not allowed</string>
+    <string name="r_relink">Sign in to the platform again</string>
     <string name="r_shizuku">Needs Shizuku</string>
     <string name="r_background">Android blocked a background start; tap the notification</string>
     <string name="r_unknown">Unknown error</string>

@@ -13,6 +13,7 @@
     <string name="au_r_device">cihaz yanıt vermedi.</string>
     <string name="au_r_network">ağ yok ya da sunucu yanıt vermedi.</string>
     <string name="au_r_url">bağlantıya izin verilmiyor (HTTP yalnızca ev ağında çalışır).</string>
+    <string name="au_r_relink">bulut platformu bağlantısının süresi doldu (Cihazlar’dan yeniden giriş yapın).</string>
     <string name="au_r_shizuku">bu eylem Shizuku gerektirir.</string>
     <string name="au_r_background">Android arka plandan açılmasını engelledi.</string>
     <string name="au_r_unknown">bir şeyler ters gitti.</string>

@@ -13,6 +13,7 @@
     <string name="au_r_device">l’appareil n’a pas répondu.</string>
     <string name="au_r_network">pas de réseau ou le serveur n’a pas répondu.</string>
     <string name="au_r_url">le lien n’est pas autorisé (HTTP fonctionne uniquement sur le réseau domestique).</string>
+    <string name="au_r_relink">la liaison à la plateforme cloud a expiré (reconnectez-vous depuis Appareils).</string>
     <string name="au_r_shizuku">cette action nécessite Shizuku.</string>
     <string name="au_r_background">Android a empêché l’ouverture en arrière-plan.</string>
     <string name="au_r_unknown">un problème est survenu.</string>

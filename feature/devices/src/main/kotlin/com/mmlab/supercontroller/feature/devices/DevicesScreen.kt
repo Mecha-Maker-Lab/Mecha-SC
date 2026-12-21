@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -46,6 +47,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.supercontroller.core.devices.LocalNetwork
@@ -92,6 +94,13 @@ fun DevicesRoute(onBack: () -> Unit, viewModel: DevicesViewModel = hiltViewModel
     val visible = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { viewModel.onEvent(DevicesEvent.PcRefresh) }
     val voice = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { viewModel.onEvent(DevicesEvent.PcType(it)) }
+    }
+    // رابط الدخول للمنصة السحابية يُفتح في المتصفح مرة واحدة
+    val cloudUrl = (state.setup as? Setup.Cloud)?.url
+    LaunchedEffect(cloudUrl) {
+        val url = cloudUrl ?: return@LaunchedEffect
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
+        viewModel.onEvent(DevicesEvent.CloudOpened)
     }
     DevicesScreen(state, onBack) { e ->
         val needsLan = e is DevicesEvent.Scan || e is DevicesEvent.Submit
@@ -164,7 +173,7 @@ fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEv
                         Platform.IR.takeIf { state.irAvailable },
                         Platform.BLE.takeIf { state.bleAvailable },
                         Platform.PC_HID.takeIf { state.pcAvailable },
-                    )
+                    ) + CLOUD.filter { it in state.cloudPlatforms }
                     options.forEach { p ->
                         PillButton(stringResource(platformName(p)), { onEvent(DevicesEvent.Add(p)) }, filled = false)
                     }
@@ -174,6 +183,12 @@ fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEv
                 RivetedCard(card) {
                     StatusLine(DsR.drawable.ic_info, stringResource(R.string.dv_alexa_title), c.ink)
                     Text(stringResource(R.string.dv_alexa_body), color = c.inkMuted)
+                }
+            }
+            item {
+                RivetedCard(card) {
+                    StatusLine(DsR.drawable.ic_info, stringResource(R.string.dv_google_title), c.ink)
+                    Text(stringResource(R.string.dv_google_body), color = c.inkMuted)
                 }
             }
         }
@@ -188,6 +203,7 @@ fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEv
         Setup.Ble -> BleDialog(state.busy, state.error, onEvent)
         is Setup.PcPair -> PcPairDialog(s, state.pc, state.error, onEvent)
         is Setup.Pc -> PcDialog(s, state.pc, state.pcSkipped, onEvent)
+        is Setup.Cloud -> CloudDialog(s, state.busy, state.error, onEvent)
         null -> Unit
     }
 }
@@ -399,6 +415,9 @@ private val MANUAL = listOf(
     Platform.FIRE_TV,
 )
 
+// المنصات السحابية تظهر فقط إن كانت مهيّأة على الخادم
+private val CLOUD = listOf(Platform.SMARTTHINGS, Platform.TUYA)
+
 private fun platformName(p: Platform) = when (p) {
     Platform.HUE -> R.string.dv_p_hue
     Platform.HOME_ASSISTANT -> R.string.dv_p_ha
@@ -412,6 +431,8 @@ private fun platformName(p: Platform) = when (p) {
     Platform.IR -> R.string.dv_p_ir
     Platform.BLE -> R.string.dv_p_ble
     Platform.PC_HID -> R.string.dv_p_pc
+    Platform.SMARTTHINGS -> R.string.dv_p_smartthings
+    Platform.TUYA -> R.string.dv_p_tuya
     else -> R.string.dv_p_other
 }
 
@@ -438,6 +459,31 @@ internal fun errorText(e: SetupError) = when (e) {
     SetupError.NO_GATT -> R.string.dv_e_no_gatt
     SetupError.BLUETOOTH -> R.string.dv_e_bluetooth
     SetupError.BLE_PERMISSION -> R.string.dv_e_ble_permission
+    SetupError.CLOUD_DENIED -> R.string.dv_e_cloud_denied
+}
+
+/** المنصة السحابية: الدخول في صفحة المنصة نفسها، وكلمة المرور لا تمر بالتطبيق. */
+@Composable
+private fun CloudDialog(s: Setup.Cloud, busy: Boolean, error: SetupError?, onEvent: (DevicesEvent) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onEvent(DevicesEvent.Dismiss) },
+        title = { Text(stringResource(platformName(s.platform))) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                Text(stringResource(R.string.dv_g_cloud), color = Oz.colors.inkMuted)
+                if (s.waiting) StatusLine(DsR.drawable.ic_info, stringResource(R.string.dv_cloud_waiting), Oz.colors.ink)
+                error?.let { StatusLine(DsR.drawable.ic_warning, stringResource(errorText(it)), Oz.colors.error) }
+            }
+        },
+        confirmButton = {
+            if (s.waiting) {
+                TextButton({ onEvent(DevicesEvent.CloudContinue) }, enabled = !busy) { Text(stringResource(R.string.dv_cloud_continue)) }
+            } else {
+                TextButton({ onEvent(DevicesEvent.CloudSignIn) }, enabled = !busy) { Text(stringResource(R.string.dv_cloud_signin)) }
+            }
+        },
+        dismissButton = { TextButton({ onEvent(DevicesEvent.Dismiss) }) { Text(stringResource(R.string.dv_cancel)) } },
+    )
 }
 
 @Composable

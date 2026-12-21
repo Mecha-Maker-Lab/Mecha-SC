@@ -151,6 +151,7 @@
     <string name="r_device">ڈیوائس نے جواب نہیں دیا</string>
     <string name="r_network">نیٹ ورک نہیں</string>
     <string name="r_url">لنک اجازت یافتہ نہیں</string>
+    <string name="r_relink">پلیٹ فارم میں دوبارہ سائن ان کریں</string>
     <string name="r_shizuku">Shizuku ضروری ہے</string>
     <string name="r_background">Android نے پس منظر میں شروع ہونا روک دیا؛ اطلاع پر تھپتھپائیں</string>
     <string name="r_unknown">نامعلوم خرابی</string>

@@ -105,6 +105,15 @@
     <string name="dv_e_bluetooth">Impossible d’ouvrir la liste des appareils ou de joindre l’appareil. Activez le Bluetooth, gardez l’appareil à proximité et réessayez.</string>
     <string name="dv_e_ble_permission">Autorisez l’accès aux appareils à proximité pour vous y connecter.</string>
     <string name="dv_p_pc">Ordinateur (Bluetooth)</string>
+    <string name="dv_p_smartthings">SmartThings</string>
+    <string name="dv_p_tuya">Tuya / Smart Life</string>
+    <string name="dv_g_cloud">Vous vous connectez sur la page de la plateforme dans votre navigateur : votre mot de passe n’atteint jamais l’app. La clé d’accès est chiffrée sur notre serveur et sert uniquement à contrôler les appareils choisis. Supprimer les appareils la supprime.</string>
+    <string name="dv_cloud_signin">Se connecter</string>
+    <string name="dv_cloud_waiting">Après la connexion, revenez ici. Si vos appareils n’apparaissent pas, touchez Continuer.</string>
+    <string name="dv_cloud_continue">Continuer</string>
+    <string name="dv_e_cloud_denied">La connexion a été annulée ou a échoué. Réessayez.</string>
+    <string name="dv_google_title">Google Home</string>
+    <string name="dv_google_body">Le kit de Google permettant à d’autres apps de contrôler les appareils Google Home est encore en préversion, il n’est donc pas inclus. Les appareils Matter fonctionnent via Home Assistant ou SmartThings.</string>
     <string name="dv_g_pc">Votre téléphone devient un clavier et une souris Bluetooth ; rien n’est installé sur l’ordinateur. La première fois, touchez « Rendre le téléphone visible », puis ajoutez ce téléphone dans les réglages Bluetooth de l’ordinateur. Choisissez ensuite l’ordinateur ci-dessous.</string>
     <string name="dv_pc_visible">Rendre le téléphone visible</string>
     <string name="dv_pc_none">Aucun appareil associé pour l’instant.</string>

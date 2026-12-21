@@ -150,6 +150,7 @@
     <string name="r_device">الجهاز لم يستجب</string>
     <string name="r_network">لا توجد شبكة</string>
     <string name="r_url">الرابط غير مسموح</string>
+    <string name="r_relink">سجّل الدخول إلى المنصة من جديد</string>
     <string name="r_shizuku">يحتاج Shizuku</string>
     <string name="r_background">منع Android البدء في الخلفية؛ اضغط الإشعار</string>
     <string name="r_unknown">خطأ غير معروف</string>

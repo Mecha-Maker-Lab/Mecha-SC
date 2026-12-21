@@ -1,6 +1,7 @@
 package com.mmlab.supercontroller.core.devices
 
 import android.content.Context
+import com.mmlab.supercontroller.core.devices.cloud.CloudSetup
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.automation.RunReason
 import com.mmlab.supercontroller.core.domain.automation.TriggerEvent
@@ -27,6 +28,7 @@ import kotlinx.coroutines.isActive
  * كل جهاز جديد يحتاج موافقة المستخدم ([confirm])، والأسرار مشفّرة في مخزن Tink.
  */
 @Singleton
+@Suppress("LongParameterList")
 class DeviceHubImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val store: DevicesStore,
@@ -38,11 +40,12 @@ class DeviceHubImpl @Inject constructor(
     wol: WakeOnLanConnector,
     tvs: TvSetup,
     private val phone: PhoneConnectors,
+    cloud: CloudSetup,
 ) : DeviceHub {
     private val hueConnector = hue
     private val haConnector = ha
     private val connectors: Map<Platform, Connector> =
-        (listOf(hue, ha, roku, mqtt, wol) + tvs.connectors + phone.connectors).associateBy { it.platform }
+        (listOf(hue, ha, roku, mqtt, wol) + tvs.connectors + phone.connectors + cloud.connectors).associateBy { it.platform }
 
     /** حالة التشغيل المعروفة لكل جهاز، والأجهزة التي لم تُجب في آخر تحديث. */
     private val power = MutableStateFlow<Map<String, Boolean?>>(emptyMap())
@@ -219,7 +222,11 @@ class DeviceHubImpl @Inject constructor(
     /** موافقة المستخدم على الأجهزة المختارة: الآن فقط تُحفظ. */
     suspend fun confirm(link: Link, chosen: List<Remote>) {
         if (chosen.isEmpty()) {
-            credentials.remove(link.secretKey)
+            // لم يختر شيئًا لاتصال جديد: لا يبقى سر على الهاتف ولا ربط على الخادم
+            if (store.current().links.none { it.id == link.id }) {
+                credentials.remove(link.secretKey)
+                connectors[link.platform]?.forget(link)
+            }
             return
         }
         store.update { d ->
@@ -259,10 +266,14 @@ class DeviceHubImpl @Inject constructor(
             orphan = d.links.firstOrNull { it.id !in used }
             d.copy(links = d.links.filter { it.id in used }, devices = devices)
         }
-        orphan?.let { credentials.remove(it.secretKey) }
+        orphan?.let {
+            credentials.remove(it.secretKey)
+            connectors[it.platform]?.forget(it)
+        }
     }
 
     override suspend fun forgetAll() {
+        store.current().links.forEach { connectors[it.platform]?.forget(it) }
         credentials.removePrefix("dev:")
         store.update { DevicesData() }
     }
@@ -277,7 +288,7 @@ class DeviceHubImpl @Inject constructor(
     }
 }
 
-/** Home Assistant عبر HTTPS عام وأجهزة الهاتف (IR وBLE والكمبيوتر) لا تحتاج إذن الشبكة المحلية؛ كل ما عداها محلي. */
-private fun needsLan(link: Link) = link.platform !in PHONE_ONLY && !(link.platform == Platform.HOME_ASSISTANT && link.host.startsWith("https://", true))
+/** Home Assistant عبر HTTPS عام وأجهزة الهاتف (IR وBLE والكمبيوتر) والمنصات السحابية لا تحتاج إذن الشبكة المحلية؛ كل ما عداها محلي. */
+private fun needsLan(link: Link) = link.platform !in NO_LAN && !(link.platform == Platform.HOME_ASSISTANT && link.host.startsWith("https://", true))
 
-private val PHONE_ONLY = setOf(Platform.IR, Platform.BLE, Platform.PC_HID)
+private val NO_LAN = setOf(Platform.IR, Platform.BLE, Platform.PC_HID, Platform.SMARTTHINGS, Platform.TUYA)

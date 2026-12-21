@@ -250,6 +250,9 @@ enum class RunReason {
     SHIZUKU_REQUIRED,
     BACKGROUND_START_BLOCKED,
     UNKNOWN,
+
+    // انتهى ربط منصة سحابية ويلزم تسجيل دخول جديد
+    ACCOUNT_RELINK,
 }
 
 /** سجل تشغيل واحد (يُحفظ 30 يومًا على الجهاز). */
