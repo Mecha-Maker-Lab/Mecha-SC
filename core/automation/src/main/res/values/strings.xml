@@ -17,4 +17,17 @@
     <string name="au_r_unknown">something went wrong.</string>
     <string name="au_notification_access">Super Controller automations</string>
     <plurals name="au_running_count"><item quantity="one">%d automation</item><item quantity="other">%d automations</item></plurals>
+    <string name="au_widget_label">Run automation</string>
+    <string name="au_widget_desc">One tap runs an automation you choose.</string>
+    <string name="au_widget_tap">Tap to run</string>
+    <string name="au_widget_running">Running…</string>
+    <string name="au_widget_skipped">Skipped</string>
+    <string name="au_widget_failed">Did not finish</string>
+    <string name="au_widget_missing">This automation was deleted. Tap to open the app.</string>
+    <string name="au_widget_pick">Choose an automation</string>
+    <string name="au_widget_none">No automations yet. Create one in the app first.</string>
+    <string name="au_widget_run">Run %1$s</string>
+    <string name="au_tile_label">Automations</string>
+    <string name="au_tile_on">Running</string>
+    <string name="au_tile_paused">Paused</string>
 </resources>

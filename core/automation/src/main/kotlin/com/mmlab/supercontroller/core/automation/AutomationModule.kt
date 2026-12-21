@@ -4,6 +4,7 @@ import com.mmlab.supercontroller.core.domain.automation.ActionExecutor
 import com.mmlab.supercontroller.core.domain.automation.AutomationLauncher
 import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
 import com.mmlab.supercontroller.core.domain.automation.AutomationRunner
+import com.mmlab.supercontroller.core.domain.automation.AutomationSurfaces
 import com.mmlab.supercontroller.core.domain.automation.Clock
 import com.mmlab.supercontroller.core.domain.automation.Delayer
 import com.mmlab.supercontroller.core.domain.automation.IdGenerator
@@ -24,6 +25,8 @@ abstract class AutomationModule {
     @Binds abstract fun executor(impl: ActionExecutorImpl): ActionExecutor
 
     @Binds abstract fun launcher(impl: AutomationHub): AutomationLauncher
+
+    @Binds abstract fun surfaces(impl: AndroidAutomationSurfaces): AutomationSurfaces
 
     // وحدة الأجهزة تربطه حين تكون موجودة؛ بدونها تعود إجراءات الأجهزة «غير متاح»
     @BindsOptionalOf abstract fun deviceHub(): DeviceHub

@@ -206,4 +206,5 @@
     <string name="x_webhook">ویب ہُک</string>
     <string name="x_wifi">Wi-Fi آن/آف</string>
     <string name="x_bluetooth">بلوٹوتھ آن/آف</string>
+    <string name="au_add_home">ہوم اسکرین پر شامل کریں</string>
 </resources>

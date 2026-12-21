@@ -107,3 +107,15 @@ class AutomationRunner(
 fun interface AutomationLauncher {
     suspend fun runNow(id: String): RunReport?
 }
+
+/** أسطح النظام للأتمتة: الويدجت ومربع الإعدادات السريعة والاختصار المثبّت على الشاشة الرئيسية. */
+interface AutomationSurfaces {
+    /** تحديث الويدجت والمربع بعد تغيّر الأتمتات أو الإيقاف المؤقت. */
+    fun refresh()
+
+    /** هل يدعم المشغّل تثبيت اختصار؟ */
+    fun canPin(): Boolean
+
+    /** يطلب من المشغّل تثبيت اختصار يشغّل الأتمتة بلمسة. */
+    fun pin(id: String, name: String): Boolean
+}

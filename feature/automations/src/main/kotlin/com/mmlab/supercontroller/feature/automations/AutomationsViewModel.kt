@@ -7,6 +7,7 @@ import com.mmlab.supercontroller.core.domain.automation.AutomationCodec
 import com.mmlab.supercontroller.core.domain.automation.AutomationLauncher
 import com.mmlab.supercontroller.core.domain.automation.AutomationLimits
 import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
+import com.mmlab.supercontroller.core.domain.automation.AutomationSurfaces
 import com.mmlab.supercontroller.core.domain.automation.Clock
 import com.mmlab.supercontroller.core.domain.automation.IdGenerator
 import com.mmlab.supercontroller.core.domain.automation.PauseState
@@ -35,6 +36,8 @@ data class AutomationsUiState(
     /** خانات الأتمتة المتاحة (null = بلا حد). */
     val slots: Int? = AutomationLimits.FREE_SLOTS,
     val history: List<RunRecord> = emptyList(),
+    /** هل يدعم المشغّل تثبيت اختصار أتمتة على الشاشة الرئيسية؟ */
+    val canPin: Boolean = false,
 ) {
     val canAdd: Boolean get() = slots == null || items.size < slots
 }
@@ -61,6 +64,7 @@ sealed interface AutomationsEvent {
     data class FromTemplate(val key: String, val name: String) : AutomationsEvent
     data class Import(val text: String) : AutomationsEvent
     data object NoSlots : AutomationsEvent
+    data class PinToHome(val a: Automation) : AutomationsEvent
 }
 
 @HiltViewModel
@@ -72,6 +76,7 @@ class AutomationsViewModel @Inject constructor(
     private val edition: Edition,
     private val clock: Clock,
     private val ids: IdGenerator,
+    private val surfaces: AutomationSurfaces,
 ) : ViewModel() {
     private val pause = MutableStateFlow(PauseState.None)
     private val slots = MutableStateFlow<Int?>(AutomationLimits.FREE_SLOTS)
@@ -79,7 +84,7 @@ class AutomationsViewModel @Inject constructor(
     val messages: SharedFlow<AutomationsMessage> = messagesFlow
 
     val uiState: StateFlow<AutomationsUiState> = combine(repo.automations, pause, slots, history.history(null)) { list, p, s, h ->
-        AutomationsUiState(list, p, s, h.take(HISTORY_SHOWN))
+        AutomationsUiState(list, p, s, h.take(HISTORY_SHOWN), canPin = surfaces.canPin())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), AutomationsUiState())
 
     init {
@@ -132,6 +137,8 @@ class AutomationsViewModel @Inject constructor(
                 is AutomationsEvent.Import -> import(event.text)
 
                 AutomationsEvent.NoSlots -> messagesFlow.emit(AutomationsMessage.NoSlots)
+
+                is AutomationsEvent.PinToHome -> surfaces.pin(event.a.id, event.a.name)
             }
         }
     }
@@ -139,6 +146,8 @@ class AutomationsViewModel @Inject constructor(
     private suspend fun setPause(p: PauseState) {
         history.setPause(p)
         pause.value = p
+        // الويدجت ومربع الإعدادات السريعة يعرضان حالة الإيقاف
+        surfaces.refresh()
     }
 
     // الاستيراد: نعطي كل أتمتة معرّفًا جديدًا ونحترم حد الخانات

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- نافذة اختيار أتمتة الويدجت: فاتحة نهارًا وداكنة ليلًا -->
+<resources>
+    <style name="AuPickerDialog" parent="@android:style/Theme.DeviceDefault.Light.Dialog.Alert" />
+</resources>

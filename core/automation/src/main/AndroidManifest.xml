@@ -74,6 +74,50 @@
             </intent-filter>
         </activity>
 
+        <!-- اختصار مثبّت على الشاشة الرئيسية يشغّل أتمتة (يفتحه المشغّل باسم التطبيق، فلا حاجة للتصدير) -->
+        <activity
+            android:name=".RunAutomationActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- مربع الإعدادات السريعة: يربطه النظام بإذن BIND_QUICK_SETTINGS_TILE فقط -->
+        <service
+            android:name=".PauseTileService"
+            android:exported="true"
+            android:icon="@drawable/au_ic_bolt"
+            android:label="@string/au_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+
+        <!-- الويدجت: يجب تصديره ليستقبل تحديثات AppWidgetManager من النظام -->
+        <receiver
+            android:name=".AutomationWidget"
+            android:exported="true"
+            android:label="@string/au_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/au_widget_info" />
+        </receiver>
+        <receiver android:name=".WidgetRunReceiver" android:exported="false" />
+        <!-- يفتحه المشغّل عند إضافة الويدجت؛ يجب تصديره لذلك ولا يقبل إلا ACTION_APPWIDGET_CONFIGURE -->
+        <activity
+            android:name=".WidgetConfigureActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <!-- Shizuku اختياري: مزوّد الربط مع تطبيق Shizuku -->
         <provider
             android:name="rikka.shizuku.ShizukuProvider"

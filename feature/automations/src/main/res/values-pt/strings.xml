@@ -206,4 +206,5 @@
     <string name="x_webhook">Webhook</string>
     <string name="x_wifi">Wi-Fi liga/desliga</string>
     <string name="x_bluetooth">Bluetooth liga/desliga</string>
+    <string name="au_add_home">Adicionar à tela inicial</string>
 </resources>

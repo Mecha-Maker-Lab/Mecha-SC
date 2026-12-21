@@ -166,7 +166,7 @@ fun AutomationsScreen(
                         item { Text(stringResource(R.string.au_empty), color = c.inkMuted) }
                     }
                     items(state.items, key = { it.id }) { a ->
-                        AutomationCard(a, onEvent, onEdit = { nav.onEdit(a.id) }, onQr = { qr = export(setOf(a.id)) })
+                        AutomationCard(a, state.canPin, onEvent, onEdit = { nav.onEdit(a.id) }, onQr = { qr = export(setOf(a.id)) })
                     }
                     item {
                         val slots = state.slots
@@ -246,7 +246,7 @@ private fun PauseCard(state: AutomationsUiState, onEvent: (AutomationsEvent) -> 
 }
 
 @Composable
-private fun AutomationCard(a: Automation, onEvent: (AutomationsEvent) -> Unit, onEdit: () -> Unit, onQr: () -> Unit) {
+private fun AutomationCard(a: Automation, canPin: Boolean, onEvent: (AutomationsEvent) -> Unit, onEdit: () -> Unit, onQr: () -> Unit) {
     val c = Oz.colors
     val context = LocalContext.current
     RivetedCard(Modifier.widthIn(max = Spacing.contentMaxWidth).fillMaxWidth(), onClick = onEdit, onClickLabel = stringResource(R.string.au_edit)) {
@@ -269,6 +269,9 @@ private fun AutomationCard(a: Automation, onEvent: (AutomationsEvent) -> Unit, o
         ) {
             PillButton(stringResource(R.string.au_run_now), { onEvent(AutomationsEvent.RunNow(a.id)) })
             PillButton(stringResource(R.string.au_qr), onQr, filled = false, icon = DsR.drawable.ic_share)
+            if (canPin) {
+                PillButton(stringResource(R.string.au_add_home), { onEvent(AutomationsEvent.PinToHome(a)) }, filled = false, icon = DsR.drawable.ic_home)
+            }
             PillButton(stringResource(R.string.au_delete), { onEvent(AutomationsEvent.Delete(a.id)) }, filled = false, icon = DsR.drawable.ic_delete)
         }
     }

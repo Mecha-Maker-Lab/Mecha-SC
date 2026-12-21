@@ -206,4 +206,5 @@
     <string name="x_webhook">Webhook</string>
     <string name="x_wifi">Wi-Fi 开/关</string>
     <string name="x_bluetooth">蓝牙 开/关</string>
+    <string name="au_add_home">添加到主屏幕</string>
 </resources>

@@ -206,4 +206,5 @@
     <string name="x_webhook">Webhook</string>
     <string name="x_wifi">Wi-Fi オン/オフ</string>
     <string name="x_bluetooth">Bluetooth オン/オフ</string>
+    <string name="au_add_home">ホーム画面に追加</string>
 </resources>

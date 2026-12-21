@@ -206,4 +206,5 @@
     <string name="x_webhook">Webhook</string>
     <string name="x_wifi">Wi-Fi sí/no</string>
     <string name="x_bluetooth">Bluetooth sí/no</string>
+    <string name="au_add_home">Añadir a la pantalla de inicio</string>
 </resources>

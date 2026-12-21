@@ -5,6 +5,7 @@ import com.mmlab.supercontroller.core.control.ControlBus
 import com.mmlab.supercontroller.core.control.ControlRequest
 import com.mmlab.supercontroller.core.domain.automation.Automation
 import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
+import com.mmlab.supercontroller.core.domain.automation.AutomationSurfaces
 import com.mmlab.supercontroller.core.domain.automation.RunHistoryRepository
 import com.mmlab.supercontroller.core.domain.automation.Trigger
 import com.mmlab.supercontroller.core.domain.automation.TriggerEvent
@@ -45,6 +46,7 @@ class AutomationRuntime @Inject constructor(
     private val bus: ControlBus,
     private val notifier: RunNotifier,
     private val devices: Optional<DeviceHub>,
+    private val surfaces: AutomationSurfaces,
     @DefaultDispatcher dispatcher: CoroutineDispatcher,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
@@ -56,6 +58,8 @@ class AutomationRuntime @Inject constructor(
         repo.automations.onEach { list ->
             planner.rescheduleAll()
             AutomationService.sync(context, needsMonitoring(list))
+            // الويدجت يعرض أسماء الأتمتات: يُحدَّث عند أي تعديل أو حذف
+            surfaces.refresh()
         }.launchIn(scope)
         // فتح/إغلاق التطبيقات (من خدمة Accessibility: اسم الحزمة فقط)
         var last: String? = null

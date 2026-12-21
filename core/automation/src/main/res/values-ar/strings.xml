@@ -17,4 +17,17 @@
     <string name="au_r_unknown">حدث خطأ ما.</string>
     <string name="au_notification_access">أتمتة Super Controller</string>
     <plurals name="au_running_count"><item quantity="zero">لا أتمتة مفعّلة</item><item quantity="one">أتمتة واحدة مفعّلة</item><item quantity="two">أتمتتان مفعّلتان</item><item quantity="few">%d أتمتات مفعّلة</item><item quantity="many">%d أتمتة مفعّلة</item><item quantity="other">%d أتمتة مفعّلة</item></plurals>
+    <string name="au_widget_label">تشغيل أتمتة</string>
+    <string name="au_widget_desc">لمسة واحدة تشغّل أتمتة تختارها.</string>
+    <string name="au_widget_tap">المس للتشغيل</string>
+    <string name="au_widget_running">جارٍ التشغيل…</string>
+    <string name="au_widget_skipped">تم التخطي</string>
+    <string name="au_widget_failed">لم تكتمل</string>
+    <string name="au_widget_missing">حُذفت هذه الأتمتة. المس لفتح التطبيق.</string>
+    <string name="au_widget_pick">اختر أتمتة</string>
+    <string name="au_widget_none">لا توجد أتمتات بعد. أنشئ واحدة في التطبيق أولًا.</string>
+    <string name="au_widget_run">تشغيل %1$s</string>
+    <string name="au_tile_label">الأتمتة</string>
+    <string name="au_tile_on">تعمل</string>
+    <string name="au_tile_paused">متوقفة مؤقتًا</string>
 </resources>

@@ -205,4 +205,5 @@
     <string name="x_webhook">Webhook</string>
     <string name="x_wifi">تشغيل/إيقاف Wi-Fi</string>
     <string name="x_bluetooth">تشغيل/إيقاف Bluetooth</string>
+    <string name="au_add_home">إضافة إلى الشاشة الرئيسية</string>
 </resources>

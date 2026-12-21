@@ -206,4 +206,5 @@
     <string name="x_webhook">Webhook</string>
     <string name="x_wifi">Wi-Fi aktif/nonaktif</string>
     <string name="x_bluetooth">Bluetooth aktif/nonaktif</string>
+    <string name="au_add_home">Tambahkan ke layar utama</string>
 </resources>

@@ -17,6 +17,19 @@
     <string name="au_r_background">Android memblokir pembukaan dari latar belakang.</string>
     <string name="au_r_unknown">terjadi kesalahan.</string>
     <string name="au_notification_access">Otomatisasi Super Controller</string>
+    <string name="au_widget_label">Jalankan otomatisasi</string>
+    <string name="au_widget_desc">Satu ketukan menjalankan otomatisasi pilihan Anda.</string>
+    <string name="au_widget_tap">Ketuk untuk menjalankan</string>
+    <string name="au_widget_running">Menjalankan…</string>
+    <string name="au_widget_skipped">Dilewati</string>
+    <string name="au_widget_failed">Tidak selesai</string>
+    <string name="au_widget_missing">Otomatisasi ini telah dihapus. Ketuk untuk membuka aplikasi.</string>
+    <string name="au_widget_pick">Pilih otomatisasi</string>
+    <string name="au_widget_none">Belum ada otomatisasi. Buat dulu di aplikasi.</string>
+    <string name="au_widget_run">Jalankan %1$s</string>
+    <string name="au_tile_label">Otomatisasi</string>
+    <string name="au_tile_on">Berjalan</string>
+    <string name="au_tile_paused">Dijeda</string>
     <plurals name="au_running_count">
         <item quantity="other">%d otomatisasi</item>
     </plurals>

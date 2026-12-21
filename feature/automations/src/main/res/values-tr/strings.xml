@@ -206,4 +206,5 @@
     <string name="x_webhook">Webhook</string>
     <string name="x_wifi">Wi-Fi aç/kapat</string>
     <string name="x_bluetooth">Bluetooth aç/kapat</string>
+    <string name="au_add_home">Ana ekrana ekle</string>
 </resources>
