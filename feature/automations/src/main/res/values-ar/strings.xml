@@ -206,4 +206,23 @@
     <string name="x_wifi">تشغيل/إيقاف Wi-Fi</string>
     <string name="x_bluetooth">تشغيل/إيقاف Bluetooth</string>
     <string name="au_add_home">إضافة إلى الشاشة الرئيسية</string>
+    <string name="ed_turns_on">يعمل</string>
+    <string name="ed_turns_off">يتوقف</string>
+    <string name="ed_no_scenes">لا توجد مشاهد بعد. المشاهد تأتي من Hue وHome Assistant في «أجهزتي».</string>
+    <string name="ed_attribute">الخاصية (كما تسميها المنصة)</string>
+    <string name="ed_value">القيمة</string>
+    <string name="ed_k_power">تشغيل/إيقاف</string>
+    <string name="ed_k_home">الرئيسية</string>
+    <string name="ed_k_back">رجوع</string>
+    <string name="ed_k_up">أعلى</string>
+    <string name="ed_k_down">أسفل</string>
+    <string name="ed_k_left">يسار</string>
+    <string name="ed_k_right">يمين</string>
+    <string name="ed_k_ok">موافق</string>
+    <string name="ed_k_vol_up">صوت +</string>
+    <string name="ed_k_vol_down">صوت −</string>
+    <string name="ed_k_mute">كتم</string>
+    <string name="ed_k_ch_up">قناة +</string>
+    <string name="ed_k_ch_down">قناة −</string>
+    <string name="ed_k_play">تشغيل/إيقاف مؤقت</string>
 </resources>

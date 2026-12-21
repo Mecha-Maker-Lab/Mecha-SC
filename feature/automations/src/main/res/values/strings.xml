@@ -206,4 +206,23 @@
     <string name="x_wifi">Wi-Fi on/off</string>
     <string name="x_bluetooth">Bluetooth on/off</string>
     <string name="au_add_home">Add to home screen</string>
+    <string name="ed_turns_on">Turns on</string>
+    <string name="ed_turns_off">Turns off</string>
+    <string name="ed_no_scenes">No scenes yet. Scenes come from Hue and Home Assistant in My devices.</string>
+    <string name="ed_attribute">Attribute (as the platform names it)</string>
+    <string name="ed_value">Value</string>
+    <string name="ed_k_power">Power</string>
+    <string name="ed_k_home">Home</string>
+    <string name="ed_k_back">Back</string>
+    <string name="ed_k_up">Up</string>
+    <string name="ed_k_down">Down</string>
+    <string name="ed_k_left">Left</string>
+    <string name="ed_k_right">Right</string>
+    <string name="ed_k_ok">OK</string>
+    <string name="ed_k_vol_up">Vol +</string>
+    <string name="ed_k_vol_down">Vol −</string>
+    <string name="ed_k_mute">Mute</string>
+    <string name="ed_k_ch_up">Ch +</string>
+    <string name="ed_k_ch_down">Ch −</string>
+    <string name="ed_k_play">Play/Pause</string>
 </resources>

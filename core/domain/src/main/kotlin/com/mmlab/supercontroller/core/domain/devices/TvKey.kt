@@ -1,4 +1,4 @@
-package com.mmlab.supercontroller.core.devices
+package com.mmlab.supercontroller.core.domain.devices
 
 /**
  * أزرار ريموت موحّدة لكل أنواع التلفاز. الأتمتة وميكا وشاشة الريموت ترسل setValue("key", اسم الزر)،

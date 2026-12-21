@@ -173,7 +173,7 @@ fun EditorScreen(state: EditorUiState, onEvent: (EditorEvent) -> Unit, onBack: (
         }
     }
     triggerForm?.let { k ->
-        TriggerForm(k, apps, devices, onDone = {
+        TriggerForm(k, apps, devices, state.homeDevices, onDone = {
             onEvent(EditorEvent.SetTrigger(it))
             triggerForm = null
         }, onDismiss = { triggerForm = null })
@@ -185,7 +185,7 @@ fun EditorScreen(state: EditorUiState, onEvent: (EditorEvent) -> Unit, onBack: (
         }, onDismiss = { conditionForm = null })
     }
     actionForm?.let { k ->
-        ActionForm(k, apps, onDone = { a, d ->
+        ActionForm(k, apps, state.homeDevices, state.scenes, onDone = { a, d ->
             onEvent(EditorEvent.AddAction(a, d))
             actionForm = null
         }, onDismiss = { actionForm = null })

@@ -207,4 +207,23 @@
     <string name="x_wifi">Wi-Fi sí/no</string>
     <string name="x_bluetooth">Bluetooth sí/no</string>
     <string name="au_add_home">Añadir a la pantalla de inicio</string>
+    <string name="ed_turns_on">Se enciende</string>
+    <string name="ed_turns_off">Se apaga</string>
+    <string name="ed_no_scenes">Aún no hay escenas. Las escenas vienen de Hue y Home Assistant en Mis dispositivos.</string>
+    <string name="ed_attribute">Atributo (como lo llama la plataforma)</string>
+    <string name="ed_value">Valor</string>
+    <string name="ed_k_power">Encender/Apagar</string>
+    <string name="ed_k_home">Inicio</string>
+    <string name="ed_k_back">Atrás</string>
+    <string name="ed_k_up">Arriba</string>
+    <string name="ed_k_down">Abajo</string>
+    <string name="ed_k_left">Izquierda</string>
+    <string name="ed_k_right">Derecha</string>
+    <string name="ed_k_ok">OK</string>
+    <string name="ed_k_vol_up">Vol +</string>
+    <string name="ed_k_vol_down">Vol −</string>
+    <string name="ed_k_mute">Silencio</string>
+    <string name="ed_k_ch_up">Canal +</string>
+    <string name="ed_k_ch_down">Canal −</string>
+    <string name="ed_k_play">Reproducir/Pausa</string>
 </resources>

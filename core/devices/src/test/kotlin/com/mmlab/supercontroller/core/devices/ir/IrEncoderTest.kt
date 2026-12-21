@@ -1,7 +1,7 @@
 package com.mmlab.supercontroller.core.devices.ir
 
 import com.google.common.truth.Truth.assertThat
-import com.mmlab.supercontroller.core.devices.TvKey
+import com.mmlab.supercontroller.core.domain.devices.TvKey
 import java.io.File
 import org.junit.Test
 

@@ -53,6 +53,9 @@ interface DeviceHub {
     suspend fun runScene(sceneId: String): ActionResult
     suspend fun setValue(deviceId: String, attribute: String, value: String): ActionResult
 
+    /** يقرأ الحالة والمشاهد من المنصات الآن (للشاشات التي تحتاج قائمة حديثة). */
+    suspend fun refresh() = Unit
+
     /** حذف كل الأجهزة وأسرارها (من «مسح بيانات هذا الهاتف»). */
     suspend fun forgetAll()
 }

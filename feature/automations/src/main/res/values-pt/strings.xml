@@ -207,4 +207,23 @@
     <string name="x_wifi">Wi-Fi liga/desliga</string>
     <string name="x_bluetooth">Bluetooth liga/desliga</string>
     <string name="au_add_home">Adicionar à tela inicial</string>
+    <string name="ed_turns_on">Liga</string>
+    <string name="ed_turns_off">Desliga</string>
+    <string name="ed_no_scenes">Ainda não há cenas. As cenas vêm do Hue e do Home Assistant em Meus aparelhos.</string>
+    <string name="ed_attribute">Atributo (como a plataforma o chama)</string>
+    <string name="ed_value">Valor</string>
+    <string name="ed_k_power">Ligar/Desligar</string>
+    <string name="ed_k_home">Início</string>
+    <string name="ed_k_back">Voltar</string>
+    <string name="ed_k_up">Cima</string>
+    <string name="ed_k_down">Baixo</string>
+    <string name="ed_k_left">Esquerda</string>
+    <string name="ed_k_right">Direita</string>
+    <string name="ed_k_ok">OK</string>
+    <string name="ed_k_vol_up">Vol +</string>
+    <string name="ed_k_vol_down">Vol −</string>
+    <string name="ed_k_mute">Mudo</string>
+    <string name="ed_k_ch_up">Canal +</string>
+    <string name="ed_k_ch_down">Canal −</string>
+    <string name="ed_k_play">Reproduzir/Pausar</string>
 </resources>

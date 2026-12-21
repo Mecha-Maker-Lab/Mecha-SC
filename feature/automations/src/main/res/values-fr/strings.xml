@@ -207,4 +207,23 @@
     <string name="x_wifi">Wi-Fi activé/désactivé</string>
     <string name="x_bluetooth">Bluetooth activé/désactivé</string>
     <string name="au_add_home">Ajouter à l’écran d’accueil</string>
+    <string name="ed_turns_on">S’allume</string>
+    <string name="ed_turns_off">S’éteint</string>
+    <string name="ed_no_scenes">Aucune scène pour l’instant. Les scènes viennent de Hue et Home Assistant dans Mes appareils.</string>
+    <string name="ed_attribute">Attribut (tel que la plateforme le nomme)</string>
+    <string name="ed_value">Valeur</string>
+    <string name="ed_k_power">Marche/Arrêt</string>
+    <string name="ed_k_home">Accueil</string>
+    <string name="ed_k_back">Retour</string>
+    <string name="ed_k_up">Haut</string>
+    <string name="ed_k_down">Bas</string>
+    <string name="ed_k_left">Gauche</string>
+    <string name="ed_k_right">Droite</string>
+    <string name="ed_k_ok">OK</string>
+    <string name="ed_k_vol_up">Vol +</string>
+    <string name="ed_k_vol_down">Vol −</string>
+    <string name="ed_k_mute">Muet</string>
+    <string name="ed_k_ch_up">Ch +</string>
+    <string name="ed_k_ch_down">Ch −</string>
+    <string name="ed_k_play">Lecture/Pause</string>
 </resources>

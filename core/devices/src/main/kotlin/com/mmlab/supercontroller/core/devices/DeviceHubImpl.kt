@@ -74,7 +74,7 @@ class DeviceHubImpl @Inject constructor(
     }
 
     /** يقرأ حالة كل الأجهزة والمشاهد من منصاتها. */
-    suspend fun refresh() {
+    override suspend fun refresh() {
         val data = store.current()
         if (!LocalNetwork.granted(context) && data.links.any { needsLan(it) }) return
         val on = mutableMapOf<String, Boolean?>()

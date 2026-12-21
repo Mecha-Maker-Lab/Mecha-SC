@@ -1,0 +1,92 @@
+package com.mmlab.supercontroller.feature.automations
+
+import androidx.lifecycle.SavedStateHandle
+import com.google.common.truth.Truth.assertThat
+import com.mmlab.supercontroller.core.domain.automation.Action
+import com.mmlab.supercontroller.core.domain.automation.ActionResult
+import com.mmlab.supercontroller.core.domain.automation.Automation
+import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
+import com.mmlab.supercontroller.core.domain.automation.Trigger
+import com.mmlab.supercontroller.core.domain.automation.TriggerEvent
+import com.mmlab.supercontroller.core.domain.devices.Device
+import com.mmlab.supercontroller.core.domain.devices.DeviceHub
+import com.mmlab.supercontroller.core.domain.devices.DeviceKind
+import com.mmlab.supercontroller.core.domain.devices.Platform
+import com.mmlab.supercontroller.core.domain.devices.Scene
+import java.util.Optional
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+
+/** المحرر يعرض أجهزة «أجهزتي» ومشاهدها، ويحفظ مُشغِّلًا وإجراءً عليها. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class EditorViewModelTest {
+    private val tv = Device("l/tv", "Living TV", Platform.SAMSUNG_TV, DeviceKind.TV)
+    private val hub = object : DeviceHub {
+        var refreshed = false
+        override val devices = MutableStateFlow(listOf(tv))
+        override val scenes = MutableStateFlow(listOf(Scene("h/relax", "Relax", Platform.HUE)))
+        override val events = emptyFlow<TriggerEvent>()
+        override suspend fun power(deviceId: String, on: Boolean) = ActionResult.Done
+        override suspend fun runScene(sceneId: String) = ActionResult.Done
+        override suspend fun setValue(deviceId: String, attribute: String, value: String) = ActionResult.Done
+        override suspend fun forgetAll() = Unit
+        override suspend fun refresh() {
+            refreshed = true
+        }
+    }
+    private val saved = mutableListOf<Automation>()
+    private val repo = object : AutomationRepository {
+        override val automations = MutableStateFlow(emptyList<Automation>())
+        override suspend fun all() = saved.toList()
+        override suspend fun get(id: String) = saved.firstOrNull { it.id == id }
+        override suspend fun save(automation: Automation) {
+            saved += automation
+        }
+        override suspend fun delete(id: String) = Unit
+        override suspend fun restore(id: String) = Unit
+    }
+
+    @Before fun main() = Dispatchers.setMain(UnconfinedTestDispatcher())
+
+    @After fun reset() = Dispatchers.resetMain()
+
+    @Test fun devicesAndScenesComeFromTheHub() {
+        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.of(hub))
+        assertThat(vm.uiState.value.homeDevices).containsExactly(tv)
+        assertThat(vm.uiState.value.scenes.map { it.name }).containsExactly("Relax")
+        assertThat(hub.refreshed).isTrue()
+        // جهاز جديد في «أجهزتي» يظهر في المحرر فورًا
+        hub.devices.value = listOf(tv, tv.copy(id = "l/2", name = "Lamp"))
+        assertThat(vm.uiState.value.homeDevices).hasSize(2)
+    }
+
+    @Test fun savesDeviceTriggerAndActions() {
+        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.of(hub))
+        vm.onEvent(EditorEvent.Name("TV off at night"))
+        vm.onEvent(EditorEvent.SetTrigger(Trigger.DeviceState(tv.id, "power", "on")))
+        vm.onEvent(EditorEvent.AddAction(Action.SetDeviceValue(tv.id, "key", "VOLUME_DOWN"), 0))
+        vm.onEvent(EditorEvent.AddAction(Action.RunScene("h/relax"), 5))
+        vm.onEvent(EditorEvent.Save)
+        val a = saved.single()
+        assertThat(a.trigger).isEqualTo(Trigger.DeviceState(tv.id, "power", "on"))
+        assertThat(a.actions.map { it.action }).containsExactly(Action.SetDeviceValue(tv.id, "key", "VOLUME_DOWN"), Action.RunScene("h/relax")).inOrder()
+        // الحالة لم تُفقد بعد الحفظ (الأجهزة باقية)
+        assertThat(vm.uiState.value.homeDevices).isNotEmpty()
+    }
+
+    @Test fun worksWithoutDevicesModuleAndReportsMissingTrigger() {
+        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.empty())
+        assertThat(vm.uiState.value.homeDevices).isEmpty()
+        vm.onEvent(EditorEvent.Save)
+        assertThat(vm.uiState.value.errors).containsExactly("trigger")
+        assertThat(saved).isEmpty()
+    }
+}

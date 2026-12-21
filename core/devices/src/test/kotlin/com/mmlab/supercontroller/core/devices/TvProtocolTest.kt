@@ -4,6 +4,7 @@ import com.google.common.truth.Truth.assertThat
 import com.mmlab.supercontroller.core.devices.net.Proto
 import com.mmlab.supercontroller.core.devices.net.WebSocket
 import com.mmlab.supercontroller.core.domain.devices.Platform
+import com.mmlab.supercontroller.core.domain.devices.TvKey
 import java.io.ByteArrayInputStream
 import java.io.DataInputStream
 import java.io.IOException

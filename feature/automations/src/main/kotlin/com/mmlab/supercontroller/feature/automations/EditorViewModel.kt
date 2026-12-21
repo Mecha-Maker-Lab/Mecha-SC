@@ -11,13 +11,22 @@ import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
 import com.mmlab.supercontroller.core.domain.automation.Condition
 import com.mmlab.supercontroller.core.domain.automation.IdGenerator
 import com.mmlab.supercontroller.core.domain.automation.Trigger
+import com.mmlab.supercontroller.core.domain.devices.Device
+import com.mmlab.supercontroller.core.domain.devices.DeviceHub
+import com.mmlab.supercontroller.core.domain.devices.Scene
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.Optional
 import javax.inject.Inject
+import kotlin.jvm.optionals.getOrNull
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** خطوات المحرر بالترتيب: المُشغِّل ← الشروط ← الإجراءات ← الحفظ. */
@@ -36,6 +45,9 @@ data class EditorUiState(
     val notifyOnRun: Boolean = false,
     /** أخطاء التحقق (مفاتيح من AutomationLimits.validate). */
     val errors: List<String> = emptyList(),
+    /** أجهزة «أجهزتي» ومشاهدها لاختيارها في المُشغِّل والإجراءات. */
+    val homeDevices: List<Device> = emptyList(),
+    val scenes: List<Scene> = emptyList(),
 )
 
 sealed interface EditorEvent {
@@ -57,7 +69,12 @@ sealed interface EditorEvent {
 data class Saved(val id: String, val isNew: Boolean)
 
 @HiltViewModel
-class EditorViewModel @Inject constructor(handle: SavedStateHandle, private val repo: AutomationRepository, private val ids: IdGenerator) : ViewModel() {
+class EditorViewModel @Inject constructor(
+    handle: SavedStateHandle,
+    private val repo: AutomationRepository,
+    private val ids: IdGenerator,
+    hub: Optional<DeviceHub>,
+) : ViewModel() {
     private val id: String? = handle.get<String>(ARG)?.takeIf { it.isNotBlank() }
     private var original: Automation? = null
     private val state = MutableStateFlow(EditorUiState())
@@ -69,59 +86,67 @@ class EditorViewModel @Inject constructor(handle: SavedStateHandle, private val 
         viewModelScope.launch {
             val a = id?.let { repo.get(it) }
             original = a
-            state.value = if (a == null) {
-                EditorUiState(loaded = true)
-            } else {
-                EditorUiState(
-                    loaded = true, isNew = false, name = a.name, trigger = a.trigger, conditions = a.conditions, actions = a.actions,
-                    cooldownMinutes = a.cooldownMinutes, oncePerDay = a.oncePerDay, notifyOnRun = a.notifyOnRun,
-                )
+            state.update { s ->
+                if (a == null) {
+                    s.copy(loaded = true)
+                } else {
+                    s.copy(
+                        loaded = true, isNew = false, name = a.name, trigger = a.trigger, conditions = a.conditions, actions = a.actions,
+                        cooldownMinutes = a.cooldownMinutes, oncePerDay = a.oncePerDay, notifyOnRun = a.notifyOnRun,
+                    )
+                }
             }
+        }
+        // قائمة الأجهزة والمشاهد تتبع المحور؛ والتحديث يجلب المشاهد من المنصات
+        hub.getOrNull()?.let { h ->
+            combine(h.devices, h.scenes) { d, sc -> d to sc }
+                .onEach { (d, sc) -> state.update { it.copy(homeDevices = d, scenes = sc) } }
+                .launchIn(viewModelScope)
+            viewModelScope.launch { runCatching { h.refresh() } }
         }
     }
 
     fun onEvent(e: EditorEvent) {
-        val s = state.value
-        state.value = when (e) {
-            is EditorEvent.Go -> s.copy(step = e.step)
+        // الحفظ يقرأ الحالة ويكتبها بنفسه، فلا يمر بالمختزل
+        if (e == EditorEvent.Save) save() else state.update { s -> reduce(s, e) }
+    }
 
-            is EditorEvent.Name -> s.copy(name = e.value.take(AutomationLimits.MAX_NAME))
+    private fun reduce(s: EditorUiState, e: EditorEvent): EditorUiState = when (e) {
+        is EditorEvent.Go -> s.copy(step = e.step)
 
-            is EditorEvent.SetTrigger -> s.copy(trigger = e.trigger, step = EditorStep.CONDITIONS)
+        is EditorEvent.Name -> s.copy(name = e.value.take(AutomationLimits.MAX_NAME))
 
-            is EditorEvent.AddCondition -> s.copy(conditions = s.conditions + e.condition)
+        is EditorEvent.SetTrigger -> s.copy(trigger = e.trigger, step = EditorStep.CONDITIONS)
 
-            is EditorEvent.RemoveCondition -> s.copy(conditions = s.conditions.filterIndexed { i, _ -> i != e.index })
+        is EditorEvent.AddCondition -> s.copy(conditions = s.conditions + e.condition)
 
-            is EditorEvent.AddAction -> if (s.actions.size >=
-                AutomationLimits.MAX_ACTIONS
-            ) {
-                s
-            } else {
-                s.copy(actions = s.actions + ActionStep(e.action, e.delaySeconds))
-            }
+        is EditorEvent.RemoveCondition -> s.copy(conditions = s.conditions.filterIndexed { i, _ -> i != e.index })
 
-            is EditorEvent.RemoveAction -> s.copy(actions = s.actions.filterIndexed { i, _ -> i != e.index })
-
-            is EditorEvent.MoveAction -> s.copy(actions = s.actions.toMutableList().apply { if (e.to in indices) add(e.to, removeAt(e.from)) })
-
-            is EditorEvent.Cooldown -> s.copy(cooldownMinutes = e.minutes.coerceIn(0, AutomationLimits.MAX_COOLDOWN_MINUTES))
-
-            is EditorEvent.OncePerDay -> s.copy(oncePerDay = e.on)
-
-            is EditorEvent.Notify -> s.copy(notifyOnRun = e.on)
-
-            EditorEvent.Save -> {
-                save()
-                s
-            }
+        is EditorEvent.AddAction -> if (s.actions.size >=
+            AutomationLimits.MAX_ACTIONS
+        ) {
+            s
+        } else {
+            s.copy(actions = s.actions + ActionStep(e.action, e.delaySeconds))
         }
+
+        is EditorEvent.RemoveAction -> s.copy(actions = s.actions.filterIndexed { i, _ -> i != e.index })
+
+        is EditorEvent.MoveAction -> s.copy(actions = s.actions.toMutableList().apply { if (e.to in indices) add(e.to, removeAt(e.from)) })
+
+        is EditorEvent.Cooldown -> s.copy(cooldownMinutes = e.minutes.coerceIn(0, AutomationLimits.MAX_COOLDOWN_MINUTES))
+
+        is EditorEvent.OncePerDay -> s.copy(oncePerDay = e.on)
+
+        is EditorEvent.Notify -> s.copy(notifyOnRun = e.on)
+
+        EditorEvent.Save -> s
     }
 
     /** الحفظ بعد التحقق؛ رابط Webhook يُرفض إن خالف سياسة الشبكة المحلية. */
     private fun save() {
         val s = state.value
-        val trigger = s.trigger ?: return run { state.value = s.copy(errors = listOf("trigger")) }
+        val trigger = s.trigger ?: return run { state.update { it.copy(errors = listOf("trigger")) } }
         val a = Automation(
             id = original?.id ?: ids.newId(),
             name = s.name.trim(),
@@ -137,7 +162,7 @@ class EditorViewModel @Inject constructor(handle: SavedStateHandle, private val 
         // التحقق يشمل سياسة الروابط: HTTP على الشبكة المحلية فقط
         val errors = AutomationLimits.validate(a)
         if (errors.isNotEmpty()) {
-            state.value = s.copy(errors = errors)
+            state.update { it.copy(errors = errors) }
             return
         }
         viewModelScope.launch {

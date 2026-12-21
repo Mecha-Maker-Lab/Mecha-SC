@@ -8,11 +8,11 @@ import com.mmlab.supercontroller.core.devices.Link
 import com.mmlab.supercontroller.core.devices.LinkResult
 import com.mmlab.supercontroller.core.devices.Paired
 import com.mmlab.supercontroller.core.devices.Remote
-import com.mmlab.supercontroller.core.devices.TvKey
 import com.mmlab.supercontroller.core.devices.newLink
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.automation.RunReason
 import com.mmlab.supercontroller.core.domain.devices.Platform
+import com.mmlab.supercontroller.core.domain.devices.TvKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton

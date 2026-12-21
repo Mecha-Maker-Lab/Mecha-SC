@@ -8,12 +8,12 @@ import com.mmlab.supercontroller.core.devices.Found
 import com.mmlab.supercontroller.core.devices.Link
 import com.mmlab.supercontroller.core.devices.LinkResult
 import com.mmlab.supercontroller.core.devices.Remote
-import com.mmlab.supercontroller.core.devices.TvKey
 import com.mmlab.supercontroller.core.devices.TvSetup
 import com.mmlab.supercontroller.core.devices.ir.IrConnector
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.devices.Device
 import com.mmlab.supercontroller.core.domain.devices.Platform
+import com.mmlab.supercontroller.core.domain.devices.TvKey
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job

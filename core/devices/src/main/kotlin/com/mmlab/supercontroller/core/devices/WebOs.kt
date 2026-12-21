@@ -7,6 +7,7 @@ import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.automation.RunReason
 import com.mmlab.supercontroller.core.domain.devices.DeviceKind
 import com.mmlab.supercontroller.core.domain.devices.Platform
+import com.mmlab.supercontroller.core.domain.devices.TvKey
 import com.mmlab.supercontroller.core.domain.di.IoDispatcher
 import java.io.IOException
 import java.net.URI

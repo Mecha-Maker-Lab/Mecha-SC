@@ -207,4 +207,23 @@
     <string name="x_wifi">Wi-Fi aktif/nonaktif</string>
     <string name="x_bluetooth">Bluetooth aktif/nonaktif</string>
     <string name="au_add_home">Tambahkan ke layar utama</string>
+    <string name="ed_turns_on">Menyala</string>
+    <string name="ed_turns_off">Mati</string>
+    <string name="ed_no_scenes">Belum ada adegan. Adegan berasal dari Hue dan Home Assistant di Perangkat saya.</string>
+    <string name="ed_attribute">Atribut (sesuai nama di platform)</string>
+    <string name="ed_value">Nilai</string>
+    <string name="ed_k_power">Daya</string>
+    <string name="ed_k_home">Beranda</string>
+    <string name="ed_k_back">Kembali</string>
+    <string name="ed_k_up">Atas</string>
+    <string name="ed_k_down">Bawah</string>
+    <string name="ed_k_left">Kiri</string>
+    <string name="ed_k_right">Kanan</string>
+    <string name="ed_k_ok">OK</string>
+    <string name="ed_k_vol_up">Vol +</string>
+    <string name="ed_k_vol_down">Vol −</string>
+    <string name="ed_k_mute">Bisu</string>
+    <string name="ed_k_ch_up">Ch +</string>
+    <string name="ed_k_ch_down">Ch −</string>
+    <string name="ed_k_play">Putar/Jeda</string>
 </resources>

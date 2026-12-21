@@ -207,4 +207,23 @@
     <string name="x_wifi">Wi-Fi آن/آف</string>
     <string name="x_bluetooth">بلوٹوتھ آن/آف</string>
     <string name="au_add_home">ہوم اسکرین پر شامل کریں</string>
+    <string name="ed_turns_on">آن ہوتا ہے</string>
+    <string name="ed_turns_off">بند ہوتا ہے</string>
+    <string name="ed_no_scenes">ابھی کوئی منظر نہیں۔ مناظر «میرے آلات» میں Hue اور Home Assistant سے آتے ہیں۔</string>
+    <string name="ed_attribute">خاصیت (جیسے پلیٹ فارم اسے کہتا ہے)</string>
+    <string name="ed_value">قدر</string>
+    <string name="ed_k_power">پاور</string>
+    <string name="ed_k_home">ہوم</string>
+    <string name="ed_k_back">واپس</string>
+    <string name="ed_k_up">اوپر</string>
+    <string name="ed_k_down">نیچے</string>
+    <string name="ed_k_left">بائیں</string>
+    <string name="ed_k_right">دائیں</string>
+    <string name="ed_k_ok">ٹھیک ہے</string>
+    <string name="ed_k_vol_up">آواز +</string>
+    <string name="ed_k_vol_down">آواز −</string>
+    <string name="ed_k_mute">خاموش</string>
+    <string name="ed_k_ch_up">چینل +</string>
+    <string name="ed_k_ch_down">چینل −</string>
+    <string name="ed_k_play">چلائیں/روکیں</string>
 </resources>

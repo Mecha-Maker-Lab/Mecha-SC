@@ -207,4 +207,23 @@
     <string name="x_wifi">Wi-Fi オン/オフ</string>
     <string name="x_bluetooth">Bluetooth オン/オフ</string>
     <string name="au_add_home">ホーム画面に追加</string>
+    <string name="ed_turns_on">オンになる</string>
+    <string name="ed_turns_off">オフになる</string>
+    <string name="ed_no_scenes">シーンはまだありません。シーンは「マイデバイス」の Hue と Home Assistant から取得されます。</string>
+    <string name="ed_attribute">属性（プラットフォームでの名前）</string>
+    <string name="ed_value">値</string>
+    <string name="ed_k_power">電源</string>
+    <string name="ed_k_home">ホーム</string>
+    <string name="ed_k_back">戻る</string>
+    <string name="ed_k_up">上</string>
+    <string name="ed_k_down">下</string>
+    <string name="ed_k_left">左</string>
+    <string name="ed_k_right">右</string>
+    <string name="ed_k_ok">OK</string>
+    <string name="ed_k_vol_up">音量 +</string>
+    <string name="ed_k_vol_down">音量 −</string>
+    <string name="ed_k_mute">消音</string>
+    <string name="ed_k_ch_up">チャンネル +</string>
+    <string name="ed_k_ch_down">チャンネル −</string>
+    <string name="ed_k_play">再生/一時停止</string>
 </resources>

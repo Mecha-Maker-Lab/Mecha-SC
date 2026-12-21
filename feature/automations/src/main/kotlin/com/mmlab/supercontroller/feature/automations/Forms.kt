@@ -43,6 +43,10 @@ import com.mmlab.supercontroller.core.domain.automation.SunEventType
 import com.mmlab.supercontroller.core.domain.automation.Trigger
 import com.mmlab.supercontroller.core.domain.automation.VolumeStream
 import com.mmlab.supercontroller.core.domain.control.ControlMethod
+import com.mmlab.supercontroller.core.domain.devices.Device
+import com.mmlab.supercontroller.core.domain.devices.DeviceKind
+import com.mmlab.supercontroller.core.domain.devices.Scene
+import com.mmlab.supercontroller.core.domain.devices.TvKey
 import com.mmlab.supercontroller.core.domain.repo.QuickMode
 import com.mmlab.supercontroller.designsystem.component.PlainItem
 import com.mmlab.supercontroller.designsystem.format.latinString
@@ -197,7 +201,15 @@ private fun DevicePicker(devices: List<PairedDevice>, selected: String?, onPick:
 
 /** نموذج المُشغِّل حسب نوعه. */
 @Composable
-fun TriggerForm(kind: TriggerKind, apps: List<LaunchableApp>, devices: List<PairedDevice>, onDone: (Trigger) -> Unit, onDismiss: () -> Unit) {
+@Suppress("LongParameterList")
+fun TriggerForm(
+    kind: TriggerKind,
+    apps: List<LaunchableApp>,
+    devices: List<PairedDevice>,
+    home: List<Device>,
+    onDone: (Trigger) -> Unit,
+    onDismiss: () -> Unit,
+) {
     var hour by remember { mutableFloatStateOf(7f) }
     var minute by remember { mutableFloatStateOf(0f) }
     var days by remember { mutableStateOf(DayOfWeek.entries.toSet()) }
@@ -208,23 +220,42 @@ fun TriggerForm(kind: TriggerKind, apps: List<LaunchableApp>, devices: List<Pair
     var text by remember { mutableStateOf("") }
     var device by remember { mutableStateOf<PairedDevice?>(null) }
     var app by remember { mutableStateOf<String?>(null) }
+    var homeDevice by remember { mutableStateOf<Device?>(null) }
+    var on by remember { mutableStateOf(true) }
     val build: () -> Trigger? = {
         when (kind) {
             TriggerKind.TIME -> Trigger.TimeOfDay(hour.toInt(), minute.toInt(), days)
+
             TriggerKind.SUN -> Trigger.Sun(sun, city, offset.toInt(), days)
+
             TriggerKind.COUNTDOWN -> Trigger.Countdown(number.toInt())
+
             TriggerKind.BT_ON, TriggerKind.BT_OFF -> device?.let { Trigger.BluetoothDevice(it.address, it.name, kind == TriggerKind.BT_ON) }
+
             TriggerKind.WIFI_ON, TriggerKind.WIFI_OFF -> text.trim().takeIf { it.isNotEmpty() }?.let { Trigger.WifiNetwork(it, kind == TriggerKind.WIFI_ON) }
+
             TriggerKind.CHARGE_ON -> Trigger.Charging(true)
+
             TriggerKind.CHARGE_OFF -> Trigger.Charging(false)
+
             TriggerKind.BATTERY_BELOW, TriggerKind.BATTERY_ABOVE -> Trigger.Battery(kind == TriggerKind.BATTERY_BELOW, number.toInt())
+
             TriggerKind.NFC -> Trigger.NfcTag(UUID.randomUUID().toString())
+
             TriggerKind.APP_OPEN, TriggerKind.APP_CLOSE -> app?.let { Trigger.AppEvent(it, kind == TriggerKind.APP_OPEN) }
+
             TriggerKind.NOTIFICATION -> app?.let { Trigger.NotificationFrom(it) }
+
             TriggerKind.SCREEN_ON -> Trigger.Screen(true)
+
             TriggerKind.SCREEN_OFF -> Trigger.Screen(false)
+
             TriggerKind.CALL -> Trigger.IncomingCall
-            TriggerKind.DEVICE, TriggerKind.BLE -> null
+
+            // حالة التشغيل هي ما تبلّغ عنه كل المنصات
+            TriggerKind.DEVICE -> homeDevice?.let { Trigger.DeviceState(it.id, POWER, if (on) "on" else "off") }
+
+            TriggerKind.BLE -> null
         }
     }
     FormDialog(kind.label, onDismiss, onDone, build) {
@@ -265,7 +296,12 @@ fun TriggerForm(kind: TriggerKind, apps: List<LaunchableApp>, devices: List<Pair
                 AppPicker(apps, app) { app = it }
             }
 
-            TriggerKind.DEVICE, TriggerKind.BLE -> Text(stringResource(R.string.ed_needs_device), color = Oz.colors.inkMuted)
+            TriggerKind.DEVICE -> {
+                HomeDevicePicker(home, homeDevice?.id) { homeDevice = it }
+                Choice(listOf(true, false), on, { stringResource(if (it) R.string.ed_turns_on else R.string.ed_turns_off) }) { on = it }
+            }
+
+            TriggerKind.BLE -> Text(stringResource(R.string.ed_needs_device), color = Oz.colors.inkMuted)
 
             else -> Text(stringResource(R.string.ed_no_options), color = Oz.colors.inkMuted)
         }
@@ -362,7 +398,8 @@ private fun methodLabel(m: ControlMethod): Int = when (m) {
 
 /** نموذج الإجراء حسب نوعه، مع تأخير اختياري قبله. */
 @Composable
-fun ActionForm(kind: ActionKind, apps: List<LaunchableApp>, onDone: (Action, Int) -> Unit, onDismiss: () -> Unit) {
+@Suppress("LongParameterList")
+fun ActionForm(kind: ActionKind, apps: List<LaunchableApp>, home: List<Device>, scenes: List<Scene>, onDone: (Action, Int) -> Unit, onDismiss: () -> Unit) {
     var text by remember { mutableStateOf("") }
     var text2 by remember { mutableStateOf("") }
     var headers by remember { mutableStateOf("") }
@@ -373,6 +410,9 @@ fun ActionForm(kind: ActionKind, apps: List<LaunchableApp>, onDone: (Action, Int
     var method by remember { mutableStateOf(ControlMethod.BLUETOOTH_MEDIA) }
     var http by remember { mutableStateOf(HttpMethod.POST) }
     var on by remember { mutableStateOf(true) }
+    var homeDevice by remember { mutableStateOf<Device?>(null) }
+    var scene by remember { mutableStateOf<Scene?>(null) }
+    var key by remember { mutableStateOf(TvKey.POWER) }
     var mode by remember { mutableStateOf(QuickMode.CAR) }
     val build: () -> Pair<Action, Int>? = {
         val act: Action? = when (kind) {
@@ -417,7 +457,12 @@ fun ActionForm(kind: ActionKind, apps: List<LaunchableApp>, onDone: (Action, Int
 
             ActionKind.BLUETOOTH -> Action.ToggleBluetooth(on)
 
-            ActionKind.DEVICE_ON, ActionKind.DEVICE_OFF, ActionKind.SCENE, ActionKind.DEVICE_VALUE -> null
+            ActionKind.DEVICE_ON, ActionKind.DEVICE_OFF -> homeDevice?.let { Action.DevicePower(it.id, kind == ActionKind.DEVICE_ON) }
+
+            ActionKind.SCENE -> scene?.let { Action.RunScene(it.id) }
+
+            // التلفاز والريموت: زر موحّد؛ غيرهما: خاصية وقيمة كما تسميهما المنصة
+            ActionKind.DEVICE_VALUE -> homeDevice?.let { deviceValue(it, key, text, text2) }
         }
         act?.let { it to delay.toInt() }
     }
@@ -461,13 +506,92 @@ fun ActionForm(kind: ActionKind, apps: List<LaunchableApp>, onDone: (Action, Int
                 Text(stringResource(R.string.ed_shizuku), color = Oz.colors.inkMuted)
             }
 
-            ActionKind.DEVICE_ON, ActionKind.DEVICE_OFF, ActionKind.SCENE, ActionKind.DEVICE_VALUE ->
-                Text(stringResource(R.string.ed_needs_device), color = Oz.colors.inkMuted)
+            ActionKind.DEVICE_ON, ActionKind.DEVICE_OFF -> HomeDevicePicker(home, homeDevice?.id) { homeDevice = it }
+
+            ActionKind.SCENE -> ScenePicker(scenes, scene?.id) { scene = it }
+
+            ActionKind.DEVICE_VALUE -> {
+                HomeDevicePicker(home, homeDevice?.id) { homeDevice = it }
+                DeviceValueFields(homeDevice, key, text, text2, { key = it }, { text = it }, { text2 = it })
+            }
 
             else -> Text(stringResource(R.string.ed_no_options), color = Oz.colors.inkMuted)
         }
         LabeledSlider(latinString(R.string.ed_delay, delay.toInt()), delay, 0f..600f) { delay = it }
     }
+}
+
+/** أجهزة «أجهزتي» (أو تنبيه بإضافة جهاز أولًا). */
+@Composable
+private fun HomeDevicePicker(devices: List<Device>, selected: String?, onPick: (Device) -> Unit) {
+    if (devices.isEmpty()) Text(stringResource(R.string.ed_needs_device), color = Oz.colors.inkMuted)
+    devices.forEach { d ->
+        PlainItem(Modifier.fillMaxWidth(), onClick = { onPick(d) }) {
+            RadioButton(selected = d.id == selected, onClick = null)
+            Text(if (d.room.isBlank()) d.name else "${d.name} · ${d.room}", Modifier.padding(start = Spacing.sm), color = Oz.colors.ink)
+        }
+    }
+}
+
+@Composable
+private fun ScenePicker(scenes: List<Scene>, selected: String?, onPick: (Scene) -> Unit) {
+    if (scenes.isEmpty()) Text(stringResource(R.string.ed_no_scenes), color = Oz.colors.inkMuted)
+    scenes.forEach { sc ->
+        PlainItem(Modifier.fillMaxWidth(), onClick = { onPick(sc) }) {
+            RadioButton(selected = sc.id == selected, onClick = null)
+            Text(sc.name, Modifier.padding(start = Spacing.sm), color = Oz.colors.ink)
+        }
+    }
+}
+
+/** التلفاز والريموت: زر موحّد؛ غيرهما: خاصية وقيمة كما تسميهما المنصة. */
+private fun deviceValue(d: Device, key: TvKey, attribute: String, value: String): Action? = if (d.kind == DeviceKind.TV) {
+    Action.SetDeviceValue(d.id, TvKey.ATTRIBUTE, key.name)
+} else {
+    attribute.trim().takeIf { it.isNotEmpty() }?.let { Action.SetDeviceValue(d.id, it, value.trim()) }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun DeviceValueFields(
+    device: Device?,
+    key: TvKey,
+    attribute: String,
+    value: String,
+    onKey: (TvKey) -> Unit,
+    onAttribute: (String) -> Unit,
+    onValue: (String) -> Unit,
+) {
+    when {
+        device == null -> Unit
+
+        device.kind == DeviceKind.TV -> Choice(TvKey.entries, key, { stringResource(keyLabel(it)) }, onKey)
+
+        else -> {
+            OutlinedTextField(attribute, { onAttribute(it.take(MAX_ATTR)) }, label = { Text(stringResource(R.string.ed_attribute)) }, singleLine = true)
+            OutlinedTextField(value, { onValue(it.take(MAX_ATTR)) }, label = { Text(stringResource(R.string.ed_value)) }, singleLine = true)
+        }
+    }
+}
+
+private const val POWER = "power"
+private const val MAX_ATTR = 100
+
+private fun keyLabel(k: TvKey): Int = when (k) {
+    TvKey.POWER -> R.string.ed_k_power
+    TvKey.HOME -> R.string.ed_k_home
+    TvKey.BACK -> R.string.ed_k_back
+    TvKey.UP -> R.string.ed_k_up
+    TvKey.DOWN -> R.string.ed_k_down
+    TvKey.LEFT -> R.string.ed_k_left
+    TvKey.RIGHT -> R.string.ed_k_right
+    TvKey.OK -> R.string.ed_k_ok
+    TvKey.PLAY_PAUSE -> R.string.ed_k_play
+    TvKey.VOLUME_UP -> R.string.ed_k_vol_up
+    TvKey.VOLUME_DOWN -> R.string.ed_k_vol_down
+    TvKey.MUTE -> R.string.ed_k_mute
+    TvKey.CHANNEL_UP -> R.string.ed_k_ch_up
+    TvKey.CHANNEL_DOWN -> R.string.ed_k_ch_down
 }
 
 private fun streamLabel(s: VolumeStream): Int = when (s) {

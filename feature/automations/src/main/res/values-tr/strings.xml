@@ -207,4 +207,23 @@
     <string name="x_wifi">Wi-Fi aç/kapat</string>
     <string name="x_bluetooth">Bluetooth aç/kapat</string>
     <string name="au_add_home">Ana ekrana ekle</string>
+    <string name="ed_turns_on">Açılır</string>
+    <string name="ed_turns_off">Kapanır</string>
+    <string name="ed_no_scenes">Henüz sahne yok. Sahneler Cihazlarım\'daki Hue ve Home Assistant\'tan gelir.</string>
+    <string name="ed_attribute">Özellik (platformun verdiği adla)</string>
+    <string name="ed_value">Değer</string>
+    <string name="ed_k_power">Aç/Kapat</string>
+    <string name="ed_k_home">Ana ekran</string>
+    <string name="ed_k_back">Geri</string>
+    <string name="ed_k_up">Yukarı</string>
+    <string name="ed_k_down">Aşağı</string>
+    <string name="ed_k_left">Sol</string>
+    <string name="ed_k_right">Sağ</string>
+    <string name="ed_k_ok">Tamam</string>
+    <string name="ed_k_vol_up">Ses +</string>
+    <string name="ed_k_vol_down">Ses −</string>
+    <string name="ed_k_mute">Sessiz</string>
+    <string name="ed_k_ch_up">Kanal +</string>
+    <string name="ed_k_ch_down">Kanal −</string>
+    <string name="ed_k_play">Oynat/Duraklat</string>
 </resources>
