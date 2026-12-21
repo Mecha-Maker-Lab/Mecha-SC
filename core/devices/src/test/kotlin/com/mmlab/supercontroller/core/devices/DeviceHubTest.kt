@@ -8,6 +8,8 @@ import com.mmlab.supercontroller.core.devices.ble.BleScanner
 import com.mmlab.supercontroller.core.devices.ble.FakeGatt
 import com.mmlab.supercontroller.core.devices.ble.Gatt
 import com.mmlab.supercontroller.core.devices.ble.GattOpener
+import com.mmlab.supercontroller.core.devices.hid.HidHost
+import com.mmlab.supercontroller.core.devices.hid.PcConnector
 import com.mmlab.supercontroller.core.devices.ir.IrConnector
 import com.mmlab.supercontroller.core.devices.ir.IrDatabase
 import com.mmlab.supercontroller.core.devices.ir.IrEmitter
@@ -59,6 +61,7 @@ class DeviceHubTest {
     // جهاز Bluetooth وهمي: تنبيه وبطارية
     private val gatt = GattOpener { FakeGatt(listOf(Gatt.IMMEDIATE_ALERT, Gatt.BATTERY), mapOf(Gatt.BATTERY_LEVEL to byteArrayOf(77))) }
     private val devicesStore = DevicesStore(context)
+    private val hid = HidHost(context, io)
     private val ir = IrConnector(IrDatabase(context, io), emitter, devicesStore)
     private val hub = DeviceHubImpl(
         context,
@@ -70,7 +73,7 @@ class DeviceHubTest {
         MqttConnector(io),
         WakeOnLanConnector(io),
         TvSetup(context, secrets, SamsungConnector(http, io), WebOsConnector(io), AndroidTvConnector(FakeIdentity, io), FireTvConnector(FakeIdentity, io)),
-        PhoneConnectors(ir, BleConnector(gatt), BleScanner(context)),
+        PhoneConnectors(ir, BleConnector(gatt), BleScanner(context), PcConnector(hid, devicesStore), hid),
     )
 
     // هوية بلا Keystore (لا تُستعمل في هذه الاختبارات)

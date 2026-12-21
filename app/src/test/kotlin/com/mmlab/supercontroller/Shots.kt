@@ -139,4 +139,19 @@ object Shots {
             {},
         )
     }
+
+    /** لوحة الكمبيوتر (متصل) بالتبويب [tab]. */
+    @Composable fun PcPanel(tab: com.mmlab.supercontroller.feature.devices.PcTab) {
+        val pc = Device("e/pc", "Laptop", Platform.PC_HID, DeviceKind.COMPUTER)
+        com.mmlab.supercontroller.feature.devices.DevicesScreen(
+            com.mmlab.supercontroller.feature.devices.DevicesUiState(
+                devices = listOf(pc),
+                setup = com.mmlab.supercontroller.feature.devices.Setup.Pc(pc, tab),
+                pc = com.mmlab.supercontroller.core.devices.hid.HidState.Connected("AA:BB:CC:DD:EE:FF"),
+                pcSkipped = "م ر",
+            ),
+            {},
+            {},
+        )
+    }
 }

@@ -10,6 +10,7 @@ import com.mmlab.supercontroller.core.domain.repo.InterstitialState
 import com.mmlab.supercontroller.designsystem.theme.OzTheme
 import com.mmlab.supercontroller.feature.adbreak.AdBreakScreen
 import com.mmlab.supercontroller.feature.adbreak.AdBreakUiState
+import com.mmlab.supercontroller.feature.devices.PcTab
 import com.mmlab.supercontroller.feature.onboarding.OnboardingScreen
 import com.mmlab.supercontroller.feature.onboarding.OnboardingStep
 import com.mmlab.supercontroller.feature.onboarding.OnboardingUiState
@@ -45,6 +46,14 @@ class ScreenshotTest {
     fun tv_remote_ar_light() {
         compose.setContent { OzTheme(dark = false, navy = true, highContrast = false, reducedMotion = true) { Shots.TvRemote() } }
         captureScreenRoboImage("src/test/screenshots/tv_remote_ar_light.png")
+    }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
+    fun pc_touchpad_ar_light() {
+        compose.setContent { OzTheme(dark = false, navy = true, highContrast = false, reducedMotion = true) { Shots.PcPanel(PcTab.TOUCHPAD) } }
+        captureScreenRoboImage("src/test/screenshots/pc_touchpad_ar_light.png")
     }
 
     @Test

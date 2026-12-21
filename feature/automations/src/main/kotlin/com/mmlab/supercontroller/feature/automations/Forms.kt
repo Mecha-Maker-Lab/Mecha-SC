@@ -52,6 +52,7 @@ import com.mmlab.supercontroller.core.domain.control.ControlMethod
 import com.mmlab.supercontroller.core.domain.devices.BeaconSighting
 import com.mmlab.supercontroller.core.domain.devices.Device
 import com.mmlab.supercontroller.core.domain.devices.DeviceKind
+import com.mmlab.supercontroller.core.domain.devices.Platform
 import com.mmlab.supercontroller.core.domain.devices.Scene
 import com.mmlab.supercontroller.core.domain.devices.TvKey
 import com.mmlab.supercontroller.core.domain.repo.QuickMode
@@ -594,8 +595,11 @@ private fun ScenePicker(scenes: List<Scene>, selected: String?, onPick: (Scene) 
     }
 }
 
-/** التلفاز والريموت: زر موحّد؛ غيرهما: خاصية وقيمة كما تسميهما المنصة. */
-private fun deviceValue(d: Device, key: TvKey, attribute: String, value: String): Action? = if (d.kind == DeviceKind.TV) {
+/** التلفاز والكمبيوتر يُتحكَّم بهما بالمفاتيح الموحّدة. */
+private val Device.usesKeys: Boolean get() = kind == DeviceKind.TV || platform == Platform.PC_HID
+
+/** التلفاز والريموت والكمبيوتر: زر موحّد؛ غيرها: خاصية وقيمة كما تسميهما المنصة. */
+private fun deviceValue(d: Device, key: TvKey, attribute: String, value: String): Action? = if (d.usesKeys) {
     Action.SetDeviceValue(d.id, TvKey.ATTRIBUTE, key.name)
 } else {
     attribute.trim().takeIf { it.isNotEmpty() }?.let { Action.SetDeviceValue(d.id, it, value.trim()) }
@@ -615,7 +619,7 @@ private fun DeviceValueFields(
     when {
         device == null -> Unit
 
-        device.kind == DeviceKind.TV -> Choice(TvKey.entries, key, { stringResource(keyLabel(it)) }, onKey)
+        device.usesKeys -> Choice(TvKey.entries, key, { stringResource(keyLabel(it)) }, onKey)
 
         else -> {
             OutlinedTextField(attribute, { onAttribute(it.take(MAX_ATTR)) }, label = { Text(stringResource(R.string.ed_attribute)) }, singleLine = true)

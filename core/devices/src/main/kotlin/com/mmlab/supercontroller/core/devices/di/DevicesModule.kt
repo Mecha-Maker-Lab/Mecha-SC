@@ -4,6 +4,8 @@ import com.mmlab.supercontroller.core.devices.DeviceHubImpl
 import com.mmlab.supercontroller.core.devices.DevicesSyncSection
 import com.mmlab.supercontroller.core.devices.ble.AndroidGattOpener
 import com.mmlab.supercontroller.core.devices.ble.GattOpener
+import com.mmlab.supercontroller.core.devices.hid.HidHost
+import com.mmlab.supercontroller.core.devices.hid.HidLink
 import com.mmlab.supercontroller.core.devices.ir.ConsumerIrEmitter
 import com.mmlab.supercontroller.core.devices.ir.IrEmitter
 import com.mmlab.supercontroller.core.devices.net.KeystoreIdentity
@@ -34,4 +36,7 @@ abstract class DevicesModule {
 
     // اتصال GATT بأجهزة Bluetooth LE
     @Binds abstract fun gattOpener(impl: AndroidGattOpener): GattOpener
+
+    // الهاتف لوحة مفاتيح وفأرة للكمبيوتر
+    @Binds abstract fun hidLink(impl: HidHost): HidLink
 }

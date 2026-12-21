@@ -10,6 +10,10 @@ import com.mmlab.supercontroller.core.devices.LinkResult
 import com.mmlab.supercontroller.core.devices.PhoneConnectors
 import com.mmlab.supercontroller.core.devices.Remote
 import com.mmlab.supercontroller.core.devices.TvSetup
+import com.mmlab.supercontroller.core.devices.hid.BondedComputer
+import com.mmlab.supercontroller.core.devices.hid.Hid
+import com.mmlab.supercontroller.core.devices.hid.HidState
+import com.mmlab.supercontroller.core.devices.hid.PcCommand
 import com.mmlab.supercontroller.core.devices.ir.IrConnector
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.devices.Device
@@ -48,7 +52,15 @@ sealed interface Setup {
 
     /** إضافة جهاز Bluetooth: شرح وزر يفتح نافذة النظام لاختياره. */
     data object Ble : Setup
+
+    /** إضافة كمبيوتر: الأجهزة المقترنة ليختار منها. */
+    data class PcPair(val bonded: List<BondedComputer>) : Setup
+
+    /** لوحة الكمبيوتر: لمس، لوحة مفاتيح، ريموت. */
+    data class Pc(val device: Device, val tab: PcTab = PcTab.TOUCHPAD) : Setup
 }
+
+enum class PcTab { TOUCHPAD, KEYBOARD, REMOTE }
 
 /** نتيجة بحث في قاعدة الأشعة. */
 data class IrChoice(val id: String, val title: String, val category: String)
@@ -65,6 +77,11 @@ data class DevicesUiState(
     val irAvailable: Boolean = false,
     /** للهاتف Bluetooth LE؟ (وإلا يُخفى خيار Bluetooth) */
     val bleAvailable: Boolean = false,
+    /** للهاتف Bluetooth يمكنه العمل لوحة مفاتيح وفأرة؟ */
+    val pcAvailable: Boolean = false,
+    val pc: HidState = HidState.Unavailable,
+    /** حروف لم تُكتب في آخر إرسال (ليست على لوحة US). */
+    val pcSkipped: String = "",
 )
 
 enum class SetupError { PRESS_BUTTON, BAD_CREDENTIALS, UNREACHABLE, NOT_ALLOWED, INVALID, NEEDS_PERMISSION, WRONG_CODE, NO_GATT, BLUETOOTH, BLE_PERMISSION }
@@ -92,6 +109,17 @@ sealed interface DevicesEvent {
 
     /** تعذّر فتح النافذة أو رُفض الإذن. */
     data class BleFailed(val permission: Boolean) : DevicesEvent
+
+    /** الكمبيوتر: تحديث قائمة المقترنة، واختيار واحد، وجعل الهاتف مرئيًا والإملاء الصوتي (تتولاهما الشاشة). */
+    data object PcRefresh : DevicesEvent
+    data class PcChoose(val computer: BondedComputer) : DevicesEvent
+    data object PcVisible : DevicesEvent
+    data object PcVoice : DevicesEvent
+    data object PcConnect : DevicesEvent
+    data class PcShowTab(val tab: PcTab) : DevicesEvent
+    data class Pc(val command: PcCommand) : DevicesEvent
+    data class PcType(val text: String) : DevicesEvent
+    data object PcDenied : DevicesEvent
 }
 
 @HiltViewModel
@@ -102,11 +130,13 @@ class DevicesViewModel @Inject constructor(
     private val discovery: Discovery,
 ) : ViewModel() {
     private val ir: IrConnector get() = phone.ir
-    private val local = MutableStateFlow(DevicesUiState(irAvailable = phone.ir.available, bleAvailable = phone.scanner.supported))
+    private val local = MutableStateFlow(
+        DevicesUiState(irAvailable = phone.ir.available, bleAvailable = phone.scanner.supported, pcAvailable = phone.hid.supported),
+    )
     private var irSearch: Job? = null
     private var scan: Job? = null
 
-    val uiState: StateFlow<DevicesUiState> = combine(hub.devices, local) { d, s -> s.copy(devices = d) }
+    val uiState: StateFlow<DevicesUiState> = combine(hub.devices, local, phone.hid.state) { d, s, pc -> s.copy(devices = d, pc = pc) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), DevicesUiState())
 
     init {
@@ -120,6 +150,7 @@ class DevicesViewModel @Inject constructor(
             is DevicesEvent.Add -> when (e.platform) {
                 Platform.IR -> searchIr("")
                 Platform.BLE -> local.update { it.copy(setup = Setup.Ble, error = null) }
+                Platform.PC_HID -> pcStart()
                 else -> local.update { it.copy(setup = Setup.Form(e.platform, e.host, e.name), error = null) }
             }
 
@@ -157,6 +188,22 @@ class DevicesViewModel @Inject constructor(
             is DevicesEvent.BleChosen -> addBle(e)
 
             is DevicesEvent.BleFailed -> local.update { it.copy(busy = false, error = if (e.permission) SetupError.BLE_PERMISSION else SetupError.BLUETOOTH) }
+
+            DevicesEvent.PcRefresh -> pcStart()
+
+            is DevicesEvent.PcChoose -> pcChoose(e.computer)
+
+            DevicesEvent.PcVisible, DevicesEvent.PcVoice -> Unit
+
+            DevicesEvent.PcConnect -> pcConnect()
+
+            is DevicesEvent.PcShowTab -> local.update { s -> (s.setup as? Setup.Pc)?.let { s.copy(setup = it.copy(tab = e.tab)) } ?: s }
+
+            is DevicesEvent.Pc -> phone.hid.send(e.command)
+
+            is DevicesEvent.PcType -> pcType(e.text)
+
+            DevicesEvent.PcDenied -> local.update { it.copy(error = SetupError.BLE_PERMISSION) }
         }
     }
 
@@ -254,6 +301,11 @@ class DevicesViewModel @Inject constructor(
     }
 
     private fun openRemote(d: Device) {
+        if (d.platform == Platform.PC_HID) {
+            local.update { it.copy(setup = Setup.Pc(d), error = null, pcSkipped = "") }
+            pcConnect()
+            return
+        }
         if (d.platform != Platform.IR) {
             local.update { it.copy(setup = Setup.TvRemote(d), error = null) }
             return
@@ -294,6 +346,31 @@ class DevicesViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    // تسجيل الهاتف كلوحة مفاتيح وعرض الأجهزة المقترنة
+    private fun pcStart() {
+        phone.hid.start()
+        local.update { it.copy(setup = Setup.PcPair(phone.hid.bonded()), error = null) }
+    }
+
+    private fun pcChoose(c: BondedComputer) {
+        val r = phone.pc.add(c.address, c.name)
+        local.update { s ->
+            if (r is LinkResult.Ready) s.copy(setup = Setup.Choose(r.link, r.remotes, r.remotes.map { it.remoteId }.toSet())) else s.copy(error = r.toError())
+        }
+    }
+
+    private fun pcConnect() {
+        val d = (local.value.setup as? Setup.Pc)?.device ?: return
+        viewModelScope.launch { phone.pc.address(d.id)?.let { phone.hid.ensure(it) } }
+    }
+
+    /** يكتب النص ويُبقي الحروف التي لا تُكتب ليُشرح سببها. */
+    private fun pcType(text: String) {
+        if (text.isEmpty()) return
+        phone.hid.send(PcCommand.Type(text))
+        local.update { it.copy(pcSkipped = Hid.unsupported(text).joinToString(" ")) }
     }
 
     /** زر من لوحة التلفاز أو ريموت الأشعة؛ الفشل يظهر سطرًا تحت اللوحة. */

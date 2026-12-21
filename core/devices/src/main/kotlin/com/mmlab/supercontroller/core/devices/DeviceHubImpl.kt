@@ -277,6 +277,7 @@ class DeviceHubImpl @Inject constructor(
     }
 }
 
-/** Home Assistant عبر HTTPS عام وأجهزة الهاتف (IR وBLE) لا تحتاج إذن الشبكة المحلية؛ كل ما عداها محلي. */
-private fun needsLan(link: Link) =
-    link.platform != Platform.IR && link.platform != Platform.BLE && !(link.platform == Platform.HOME_ASSISTANT && link.host.startsWith("https://", true))
+/** Home Assistant عبر HTTPS عام وأجهزة الهاتف (IR وBLE والكمبيوتر) لا تحتاج إذن الشبكة المحلية؛ كل ما عداها محلي. */
+private fun needsLan(link: Link) = link.platform !in PHONE_ONLY && !(link.platform == Platform.HOME_ASSISTANT && link.host.startsWith("https://", true))
+
+private val PHONE_ONLY = setOf(Platform.IR, Platform.BLE, Platform.PC_HID)

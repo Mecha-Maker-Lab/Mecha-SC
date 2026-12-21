@@ -1,5 +1,8 @@
 package com.mmlab.supercontroller.feature.devices
 
+import android.bluetooth.BluetoothAdapter
+import android.content.Intent
+import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -82,9 +85,30 @@ fun DevicesRoute(onBack: () -> Unit, viewModel: DevicesViewModel = hiltViewModel
     val connect = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
         if (granted.values.all { it }) openChooser() else viewModel.onEvent(DevicesEvent.BleFailed(true))
     }
+    // الكمبيوتر: إذن الاتصال والظهور، ثم جعل الهاتف مرئيًا، والإملاء الصوتي يُكتب على الكمبيوتر
+    val pcPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+        viewModel.onEvent(if (granted.values.all { it }) DevicesEvent.PcRefresh else DevicesEvent.PcDenied)
+    }
+    val visible = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { viewModel.onEvent(DevicesEvent.PcRefresh) }
+    val voice = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { viewModel.onEvent(DevicesEvent.PcType(it)) }
+    }
     DevicesScreen(state, onBack) { e ->
         val needsLan = e is DevicesEvent.Scan || e is DevicesEvent.Submit
-        if (e == DevicesEvent.BlePair) {
+        if (e == DevicesEvent.PcVisible) {
+            runCatching {
+                visible.launch(Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE).putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, VISIBLE_SECONDS))
+            }
+        } else if (e == DevicesEvent.PcVoice) {
+            runCatching {
+                voice.launch(
+                    Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM),
+                )
+            }
+        } else if ((e as? DevicesEvent.Add)?.platform == Platform.PC_HID && !BlePermissions.granted(context, PC_PERMISSIONS)) {
+            viewModel.onEvent(e)
+            pcPermission.launch(PC_PERMISSIONS)
+        } else if (e == DevicesEvent.BlePair) {
             viewModel.onEvent(e)
             if (BlePermissions.granted(context, BlePermissions.CONNECT)) openChooser() else connect.launch(BlePermissions.CONNECT)
         } else if (needsLan && !LocalNetwork.granted(context)) {
@@ -136,7 +160,11 @@ fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEv
                 SectionTitle(stringResource(R.string.dv_add_manually))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     // خيارا الأشعة وBluetooth يظهران فقط إن دعمهما الهاتف
-                    val options = MANUAL + listOfNotNull(Platform.IR.takeIf { state.irAvailable }, Platform.BLE.takeIf { state.bleAvailable })
+                    val options = MANUAL + listOfNotNull(
+                        Platform.IR.takeIf { state.irAvailable },
+                        Platform.BLE.takeIf { state.bleAvailable },
+                        Platform.PC_HID.takeIf { state.pcAvailable },
+                    )
                     options.forEach { p ->
                         PillButton(stringResource(platformName(p)), { onEvent(DevicesEvent.Add(p)) }, filled = false)
                     }
@@ -158,6 +186,8 @@ fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEv
         is Setup.IrPick -> IrPickDialog(s, state.error, onEvent)
         is Setup.IrRemote -> IrRemoteDialog(s, state.error, onEvent)
         Setup.Ble -> BleDialog(state.busy, state.error, onEvent)
+        is Setup.PcPair -> PcPairDialog(s, state.pc, state.error, onEvent)
+        is Setup.Pc -> PcDialog(s, state.pc, state.pcSkipped, onEvent)
         null -> Unit
     }
 }
@@ -189,7 +219,7 @@ private fun DeviceCard(d: Device, modifier: Modifier, onEvent: (DevicesEvent) ->
                 d.platform == Platform.WAKE_ON_LAN -> PillButton(stringResource(R.string.dv_wake), { onEvent(DevicesEvent.Power(d, true)) }, filled = false)
 
                 // التلفاز: لوحة التحكم تحوي زر التشغيل
-                d.platform in TVS || d.platform == Platform.IR -> PillButton(stringResource(R.string.dv_remote), {
+                d.platform in TVS || d.platform == Platform.IR || d.platform == Platform.PC_HID -> PillButton(stringResource(R.string.dv_remote), {
                     onEvent(DevicesEvent.OpenRemote(d))
                 }, filled = false)
 
@@ -346,6 +376,15 @@ private fun EditDialog(d: Device, onEvent: (DevicesEvent) -> Unit) {
     )
 }
 
+// إذن الاتصال وإذن الظهور للكمبيوتر (Android 12+)
+private val PC_PERMISSIONS = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+    arrayOf(android.Manifest.permission.BLUETOOTH_CONNECT, android.Manifest.permission.BLUETOOTH_ADVERTISE)
+} else {
+    emptyArray()
+}
+
+private const val VISIBLE_SECONDS = 120
+
 private val TVS = setOf(Platform.SAMSUNG_TV, Platform.LG_WEBOS, Platform.ANDROID_TV, Platform.FIRE_TV)
 
 private val MANUAL = listOf(
@@ -372,6 +411,7 @@ private fun platformName(p: Platform) = when (p) {
     Platform.FIRE_TV -> R.string.dv_p_fire
     Platform.IR -> R.string.dv_p_ir
     Platform.BLE -> R.string.dv_p_ble
+    Platform.PC_HID -> R.string.dv_p_pc
     else -> R.string.dv_p_other
 }
 
@@ -387,7 +427,7 @@ private fun guideFor(p: Platform) = when (p) {
     else -> R.string.dv_g_roku
 }
 
-private fun errorText(e: SetupError) = when (e) {
+internal fun errorText(e: SetupError) = when (e) {
     SetupError.PRESS_BUTTON -> R.string.dv_e_press
     SetupError.BAD_CREDENTIALS -> R.string.dv_e_token
     SetupError.UNREACHABLE -> R.string.dv_e_unreachable
