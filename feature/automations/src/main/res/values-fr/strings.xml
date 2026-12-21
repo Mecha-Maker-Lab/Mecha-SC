@@ -124,7 +124,8 @@
     <string name="ed_url">Lien (https://…)</string>
     <string name="ed_webhook_rule">Utilisez HTTPS. Le HTTP simple ne fonctionne que sur votre réseau domestique. Les en-têtes sont chiffrés et jamais partagés.</string>
     <string name="ed_when">Quand : %1$s</string>
-    <string name="ed_wifi_permission">Lire le nom du réseau nécessite l’autorisation de localisation pendant l’utilisation. Elle vous sera demandée à l’enregistrement.</string>
+    <string name="ed_wifi_denied">Sans l’autorisation de localisation, ce déclencheur ne voit pas le nom du réseau.</string>
+    <string name="ed_wifi_permission">Lire le nom du réseau nécessite l’autorisation de localisation pendant l’utilisation de l’app. Android vous la demande ici.</string>
     <string name="err_actions">Ajoutez au moins une action.</string>
     <string name="err_generic">Vérifiez les valeurs saisies.</string>
     <string name="err_name">Donnez un nom à l’automatisation.</string>

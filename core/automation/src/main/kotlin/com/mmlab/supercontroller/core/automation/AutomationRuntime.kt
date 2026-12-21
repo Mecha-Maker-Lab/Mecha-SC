@@ -57,7 +57,7 @@ class AutomationRuntime @Inject constructor(
         notifier.ensureChannels()
         repo.automations.onEach { list ->
             planner.rescheduleAll()
-            AutomationService.sync(context, needsMonitoring(list), beacons(list).isNotEmpty())
+            AutomationService.sync(context, needsMonitoring(list), needsLocation(list))
             // الويدجت يعرض أسماء الأتمتات: يُحدَّث عند أي تعديل أو حذف
             surfaces.refresh()
         }.launchIn(scope)
@@ -89,7 +89,7 @@ class AutomationRuntime @Inject constructor(
     suspend fun refresh(fromBoot: Boolean) {
         start()
         planner.rescheduleAll()
-        if (fromBoot) repo.all().let { AutomationService.sync(context, needsMonitoring(it), beacons(it).isNotEmpty()) }
+        if (fromBoot) repo.all().let { AutomationService.sync(context, needsMonitoring(it), needsLocation(it)) }
     }
 
     companion object {
@@ -106,6 +106,9 @@ class AutomationRuntime @Inject constructor(
                 else -> false
             }
         }
+
+        /** المنارات واسم شبكة Wi-Fi يحتاجان نوع «موقع» للخدمة كي يعملا والتطبيق في الخلفية. */
+        fun needsLocation(list: List<Automation>): Boolean = beacons(list).isNotEmpty() || list.any { it.enabled && it.trigger is Trigger.WifiNetwork }
 
         /** معرّفات المنارات في الأتمتات المفعّلة. */
         fun beacons(list: List<Automation>): Set<String> = list.filter { it.enabled }.mapNotNull { (it.trigger as? Trigger.BleProximity)?.beaconId }.toSet()

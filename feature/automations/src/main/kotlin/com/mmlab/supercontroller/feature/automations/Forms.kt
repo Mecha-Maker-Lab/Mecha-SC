@@ -4,6 +4,7 @@
 package com.mmlab.supercontroller.feature.automations
 
 import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -28,6 +29,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -292,7 +294,7 @@ fun TriggerForm(
 
             TriggerKind.WIFI_ON, TriggerKind.WIFI_OFF -> {
                 OutlinedTextField(text, { text = it.take(32) }, label = { Text(stringResource(R.string.ed_ssid)) }, singleLine = true)
-                Text(stringResource(R.string.ed_wifi_permission), color = Oz.colors.inkMuted)
+                WifiPermission()
             }
 
             TriggerKind.BATTERY_BELOW, TriggerKind.BATTERY_ABOVE -> LabeledSlider(latinString(R.string.ed_percent, number.toInt()), number, 1f..99f) {
@@ -545,6 +547,20 @@ private fun HomeDevicePicker(devices: List<Device>, selected: String?, onPick: (
             Text(if (d.room.isBlank()) d.name else "${d.name} · ${d.room}", Modifier.padding(start = Spacing.sm), color = Oz.colors.ink)
         }
     }
+}
+
+/** إذن الموقع لقراءة اسم الشبكة: يُطلب مرة عند اختيار مشغّل Wi-Fi إن لم يُمنح بعد. */
+@Composable
+private fun WifiPermission() {
+    val context = LocalContext.current
+    var denied by rememberSaveable { mutableStateOf(false) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { denied = !it }
+    LaunchedEffect(Unit) {
+        val granted = context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        if (!granted) launcher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+    }
+    Text(stringResource(R.string.ed_wifi_permission), color = Oz.colors.inkMuted)
+    if (denied) Text(stringResource(R.string.ed_wifi_denied), color = Oz.colors.error)
 }
 
 /** المنارات القريبة وزر البحث عنها. */

@@ -124,7 +124,8 @@
     <string name="ed_url">リンク（https://…）</string>
     <string name="ed_webhook_rule">HTTPS を使ってください。暗号化されていない HTTP は自宅のネットワークでのみ使えます。ヘッダーは暗号化して保存され、共有されることはありません。</string>
     <string name="ed_when">いつ：%1$s</string>
-    <string name="ed_wifi_permission">ネットワーク名を読み取るには、アプリ使用中の位置情報の権限が必要です。保存時に確認します。</string>
+    <string name="ed_wifi_denied">位置情報の権限がないと、このトリガーはネットワーク名を確認できません。</string>
+    <string name="ed_wifi_permission">ネットワーク名の読み取りには、アプリ使用中の位置情報の権限が必要です。Android がここで確認します。</string>
     <string name="err_actions">アクションを 1 つ以上追加してください。</string>
     <string name="err_generic">入力した値を確認してください。</string>
     <string name="err_name">オートメーションに名前を付けてください。</string>

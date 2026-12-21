@@ -123,7 +123,8 @@
     <string name="ed_url">الرابط (https://…)</string>
     <string name="ed_webhook_rule">استخدم HTTPS. أما HTTP فيعمل على شبكة البيت فقط. الترويسات تُحفظ مشفّرة ولا تُشارك أبدًا.</string>
     <string name="ed_when">متى: %1$s</string>
-    <string name="ed_wifi_permission">قراءة اسم الشبكة تحتاج إذن الموقع أثناء استخدام التطبيق، وسنطلبه عند الحفظ.</string>
+    <string name="ed_wifi_denied">بدون إذن الموقع لا يرى هذا المشغّل اسم الشبكة.</string>
+    <string name="ed_wifi_permission">قراءة اسم الشبكة تحتاج إذن الموقع أثناء استخدام التطبيق، ويطلبه أندرويد منك هنا.</string>
     <string name="err_actions">أضف إجراءً واحدًا على الأقل.</string>
     <string name="err_generic">راجع القيم التي أدخلتها.</string>
     <string name="err_name">اكتب اسمًا للأتمتة.</string>

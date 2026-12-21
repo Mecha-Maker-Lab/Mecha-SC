@@ -124,7 +124,8 @@
     <string name="ed_url">Bağlantı (https://…)</string>
     <string name="ed_webhook_rule">HTTPS kullan. Düz HTTP yalnızca ev ağında çalışır. Başlıklar şifreli saklanır ve asla paylaşılmaz.</string>
     <string name="ed_when">Ne zaman: %1$s</string>
-    <string name="ed_wifi_permission">Ağ adını okumak, uygulama kullanılırken konum izni gerektirir. Kaydederken sorulacak.</string>
+    <string name="ed_wifi_denied">Konum izni olmadan bu tetikleyici ağ adını göremez.</string>
+    <string name="ed_wifi_permission">Ağ adını okumak, uygulama kullanılırken konum izni gerektirir. Android bunu burada sorar.</string>
     <string name="err_actions">En az bir eylem ekle.</string>
     <string name="err_generic">Girdiğin değerleri kontrol et.</string>
     <string name="err_name">Otomasyona bir ad ver.</string>

@@ -124,7 +124,8 @@
     <string name="ed_url">Link (https://…)</string>
     <string name="ed_webhook_rule">Use HTTPS. HTTP simples funciona só na sua rede de casa. Os cabeçalhos são guardados criptografados e nunca compartilhados.</string>
     <string name="ed_when">Quando: %1$s</string>
-    <string name="ed_wifi_permission">Ler o nome da rede exige a permissão de localização durante o uso do app. Ela será pedida ao salvar.</string>
+    <string name="ed_wifi_denied">Sem a permissão de localização, este gatilho não vê o nome da rede.</string>
+    <string name="ed_wifi_permission">Ler o nome da rede exige a permissão de localização enquanto o app está em uso. O Android pede aqui.</string>
     <string name="err_actions">Adicione pelo menos uma ação.</string>
     <string name="err_generic">Confira os valores digitados.</string>
     <string name="err_name">Dê um nome à automação.</string>

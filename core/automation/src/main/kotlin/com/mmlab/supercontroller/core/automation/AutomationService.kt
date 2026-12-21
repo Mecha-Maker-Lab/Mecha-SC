@@ -90,7 +90,7 @@ class AutomationService : LifecycleService() {
         runCatching { getSystemService(ConnectivityManager::class.java).registerNetworkCallback(request, wifiCallback) }
     }
 
-    /** مراقبة المنارات في الخلفية تحتاج نوع «موقع» للخدمة؛ يُضاف فقط مع إذن الموقع الدقيق، وإلا تبقى «استخدام خاص». */
+    /** مراقبة المنارات واسم Wi-Fi في الخلفية تحتاج نوع «موقع» للخدمة؛ يُضاف فقط مع إذن الموقع الدقيق، وإلا تبقى «استخدام خاص». */
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val wantsLocation = intent?.getBooleanExtra(EXTRA_LOCATION, false) == true &&
             checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED

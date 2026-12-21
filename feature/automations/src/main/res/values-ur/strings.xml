@@ -124,7 +124,8 @@
     <string name="ed_url">لنک (https://…)</string>
     <string name="ed_webhook_rule">HTTPS استعمال کریں۔ سادہ HTTP صرف گھر کے نیٹ ورک پر چلتا ہے۔ ہیڈرز خفیہ کر کے محفوظ ہوتے ہیں اور کبھی شیئر نہیں ہوتے۔</string>
     <string name="ed_when">کب: %1$s</string>
-    <string name="ed_wifi_permission">نیٹ ورک کا نام پڑھنے کے لیے ایپ کے استعمال کے دوران مقام کی اجازت چاہیے۔ محفوظ کرتے وقت پوچھا جائے گا۔</string>
+    <string name="ed_wifi_denied">مقام کی اجازت کے بغیر یہ ٹرگر نیٹ ورک کا نام نہیں دیکھ سکتا۔</string>
+    <string name="ed_wifi_permission">نیٹ ورک کا نام پڑھنے کے لیے ایپ کے استعمال کے دوران مقام کی اجازت درکار ہے۔ اینڈرائیڈ یہیں پوچھتا ہے۔</string>
     <string name="err_actions">کم از کم ایک عمل شامل کریں۔</string>
     <string name="err_generic">درج کی گئی قدریں چیک کریں۔</string>
     <string name="err_name">آٹومیشن کو نام دیں۔</string>

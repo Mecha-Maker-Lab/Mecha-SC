@@ -124,7 +124,8 @@
     <string name="ed_url">Tautan (https://…)</string>
     <string name="ed_webhook_rule">Gunakan HTTPS. HTTP biasa hanya berfungsi di jaringan rumah Anda. Header disimpan terenkripsi dan tidak pernah dibagikan.</string>
     <string name="ed_when">Kapan: %1$s</string>
-    <string name="ed_wifi_permission">Membaca nama jaringan memerlukan izin lokasi saat aplikasi digunakan. Anda akan diminta saat menyimpan.</string>
+    <string name="ed_wifi_denied">Tanpa izin lokasi, pemicu ini tidak dapat melihat nama jaringan.</string>
+    <string name="ed_wifi_permission">Membaca nama jaringan memerlukan izin lokasi saat aplikasi digunakan. Android memintanya di sini.</string>
     <string name="err_actions">Tambahkan setidaknya satu tindakan.</string>
     <string name="err_generic">Periksa nilai yang Anda masukkan.</string>
     <string name="err_name">Beri nama otomatisasi ini.</string>

@@ -124,7 +124,8 @@
     <string name="ed_url">链接（https://…）</string>
     <string name="ed_webhook_rule">请使用 HTTPS。普通 HTTP 仅在家庭网络中可用。请求头会加密保存，绝不会分享。</string>
     <string name="ed_when">何时：%1$s</string>
-    <string name="ed_wifi_permission">读取网络名称需要在使用应用期间获取位置权限。保存时会请求。</string>
+    <string name="ed_wifi_denied">没有位置权限，此触发器无法看到网络名称。</string>
+    <string name="ed_wifi_permission">读取网络名称需要在使用应用期间的位置权限。Android 会在这里向你请求。</string>
     <string name="err_actions">请至少添加一个操作。</string>
     <string name="err_generic">请检查你输入的值。</string>
     <string name="err_name">请为自动化命名。</string>

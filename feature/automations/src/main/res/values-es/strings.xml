@@ -124,7 +124,8 @@
     <string name="ed_url">Enlace (https://…)</string>
     <string name="ed_webhook_rule">Usa HTTPS. HTTP sin cifrar solo funciona en tu red de casa. Los encabezados se guardan cifrados y nunca se comparten.</string>
     <string name="ed_when">Cuándo: %1$s</string>
-    <string name="ed_wifi_permission">Leer el nombre de la red requiere el permiso de ubicación mientras se usa la app. Se te pedirá al guardar.</string>
+    <string name="ed_wifi_denied">Sin el permiso de ubicación, este disparador no puede ver el nombre de la red.</string>
+    <string name="ed_wifi_permission">Leer el nombre de la red requiere el permiso de ubicación mientras se usa la app. Android te lo pide aquí.</string>
     <string name="err_actions">Añade al menos una acción.</string>
     <string name="err_generic">Revisa los valores introducidos.</string>
     <string name="err_name">Ponle un nombre a la automatización.</string>
