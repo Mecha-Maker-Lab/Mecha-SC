@@ -3,10 +3,12 @@ plugins {
     id("supercontroller.jvm.library")
     alias(libs.plugins.kover)
     alias(libs.plugins.pitest)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 dependencies {
     implementation(libs.kotlinx.coroutines.core)
+    api(libs.kotlinx.serialization.json)
     implementation("javax.inject:javax.inject:1")
 }
 

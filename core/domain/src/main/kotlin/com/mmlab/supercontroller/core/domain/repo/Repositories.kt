@@ -1,6 +1,7 @@
 package com.mmlab.supercontroller.core.domain.repo
 
-import com.mmlab.supercontroller.core.domain.ads.ScrollResult
+import com.mmlab.supercontroller.core.domain.ads.CommandResult
+import com.mmlab.supercontroller.core.domain.control.ControlMethod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -23,6 +24,12 @@ data class Settings(
     val darkStyle: DarkStyle = DarkStyle.PURE_BLACK,
     /** عدد مرات فتح التطبيق: لا إعلانات في الجلسة الأولى الكاملة. */
     val sessionCount: Int = 0,
+    /** طرق التحكم التي فعّلها المستخدم (كل طريقة لها شاشة إعداد). */
+    val enabledMethods: Set<ControlMethod> = setOf(ControlMethod.BLUETOOTH_MEDIA),
+    /** اهتزاز خفيف عند الضغط (مفتاح في الإعدادات). */
+    val haptics: Boolean = true,
+    /** صوت قصير عند تنفيذ أمر (مفتاح في الإعدادات). */
+    val commandSound: Boolean = true,
 )
 
 interface SettingsRepository {
@@ -37,6 +44,9 @@ interface SettingsRepository {
     suspend fun setThemeMode(mode: ThemeMode)
     suspend fun setDarkStyle(style: DarkStyle)
     suspend fun incrementSession()
+    suspend fun setMethodEnabled(method: ControlMethod, enabled: Boolean)
+    suspend fun setHaptics(enabled: Boolean)
+    suspend fun setCommandSound(enabled: Boolean)
 
     /** مسح بيانات هذا الهاتف (الإعدادات والاختيارات). */
     suspend fun clear()
@@ -46,11 +56,11 @@ interface SettingsRepository {
  * عدّاد الاستراحات الإعلانية: في الذاكرة للاستجابة الفورية، ومحفوظ على الجهاز كي لا يُصفَّر بإغلاق التطبيق.
  */
 interface AdBreakRepository {
-    /** التمريرات المتبقية قبل الإعلان القادم (0 ⇒ الإعلان مستحق الآن). */
+    /** الأوامر المتبقية قبل الإعلان القادم (0 ⇒ الإعلان مستحق الآن). */
     val untilBreak: StateFlow<Int>
 
     /** تسجيل تمريرة (فورًا في الذاكرة، ثم حفظ في الخلفية). */
-    suspend fun onScroll(): ScrollResult
+    suspend fun onCommand(): CommandResult
 
     /** انتهت الاستراحة الإعلانية (عُرض الإعلان أو تعذّر): يبدأ العد للفترة التالية. */
     suspend fun complete()
@@ -78,4 +88,23 @@ interface CrashLogRepository {
     fun hasUnreadCrash(): Boolean
     fun markRead()
     fun clear()
+}
+
+/** إحصاء يوم واحد: عدد الأوامر لكل تطبيق ولكل طريقة. */
+data class DailyStats(val day: String, val total: Int, val byApp: Map<String, Int>, val byMethod: Map<String, Int>)
+
+/** إحصاءات محلية تبقى على الهاتف فقط (لا تُرسل ولا تُزامَن). */
+interface CommandStatsRepository {
+    suspend fun record(method: String, app: String, atUtcMs: Long)
+    fun lastDays(days: Int): Flow<List<DailyStats>>
+    suspend fun clear()
+}
+
+/** بيانات اعتماد مشفّرة على الجهاز، لا تُنسخ احتياطيًا ولا تُزامَن ولا تُشارك. */
+interface CredentialRepository {
+    suspend fun put(key: String, secret: String)
+    suspend fun get(key: String): String?
+    suspend fun remove(key: String)
+    suspend fun removePrefix(prefix: String)
+    suspend fun clear()
 }

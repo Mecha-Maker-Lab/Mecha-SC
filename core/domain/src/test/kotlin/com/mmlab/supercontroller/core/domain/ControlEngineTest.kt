@@ -1,117 +1,110 @@
 package com.mmlab.supercontroller.core.domain
 
 import com.google.common.truth.Truth.assertThat
-import com.mmlab.supercontroller.core.domain.ads.AdBreakSchedule
-import com.mmlab.supercontroller.core.domain.ads.AdBreakState
-import com.mmlab.supercontroller.core.domain.ads.ScrollResult
-import com.mmlab.supercontroller.core.domain.control.ControlAction
+import com.google.common.truth.Truth.assertWithMessage
+import com.mmlab.supercontroller.core.domain.control.Assignment
+import com.mmlab.supercontroller.core.domain.control.BindingSource
+import com.mmlab.supercontroller.core.domain.control.Command
 import com.mmlab.supercontroller.core.domain.control.ControlEngine
+import com.mmlab.supercontroller.core.domain.control.ControlInput
+import com.mmlab.supercontroller.core.domain.control.ControlMethod
 import com.mmlab.supercontroller.core.domain.control.Decision
-import com.mmlab.supercontroller.core.domain.control.ForegroundCheck
-import com.mmlab.supercontroller.core.domain.control.MediaKeyCodes
-import com.mmlab.supercontroller.core.domain.repo.AdBreakRepository
+import com.mmlab.supercontroller.core.domain.control.DefaultBindings
+import com.mmlab.supercontroller.core.domain.control.ForegroundApp
+import com.mmlab.supercontroller.core.domain.control.GestureSpec
+import com.mmlab.supercontroller.core.domain.control.KeyCodes
+import com.mmlab.supercontroller.core.domain.control.MotionKeys
+import com.mmlab.supercontroller.core.domain.control.PressType
+import com.mmlab.supercontroller.core.domain.control.SupportedApps
+import com.mmlab.supercontroller.core.domain.monetization.AdsPolicy
+import com.mmlab.supercontroller.core.domain.monetization.AdsRules
 import com.mmlab.supercontroller.core.domain.repo.Settings
-import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
 class ControlEngineTest {
-    private class FakeSettings(var s: Settings = Settings(enabled = true, sessionCount = 2)) : SettingsRepository {
-        override val settings = MutableStateFlow(s)
-        override suspend fun current() = s
-        override suspend fun setEnabled(value: Boolean) {
-            s = s.copy(enabled = value)
-        }
-        override suspend fun setCarDevice(address: String, name: String) = Unit
-        override suspend fun setReversed(value: Boolean) {
-            s = s.copy(reversed = value)
-        }
-        override suspend fun setSafetyAccepted() = Unit
-        override suspend fun setOnboardingDone() = Unit
-        override suspend fun setWelcomeShown() = Unit
-        override suspend fun setThemeMode(mode: com.mmlab.supercontroller.core.domain.repo.ThemeMode) = Unit
-        override suspend fun setDarkStyle(style: com.mmlab.supercontroller.core.domain.repo.DarkStyle) = Unit
-        override suspend fun incrementSession() = Unit
-        override suspend fun clear() = Unit
+    private val tiktok = ForegroundApp { "com.zhiliaoapp.musically" }
+    private val reader = ForegroundApp { "com.amazon.kindle" }
+    private val unknown = ForegroundApp { "com.example.other" }
+    private val defaults = BindingSource { DefaultBindings.all }
+
+    private fun engine(settings: FakeSettings = FakeSettings(), breaks: FakeAdBreaks = FakeAdBreaks(), ads: AdsPolicy = AdsPolicy { true }) =
+        ControlEngine(settings, breaks, ads, defaults)
+
+    private fun media(code: Int, p: PressType = PressType.SINGLE) = ControlInput(ControlMethod.BLUETOOTH_MEDIA, code.toString(), p)
+
+    @Test fun mediaNextSwipesUpInTikTok() = runTest {
+        val d = engine().onInput(media(KeyCodes.MEDIA_NEXT), tiktok)
+        assertThat(d).isEqualTo(Decision.Perform(Command.NEXT, GestureSpec.swipeUp, untilBreak = 24))
     }
 
-    /** عدّاد حقيقي (منطق AdBreakSchedule) في الذاكرة. */
-    private class FakeAdBreaks(var state: AdBreakState = AdBreakState()) : AdBreakRepository {
-        var scrolls = 0
-        override val untilBreak: StateFlow<Int> = MutableStateFlow(AdBreakSchedule.untilBreak(state))
-        override suspend fun onScroll(): ScrollResult {
-            val (next, r) = AdBreakSchedule.onScroll(state)
-            if (r is ScrollResult.Allowed) scrolls++
-            state = next
-            return r
-        }
-        override suspend fun complete() {
-            state = AdBreakSchedule.complete(state)
-        }
+    @Test fun gestureSwitchesByForegroundApp() = runTest {
+        val d = engine().onInput(media(KeyCodes.MEDIA_NEXT), reader) as Decision.Perform
+        assertThat(d.gesture).isEqualTo(GestureSpec.tapEnd)
     }
 
-    private val tiktok = ForegroundCheck { true }
-    private val other = ForegroundCheck { false }
-
-    @Test fun nextPerformsAndCounts() = runTest {
+    @Test fun unsupportedAppOrUnboundKeyIgnoredAndNotCounted() = runTest {
         val b = FakeAdBreaks()
-        val d = ControlEngine(FakeSettings(), b).onKey(MediaKeyCodes.NEXT, tiktok)
-        assertThat(d).isEqualTo(Decision.Perform(ControlAction.NEXT_VIDEO, 49, counted = true))
-        assertThat(b.scrolls).isEqualTo(1)
+        val e = engine(breaks = b)
+        assertThat(e.onInput(media(KeyCodes.MEDIA_NEXT), unknown)).isEqualTo(Decision.Ignore)
+        assertThat(e.onInput(media(999), tiktok)).isEqualTo(Decision.Ignore)
+        assertThat(b.state.commandsSinceBreak).isEqualTo(0)
     }
 
-    @Test fun playPauseIsNotCounted() = runTest {
-        val b = FakeAdBreaks(AdBreakState(scrollsSinceBreak = 50))
-        val d = ControlEngine(FakeSettings(), b).onKey(MediaKeyCodes.PLAY_PAUSE, tiktok)
-        assertThat(d).isEqualTo(Decision.Perform(ControlAction.TOGGLE_PLAY, null, counted = false))
-        assertThat(b.scrolls).isEqualTo(0)
+    @Test fun disabledIgnoresEverything() = runTest {
+        val e = engine(settings = FakeSettings(Settings(enabled = false, sessionCount = 5)))
+        assertThat(e.onInput(media(KeyCodes.MEDIA_NEXT), tiktok)).isEqualTo(Decision.Ignore)
+        assertThat(e.onCommand(Command.NEXT, tiktok)).isEqualTo(Decision.Ignore)
     }
 
-    @Test fun rapidPressesEachCount() = runTest {
+    /** §3.20: الاستراحة تحدث عند الأمر 25 عبر طرق مختلطة، ولا تحدث في الجلسة 1. */
+    @Test fun breakFiresAfterCommand25AcrossMixedMethods() = runTest {
         val b = FakeAdBreaks()
-        val e = ControlEngine(FakeSettings(), b)
-        repeat(5) { e.onKey(MediaKeyCodes.NEXT, tiktok) }
-        assertThat(b.scrolls).isEqualTo(5)
-    }
-
-    @Test fun nothingHappensOutsideTikTok() = runTest {
-        val b = FakeAdBreaks()
-        assertThat(ControlEngine(FakeSettings(), b).onKey(MediaKeyCodes.NEXT, other)).isEqualTo(Decision.Ignore)
-        assertThat(b.scrolls).isEqualTo(0)
-    }
-
-    @Test fun mainSwitchOffIgnoresEverything() = runTest {
-        val e = ControlEngine(FakeSettings(Settings(enabled = false, sessionCount = 2)), FakeAdBreaks())
-        assertThat(e.onKey(MediaKeyCodes.NEXT, tiktok)).isEqualTo(Decision.Ignore)
-        assertThat(e.onKey(MediaKeyCodes.PLAY_PAUSE, tiktok)).isEqualTo(Decision.Ignore)
-    }
-
-    @Test fun reverseSettingIsApplied() = runTest {
-        val e = ControlEngine(FakeSettings(Settings(enabled = true, reversed = true, sessionCount = 2)), FakeAdBreaks())
-        assertThat((e.onKey(MediaKeyCodes.NEXT, tiktok) as Decision.Perform).action).isEqualTo(ControlAction.PREVIOUS_VIDEO)
-    }
-
-    @Test fun fiftyScrollsThenAdBreak() = runTest {
-        val e = ControlEngine(FakeSettings(), FakeAdBreaks())
-        repeat(50) { assertThat(e.onKey(MediaKeyCodes.NEXT, tiktok)).isInstanceOf(Decision.Perform::class.java) }
-        assertThat(e.onKey(MediaKeyCodes.NEXT, tiktok)).isEqualTo(Decision.AdBreak)
-        assertThat(e.onKey(MediaKeyCodes.PREVIOUS, tiktok)).isEqualTo(Decision.AdBreak)
-    }
-
-    @Test fun afterBreakThirtyScrollsThenAdBreak() = runTest {
-        val b = FakeAdBreaks(AdBreakState(scrollsSinceBreak = 50))
-        val e = ControlEngine(FakeSettings(), b)
+        val e = engine(breaks = b)
+        val inputs = listOf(
+            media(KeyCodes.MEDIA_NEXT),
+            ControlInput(ControlMethod.VOLUME_BUTTONS, KeyCodes.VOLUME_DOWN.toString()),
+            ControlInput(ControlMethod.MOTION, MotionKeys.TILT_FORWARD),
+            ControlInput(ControlMethod.HEAD_EYE, MotionKeys.NOD_DOWN),
+            ControlInput(ControlMethod.BLUETOOTH_KEYS, KeyCodes.DPAD_DOWN.toString()),
+        )
+        repeat(24) { assertThat(e.onInput(inputs[it % inputs.size], tiktok)).isInstanceOf(Decision.Perform::class.java) }
+        // الأمر 25 من التمرير التلقائي/الصوت (أمر مباشر) يُنفَّذ أيضًا ويُحتسب
+        assertThat(e.onCommand(Command.NEXT, tiktok)).isEqualTo(Decision.Perform(Command.NEXT, GestureSpec.swipeUp, 0))
+        assertThat(e.onInput(inputs[0], tiktok)).isEqualTo(Decision.AdBreak)
         b.complete()
-        repeat(30) { assertThat(e.onKey(MediaKeyCodes.NEXT, tiktok)).isInstanceOf(Decision.Perform::class.java) }
-        assertThat(e.onKey(MediaKeyCodes.NEXT, tiktok)).isEqualTo(Decision.AdBreak)
+        assertThat(e.onInput(inputs[1], tiktok)).isEqualTo(Decision.Perform(Command.NEXT, GestureSpec.swipeUp, 24))
     }
 
-    @Test fun firstSessionHasNoAdBreaks() = runTest {
-        val b = FakeAdBreaks(AdBreakState(scrollsSinceBreak = 50))
-        val e = ControlEngine(FakeSettings(Settings(enabled = true, sessionCount = 1)), b)
-        assertThat(e.onKey(MediaKeyCodes.NEXT, tiktok)).isEqualTo(Decision.Perform(ControlAction.NEXT_VIDEO, null, counted = false))
-        assertThat(b.scrolls).isEqualTo(0)
+    @Test fun noCountingInFirstSession() = runTest {
+        val settings = FakeSettings(Settings(enabled = true, sessionCount = 1))
+        val b = FakeAdBreaks()
+        val e = engine(settings, b, AdsPolicy { AdsRules.active(settings.current().sessionCount, false, false, false) })
+        repeat(40) { assertThat(e.onInput(media(KeyCodes.MEDIA_NEXT), tiktok)).isInstanceOf(Decision.Perform::class.java) }
+        assertThat(b.state.commandsSinceBreak).isEqualTo(0)
+        assertThat((e.onInput(media(KeyCodes.MEDIA_NEXT), tiktok) as Decision.Perform).untilBreak).isNull()
+    }
+
+    @Test fun extraAssignmentsAreNotCounted() = runTest {
+        val b = FakeAdBreaks()
+        val d = engine(breaks = b).onInput(media(KeyCodes.MEDIA_PLAY_PAUSE, PressType.LONG), tiktok)
+        assertThat(d).isEqualTo(Decision.Assigned(Assignment.StartMika))
+        assertThat(b.state.commandsSinceBreak).isEqualTo(0)
+    }
+
+    @Test fun commandNotSupportedByAppIsIgnored() = runTest {
+        assertThat(engine().onCommand(Command.SLIDE_NEXT, tiktok)).isEqualTo(Decision.Ignore)
+    }
+
+    @Test fun everyProfileSupportsNextAndPrevious() {
+        SupportedApps.profiles.forEach { (pkg, p) ->
+            assertWithMessage(pkg).that(p.gestures.keys).containsAtLeast(Command.NEXT, Command.PREVIOUS)
+        }
+    }
+
+    @Test fun quickMessageHasLengthLimit() {
+        val long = "x".repeat(Assignment.QuickMessage.MAX_TEXT + 1)
+        val r = runCatching { Assignment.QuickMessage("pkg", long) }
+        assertThat(r.isFailure).isTrue()
     }
 }
