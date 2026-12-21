@@ -97,4 +97,5 @@ Android: %2$s
     <string name="sc_new">أتمتة جديدة</string>
     <string name="sc_automations">الأتمتة</string>
     <plurals name="mika_balance"><item quantity="zero">لا رموز متبقية اليوم</item><item quantity="one">باقي رمز واحد اليوم</item><item quantity="two">باقي رمزان اليوم</item><item quantity="few">باقي %d رموز اليوم</item><item quantity="many">باقي %d رمزًا اليوم</item><item quantity="other">باقي %d رمز اليوم</item></plurals>
+    <string name="splash_subtitle">المتحكم الخارق</string>
 </resources>

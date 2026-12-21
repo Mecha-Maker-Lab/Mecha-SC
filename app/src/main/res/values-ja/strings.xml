@@ -96,4 +96,5 @@
     <plurals name="mika_balance">
         <item quantity="other">今日の残りトークン：%d</item>
     </plurals>
+    <string name="splash_subtitle">スーパーコントローラー</string>
 </resources>

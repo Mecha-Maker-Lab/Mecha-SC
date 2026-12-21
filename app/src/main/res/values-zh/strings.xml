@@ -96,4 +96,5 @@
     <plurals name="mika_balance">
         <item quantity="other">今天还剩 %d 个代币</item>
     </plurals>
+    <string name="splash_subtitle">超级控制器</string>
 </resources>

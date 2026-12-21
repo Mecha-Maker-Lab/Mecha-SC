@@ -89,6 +89,8 @@ class MainActivity : AppCompatActivity() {
 
     @Inject lateinit var wake: WakeWordController
 
+    @Inject lateinit var returning: ReturningUser
+
     private val viewModel: MainViewModel by viewModels()
 
     // وجهة مطلوبة من نية: الاستراحة الإعلانية من خدمة التحكم، أو اختصارات التطبيق
@@ -143,9 +145,15 @@ class MainActivity : AppCompatActivity() {
             var introDone by rememberSaveable { mutableStateOf(skipIntro) }
             SystemBars(dark)
             if (!introDone) {
-                WallBreakIntro(stringResource(R.string.splash_description)) { introDone = true }
+                WallBreakIntro(
+                    stringResource(R.string.splash_description),
+                    stringResource(R.string.app_name),
+                    stringResource(R.string.splash_subtitle),
+                ) { introDone = true }
             } else {
                 MainContent(state, actions, skipIntro)
+                // بعد إعادة التثبيت: الحساب والمشتريات تعود بصمت (مرة لكل تثبيت)
+                LaunchedEffect(Unit) { returning.run(this@MainActivity) }
             }
         }
     }

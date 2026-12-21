@@ -97,4 +97,5 @@
         <item quantity="one">Bugün %d jeton kaldı</item>
         <item quantity="other">Bugün %d jeton kaldı</item>
     </plurals>
+    <string name="splash_subtitle">Süper Kontrolcü</string>
 </resources>

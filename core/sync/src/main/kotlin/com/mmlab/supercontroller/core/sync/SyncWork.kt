@@ -116,8 +116,12 @@ class SyncScheduler @Inject constructor(
 
 /** واجهة الإعدادات للمزامنة. */
 @Singleton
-class SyncControllerImpl @Inject constructor(private val store: SyncStore, private val scheduler: SyncScheduler, private val remote: RemoteStore) :
-    SyncController {
+class SyncControllerImpl @Inject constructor(
+    private val store: SyncStore,
+    private val scheduler: SyncScheduler,
+    private val remote: RemoteStore,
+    private val hint: RestoreHint,
+) : SyncController {
     override val status: Flow<SyncStatus> = combine(store.prefs, scheduler.running) { p, running ->
         SyncStatus(available = true, enabled = p.enabled, account = p.account, lastSyncAt = p.lastSyncAt, error = p.error, running = running)
     }
@@ -138,5 +142,7 @@ class SyncControllerImpl @Inject constructor(private val store: SyncStore, priva
     override suspend fun disconnect() {
         scheduler.cancel()
         store.forget()
+        // فصل الحساب يعني ألا نعيد تسجيل الدخول تلقائيًا بعد إعادة التثبيت
+        hint.hadAccount = false
     }
 }

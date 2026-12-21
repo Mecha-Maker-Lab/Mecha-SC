@@ -98,4 +98,5 @@
         <item quantity="many">Il reste %d jetons aujourd’hui</item>
         <item quantity="other">Il reste %d jetons aujourd’hui</item>
     </plurals>
+    <string name="splash_subtitle">Le Super Contrôleur</string>
 </resources>

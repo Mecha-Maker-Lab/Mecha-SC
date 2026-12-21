@@ -97,4 +97,5 @@
         <item quantity="one">آج %d ٹوکن باقی ہے</item>
         <item quantity="other">آج %d ٹوکن باقی ہیں</item>
     </plurals>
+    <string name="splash_subtitle">سپر کنٹرولر</string>
 </resources>

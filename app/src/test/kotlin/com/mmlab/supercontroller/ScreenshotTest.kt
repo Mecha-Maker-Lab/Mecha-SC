@@ -2,11 +2,13 @@ package com.mmlab.supercontroller
 
 import android.app.Application
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.mmlab.supercontroller.core.domain.repo.InterstitialState
+import com.mmlab.supercontroller.designsystem.component.WallBreakIntro
 import com.mmlab.supercontroller.designsystem.theme.OzTheme
 import com.mmlab.supercontroller.feature.adbreak.AdBreakScreen
 import com.mmlab.supercontroller.feature.adbreak.AdBreakUiState
@@ -54,6 +56,20 @@ class ScreenshotTest {
     fun pc_touchpad_ar_light() {
         compose.setContent { OzTheme(dark = false, navy = true, highContrast = false, reducedMotion = true) { Shots.PcPanel(PcTab.TOUCHPAD) } }
         captureScreenRoboImage("src/test/screenshots/pc_touchpad_ar_light.png")
+    }
+
+    // المرحلة الأخيرة من المقدمة: العنوان البراق في منتصف عبور الضوء، والاسم بالعربية تحته
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun intro_title_ar() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            OzTheme(dark = true, navy = false, highContrast = false, reducedMotion = false) {
+                WallBreakIntro("intro", stringResource(R.string.app_name), stringResource(R.string.splash_subtitle)) {}
+            }
+        }
+        compose.mainClock.advanceTimeBy(INTRO_TITLE_MS)
+        compose.onNode(isRoot()).captureRoboImage("src/test/screenshots/intro_title_ar.png")
     }
 
     @Test
@@ -137,4 +153,9 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "+ar-ldrtl")
     fun adbreak_ar_unavailable() = shot("adbreak_ar_unavailable", dark = true) { AdBreakScreen(AdBreakUiState(InterstitialState.UNAVAILABLE), {}, {}) }
+
+    private companion object {
+        // نهاية تكسّر الجدار وظهور العلامة واختفائها (3900ms) + منتصف عبور الضوء الأول
+        const val INTRO_TITLE_MS = 4550L
+    }
 }

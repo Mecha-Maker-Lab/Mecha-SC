@@ -98,4 +98,5 @@
         <item quantity="many">Restam %d fichas hoje</item>
         <item quantity="other">Restam %d fichas hoje</item>
     </plurals>
+    <string name="splash_subtitle">O Super Controlador</string>
 </resources>

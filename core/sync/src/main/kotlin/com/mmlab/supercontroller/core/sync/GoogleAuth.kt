@@ -19,6 +19,7 @@ import com.google.android.gms.auth.api.identity.Identity
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.api.Scope
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.mmlab.supercontroller.core.domain.di.IoDispatcher
@@ -51,6 +52,7 @@ class GoogleAuth @Inject constructor(
     private val store: SyncStore,
     private val config: SyncConfig,
     private val linker: AccountLinker,
+    private val hint: RestoreHint,
     @IoDispatcher private val io: CoroutineDispatcher,
 ) : TokenSource {
     private fun request(account: String?): AuthorizationRequest = AuthorizationRequest.builder()
@@ -80,9 +82,35 @@ class GoogleAuth @Inject constructor(
         val result = authorize(activity, google?.id)
         val email = google?.id ?: result.toGoogleSignInAccount()?.email
         store.connect(email)
+        hint.hadAccount = true
         ConnectResult.Connected(email, linked)
     } catch (stop: Stop) {
         stop.result
+    }
+
+    /**
+     * بعد إعادة التثبيت: إن كان المستخدم مرتبطًا من قبل نسجّل دخوله بصمت بحسابه المعتمد سابقًا (بلا قائمة اختيار)،
+     * فيعود رصيده وتعود بياناته من Drive. مرة واحدة لكل تثبيت، وأي حاجة لتدخل المستخدم توقف المحاولة بهدوء.
+     */
+    suspend fun restoreReturning(activity: ComponentActivity) {
+        if (!hint.hadAccount || store.current().enabled || !hint.firstTime(RESTORE_KEY)) return
+        val google = if (config.webClientId.isNotBlank()) silentSignIn(activity) else null
+        if (google != null && linker.available) runCatching { linker.link(google.idToken) }
+        val token = runCatching { Identity.getAuthorizationClient(activity).authorize(request(google?.id)).await() }.getOrNull()
+        if (token?.accessToken == null || token.hasResolution()) return
+        store.connect(google?.id ?: token.toGoogleSignInAccount()?.email)
+    }
+
+    // تسجيل صامت بالحساب الذي وافق عليه المستخدم سابقًا فقط، مع الاختيار التلقائي
+    private suspend fun silentSignIn(activity: ComponentActivity): GoogleIdTokenCredential? {
+        val option = GetGoogleIdOption.Builder()
+            .setServerClientId(config.webClientId)
+            .setFilterByAuthorizedAccounts(true)
+            .setAutoSelectEnabled(true)
+            .build()
+        val cred = runCatching { CredentialManager.create(activity).getCredential(activity, GetCredentialRequest(listOf(option))).credential }.getOrNull()
+        return (cred as? CustomCredential)?.takeIf { it.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL }
+            ?.let { runCatching { GoogleIdTokenCredential.createFrom(it.data) }.getOrNull() }
     }
 
     /** إيقاف مبكر للربط بنتيجته (إلغاء أو فشل). */
@@ -136,5 +164,6 @@ class GoogleAuth @Inject constructor(
 
     private companion object {
         const val DRIVE_APPDATA = "https://www.googleapis.com/auth/drive.appdata"
+        const val RESTORE_KEY = "account"
     }
 }

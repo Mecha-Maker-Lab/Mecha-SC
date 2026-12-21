@@ -96,4 +96,5 @@
     <plurals name="mika_balance">
         <item quantity="other">Sisa %d token hari ini</item>
     </plurals>
+    <string name="splash_subtitle">Pengendali Super</string>
 </resources>
