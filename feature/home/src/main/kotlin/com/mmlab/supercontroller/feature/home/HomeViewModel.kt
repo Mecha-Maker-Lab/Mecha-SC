@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 data class HomeUiState(
     val enabled: Boolean = true,
     /** التمريرات المتبقية قبل الإعلان القادم. */
-    val untilBreak: Int = AdBreakSchedule.INTERVALS.first(),
+    val untilBreak: Int = AdBreakSchedule.INTERVAL,
     /** false في الجلسة الأولى الكاملة: لا إعلانات ولا عدّ. */
     val adsAllowed: Boolean = false,
     val accessibilityEnabled: Boolean = true,

@@ -10,27 +10,20 @@ import android.content.pm.ServiceInfo
 import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
-import android.os.SystemClock
-import android.util.Log
 import android.view.KeyEvent
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
-import com.mmlab.supercontroller.core.domain.ads.AdBreakSchedule
-import com.mmlab.supercontroller.core.domain.control.ControlEngine
-import com.mmlab.supercontroller.core.domain.control.Decision
-import com.mmlab.supercontroller.core.domain.control.GestureSpec
-import com.mmlab.supercontroller.core.domain.control.KeyMapper
-import com.mmlab.supercontroller.core.domain.control.MediaKeyCodes
+import com.mmlab.supercontroller.core.domain.control.ControlMethod
+import com.mmlab.supercontroller.core.domain.control.KeyCodes
 import com.mmlab.supercontroller.core.domain.control.SupportedApps
+import com.mmlab.supercontroller.core.domain.monetization.AdsPolicy
 import com.mmlab.supercontroller.core.domain.repo.AdBreakRepository
 import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
@@ -39,25 +32,24 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
 /**
- * خدمة المقدمة أثناء اتصال السيارة. تملك جلسة الوسائط (MediaSession) التي تستقبل أزرار السيارة
- * (المقود وأزرار الشاشة وأزرار شاشة الموسيقى في الشاشة)، وتُنشَّط فقط وTikTok في المقدمة.
+ * خدمة التحكم (مقدمة، تبدأ يدويًا فقط). تملك جلسة الوسائط (MediaSession) التي تستقبل أزرار Bluetooth
+ * (السماعات، الريموت، الخواتم، أزرار السيارة)، وتُنشَّط فقط والتطبيق الظاهر مدعوم.
  */
 @AndroidEntryPoint
 class ControlSessionService : LifecycleService() {
     @Inject lateinit var bus: ControlBus
 
-    @Inject lateinit var performer: GesturePerformer
+    @Inject lateinit var dispatcher: ControlDispatcher
 
-    @Inject lateinit var engine: ControlEngine
+    @Inject lateinit var router: PressRouter
+
+    @Inject lateinit var ads: AdsPolicy
 
     @Inject lateinit var settings: SettingsRepository
 
     @Inject lateinit var adBreaks: AdBreakRepository
 
     @Inject lateinit var links: AppLinks
-
-    @Inject @ControlScope
-    lateinit var controlScope: CoroutineScope
 
     private lateinit var session: MediaSession
     private val silence = SilentAudio()
@@ -67,8 +59,8 @@ class ControlSessionService : LifecycleService() {
         startInForeground()
         session = MediaSession(this, "Super Controller").apply { setCallback(callback) }
 
-        // نشّط الجلسة فقط عندما يكون TikTok ظاهرًا والمفتاح الرئيسي مفعّلًا، أو في وضع اختبار الأزرار
-        combine(bus.foregroundPackage, bus.buttonTestMode, settings.settings.map { it.enabled }) { pkg, test, enabled ->
+        // نشّط الجلسة فقط والتطبيق الظاهر مدعوم وطريقة Bluetooth مفعّلة، أو في وضع الاختبار
+        combine(bus.foregroundPackage, bus.buttonTestMode, settings.settings.map { it.enabled && ControlMethod.BLUETOOTH_MEDIA in it.enabledMethods }) { pkg, test, enabled ->
             test || (enabled && SupportedApps.isSupported(pkg))
         }.distinctUntilChanged().onEach { setActive(it) }.launchIn(lifecycleScope)
 
@@ -76,9 +68,10 @@ class ControlSessionService : LifecycleService() {
         combine(settings.settings.map { it.enabled }, bus.buttonTestMode) { enabled, test -> enabled || test }
             .distinctUntilChanged().onEach { if (!it) stopSelf() }.launchIn(lifecycleScope)
 
-        // عنوان شاشة السيارة: التمريرات المتبقية قبل الإعلان القادم (لا عدّ في الجلسة الأولى)
-        combine(adBreaks.untilBreak, settings.settings.map { AdBreakSchedule.adsAllowed(it.sessionCount) }) { left, ads -> left.takeIf { ads } }
-            .distinctUntilChanged().onEach { updateTitle(it) }.launchIn(lifecycleScope)
+        // عنوان شاشة السيارة: الأوامر المتبقية قبل الاستراحة القادمة (لا عدّ حين تكون الإعلانات متوقفة)
+        combine(adBreaks.untilBreak, settings.settings) { left, _ -> left }
+            .distinctUntilChanged().onEach { left -> lifecycleScope.launch { updateTitle(left.takeIf { ads.adsActive() }) } }
+            .launchIn(lifecycleScope)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -114,7 +107,7 @@ class ControlSessionService : LifecycleService() {
         .build()
 
     private fun updateTitle(untilBreak: Int?) {
-        val title = if (untilBreak == null) "Super Controller" else resources.latinQuantity(R.plurals.head_unit_until_ad, untilBreak)
+        val title = if (untilBreak == null) getString(R.string.session_title_plain) else resources.latinQuantity(R.plurals.head_unit_until_ad, untilBreak)
         session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, title).build())
     }
 
@@ -122,44 +115,20 @@ class ControlSessionService : LifecycleService() {
         override fun onMediaButtonEvent(mediaButtonIntent: Intent): Boolean {
             @Suppress("DEPRECATION")
             val event = mediaButtonIntent.getParcelableExtra<KeyEvent>(Intent.EXTRA_KEY_EVENT) ?: return false
-            // كل ضغطة = فيديو واحد: نأخذ لحظة النزول الأولى فقط، والضغط الطويل يساوي ضغطة قصيرة
-            if (KeyMapper.isPress(event.action == KeyEvent.ACTION_DOWN, event.repeatCount)) handle(event.keyCode, event.eventTime)
+            val key = event.keyCode.toString()
+            // النزول الأول فقط (التكرار التلقائي يُتجاهل)، والرفع يكمل الضغطة: مفرد/مزدوج/ثلاثي/طويل
+            when {
+                event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 -> router.down(ControlMethod.BLUETOOTH_MEDIA, key, dispatcher::onInput)
+                event.action == KeyEvent.ACTION_UP -> router.up(ControlMethod.BLUETOOTH_MEDIA, key, dispatcher::onInput)
+            }
             return true
         }
 
-        // بعض الشاشات ترسل أوامر AVRCP كأوامر نقل مباشرة بدل أحداث أزرار
-        override fun onSkipToNext() = handle(MediaKeyCodes.NEXT, SystemClock.uptimeMillis())
-        override fun onSkipToPrevious() = handle(MediaKeyCodes.PREVIOUS, SystemClock.uptimeMillis())
-        override fun onPlay() = handle(MediaKeyCodes.PLAY, SystemClock.uptimeMillis())
-        override fun onPause() = handle(MediaKeyCodes.PAUSE, SystemClock.uptimeMillis())
-    }
-
-    /**
-     * معالجة الضغطة على الخيط الرئيسي فورًا (UNDISPATCHED): الإعدادات والعدّاد في الذاكرة،
-     * فتبدأ الإيماءة في نفس دورة الحدث. نسجل زمن الاستجابة من لحظة الحدث حتى إرسال الإيماءة.
-     */
-    private fun handle(keyCode: Int, eventTime: Long) {
-        controlScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            // وضع اختبار الأزرار: نعرض الزر والإجراء المقابل فقط، بلا إيماءة ولا عدّ
-            if (bus.buttonTestMode.value) {
-                val action = KeyMapper.map(keyCode, settings.current().reversed)
-                bus.emitTest(ButtonTestEvent(keyCode, KeyEvent.keyCodeToString(keyCode), action))
-                return@launch
-            }
-            when (val d = engine.onKey(keyCode, performer)) {
-                is Decision.Perform -> {
-                    performer.perform(d.action)
-                    val latency = SystemClock.uptimeMillis() - eventTime
-                    Log.i(LATENCY_TAG, "action=${d.action} latencyMs=$latency target=${GestureSpec.LATENCY_TARGET_MS}")
-                    if (d.counted) updateTitle(d.untilBreak)
-                }
-
-                // حان الإعلان: تُفتح شاشة الاستراحة في تطبيقنا، والإعلان يبدأ بعد نقرة المستخدم هناك
-                Decision.AdBreak -> performer.startActivity(links.adBreakIntent())
-
-                Decision.Ignore -> Unit
-            }
-        }
+        // بعض الأجهزة ترسل أوامر AVRCP كأوامر نقل مباشرة بدل أحداث أزرار
+        override fun onSkipToNext() = router.single(ControlMethod.BLUETOOTH_MEDIA, KeyCodes.MEDIA_NEXT.toString(), dispatcher::onInput)
+        override fun onSkipToPrevious() = router.single(ControlMethod.BLUETOOTH_MEDIA, KeyCodes.MEDIA_PREVIOUS.toString(), dispatcher::onInput)
+        override fun onPlay() = router.single(ControlMethod.BLUETOOTH_MEDIA, KeyCodes.MEDIA_PLAY.toString(), dispatcher::onInput)
+        override fun onPause() = router.single(ControlMethod.BLUETOOTH_MEDIA, KeyCodes.MEDIA_PAUSE.toString(), dispatcher::onInput)
     }
 
     private fun startInForeground() {
@@ -178,7 +147,6 @@ class ControlSessionService : LifecycleService() {
     }
 
     companion object {
-        const val LATENCY_TAG = "ControlLatency"
         private const val CHANNEL = "car_session"
         private const val NOTIFICATION_ID = 7
 

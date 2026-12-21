@@ -1,6 +1,7 @@
 package com.mmlab.supercontroller.core.control
 
-import com.mmlab.supercontroller.core.domain.control.ControlAction
+import com.mmlab.supercontroller.core.domain.control.Assignment
+import com.mmlab.supercontroller.core.domain.control.ControlInput
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -10,12 +11,22 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** ما وصل في وضع "اختبار الأزرار": الزر ورمزه والإجراء المقابل (null = زر غير مستخدم). */
-data class ButtonTestEvent(val keyCode: Int, val keyName: String, val action: ControlAction?)
+/** ما وصل في منطقة الاختبار/وضع التعلّم: المُدخل واسمه المقروء والربط الحالي (null = غير مربوط). */
+data class ButtonTestEvent(val input: ControlInput, val keyName: String, val assignment: Assignment?)
+
+/** طلب للواجهة من خارجها (الخدمات): تشغيل ميكا، تأكيد رسالة سريعة، تشغيل أتمتة. */
+sealed interface ControlRequest {
+    data object StartMika : ControlRequest
+    data class ConfirmQuickMessage(val message: Assignment.QuickMessage) : ControlRequest
+    data class RunAutomation(val automationId: String) : ControlRequest
+}
+
+/** مؤشر الأمر على الشاشة (مع الصوت القصير). */
+data class CommandFeedback(val commandName: String, val untilBreak: Int?)
 
 /**
- * حالة مشتركة بين الخدمتين والواجهة داخل العملية نفسها:
- * التطبيق الظاهر الآن، وهل خدمة Accessibility مفعّلة، ووضع اختبار الأزرار وأحداثه.
+ * حالة مشتركة بين الخدمات والواجهة داخل العملية نفسها:
+ * التطبيق الظاهر الآن، وحالة خدمة Accessibility، ووضع الاختبار وأحداثه، وطلبات الواجهة.
  */
 @Singleton
 class ControlBus @Inject constructor() {
@@ -31,6 +42,12 @@ class ControlBus @Inject constructor() {
     private val testEvents = MutableSharedFlow<ButtonTestEvent>(extraBufferCapacity = 16)
     val buttonTestEvents: SharedFlow<ButtonTestEvent> = testEvents.asSharedFlow()
 
+    private val requestsFlow = MutableSharedFlow<ControlRequest>(extraBufferCapacity = 8)
+    val requests: SharedFlow<ControlRequest> = requestsFlow.asSharedFlow()
+
+    private val feedbackFlow = MutableSharedFlow<CommandFeedback>(extraBufferCapacity = 8)
+    val feedback: SharedFlow<CommandFeedback> = feedbackFlow.asSharedFlow()
+
     fun onForegroundChanged(packageName: String?) {
         foreground.value = packageName
     }
@@ -42,5 +59,11 @@ class ControlBus @Inject constructor() {
     }
     fun emitTest(event: ButtonTestEvent) {
         testEvents.tryEmit(event)
+    }
+    fun request(r: ControlRequest) {
+        requestsFlow.tryEmit(r)
+    }
+    fun emitFeedback(f: CommandFeedback) {
+        feedbackFlow.tryEmit(f)
     }
 }

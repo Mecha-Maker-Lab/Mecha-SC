@@ -27,7 +27,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mmlab.supercontroller.core.control.TikTokAccessibilityService
+import com.mmlab.supercontroller.core.control.ControlAccessibilityService
 import com.mmlab.supercontroller.designsystem.R as DsR
 import com.mmlab.supercontroller.designsystem.component.OzTopBar
 import com.mmlab.supercontroller.designsystem.component.PatternBackground
@@ -44,7 +44,7 @@ fun HomeRoute(onSettings: () -> Unit, banner: @Composable () -> Unit, viewModel:
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        viewModel.onEvent(HomeEvent.Resumed(TikTokAccessibilityService.isEnabled(context)))
+        viewModel.onEvent(HomeEvent.Resumed(ControlAccessibilityService.isEnabled(context)))
     }
     HomeScreen(state, viewModel::onEvent, onSettings, banner)
 }
@@ -73,7 +73,7 @@ fun HomeScreen(state: HomeUiState, onEvent: (HomeEvent) -> Unit, onSettings: () 
                             Spacer(Modifier.height(Spacing.sm))
                             PillButton(
                                 stringResource(R.string.home_access_fix),
-                                { context.startActivity(TikTokAccessibilityService.settingsIntent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+                                { context.startActivity(ControlAccessibilityService.settingsIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
                                 icon = DsR.drawable.ic_open_in_new,
                             )
                         }

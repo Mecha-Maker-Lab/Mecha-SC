@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_label">Super Controller car buttons</string>
-    <string name="accessibility_summary">Moves between TikTok videos when you press your car\'s media buttons.</string>
-    <string name="accessibility_description">Super Controller uses this service only to: (1) know whether TikTok or TikTok Lite is the app on screen, and (2) perform a swipe or a tap on TikTok when you press Next, Previous or Play/Pause on your car. It does not read, store or send any text or content from your screen.</string>
-    <string name="session_channel_name">Car connection</string>
-    <string name="session_notification_title">Super Controller is connected to your car</string>
-    <string name="session_notification_text">Car buttons control TikTok while it is open.</string>
+    <string name="accessibility_label">Super Controller</string>
+    <string name="accessibility_summary">Controls supported video, reading, presentation and browser apps with your Bluetooth buttons, volume buttons, voice or motion.</string>
+    <string name="accessibility_description">Super Controller uses this service only to: (1) know which app is on screen, so it acts only inside the supported apps you chose, (2) perform a swipe, tap or system action (back, home, recents) when you use a control you set up, and (3) receive presses from the volume buttons and Bluetooth buttons you enabled, only while a supported app is open. It does not read, store or send any text or content from your screen, and it does not record what you type.</string>
+    <string name="session_channel_name">Control session</string>
+    <string name="session_notification_title">Super Controller is ready</string>
+    <string name="session_notification_text">Your buttons control the supported app while it is open.</string>
+    <string name="session_title_plain">Super Controller</string>
     <plurals name="head_unit_until_ad">
-        <item quantity="one">Super Controller — ad in %d scroll</item>
-        <item quantity="other">Super Controller — ad in %d scrolls</item>
+        <item quantity="one">Super Controller — ad after %d command</item>
+        <item quantity="other">Super Controller — ad after %d commands</item>
     </plurals>
 </resources>

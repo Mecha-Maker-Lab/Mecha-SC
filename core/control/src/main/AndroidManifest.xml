@@ -12,7 +12,7 @@
     <application>
         <!-- خدمة Accessibility: يربطها النظام فقط (BIND_ACCESSIBILITY_SERVICE)، لذلك exported=true إلزامي -->
         <service
-            android:name=".TikTokAccessibilityService"
+            android:name=".ControlAccessibilityService"
             android:exported="true"
             android:label="@string/accessibility_label"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"

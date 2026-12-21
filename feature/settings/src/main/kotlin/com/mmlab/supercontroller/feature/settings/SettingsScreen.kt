@@ -47,7 +47,8 @@ import androidx.core.os.LocaleListCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.supercontroller.core.control.PairedDevice
-import com.mmlab.supercontroller.core.domain.control.ControlAction
+import com.mmlab.supercontroller.core.domain.control.Assignment
+import com.mmlab.supercontroller.core.domain.control.Command
 import com.mmlab.supercontroller.core.domain.repo.DarkStyle
 import com.mmlab.supercontroller.core.domain.repo.ThemeMode
 import com.mmlab.supercontroller.designsystem.R as DsR
@@ -284,7 +285,7 @@ private fun ButtonTestCard(state: SettingsUiState, onEvent: (SettingsEvent) -> U
                     Text(stringResource(R.string.st_test_waiting), color = c.inkMuted)
                 } else {
                     Text(stringResource(R.string.st_test_key, last.keyName), style = TechValueStyle, color = c.ink)
-                    Text(stringResource(R.string.st_test_action, actionLabel(last.action)), color = c.accent, style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.st_test_action, actionLabel(last.assignment)), color = c.accent, style = MaterialTheme.typography.titleMedium)
                 }
             }
         }
@@ -298,12 +299,12 @@ private fun ButtonTestCard(state: SettingsUiState, onEvent: (SettingsEvent) -> U
 }
 
 @Composable
-private fun actionLabel(action: ControlAction?): String = stringResource(
-    when (action) {
-        ControlAction.NEXT_VIDEO -> R.string.st_action_next
-        ControlAction.PREVIOUS_VIDEO -> R.string.st_action_previous
-        ControlAction.TOGGLE_PLAY -> R.string.st_action_toggle
-        null -> R.string.st_action_none
+private fun actionLabel(assignment: Assignment?): String = stringResource(
+    when ((assignment as? Assignment.Control)?.command) {
+        Command.NEXT -> R.string.st_action_next
+        Command.PREVIOUS -> R.string.st_action_previous
+        Command.PLAY_PAUSE -> R.string.st_action_toggle
+        else -> R.string.st_action_none
     },
 )
 

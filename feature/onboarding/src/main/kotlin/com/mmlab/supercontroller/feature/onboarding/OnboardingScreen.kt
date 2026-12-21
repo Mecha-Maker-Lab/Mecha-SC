@@ -38,7 +38,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mmlab.supercontroller.core.control.TikTokAccessibilityService
+import com.mmlab.supercontroller.core.control.ControlAccessibilityService
 import com.mmlab.supercontroller.designsystem.R as DsR
 import com.mmlab.supercontroller.designsystem.component.OzMood
 import com.mmlab.supercontroller.designsystem.component.OzRobot
@@ -55,7 +55,7 @@ fun OnboardingRoute(onDone: () -> Unit, viewModel: OnboardingViewModel = hiltVie
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        viewModel.onEvent(OnboardingEvent.Refresh(TikTokAccessibilityService.isEnabled(context)))
+        viewModel.onEvent(OnboardingEvent.Refresh(ControlAccessibilityService.isEnabled(context)))
     }
     LaunchedEffect(state.finished) { if (state.finished) onDone() }
     OnboardingScreen(state, viewModel::onEvent)
@@ -124,7 +124,7 @@ private fun AccessibilityStep(state: OnboardingUiState, onEvent: (OnboardingEven
         Spacer(Modifier.height(Spacing.md))
         PillButton(
             stringResource(R.string.onb_access_button),
-            { context.startActivity(TikTokAccessibilityService.settingsIntent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+            { context.startActivity(ControlAccessibilityService.settingsIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
             Modifier.fillMaxWidth(),
             icon = DsR.drawable.ic_open_in_new,
         )
@@ -135,7 +135,7 @@ private fun AccessibilityStep(state: OnboardingUiState, onEvent: (OnboardingEven
 private fun DeviceStep(state: OnboardingUiState, onEvent: (OnboardingEvent) -> Unit) {
     val context = LocalContext.current
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        onEvent(OnboardingEvent.Refresh(TikTokAccessibilityService.isEnabled(context)))
+        onEvent(OnboardingEvent.Refresh(ControlAccessibilityService.isEnabled(context)))
     }
     StepHeader(stringResource(R.string.onb_device_title), stringResource(R.string.onb_device_body), OzMood.POINTING)
     when {
