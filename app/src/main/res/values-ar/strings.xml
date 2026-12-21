@@ -37,6 +37,8 @@ Android: %2$s
     <string name="rd_dnd_why">فقط لإجراء تشغيل «عدم الإزعاج» أو إيقافه.</string>
     <string name="rd_mic">الميكروفون لميكا</string>
     <string name="rd_mic_why">فقط أثناء ضغطك زر ميكا. الكلام يُفهم على الهاتف.</string>
+    <string name="rd_lan">الشبكة المحلية</string>
+    <string name="rd_lan_why">للعثور على الأجهزة في شبكة بيتك والتحكم فيها وإرسال Webhook إليها.</string>
     <string name="search_title">بحث</string>
     <string name="search_hint">ابحث في الشاشات والإعدادات والأتمتة</string>
     <string name="search_empty">لا نتائج. جرّب كلمة أخرى.</string>

@@ -19,7 +19,8 @@ import org.junit.Test
 
 /** Webhook عبر HTTP على الشبكة المحلية فقط، وبلا تتبّع لإعادة التوجيه. */
 class WebhookClientTest {
-    private val client = WebhookClient(Dispatchers.Unconfined)
+    private var lan = true
+    private val client = WebhookClient(Dispatchers.Unconfined) { lan }
     private lateinit var server: HttpServer
     private lateinit var base: String
     private val hits = AtomicInteger()
@@ -61,6 +62,12 @@ class WebhookClientTest {
         assertThat(r).isEqualTo(ActionResult.Done)
         assertThat(hits.get()).isEqualTo(1)
         assertThat(lastBody).isEqualTo("""{"on":true}""")
+    }
+
+    @Test fun lanNeedsLocalNetworkPermission() = runBlocking {
+        lan = false
+        assertThat(client.send(Action.Webhook(HttpMethod.GET, "$base/hook"))).isEqualTo(ActionResult.Failed(RunReason.PERMISSION_MISSING))
+        assertThat(hits.get()).isEqualTo(0)
     }
 
     @Test fun redirectsAreNotFollowed() = runBlocking {

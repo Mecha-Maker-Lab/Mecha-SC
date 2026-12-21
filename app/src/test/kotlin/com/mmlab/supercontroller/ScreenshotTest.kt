@@ -38,6 +38,14 @@ class ScreenshotTest {
 
     @Test
     @Config(qualifiers = "+ar-ldrtl")
+    fun devices_ar_light() = shot("devices_ar_light") { Shots.Devices() }
+
+    @Test
+    @Config(qualifiers = "+en")
+    fun devices_en_navy() = shot("devices_en_navy", dark = true) { Shots.Devices() }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
     fun home_ar_navy() = shot("home_ar_navy", dark = true) { Shots.Home() }
 
     @Test

@@ -56,6 +56,7 @@ class SettingsViewModel @Inject constructor(
     private val history: RunHistoryRepository,
     private val stats: CommandStatsRepository,
     private val credentials: CredentialRepository,
+    private val devices: java.util.Optional<com.mmlab.supercontroller.core.domain.devices.DeviceHub>,
 ) : ViewModel() {
     val uiState: StateFlow<SettingsUiState> = settings.settings.map { SettingsUiState(it, crashLog.report() != null) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), SettingsUiState())
@@ -83,6 +84,7 @@ class SettingsViewModel @Inject constructor(
                     automations.all().forEach { automations.delete(it.id) }
                     history.purgeOlderThan(Long.MAX_VALUE)
                     stats.clear()
+                    devices.orElse(null)?.forgetAll()
                     credentials.clear()
                     crashLog.clear()
                 }

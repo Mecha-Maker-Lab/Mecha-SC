@@ -18,11 +18,15 @@ import javax.inject.Singleton
 import kotlin.jvm.optionals.getOrNull
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
@@ -30,6 +34,7 @@ import kotlinx.coroutines.launch
  * يربط كل شيء عند بدء العملية: يراقب قائمة الأتمتات ليعيد المنبّهات ويشغّل/يوقف خدمة المراقبة،
  * ويحوّل أحداث التحكم والأجهزة (التطبيق الظاهر، زر «شغّل أتمتة»، حالة الأجهزة) إلى أحداث مُشغِّل.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 @Singleton
 class AutomationRuntime @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -60,7 +65,14 @@ class AutomationRuntime @Inject constructor(
             last = pkg
         }.launchIn(scope)
         bus.requests.filterIsInstance<ControlRequest.RunAutomation>().onEach { hub.runNow(it.automationId) }.launchIn(scope)
-        devices.getOrNull()?.events?.onEach { hub.dispatch(it) }?.launchIn(scope)
+        // حالة الأجهزة تُستطلع فقط ما دامت أتمتة مفعّلة تعتمد عليها (توفير البطارية والشبكة)
+        devices.getOrNull()?.let { d ->
+            repo.automations.map { list -> list.any { it.enabled && it.trigger is Trigger.DeviceState } }
+                .distinctUntilChanged()
+                .flatMapLatest { needed -> if (needed) d.events else emptyFlow() }
+                .onEach { hub.dispatch(it) }
+                .launchIn(scope)
+        }
         scope.launch { history.purgeOlderThan(System.currentTimeMillis() - HISTORY_MS) }
     }
 
@@ -78,7 +90,7 @@ class AutomationRuntime @Inject constructor(
         fun needsMonitoring(list: List<Automation>): Boolean = list.any { a ->
             a.enabled && when (a.trigger) {
                 is Trigger.BluetoothDevice, is Trigger.WifiNetwork, is Trigger.Charging, is Trigger.Battery,
-                is Trigger.Screen, Trigger.IncomingCall,
+                is Trigger.Screen, Trigger.IncomingCall, is Trigger.DeviceState,
                 -> true
 
                 else -> false

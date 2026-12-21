@@ -1,0 +1,188 @@
+package com.mmlab.supercontroller.feature.devices
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.mmlab.supercontroller.core.devices.DeviceHubImpl
+import com.mmlab.supercontroller.core.devices.Discovery
+import com.mmlab.supercontroller.core.devices.Found
+import com.mmlab.supercontroller.core.devices.Link
+import com.mmlab.supercontroller.core.devices.LinkResult
+import com.mmlab.supercontroller.core.devices.Remote
+import com.mmlab.supercontroller.core.domain.devices.Device
+import com.mmlab.supercontroller.core.domain.devices.Platform
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+
+/** النافذة المفتوحة فوق قائمة الأجهزة. */
+sealed interface Setup {
+    /** نموذج إعداد منصة (الحقول بحسب المنصة). */
+    data class Form(val platform: Platform, val host: String = "", val name: String = "") : Setup
+
+    /** اختيار الأجهزة التي يوافق المستخدم على إضافتها. */
+    data class Choose(val link: Link, val remotes: List<Remote>, val chosen: Set<String>) : Setup
+
+    data class Edit(val device: Device) : Setup
+}
+
+data class DevicesUiState(
+    val devices: List<Device> = emptyList(),
+    val scanning: Boolean = false,
+    val found: List<Found> = emptyList(),
+    val setup: Setup? = null,
+    val busy: Boolean = false,
+    /** خطأ الإعداد الحالي (مفتاح نص)؛ null = لا خطأ. */
+    val error: SetupError? = null,
+)
+
+enum class SetupError { PRESS_BUTTON, BAD_CREDENTIALS, UNREACHABLE, NOT_ALLOWED, INVALID, NEEDS_PERMISSION }
+
+sealed interface DevicesEvent {
+    data object Scan : DevicesEvent
+    data class Add(val platform: Platform, val host: String = "", val name: String = "") : DevicesEvent
+    data class Submit(val fields: Map<String, String>) : DevicesEvent
+    data class Toggle(val remoteId: String) : DevicesEvent
+    data object Confirm : DevicesEvent
+    data object Dismiss : DevicesEvent
+    data class Power(val device: Device, val on: Boolean) : DevicesEvent
+    data class Open(val device: Device) : DevicesEvent
+    data class SaveEdit(val name: String, val room: String) : DevicesEvent
+    data object Remove : DevicesEvent
+}
+
+@HiltViewModel
+class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, private val discovery: Discovery) : ViewModel() {
+    private val local = MutableStateFlow(DevicesUiState())
+    private var scan: Job? = null
+
+    val uiState: StateFlow<DevicesUiState> = combine(hub.devices, local) { d, s -> s.copy(devices = d) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), DevicesUiState())
+
+    init {
+        viewModelScope.launch { runCatching { hub.refresh() } }
+    }
+
+    fun onEvent(e: DevicesEvent) {
+        when (e) {
+            DevicesEvent.Scan -> scan()
+
+            is DevicesEvent.Add -> local.update { it.copy(setup = Setup.Form(e.platform, e.host, e.name), error = null) }
+
+            is DevicesEvent.Submit -> submit(e.fields)
+
+            is DevicesEvent.Toggle -> local.update { s ->
+                val c = s.setup as? Setup.Choose ?: return@update s
+                s.copy(setup = c.copy(chosen = if (e.remoteId in c.chosen) c.chosen - e.remoteId else c.chosen + e.remoteId))
+            }
+
+            DevicesEvent.Confirm -> confirm()
+
+            DevicesEvent.Dismiss -> dismiss()
+
+            is DevicesEvent.Power -> viewModelScope.launch { hub.power(e.device.id, e.on) }
+
+            is DevicesEvent.Open -> local.update { it.copy(setup = Setup.Edit(e.device), error = null) }
+
+            is DevicesEvent.SaveEdit -> edit(e)
+
+            DevicesEvent.Remove -> remove()
+        }
+    }
+
+    private fun scan() {
+        if (scan?.isActive == true) return
+        local.update { it.copy(scanning = true, found = emptyList()) }
+        scan = viewModelScope.launch {
+            // البحث يستمر ثواني قليلة ثم يتوقف وحده
+            withTimeoutOrNull(SCAN_MS) {
+                discovery.scan().collect { f ->
+                    local.update { s -> if (s.found.any { it.platform == f.platform && it.host == f.host }) s else s.copy(found = s.found + f) }
+                }
+            }
+            local.update { it.copy(scanning = false) }
+        }
+    }
+
+    private fun submit(f: Map<String, String>) {
+        val form = local.value.setup as? Setup.Form ?: return
+        local.update { it.copy(busy = true, error = null) }
+        viewModelScope.launch {
+            val r = when (form.platform) {
+                Platform.HUE -> hub.pairHue(f["host"].orEmpty())
+
+                Platform.HOME_ASSISTANT -> hub.addHomeAssistant(f["url"].orEmpty(), f["token"].orEmpty())
+
+                Platform.ROKU -> hub.addRoku(f["host"].orEmpty(), form.name.ifBlank { "Roku" })
+
+                Platform.WAKE_ON_LAN -> hub.addWakeOnLan(f["name"].orEmpty(), f["mac"].orEmpty(), f["broadcast"].orEmpty())
+
+                Platform.MQTT -> hub.addMqtt(
+                    f["name"].orEmpty(), f["host"].orEmpty(), f["port"]?.toIntOrNull() ?: 0, f["tls"] == "true",
+                    f["topic"].orEmpty(), f["on"].orEmpty(), f["off"].orEmpty(), f["user"].orEmpty(), f["password"].orEmpty(),
+                )
+
+                else -> LinkResult.Invalid
+            }
+            local.update { s ->
+                when (r) {
+                    is LinkResult.Ready -> s.copy(busy = false, setup = Setup.Choose(r.link, r.remotes, r.remotes.map { it.remoteId }.toSet()))
+                    else -> s.copy(busy = false, error = r.toError())
+                }
+            }
+        }
+    }
+
+    private fun confirm() {
+        val c = local.value.setup as? Setup.Choose ?: return
+        viewModelScope.launch {
+            hub.confirm(c.link, c.remotes.filter { it.remoteId in c.chosen })
+            local.update { it.copy(setup = null, found = it.found.filterNot { f -> f.host == c.link.host }) }
+        }
+    }
+
+    /** إغلاق نافذة الاختيار دون موافقة لا يحفظ شيئًا (ويحذف السر المؤقت). */
+    private fun dismiss() {
+        val c = local.value.setup as? Setup.Choose
+        local.update { it.copy(setup = null, error = null, busy = false) }
+        if (c != null) viewModelScope.launch { hub.confirm(c.link, emptyList()) }
+    }
+
+    private fun edit(e: DevicesEvent.SaveEdit) {
+        val d = (local.value.setup as? Setup.Edit)?.device ?: return
+        viewModelScope.launch {
+            hub.rename(d.id, e.name)
+            hub.setRoom(d.id, e.room)
+            local.update { it.copy(setup = null) }
+        }
+    }
+
+    private fun remove() {
+        val d = (local.value.setup as? Setup.Edit)?.device ?: return
+        viewModelScope.launch {
+            hub.remove(d.id)
+            local.update { it.copy(setup = null) }
+        }
+    }
+
+    private fun LinkResult.toError() = when (this) {
+        LinkResult.PressBridgeButton -> SetupError.PRESS_BUTTON
+        LinkResult.BadCredentials -> SetupError.BAD_CREDENTIALS
+        LinkResult.NotAllowed -> SetupError.NOT_ALLOWED
+        LinkResult.NeedsPermission -> SetupError.NEEDS_PERMISSION
+        LinkResult.Invalid -> SetupError.INVALID
+        else -> SetupError.UNREACHABLE
+    }
+
+    private companion object {
+        const val STOP_TIMEOUT = 5_000L
+        const val SCAN_MS = 8_000L
+    }
+}

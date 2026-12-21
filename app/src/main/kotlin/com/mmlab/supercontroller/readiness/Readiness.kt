@@ -14,6 +14,7 @@ import androidx.core.net.toUri
 import com.mmlab.supercontroller.R
 import com.mmlab.supercontroller.core.automation.NotificationWatcher
 import com.mmlab.supercontroller.core.control.ControlAccessibilityService
+import com.mmlab.supercontroller.core.devices.LocalNetwork
 
 /** فحص واحد في صفحة الجاهزية. [required] = يلزم للتحكم الأساسي؛ غيره اختياري حسب ما تستخدمه. */
 data class Check(
@@ -69,6 +70,12 @@ object Readiness {
                 required = false,
                 permission = Manifest.permission.RECORD_AUDIO,
             ),
+            // Android 17+ فقط: الوصول إلى الأجهزة على شبكة البيت
+            if (LocalNetwork.required) {
+                Check("lan", R.string.rd_lan, R.string.rd_lan_why, LocalNetwork.granted(context), required = false, permission = LocalNetwork.PERMISSION)
+            } else {
+                null
+            },
         )
     }
 

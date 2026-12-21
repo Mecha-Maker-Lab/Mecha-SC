@@ -35,4 +35,7 @@ interface DeviceHub {
     suspend fun power(deviceId: String, on: Boolean): ActionResult
     suspend fun runScene(sceneId: String): ActionResult
     suspend fun setValue(deviceId: String, attribute: String, value: String): ActionResult
+
+    /** حذف كل الأجهزة وأسرارها (من «مسح بيانات هذا الهاتف»). */
+    suspend fun forgetAll()
 }

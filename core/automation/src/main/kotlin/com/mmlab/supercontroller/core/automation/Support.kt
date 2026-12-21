@@ -11,6 +11,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import com.mmlab.supercontroller.core.devices.LocalNetwork
 import com.mmlab.supercontroller.core.domain.automation.Action
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.automation.HttpMethod
@@ -160,7 +161,9 @@ class Speaker @Inject constructor(@ApplicationContext private val context: Conte
  * ومن العنوان الفعلي بعد حل الاسم (منع إعادة الربط DNS إلى الإنترنت عبر HTTP). لا تتبع لإعادة التوجيه.
  */
 @Singleton
-class WebhookClient @Inject constructor(@IoDispatcher private val io: CoroutineDispatcher) {
+class WebhookClient(@IoDispatcher private val io: CoroutineDispatcher, private val lanAllowed: () -> Boolean) {
+    @Inject constructor(@ApplicationContext context: Context, @IoDispatcher io: CoroutineDispatcher) : this(io, { LocalNetwork.granted(context) })
+
     suspend fun send(a: Action.Webhook): ActionResult = withContext(io) {
         if (UrlPolicy.check(a.url) !is UrlPolicy.Result.Allowed) return@withContext ActionResult.Failed(RunReason.URL_NOT_ALLOWED)
         val url = URL(a.url.trim())
@@ -168,6 +171,8 @@ class WebhookClient @Inject constructor(@IoDispatcher private val io: CoroutineD
             val resolved = runCatching { InetAddress.getAllByName(url.host) }.getOrNull()
                 ?: return@withContext ActionResult.Failed(RunReason.NETWORK)
             if (!resolved.all { UrlPolicy.isLocalAddress(it.address) }) return@withContext ActionResult.Failed(RunReason.URL_NOT_ALLOWED)
+            // Android 17+: الشبكة المحلية تحتاج إذن ACCESS_LOCAL_NETWORK
+            if (!lanAllowed()) return@withContext ActionResult.Failed(RunReason.PERMISSION_MISSING)
         }
         runCatching {
             val c = url.openConnection() as HttpURLConnection

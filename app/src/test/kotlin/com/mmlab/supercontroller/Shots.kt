@@ -6,6 +6,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.mmlab.supercontroller.core.domain.automation.Templates
 import com.mmlab.supercontroller.core.domain.control.ControlMethod
+import com.mmlab.supercontroller.core.domain.devices.Device
+import com.mmlab.supercontroller.core.domain.devices.DeviceKind
+import com.mmlab.supercontroller.core.domain.devices.Platform
 import com.mmlab.supercontroller.core.domain.monetization.ProductIds
 import com.mmlab.supercontroller.core.domain.monetization.ProductKind
 import com.mmlab.supercontroller.core.domain.monetization.StoreProduct
@@ -90,5 +93,19 @@ object Shots {
         {},
         {},
         remember { SnackbarHostState() },
+    )
+
+    /** أجهزتي: غرفتان وجهاز بلا غرفة وجهاز لا يستجيب، وجهاز ظهر في البحث. */
+    @Composable fun Devices() = com.mmlab.supercontroller.feature.devices.DevicesScreen(
+        com.mmlab.supercontroller.feature.devices.DevicesUiState(
+            devices = listOf(
+                Device("a/1", "Desk lamp", Platform.HUE, DeviceKind.LIGHT, "Office", on = true),
+                Device("b/tv", "Living TV", Platform.ROKU, DeviceKind.TV, "Living room", on = false, reachable = false),
+                Device("c/pc", "Gaming PC", Platform.WAKE_ON_LAN, DeviceKind.COMPUTER),
+            ),
+            found = listOf(com.mmlab.supercontroller.core.devices.Found(Platform.HUE, "Hue Bridge", "192.168.1.5")),
+        ),
+        {},
+        {},
     )
 }

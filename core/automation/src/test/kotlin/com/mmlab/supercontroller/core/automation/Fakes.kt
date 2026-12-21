@@ -76,6 +76,7 @@ class FakeHub : DeviceHub {
     override suspend fun power(deviceId: String, on: Boolean) = ActionResult.Done.also { calls += "power:$deviceId:$on" }
     override suspend fun runScene(sceneId: String) = ActionResult.Done.also { calls += "scene:$sceneId" }
     override suspend fun setValue(deviceId: String, attribute: String, value: String) = ActionResult.Done.also { calls += "set:$deviceId:$attribute=$value" }
+    override suspend fun forgetAll() = Unit
 }
 
 class FakeAdBreaks : AdBreakRepository {

@@ -1,69 +1,312 @@
 package com.mmlab.supercontroller.feature.devices
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
+import com.mmlab.supercontroller.core.devices.LocalNetwork
 import com.mmlab.supercontroller.core.domain.devices.Device
-import com.mmlab.supercontroller.core.domain.devices.DeviceHub
+import com.mmlab.supercontroller.core.domain.devices.Platform
+import com.mmlab.supercontroller.designsystem.R as DsR
 import com.mmlab.supercontroller.designsystem.component.OzTopBar
+import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.RivetedCard
+import com.mmlab.supercontroller.designsystem.component.SectionTitle
+import com.mmlab.supercontroller.designsystem.component.StatusLine
 import com.mmlab.supercontroller.designsystem.theme.Oz
 import com.mmlab.supercontroller.designsystem.theme.Spacing
-import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Optional
-import javax.inject.Inject
-import kotlin.jvm.optionals.getOrNull
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 
-@HiltViewModel
-class DevicesViewModel @Inject constructor(hub: Optional<DeviceHub>) : ViewModel() {
-    private val hub = hub.getOrNull()
-    val uiState = (this.hub?.devices ?: flowOf(emptyList())).stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), emptyList())
-
-    fun power(d: Device, on: Boolean) {
-        viewModelScope.launch { hub?.power(d.id, on) }
+/** أجهزتي: قائمة واحدة مرتبة بالغرف، وزر بحث واحد، وإضافة يدوية لكل منصة محلية. */
+@Composable
+fun DevicesRoute(onBack: () -> Unit, viewModel: DevicesViewModel = hiltViewModel()) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    // الحدث الذي ينتظر منح إذن الشبكة المحلية (Android 17+)
+    var pending by remember { mutableStateOf<DevicesEvent?>(null) }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        pending?.takeIf { granted }?.let(viewModel::onEvent)
+        pending = null
     }
-
-    private companion object {
-        const val STOP_TIMEOUT = 5_000L
+    DevicesScreen(state, onBack) { e ->
+        val needsLan = e is DevicesEvent.Scan || e is DevicesEvent.Submit
+        if (needsLan && !LocalNetwork.granted(context)) {
+            pending = e
+            permission.launch(LocalNetwork.PERMISSION)
+        } else {
+            viewModel.onEvent(e)
+        }
     }
 }
 
-/** أجهزتي: القائمة مع مفتاح تشغيل لكل جهاز. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun DevicesRoute(onBack: () -> Unit, viewModel: DevicesViewModel = hiltViewModel()) {
-    val devices by viewModel.uiState.collectAsStateWithLifecycle()
+fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEvent) -> Unit) {
     val c = Oz.colors
-    Column(Modifier.fillMaxSize()) {
+    val card = Modifier.widthIn(max = Spacing.contentMaxWidth).fillMaxWidth()
+    Column(Modifier.fillMaxSize().background(c.background)) {
         OzTopBar(stringResource(R.string.dv_title), onBack = onBack)
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            if (devices.isEmpty()) item { Text(stringResource(R.string.dv_empty), style = MaterialTheme.typography.bodyLarge, color = c.ink) }
-            items(devices, key = { it.id }) { d ->
-                RivetedCard(Modifier.widthIn(max = Spacing.contentMaxWidth).fillMaxWidth()) {
-                    Text(d.name, style = MaterialTheme.typography.titleMedium, color = c.ink)
-                    if (d.room.isNotBlank()) Text(d.room, color = c.inkMuted)
-                    d.on?.let { on -> Switch(on, { viewModel.power(d, it) }, enabled = d.reachable) }
+            item {
+                RivetedCard(card) {
+                    Text(stringResource(R.string.dv_find_why), color = c.ink)
+                    PillButton(
+                        stringResource(if (state.scanning) R.string.dv_scanning else R.string.dv_find),
+                        { onEvent(DevicesEvent.Scan) },
+                        Modifier.fillMaxWidth(),
+                        enabled = !state.scanning,
+                        icon = DsR.drawable.ic_search,
+                    )
+                }
+            }
+            if (state.found.isNotEmpty()) {
+                item { SectionTitle(stringResource(R.string.dv_found)) }
+                items(state.found, key = { "${it.platform}:${it.host}" }) { f ->
+                    RivetedCard(card, onClick = { onEvent(DevicesEvent.Add(f.platform, f.host, f.name)) }, onClickLabel = stringResource(R.string.dv_add)) {
+                        Text(f.name, style = MaterialTheme.typography.titleMedium, color = c.ink)
+                        Text("${stringResource(platformName(f.platform))} · ${f.host}", color = c.inkMuted)
+                    }
+                }
+            } else if (!state.scanning && state.devices.isEmpty()) {
+                item { Text(stringResource(R.string.dv_empty), style = MaterialTheme.typography.bodyLarge, color = c.ink) }
+            }
+            // الأجهزة مجمّعة بالغرفة؛ ما بلا غرفة تحت «بلا غرفة»
+            state.devices.groupBy { it.room }.forEach { (room, list) ->
+                item(key = "room:$room") { SectionTitle(room.ifBlank { stringResource(R.string.dv_no_room) }) }
+                items(list, key = { it.id }) { d -> DeviceCard(d, card, onEvent) }
+            }
+            item {
+                SectionTitle(stringResource(R.string.dv_add_manually))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    MANUAL.forEach { p -> PillButton(stringResource(platformName(p)), { onEvent(DevicesEvent.Add(p)) }, filled = false) }
+                }
+            }
+            item {
+                RivetedCard(card) {
+                    StatusLine(DsR.drawable.ic_info, stringResource(R.string.dv_alexa_title), c.ink)
+                    Text(stringResource(R.string.dv_alexa_body), color = c.inkMuted)
                 }
             }
         }
     }
+    when (val s = state.setup) {
+        is Setup.Form -> FormDialog(s, state.busy, state.error, onEvent)
+        is Setup.Choose -> ChooseDialog(s, onEvent)
+        is Setup.Edit -> EditDialog(s.device, onEvent)
+        null -> Unit
+    }
+}
+
+@Composable
+private fun DeviceCard(d: Device, modifier: Modifier, onEvent: (DevicesEvent) -> Unit) {
+    val c = Oz.colors
+    RivetedCard(modifier, onClick = { onEvent(DevicesEvent.Open(d)) }, onClickLabel = stringResource(R.string.dv_edit)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(d.name, style = MaterialTheme.typography.titleMedium, color = c.ink)
+                Text(
+                    if (d.reachable) stringResource(platformName(d.platform)) else stringResource(R.string.dv_unreachable),
+                    color = if (d.reachable) c.inkMuted else c.error,
+                )
+            }
+            when {
+                // Wake-on-LAN يشغّل فقط
+                d.platform == Platform.WAKE_ON_LAN -> PillButton(stringResource(R.string.dv_wake), { onEvent(DevicesEvent.Power(d, true)) }, filled = false)
+
+                d.platform == Platform.MQTT || d.on == null -> Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    PillButton(stringResource(R.string.dv_on), { onEvent(DevicesEvent.Power(d, true)) }, filled = false, enabled = d.reachable)
+                    PillButton(stringResource(R.string.dv_off), { onEvent(DevicesEvent.Power(d, false)) }, filled = false, enabled = d.reachable)
+                }
+
+                else -> Switch(d.on == true, { onEvent(DevicesEvent.Power(d, it)) }, enabled = d.reachable)
+            }
+        }
+    }
+}
+
+/** الحقول لكل منصة: (المفتاح، النص، نوع لوحة المفاتيح، سري؟) */
+private data class Field(val key: String, val label: Int, val type: KeyboardType = KeyboardType.Text, val secret: Boolean = false)
+
+private fun fieldsFor(p: Platform): List<Field> = when (p) {
+    Platform.HUE -> listOf(Field("host", R.string.dv_f_host, KeyboardType.Uri))
+
+    Platform.HOME_ASSISTANT -> listOf(Field("url", R.string.dv_f_url, KeyboardType.Uri), Field("token", R.string.dv_f_token, secret = true))
+
+    Platform.ROKU -> listOf(Field("host", R.string.dv_f_host, KeyboardType.Uri))
+
+    Platform.WAKE_ON_LAN -> listOf(
+        Field("name", R.string.dv_f_name),
+        Field("mac", R.string.dv_f_mac),
+        Field("broadcast", R.string.dv_f_broadcast, KeyboardType.Uri),
+    )
+
+    Platform.MQTT -> listOf(
+        Field("name", R.string.dv_f_name),
+        Field("host", R.string.dv_f_broker, KeyboardType.Uri),
+        Field("port", R.string.dv_f_port, KeyboardType.Number),
+        Field("topic", R.string.dv_f_topic),
+        Field("on", R.string.dv_f_on),
+        Field("off", R.string.dv_f_off),
+        Field("user", R.string.dv_f_user),
+        Field("password", R.string.dv_f_password, secret = true),
+    )
+
+    else -> emptyList()
+}
+
+@Composable
+private fun FormDialog(s: Setup.Form, busy: Boolean, error: SetupError?, onEvent: (DevicesEvent) -> Unit) {
+    val values = remember(s) {
+        mutableStateMapOf<String, String>().apply {
+            if (s.host.isNotBlank()) {
+                put(
+                    if (s.platform ==
+                        Platform.HOME_ASSISTANT
+                    ) {
+                        "url"
+                    } else {
+                        "host"
+                    },
+                    s.host,
+                )
+            }
+        }
+    }
+    var tls by rememberSaveable(s) { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = { onEvent(DevicesEvent.Dismiss) },
+        title = { Text(stringResource(platformName(s.platform))) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                Text(stringResource(guideFor(s.platform)), color = Oz.colors.inkMuted)
+                fieldsFor(s.platform).forEach { f ->
+                    OutlinedTextField(
+                        values[f.key].orEmpty(),
+                        { values[f.key] = it },
+                        label = { Text(stringResource(f.label)) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = if (f.secret) KeyboardType.Password else f.type),
+                        visualTransformation = if (f.secret) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (s.platform == Platform.MQTT) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.dv_f_tls), Modifier.weight(1f))
+                        Switch(tls, { tls = it })
+                    }
+                }
+                error?.let { StatusLine(DsR.drawable.ic_warning, stringResource(errorText(it)), Oz.colors.error) }
+            }
+        },
+        confirmButton = {
+            TextButton({ onEvent(DevicesEvent.Submit(values.toMap() + ("tls" to tls.toString()))) }, enabled = !busy) {
+                Text(stringResource(if (s.platform == Platform.HUE) R.string.dv_pair else R.string.dv_connect))
+            }
+        },
+        dismissButton = { TextButton({ onEvent(DevicesEvent.Dismiss) }) { Text(stringResource(R.string.dv_cancel)) } },
+    )
+}
+
+@Composable
+private fun ChooseDialog(s: Setup.Choose, onEvent: (DevicesEvent) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onEvent(DevicesEvent.Dismiss) },
+        title = { Text(stringResource(R.string.dv_choose_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.dv_choose_body), color = Oz.colors.inkMuted)
+                s.remotes.forEach { r ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(r.remoteId in s.chosen, { onEvent(DevicesEvent.Toggle(r.remoteId)) })
+                        Text(if (r.room.isBlank()) r.name else "${r.name} · ${r.room}")
+                    }
+                }
+                if (s.remotes.isEmpty()) Text(stringResource(R.string.dv_none_on_link))
+            }
+        },
+        confirmButton = { TextButton({ onEvent(DevicesEvent.Confirm) }, enabled = s.chosen.isNotEmpty()) { Text(stringResource(R.string.dv_add)) } },
+        dismissButton = { TextButton({ onEvent(DevicesEvent.Dismiss) }) { Text(stringResource(R.string.dv_cancel)) } },
+    )
+}
+
+@Composable
+private fun EditDialog(d: Device, onEvent: (DevicesEvent) -> Unit) {
+    var name by rememberSaveable(d.id) { mutableStateOf(d.name) }
+    var room by rememberSaveable(d.id) { mutableStateOf(d.room) }
+    AlertDialog(
+        onDismissRequest = { onEvent(DevicesEvent.Dismiss) },
+        title = { Text(d.name) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.dv_f_name)) }, singleLine = true)
+                OutlinedTextField(room, { room = it }, label = { Text(stringResource(R.string.dv_f_room)) }, singleLine = true)
+                TextButton({ onEvent(DevicesEvent.Remove) }) { Text(stringResource(R.string.dv_remove), color = Oz.colors.error) }
+            }
+        },
+        confirmButton = { TextButton({ onEvent(DevicesEvent.SaveEdit(name, room)) }) { Text(stringResource(R.string.dv_save)) } },
+        dismissButton = { TextButton({ onEvent(DevicesEvent.Dismiss) }) { Text(stringResource(R.string.dv_cancel)) } },
+    )
+}
+
+private val MANUAL = listOf(Platform.HUE, Platform.HOME_ASSISTANT, Platform.MQTT, Platform.WAKE_ON_LAN, Platform.ROKU)
+
+private fun platformName(p: Platform) = when (p) {
+    Platform.HUE -> R.string.dv_p_hue
+    Platform.HOME_ASSISTANT -> R.string.dv_p_ha
+    Platform.MQTT -> R.string.dv_p_mqtt
+    Platform.WAKE_ON_LAN -> R.string.dv_p_wol
+    Platform.ROKU -> R.string.dv_p_roku
+    else -> R.string.dv_p_other
+}
+
+private fun guideFor(p: Platform) = when (p) {
+    Platform.HUE -> R.string.dv_g_hue
+    Platform.HOME_ASSISTANT -> R.string.dv_g_ha
+    Platform.MQTT -> R.string.dv_g_mqtt
+    Platform.WAKE_ON_LAN -> R.string.dv_g_wol
+    else -> R.string.dv_g_roku
+}
+
+private fun errorText(e: SetupError) = when (e) {
+    SetupError.PRESS_BUTTON -> R.string.dv_e_press
+    SetupError.BAD_CREDENTIALS -> R.string.dv_e_token
+    SetupError.UNREACHABLE -> R.string.dv_e_unreachable
+    SetupError.NOT_ALLOWED -> R.string.dv_e_not_allowed
+    SetupError.INVALID -> R.string.dv_e_invalid
+    SetupError.NEEDS_PERMISSION -> R.string.dv_e_permission
 }

@@ -38,6 +38,8 @@ Device: %3$s
     <string name="rd_dnd_why">Only for the action that turns Do Not Disturb on or off.</string>
     <string name="rd_mic">Microphone for Mika</string>
     <string name="rd_mic_why">Only while you press Mika’s button. Speech is recognised on the phone.</string>
+    <string name="rd_lan">Local network</string>
+    <string name="rd_lan_why">To find and control devices on your home Wi-Fi and send webhooks to them.</string>
     <string name="search_title">Search</string>
     <string name="search_hint">Search screens, settings and automations</string>
     <string name="search_empty">Nothing found. Try another word.</string>

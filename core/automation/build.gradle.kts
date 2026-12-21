@@ -11,6 +11,7 @@ android {
 dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:control"))
+    implementation(project(":core:devices"))
     implementation(libs.core.ktx)
     implementation(libs.lifecycle.service)
     implementation(libs.kotlinx.coroutines.android)

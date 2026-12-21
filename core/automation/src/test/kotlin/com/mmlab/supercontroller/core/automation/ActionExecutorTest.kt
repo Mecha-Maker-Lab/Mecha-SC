@@ -53,7 +53,7 @@ class ActionExecutorTest {
         val dispatcher = ControlDispatcher(app, engine, performer, { emptyMap() }, bus, FakeLinks(), FakeStats(), scope)
         return ActionExecutorImpl(
             app, settings, performer, AutoScroller(app, dispatcher, bus, settings, scope), RunNotifier(app).also { it.ensureChannels() },
-            Speaker(app), WebhookClient(Dispatchers.Unconfined), ShizukuBridge(settings, Dispatchers.Unconfined), Optional.ofNullable(devices),
+            Speaker(app), WebhookClient(Dispatchers.Unconfined) { true }, ShizukuBridge(settings, Dispatchers.Unconfined), Optional.ofNullable(devices),
         )
     }
 

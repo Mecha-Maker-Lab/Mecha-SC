@@ -117,6 +117,7 @@ dependencies {
     implementation(project(":feature:store"))
     implementation(project(":feature:devices"))
     implementation(project(":core:automation"))
+    implementation(project(":core:devices"))
 
     implementation(libs.core.ktx)
     implementation(libs.appcompat)
