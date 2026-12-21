@@ -45,6 +45,16 @@ class ControlBus @Inject constructor() {
     private val requestsFlow = MutableSharedFlow<ControlRequest>(extraBufferCapacity = 8)
     val requests: SharedFlow<ControlRequest> = requestsFlow.asSharedFlow()
 
+    private val enrolling = MutableStateFlow(false)
+
+    /** تسجيل كلمة التنبيه جارٍ: خدمة الاستماع تترك الميكروفون. */
+    val wakeEnrolling: StateFlow<Boolean> = enrolling.asStateFlow()
+
+    private val mika = MutableStateFlow(false)
+
+    /** لوحة ميكا ظاهرة: تستعمل الميكروفون للتعرّف على الكلام. */
+    val mikaVisible: StateFlow<Boolean> = mika.asStateFlow()
+
     private val feedbackFlow = MutableSharedFlow<CommandFeedback>(extraBufferCapacity = 8)
     val feedback: SharedFlow<CommandFeedback> = feedbackFlow.asSharedFlow()
 
@@ -62,6 +72,12 @@ class ControlBus @Inject constructor() {
     }
     fun request(r: ControlRequest) {
         requestsFlow.tryEmit(r)
+    }
+    fun setWakeEnrolling(on: Boolean) {
+        enrolling.value = on
+    }
+    fun setMikaVisible(on: Boolean) {
+        mika.value = on
     }
     fun emitFeedback(f: CommandFeedback) {
         feedbackFlow.tryEmit(f)

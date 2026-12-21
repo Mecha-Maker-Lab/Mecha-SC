@@ -6,6 +6,9 @@
     <string name="session_channel_name">Control session</string>
     <string name="session_notification_title">Super Controller is ready</string>
     <string name="session_notification_text">Your buttons control the supported app while it is open.</string>
+    <string name="wake_channel_name">Wake word</string>
+    <string name="wake_notification_title">Mika is ready</string>
+    <string name="wake_notification_text">Say “Mika” to call her. The microphone opens only under the condition you chose.</string>
     <string name="session_title_plain">Super Controller</string>
     <plurals name="head_unit_until_ad">
         <item quantity="one">Super Controller — ad after %d command</item>

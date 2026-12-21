@@ -7,6 +7,9 @@
     <string name="session_channel_name">Sesión de control</string>
     <string name="session_notification_title">Super Controller está listo</string>
     <string name="session_notification_text">Tus botones controlan la app compatible mientras está abierta.</string>
+    <string name="wake_channel_name">Palabra de activación</string>
+    <string name="wake_notification_title">Mika está lista</string>
+    <string name="wake_notification_text">Di «Mika» para llamarla. El micrófono solo se abre en la condición que elegiste.</string>
     <string name="session_title_plain">Super Controller</string>
     <plurals name="head_unit_until_ad">
         <item quantity="one">Super Controller — anuncio tras %d comando</item>

@@ -271,6 +271,7 @@ private fun MainPage(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, a
                 )
             }
             LinkItem(DsR.drawable.ic_info, stringResource(R.string.st_mika_assistant), actions::assistantSettings)
+            WakeWordCard(state, onEvent)
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 LinkItem(DsR.drawable.ic_info, stringResource(R.string.st_battery)) { open(Page.BATTERY) }
                 LinkItem(DsR.drawable.ic_description, stringResource(R.string.st_storage)) { open(Page.STORAGE) }
@@ -402,7 +403,7 @@ private fun BatteryContent(actions: SettingsActions) {
 }
 
 @Composable
-private fun <T> ChoiceGroup(title: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
+internal fun <T> ChoiceGroup(title: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
     Text(title, style = MaterialTheme.typography.titleSmall, color = Oz.colors.ink, modifier = Modifier.padding(top = Spacing.sm))
     Column(Modifier.selectableGroup()) {
         options.forEach { (value, label) ->

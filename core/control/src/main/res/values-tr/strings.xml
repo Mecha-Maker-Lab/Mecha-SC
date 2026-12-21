@@ -7,6 +7,9 @@
     <string name="session_channel_name">Kontrol oturumu</string>
     <string name="session_notification_title">Super Controller hazır</string>
     <string name="session_notification_text">Desteklenen uygulama açıkken düğmelerin onu kontrol eder.</string>
+    <string name="wake_channel_name">Uyandırma kelimesi</string>
+    <string name="wake_notification_title">Mika hazır</string>
+    <string name="wake_notification_text">Çağırmak için “Mika” deyin. Mikrofon yalnızca seçtiğiniz koşulda açılır.</string>
     <string name="session_title_plain">Super Controller</string>
     <plurals name="head_unit_until_ad">
         <item quantity="one">Super Controller — %d komuttan sonra reklam</item>

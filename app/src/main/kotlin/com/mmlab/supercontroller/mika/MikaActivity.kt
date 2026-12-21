@@ -35,6 +35,19 @@ class MikaActivity : AppCompatActivity() {
 
     @Inject lateinit var inbox: MikaInbox
 
+    @Inject lateinit var bus: ControlBus
+
+    // ما دامت اللوحة ظاهرة تترك خدمة كلمة التنبيه الميكروفون للتعرّف على الكلام
+    override fun onStart() {
+        super.onStart()
+        bus.setMikaVisible(true)
+    }
+
+    override fun onStop() {
+        bus.setMikaVisible(false)
+        super.onStop()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // الرسالة السريعة تأتي من داخل التطبيق فقط، لا من بيانات النية (النشاط مُصدَّر لإيماءة المساعد)
@@ -91,10 +104,12 @@ class MikaLauncher @Inject constructor(
     private val bus: ControlBus,
     private val inbox: MikaInbox,
     private val bubble: MikaBubble,
+    private val wake: WakeWordController,
     @AppScope private val scope: CoroutineScope,
 ) {
     fun start() {
         bubble.start()
+        wake.start()
         bus.requests.filter { it is ControlRequest.StartMika || it is ControlRequest.ConfirmQuickMessage }.onEach { r ->
             if (r is ControlRequest.ConfirmQuickMessage) inbox.put(r.message)
             MikaActivity.open(context)

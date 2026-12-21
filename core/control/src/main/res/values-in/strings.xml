@@ -7,6 +7,9 @@
     <string name="session_channel_name">Sesi kontrol</string>
     <string name="session_notification_title">Super Controller siap</string>
     <string name="session_notification_text">Tombol Anda mengontrol aplikasi yang didukung selama aplikasi itu terbuka.</string>
+    <string name="wake_channel_name">Kata pemicu</string>
+    <string name="wake_notification_title">Mika siap</string>
+    <string name="wake_notification_text">Ucapkan “Mika” untuk memanggilnya. Mikrofon hanya aktif pada kondisi yang Anda pilih.</string>
     <string name="session_title_plain">Super Controller</string>
     <plurals name="head_unit_until_ad">
         <item quantity="other">Super Controller — iklan setelah %d perintah</item>

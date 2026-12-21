@@ -4,6 +4,7 @@ import android.util.Base64
 import com.mmlab.supercontroller.BuildConfig
 import com.mmlab.supercontroller.ads.AdMobInterstitialAds
 import com.mmlab.supercontroller.core.control.AppLinks
+import com.mmlab.supercontroller.core.control.wake.WakeWordStore
 import com.mmlab.supercontroller.core.data.monetization.EntitlementStore
 import com.mmlab.supercontroller.core.domain.control.HeadEyeModule
 import com.mmlab.supercontroller.core.domain.edition.Edition
@@ -12,6 +13,7 @@ import com.mmlab.supercontroller.core.domain.monetization.TokenWallet
 import com.mmlab.supercontroller.core.domain.repo.CrashLogRepository
 import com.mmlab.supercontroller.core.domain.repo.InterstitialAds
 import com.mmlab.supercontroller.core.domain.sync.SyncConfig
+import com.mmlab.supercontroller.core.domain.wake.WakeWordTrainer
 import com.mmlab.supercontroller.crash.FileCrashLogRepository
 import com.mmlab.supercontroller.links.AppLinksImpl
 import com.mmlab.supercontroller.play.HeadEyeInstaller
@@ -32,6 +34,8 @@ abstract class AppModule {
     @Binds abstract fun crashLog(impl: FileCrashLogRepository): CrashLogRepository
 
     @Binds abstract fun headEyeModule(impl: HeadEyeInstaller): HeadEyeModule
+
+    @Binds abstract fun wakeWordTrainer(impl: WakeWordStore): WakeWordTrainer
 
     companion object {
         // المفتاح العام للتحقق من استحقاقات الخادم الموقَّعة (Ed25519)

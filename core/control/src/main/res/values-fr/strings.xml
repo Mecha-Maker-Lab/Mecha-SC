@@ -7,6 +7,9 @@
     <string name="session_channel_name">Session de contrôle</string>
     <string name="session_notification_title">Super Controller est prêt</string>
     <string name="session_notification_text">Vos boutons contrôlent l’appli compatible tant qu’elle est ouverte.</string>
+    <string name="wake_channel_name">Mot d’activation</string>
+    <string name="wake_notification_title">Mika est prête</string>
+    <string name="wake_notification_text">Dites « Mika » pour l’appeler. Le micro ne s’ouvre que dans la condition choisie.</string>
     <string name="session_title_plain">Super Controller</string>
     <plurals name="head_unit_until_ad">
         <item quantity="one">Super Controller — pub après %d commande</item>

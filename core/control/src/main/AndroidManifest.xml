@@ -11,6 +11,9 @@
     <!-- التحكم بالرأس والعين: الكاميرا الأمامية تُحلَّل على الهاتف فقط، والطلب بعد إفصاح واضح وعند تفعيل الطريقة -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <!-- كلمة التنبيه «ميكا»: اختيارية ومطفأة افتراضيًا، والصوت يُحلَّل على الهاتف فقط -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-feature android:name="android.hardware.camera.front" android:required="false" />
 
     <application>
@@ -34,5 +37,11 @@
             android:name=".ControlSessionService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice|camera" />
+
+        <!-- خدمة كلمة التنبيه: داخلية فقط -->
+        <service
+            android:name=".wake.WakeWordService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
     </application>
 </manifest>

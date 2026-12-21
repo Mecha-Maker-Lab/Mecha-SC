@@ -7,6 +7,9 @@
     <string name="session_channel_name">控制会话</string>
     <string name="session_notification_title">Super Controller 已就绪</string>
     <string name="session_notification_text">受支持的应用打开时，你的按键即可控制它。</string>
+    <string name="wake_channel_name">唤醒词</string>
+    <string name="wake_notification_title">Mika 已就绪</string>
+    <string name="wake_notification_text">说“Mika”即可呼叫。仅在您选择的条件下开启麦克风。</string>
     <string name="session_title_plain">Super Controller</string>
     <plurals name="head_unit_until_ad">
         <item quantity="other">Super Controller — %d 条指令后播放广告</item>

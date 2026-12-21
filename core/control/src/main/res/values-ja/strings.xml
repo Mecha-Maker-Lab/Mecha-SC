@@ -7,6 +7,9 @@
     <string name="session_channel_name">操作セッション</string>
     <string name="session_notification_title">Super Controller の準備ができました</string>
     <string name="session_notification_text">対応アプリを開いている間、ボタンでそのアプリを操作できます。</string>
+    <string name="wake_channel_name">ウェイクワード</string>
+    <string name="wake_notification_title">Mika は準備完了</string>
+    <string name="wake_notification_text">「ミカ」と呼ぶと起動します。マイクは選んだ条件のときだけ使います。</string>
     <string name="session_title_plain">Super Controller</string>
     <plurals name="head_unit_until_ad">
         <item quantity="other">Super Controller — あと %d 回の操作で広告</item>

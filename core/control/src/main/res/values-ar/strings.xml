@@ -6,6 +6,9 @@
     <string name="session_channel_name">جلسة التحكم</string>
     <string name="session_notification_title">Super Controller جاهز</string>
     <string name="session_notification_text">أزرارك تتحكم في التطبيق المدعوم أثناء فتحه.</string>
+    <string name="wake_channel_name">كلمة التنبيه</string>
+    <string name="wake_notification_title">ميكا جاهزة</string>
+    <string name="wake_notification_text">قل «ميكا» لتناديها. الميكروفون يعمل فقط بالشرط الذي اخترته.</string>
     <string name="session_title_plain">Super Controller</string>
     <plurals name="head_unit_until_ad">
         <item quantity="zero">Super Controller — الإعلان الآن</item>

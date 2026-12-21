@@ -47,6 +47,7 @@ import com.mmlab.supercontroller.designsystem.theme.Oz
 import com.mmlab.supercontroller.designsystem.theme.OzTheme
 import com.mmlab.supercontroller.designsystem.theme.Spacing
 import com.mmlab.supercontroller.links.ActivitySettingsActions
+import com.mmlab.supercontroller.mika.WakeWordController
 import com.mmlab.supercontroller.nav.AdBreakRoute
 import com.mmlab.supercontroller.nav.AutomationsTab
 import com.mmlab.supercontroller.nav.DevicesRoute
@@ -86,6 +87,8 @@ class MainActivity : AppCompatActivity() {
 
     @Inject lateinit var cloud: CloudSetup
 
+    @Inject lateinit var wake: WakeWordController
+
     private val viewModel: MainViewModel by viewModels()
 
     // وجهة مطلوبة من نية: الاستراحة الإعلانية من خدمة التحكم، أو اختصارات التطبيق
@@ -104,6 +107,12 @@ class MainActivity : AppCompatActivity() {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             state?.let { AppRoot(it, actions, skipIntro) }
         }
+    }
+
+    // خدمة كلمة التنبيه لا تبدأ إلا والتطبيق ظاهر (قيد Android على الميكروفون)
+    override fun onStart() {
+        super.onStart()
+        wake.sync()
     }
 
     override fun onNewIntent(intent: Intent) {

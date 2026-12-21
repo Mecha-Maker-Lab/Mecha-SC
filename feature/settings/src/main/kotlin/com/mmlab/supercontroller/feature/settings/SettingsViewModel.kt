@@ -16,11 +16,15 @@ import com.mmlab.supercontroller.core.domain.repo.Settings
 import com.mmlab.supercontroller.core.domain.repo.SettingsChange
 import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
 import com.mmlab.supercontroller.core.domain.repo.ThemeMode
+import com.mmlab.supercontroller.core.domain.repo.WakeWordMode
 import com.mmlab.supercontroller.core.domain.sync.SyncController
 import com.mmlab.supercontroller.core.domain.sync.SyncStatus
+import com.mmlab.supercontroller.core.domain.wake.EnrollResult
+import com.mmlab.supercontroller.core.domain.wake.WakeWordTrainer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -31,7 +35,15 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-data class SettingsUiState(val settings: Settings = Settings(), val hasCrashReport: Boolean = false, val sync: SyncStatus = SyncStatus())
+data class SettingsUiState(
+    val settings: Settings = Settings(),
+    val hasCrashReport: Boolean = false,
+    val sync: SyncStatus = SyncStatus(),
+    val wake: WakeUi = WakeUi(),
+)
+
+/** كلمة التنبيه: عدد التسجيلات، وهل نستمع الآن لتسجيل، ونتيجة آخر تسجيل. */
+data class WakeUi(val samples: Int = 0, val recording: Boolean = false, val last: EnrollResult? = null)
 
 sealed interface SettingsEvent {
     data class SetTheme(val mode: ThemeMode) : SettingsEvent
@@ -46,6 +58,8 @@ sealed interface SettingsEvent {
     data object SyncNow : SettingsEvent
     data object Disconnect : SettingsEvent
     data class Import(val text: String) : SettingsEvent
+    data object RecordWake : SettingsEvent
+    data object ClearWake : SettingsEvent
 }
 
 /** ملف نسخة الإعدادات: الربط والأتمتة فقط، ولا أي بيانات اعتماد. */
@@ -66,8 +80,12 @@ class SettingsViewModel @Inject constructor(
     private val credentials: CredentialRepository,
     private val devices: java.util.Optional<com.mmlab.supercontroller.core.domain.devices.DeviceHub>,
     private val sync: SyncController,
+    private val wake: WakeWordTrainer,
 ) : ViewModel() {
-    val uiState: StateFlow<SettingsUiState> = combine(settings.settings, sync.status) { s, st -> SettingsUiState(s, crashLog.report() != null, st) }
+    private val wakeLocal = MutableStateFlow(WakeUi())
+    val uiState: StateFlow<SettingsUiState> = combine(settings.settings, sync.status, wake.samples, wakeLocal) { s, st, n, w ->
+        SettingsUiState(s, crashLog.report() != null, st, w.copy(samples = n))
+    }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), SettingsUiState())
 
     private val resultsFlow = MutableSharedFlow<SettingsMessage>(extraBufferCapacity = 2)
@@ -101,6 +119,21 @@ class SettingsViewModel @Inject constructor(
                     devices.orElse(null)?.forgetAll()
                     credentials.clear()
                     crashLog.clear()
+                    wake.clear()
+                }
+
+                // تسجيل مرة واحدة؛ بعد اكتمال الثلاث يبدأ «سجّل من جديد» بمسح القديم
+                SettingsEvent.RecordWake -> {
+                    if (wakeLocal.value.recording) return@launch
+                    if (wake.samples.value >= WAKE_SAMPLES) wake.clear()
+                    wakeLocal.value = WakeUi(recording = true)
+                    wakeLocal.value = WakeUi(last = wake.record())
+                }
+
+                SettingsEvent.ClearWake -> {
+                    wake.clear()
+                    settings.apply(SettingsChange.WakeWord(WakeWordMode.OFF))
+                    wakeLocal.value = WakeUi()
                 }
 
                 is SettingsEvent.Import -> resultsFlow.emit(import(event.text))
@@ -136,6 +169,7 @@ class SettingsViewModel @Inject constructor(
 
     private companion object {
         const val STOP_TIMEOUT = 5_000L
+        const val WAKE_SAMPLES = 3
         const val MAX_FILE = 1024 * 1024
         val json = Json(AutomationCodec.json) { }
     }

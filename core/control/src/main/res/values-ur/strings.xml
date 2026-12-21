@@ -7,6 +7,9 @@
     <string name="session_channel_name">کنٹرول سیشن</string>
     <string name="session_notification_title">Super Controller تیار ہے</string>
     <string name="session_notification_text">معاون ایپ کھلی رہنے تک آپ کے بٹن اسے کنٹرول کرتے ہیں۔</string>
+    <string name="wake_channel_name">جگانے والا لفظ</string>
+    <string name="wake_notification_title">میکا تیار ہے</string>
+    <string name="wake_notification_text">بلانے کے لیے “میکا” کہیں۔ مائیک صرف آپ کی چنی ہوئی صورت میں کھلتا ہے۔</string>
     <string name="session_title_plain">Super Controller</string>
     <plurals name="head_unit_until_ad">
         <item quantity="one">Super Controller — %d کمانڈ کے بعد اشتہار</item>
