@@ -42,6 +42,30 @@ jobs:
             **/build/reports/**
             **/build/outputs/roborazzi/**
 
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: server/functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: server/functions/package-lock.json
+      # محاكي Firestore يحتاج Java 25 أو أحدث
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - run: npm ci
+      # اختبارات الوحدة ثم المنطق والقواعد على محاكي Firestore (بلا أي مشروع حقيقي)
+      - run: npm test
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
   store:
     runs-on: ubuntu-latest
     timeout-minutes: 5

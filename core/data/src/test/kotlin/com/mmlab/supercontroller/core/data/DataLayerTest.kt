@@ -174,6 +174,19 @@ class DataLayerTest {
         return SignatureVerifier.json.encodeToString(SignedEnvelope.serializer(), SignedEnvelope(enc(bytes), enc(Ed25519Sign(key).sign(bytes))))
     }
 
+    @Test
+    fun serverEnvelopeVectorVerifies() {
+        // المتجه نفسه مُثبت في server/functions/test/unit/envelope.test.ts: يضمن تطابق صيغة الخادم والتطبيق
+        val pub = Base64.decode("YYtoIcs5WECnPT+dhBLFOEvwXHkUCRKhfXag9ZEX98U=", Base64.DEFAULT)
+        val env = SignedEnvelope(
+            payload = "eyJraW5kIjoiZW50aXRsZW1lbnQiLCJpbnN0YWxsSWQiOiJ2ZWN0b3IiLCJ0aWVyIjoiUFJPIiwiZXhwaXJlc0F0IjoxLCJh" +
+                "ZEZyZWVVbnRpbCI6MCwiZXh0cmFTbG90cyI6MCwiYmFsYW5jZSI6N30",
+            sig = "8qEiAxYCeM04llA1jP_C_syln4d4N8K0oObvbDNBz8ArDq0GeNMvysLJAOQ6TA2lSTbluka8qF7fs2ECmE0ABA",
+        )
+        assertThat(SignatureVerifier(pub).open(env, "entitlement")).contains("\"balance\":7")
+        assertThat(SignatureVerifier(pub).open(env.copy(sig = env.sig.reversed()), "entitlement")).isNull()
+    }
+
     @Test(timeout = 30_000)
     fun entitlementsAcceptOnlyValidSignatures() = runBlocking<Unit> {
         val store = EntitlementStore(context, keys.publicKey, clock)
