@@ -45,6 +45,15 @@
     <string name="mt_voice">Open Mika and say a command such as \"next\" or \"open YouTube\". Speech is understood on the phone.</string>
     <string name="mt_motion">Tilt right for next, tilt left for previous, flip the phone to pause, and shake to like. Motions work only while the control service runs.</string>
     <string name="mt_head_eye">This feature needs an extra download the first time you turn it on. The camera indicator stays visible while it runs.</string>
+    <string name="mk_tilt_forward">Tilt right</string>
+    <string name="mk_tilt_back">Tilt left</string>
+    <string name="mk_shake">Shake</string>
+    <string name="mk_flip">Flip face down</string>
+    <string name="mk_nod_down">Nod down</string>
+    <string name="mk_nod_up">Nod up</string>
+    <string name="mk_turn_left">Turn head left</string>
+    <string name="mk_turn_right">Turn head right</string>
+    <string name="mk_long_blink">Long blink</string>
     <string name="mt_auto_scroll">Choose when to move: after the video ends, or on a timer. If the app does not show progress, the timer is used and you will be told.</string>
     <string name="method_enable">Use this method</string>
     <string name="method_tutorial">How it works</string>

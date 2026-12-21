@@ -42,6 +42,15 @@
     <string name="mt_voice">Ouvrez Mika et dites une commande comme « suivant » ou « ouvre YouTube ». La parole est comprise sur le téléphone.</string>
     <string name="mt_motion">Inclinez à droite pour suivant, à gauche pour précédent, retournez le téléphone pour mettre en pause et secouez pour aimer. Les mouvements ne fonctionnent que pendant le service de contrôle.</string>
     <string name="mt_head_eye">Cette fonction nécessite un téléchargement supplémentaire la première fois que vous l’activez. L’indicateur de caméra reste visible pendant son fonctionnement.</string>
+    <string name="mk_tilt_forward">Incliner à droite</string>
+    <string name="mk_tilt_back">Incliner à gauche</string>
+    <string name="mk_shake">Secouer</string>
+    <string name="mk_flip">Retourner face cachée</string>
+    <string name="mk_nod_down">Hocher vers le bas</string>
+    <string name="mk_nod_up">Hocher vers le haut</string>
+    <string name="mk_turn_left">Tourner la tête à gauche</string>
+    <string name="mk_turn_right">Tourner la tête à droite</string>
+    <string name="mk_long_blink">Clignement long</string>
     <string name="mt_auto_scroll">Choisissez quand passer : à la fin de la vidéo, ou avec un minuteur. Si l’appli n’affiche pas la progression, le minuteur est utilisé et vous en êtes informé.</string>
     <string name="method_enable">Utiliser cette méthode</string>
     <string name="method_tutorial">Comment ça marche</string>

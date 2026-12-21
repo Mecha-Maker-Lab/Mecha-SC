@@ -51,6 +51,8 @@ class ControlSessionService : LifecycleService() {
 
     @Inject lateinit var links: AppLinks
 
+    @Inject lateinit var motion: MotionSensor
+
     private lateinit var session: MediaSession
     private val silence = SilentAudio()
 
@@ -70,6 +72,17 @@ class ControlSessionService : LifecycleService() {
             test || (enabled && SupportedApps.isSupported(pkg))
         }.distinctUntilChanged().onEach { setActive(it) }.launchIn(lifecycleScope)
 
+        // حركات الهاتف: المستشعر يعمل فقط والطريقة مفعّلة والتطبيق الظاهر مدعوم، أو في وضع الاختبار
+        combine(
+            bus.foregroundPackage,
+            bus.buttonTestMode,
+            settings.settings.map { it.enabled && ControlMethod.MOTION in it.enabledMethods },
+        ) { pkg, test, enabled ->
+            test || (enabled && SupportedApps.isSupported(pkg))
+        }.distinctUntilChanged().onEach { on ->
+            if (on) motion.start { key -> router.single(ControlMethod.MOTION, key, dispatcher::onInput) } else motion.stop()
+        }.launchIn(lifecycleScope)
+
         // المفتاح الرئيسي مطفأ (وليس وضع اختبار) ⇒ لا خدمة أصلًا
         combine(settings.settings.map { it.enabled }, bus.buttonTestMode) { enabled, test -> enabled || test }
             .distinctUntilChanged().onEach { if (!it) stopSelf() }.launchIn(lifecycleScope)
@@ -87,6 +100,7 @@ class ControlSessionService : LifecycleService() {
 
     override fun onDestroy() {
         setActive(false)
+        motion.stop()
         session.release()
         super.onDestroy()
     }

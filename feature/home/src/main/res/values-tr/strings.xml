@@ -42,6 +42,15 @@
     <string name="mt_voice">Mika\'yı aç ve \"sonraki\" ya da \"YouTube\'u aç\" gibi bir komut söyle. Konuşma telefonda anlaşılır.</string>
     <string name="mt_motion">Sonraki için sağa, önceki için sola eğ, duraklatmak için telefonu çevir, beğenmek için salla. Hareketler yalnızca kontrol hizmeti çalışırken çalışır.</string>
     <string name="mt_head_eye">Bu özellik ilk açışta ek bir indirme gerektirir. Çalıştığı sürece kamera göstergesi görünür kalır.</string>
+    <string name="mk_tilt_forward">Sağa eğ</string>
+    <string name="mk_tilt_back">Sola eğ</string>
+    <string name="mk_shake">Salla</string>
+    <string name="mk_flip">Ekranı aşağı çevir</string>
+    <string name="mk_nod_down">Başı aşağı eğ</string>
+    <string name="mk_nod_up">Başı yukarı kaldır</string>
+    <string name="mk_turn_left">Başı sola çevir</string>
+    <string name="mk_turn_right">Başı sağa çevir</string>
+    <string name="mk_long_blink">Uzun göz kırpma</string>
     <string name="mt_auto_scroll">Ne zaman geçileceğini seç: video bittikten sonra ya da zamanlayıcıyla. Uygulama ilerlemeyi göstermezse zamanlayıcı kullanılır ve sana bildirilir.</string>
     <string name="method_enable">Bu yöntemi kullan</string>
     <string name="method_tutorial">Nasıl çalışır</string>

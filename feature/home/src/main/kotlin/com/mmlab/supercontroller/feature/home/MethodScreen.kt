@@ -37,6 +37,7 @@ import com.mmlab.supercontroller.core.domain.control.BindingKey
 import com.mmlab.supercontroller.core.domain.control.Command
 import com.mmlab.supercontroller.core.domain.control.ControlMethod
 import com.mmlab.supercontroller.core.domain.control.GlobalAction
+import com.mmlab.supercontroller.core.domain.control.MotionKeys
 import com.mmlab.supercontroller.designsystem.component.OzTopBar
 import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.PlainItem
@@ -56,6 +57,22 @@ fun MethodRoute(onBack: () -> Unit, viewModel: MethodViewModel = hiltViewModel()
 
 /** اسم مقروء للزر: رموز المفاتيح تُعرض باسمها في Android، وحركات الهاتف باسمها الثابت. */
 fun keyName(key: String): String = key.toIntOrNull()?.let { KeyEvent.keyCodeToString(it).removePrefix("KEYCODE_") } ?: key
+
+/** اسم المُدخل للعرض: الحركات بأسماء مترجمة، والأزرار باسم مفتاحها. */
+@Composable
+fun inputName(key: String): String = MOTION_NAMES[key]?.let { stringResource(it) } ?: keyName(key)
+
+private val MOTION_NAMES = mapOf(
+    MotionKeys.TILT_FORWARD to R.string.mk_tilt_forward,
+    MotionKeys.TILT_BACK to R.string.mk_tilt_back,
+    MotionKeys.SHAKE to R.string.mk_shake,
+    MotionKeys.FLIP to R.string.mk_flip,
+    MotionKeys.NOD_DOWN to R.string.mk_nod_down,
+    MotionKeys.NOD_UP to R.string.mk_nod_up,
+    MotionKeys.TURN_LEFT to R.string.mk_turn_left,
+    MotionKeys.TURN_RIGHT to R.string.mk_turn_right,
+    MotionKeys.LONG_BLINK to R.string.mk_long_blink,
+)
 
 @Composable
 fun MethodScreen(state: MethodUiState, onEvent: (MethodEvent) -> Unit, onBack: () -> Unit) {
@@ -89,7 +106,7 @@ fun MethodScreen(state: MethodUiState, onEvent: (MethodEvent) -> Unit, onBack: (
                             state.bindings.forEach { (key, a) ->
                                 PlainItem(Modifier.fillMaxWidth(), onClick = { editing = key }) {
                                     Column(Modifier.weight(1f)) {
-                                        Text("${keyName(key.key)} · ${stringResource(Labels.press(key.press))}", style = TechValueStyle, color = c.ink)
+                                        Text("${inputName(key.key)} · ${stringResource(Labels.press(key.press))}", style = TechValueStyle, color = c.ink)
                                         Text(stringResource(Labels.assignmentKind(a)), color = c.accent)
                                     }
                                 }
@@ -137,7 +154,7 @@ private fun TestCard(state: MethodUiState, onEvent: (MethodEvent) -> Unit) {
                 if (last == null) {
                     Text(stringResource(R.string.method_test_waiting), color = c.inkMuted)
                 } else {
-                    Text("${last.keyName} · ${stringResource(Labels.press(last.input.press))}", style = TechValueStyle, color = c.ink)
+                    Text("${inputName(last.input.key)} · ${stringResource(Labels.press(last.input.press))}", style = TechValueStyle, color = c.ink)
                     Text(stringResource(Labels.assignmentKind(last.assignment)), color = c.accent, style = MaterialTheme.typography.titleMedium)
                     PillButton(stringResource(R.string.method_learn), { onEvent(MethodEvent.Learn) }, Modifier.padding(top = Spacing.sm))
                 }
@@ -188,7 +205,7 @@ private fun AssignDialog(key: BindingKey, onPick: (Assignment?) -> Unit, onDismi
         listOf(Assignment.StartMika) + GlobalAction.entries.map { Assignment.System(it) } + listOf(null)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("${keyName(key.key)} · ${stringResource(Labels.press(key.press))}") },
+        title = { Text("${inputName(key.key)} · ${stringResource(Labels.press(key.press))}") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 options.forEach { a ->

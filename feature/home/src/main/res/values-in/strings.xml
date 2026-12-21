@@ -42,6 +42,15 @@
     <string name="mt_voice">Buka Mika dan ucapkan perintah seperti \"berikutnya\" atau \"buka YouTube\". Ucapan dipahami di ponsel.</string>
     <string name="mt_motion">Miringkan ke kanan untuk berikutnya, ke kiri untuk sebelumnya, balik ponsel untuk jeda, dan goyangkan untuk menyukai. Gerakan hanya berfungsi saat layanan kontrol berjalan.</string>
     <string name="mt_head_eye">Fitur ini memerlukan unduhan tambahan saat pertama kali diaktifkan. Indikator kamera tetap terlihat selama fitur berjalan.</string>
+    <string name="mk_tilt_forward">Miringkan ke kanan</string>
+    <string name="mk_tilt_back">Miringkan ke kiri</string>
+    <string name="mk_shake">Goyang</string>
+    <string name="mk_flip">Telungkupkan</string>
+    <string name="mk_nod_down">Angguk ke bawah</string>
+    <string name="mk_nod_up">Angguk ke atas</string>
+    <string name="mk_turn_left">Tolehkan kepala ke kiri</string>
+    <string name="mk_turn_right">Tolehkan kepala ke kanan</string>
+    <string name="mk_long_blink">Kedip panjang</string>
     <string name="mt_auto_scroll">Pilih kapan berpindah: setelah video selesai, atau dengan timer. Jika aplikasi tidak menampilkan progres, timer digunakan dan Anda akan diberi tahu.</string>
     <string name="method_enable">Gunakan metode ini</string>
     <string name="method_tutorial">Cara kerjanya</string>

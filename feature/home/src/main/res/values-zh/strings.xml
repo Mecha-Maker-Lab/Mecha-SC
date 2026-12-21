@@ -42,6 +42,15 @@
     <string name="mt_voice">打开 Mika，说出\"下一个\"或\"打开 YouTube\"等指令。语音在手机上理解。</string>
     <string name="mt_motion">向右倾斜为下一个，向左倾斜为上一个，翻转手机为暂停，摇一摇为点赞。动作仅在控制服务运行时有效。</string>
     <string name="mt_head_eye">首次开启此功能需要额外下载。运行期间摄像头指示标志会一直显示。</string>
+    <string name="mk_tilt_forward">向右倾斜</string>
+    <string name="mk_tilt_back">向左倾斜</string>
+    <string name="mk_shake">摇一摇</string>
+    <string name="mk_flip">屏幕朝下翻转</string>
+    <string name="mk_nod_down">向下点头</string>
+    <string name="mk_nod_up">向上抬头</string>
+    <string name="mk_turn_left">向左转头</string>
+    <string name="mk_turn_right">向右转头</string>
+    <string name="mk_long_blink">长时间闭眼</string>
     <string name="mt_auto_scroll">选择何时切换：视频结束后，或按计时器。如果应用不显示进度，将使用计时器并通知你。</string>
     <string name="method_enable">使用此方式</string>
     <string name="method_tutorial">使用方法</string>

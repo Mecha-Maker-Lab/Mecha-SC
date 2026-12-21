@@ -49,6 +49,15 @@
     <string name="mt_voice">افتح ميكا وقل أمرًا مثل «التالي» أو «افتح يوتيوب». الكلام يُفهم على الهاتف نفسه.</string>
     <string name="mt_motion">أمِل الهاتف يمينًا للتالي ويسارًا للسابق، واقلبه للإيقاف، وهزّه للإعجاب. الحركات تعمل فقط أثناء تشغيل خدمة التحكم.</string>
     <string name="mt_head_eye">هذه الميزة تحتاج تنزيلًا إضافيًا أول مرة تفعّلها. مؤشر الكاميرا يبقى ظاهرًا أثناء عملها.</string>
+    <string name="mk_tilt_forward">إمالة لليمين</string>
+    <string name="mk_tilt_back">إمالة لليسار</string>
+    <string name="mk_shake">هز</string>
+    <string name="mk_flip">قلب الهاتف على وجهه</string>
+    <string name="mk_nod_down">إيماءة للأسفل</string>
+    <string name="mk_nod_up">إيماءة للأعلى</string>
+    <string name="mk_turn_left">لف الرأس لليسار</string>
+    <string name="mk_turn_right">لف الرأس لليمين</string>
+    <string name="mk_long_blink">إغماضة طويلة</string>
     <string name="mt_auto_scroll">اختر متى ينتقل: بعد انتهاء الفيديو أو بمؤقت. إن لم يُظهر التطبيق تقدّم الفيديو يُستخدم المؤقت وسنخبرك.</string>
     <string name="method_enable">استخدم هذه الطريقة</string>
     <string name="method_tutorial">طريقة العمل</string>

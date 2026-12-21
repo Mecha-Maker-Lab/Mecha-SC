@@ -88,7 +88,7 @@ object DefaultBindings {
         val motion = ControlMethod.MOTION
         put(k(motion, MotionKeys.TILT_FORWARD), c(Command.NEXT))
         put(k(motion, MotionKeys.TILT_BACK), c(Command.PREVIOUS))
-        put(k(motion, MotionKeys.SHAKE), c(Command.PLAY_PAUSE))
+        put(k(motion, MotionKeys.SHAKE), c(Command.LIKE))
         put(k(motion, MotionKeys.FLIP), c(Command.PLAY_PAUSE))
 
         val head = ControlMethod.HEAD_EYE

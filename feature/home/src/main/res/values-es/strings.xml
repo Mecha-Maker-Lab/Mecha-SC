@@ -42,6 +42,15 @@
     <string name="mt_voice">Abre Mika y di un comando como «siguiente» o «abre YouTube». La voz se entiende en el teléfono.</string>
     <string name="mt_motion">Inclina a la derecha para siguiente, a la izquierda para anterior, gira el teléfono para pausar y agítalo para dar me gusta. Los movimientos solo funcionan mientras el servicio de control está activo.</string>
     <string name="mt_head_eye">Esta función necesita una descarga adicional la primera vez que la activas. El indicador de cámara sigue visible mientras funciona.</string>
+    <string name="mk_tilt_forward">Inclinar a la derecha</string>
+    <string name="mk_tilt_back">Inclinar a la izquierda</string>
+    <string name="mk_shake">Agitar</string>
+    <string name="mk_flip">Poner boca abajo</string>
+    <string name="mk_nod_down">Asentir hacia abajo</string>
+    <string name="mk_nod_up">Asentir hacia arriba</string>
+    <string name="mk_turn_left">Girar la cabeza a la izquierda</string>
+    <string name="mk_turn_right">Girar la cabeza a la derecha</string>
+    <string name="mk_long_blink">Parpadeo largo</string>
     <string name="mt_auto_scroll">Elige cuándo avanzar: al terminar el vídeo o con un temporizador. Si la app no muestra el progreso, se usa el temporizador y se te avisa.</string>
     <string name="method_enable">Usar este método</string>
     <string name="method_tutorial">Cómo funciona</string>

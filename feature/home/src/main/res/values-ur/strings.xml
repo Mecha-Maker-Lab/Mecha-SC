@@ -42,6 +42,15 @@
     <string name="mt_voice">میکا کھولیں اور \"اگلا\" یا \"YouTube کھولو\" جیسی کمانڈ بولیں۔ آواز فون پر ہی سمجھی جاتی ہے۔</string>
     <string name="mt_motion">اگلے کے لیے دائیں جھکائیں، پچھلے کے لیے بائیں، روکنے کے لیے فون پلٹیں اور پسند کے لیے ہلائیں۔ حرکات صرف کنٹرول سروس چلنے کے دوران کام کرتی ہیں۔</string>
     <string name="mt_head_eye">یہ فیچر پہلی بار آن کرنے پر اضافی ڈاؤن لوڈ مانگتا ہے۔ چلنے کے دوران کیمرے کا اشارہ نظر آتا رہتا ہے۔</string>
+    <string name="mk_tilt_forward">دائیں جھکائیں</string>
+    <string name="mk_tilt_back">بائیں جھکائیں</string>
+    <string name="mk_shake">ہلائیں</string>
+    <string name="mk_flip">الٹا رکھیں</string>
+    <string name="mk_nod_down">سر نیچے جھکائیں</string>
+    <string name="mk_nod_up">سر اوپر اٹھائیں</string>
+    <string name="mk_turn_left">سر بائیں موڑیں</string>
+    <string name="mk_turn_right">سر دائیں موڑیں</string>
+    <string name="mk_long_blink">لمبی پلک</string>
     <string name="mt_auto_scroll">منتخب کریں کہ کب آگے بڑھنا ہے: ویڈیو ختم ہونے پر یا ٹائمر سے۔ اگر ایپ پیش رفت نہیں دکھاتی تو ٹائمر استعمال ہوگا اور آپ کو بتایا جائے گا۔</string>
     <string name="method_enable">یہ طریقہ استعمال کریں</string>
     <string name="method_tutorial">یہ کیسے کام کرتا ہے</string>
