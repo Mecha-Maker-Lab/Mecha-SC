@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import com.mmlab.supercontroller.core.domain.automation.Automation
 import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
 import com.mmlab.supercontroller.core.domain.automation.Scheduler
@@ -22,7 +23,7 @@ class AlarmPlanner @Inject constructor(@ApplicationContext private val context: 
     private val am = context.getSystemService(AlarmManager::class.java)
     private val registered = mutableSetOf<String>()
 
-    fun exactAllowed(): Boolean = am.canScheduleExactAlarms()
+    fun exactAllowed(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
 
     suspend fun rescheduleAll() {
         val list = repo.all()
