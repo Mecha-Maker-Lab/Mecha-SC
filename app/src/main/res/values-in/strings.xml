@@ -49,6 +49,7 @@
     <string name="driving_mika">Bicara dengan Mika</string>
     <string name="driving_exit">Keluar dari mode berkendara</string>
     <string name="mika_name">Mika</string>
+    <string name="head_eye_module_title">Kontrol kepala dan mata</string>
     <string name="mika_hint">Ucapkan atau ketik yang Anda mau, misalnya \"berikutnya\" atau \"nyalakan lampu\".</string>
     <string name="mika_type">Ketik ke Mika</string>
     <string name="mika_listen">Bicara dengan Mika</string>

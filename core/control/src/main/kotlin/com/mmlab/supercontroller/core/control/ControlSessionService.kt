@@ -53,6 +53,10 @@ class ControlSessionService : LifecycleService() {
 
     @Inject lateinit var motion: MotionSensor
 
+    @Inject lateinit var headEye: HeadEyeTracker
+
+    private lateinit var notification: Notification
+
     private lateinit var session: MediaSession
     private val silence = SilentAudio()
 
@@ -83,6 +87,15 @@ class ControlSessionService : LifecycleService() {
             if (on) motion.start { key -> router.single(ControlMethod.MOTION, key, dispatcher::onInput) } else motion.stop()
         }.launchIn(lifecycleScope)
 
+        // الرأس والعين: الكاميرا الأمامية تعمل فقط بالشروط نفسها، ونوع الخدمة يضم الكاميرا ما دامت تعمل
+        combine(
+            bus.foregroundPackage,
+            bus.buttonTestMode,
+            settings.settings.map { it.enabled && ControlMethod.HEAD_EYE in it.enabledMethods },
+        ) { pkg, test, enabled ->
+            test || (enabled && SupportedApps.isSupported(pkg))
+        }.distinctUntilChanged().onEach { on -> setCamera(on) }.launchIn(lifecycleScope)
+
         // المفتاح الرئيسي مطفأ (وليس وضع اختبار) ⇒ لا خدمة أصلًا
         combine(settings.settings.map { it.enabled }, bus.buttonTestMode) { enabled, test -> enabled || test }
             .distinctUntilChanged().onEach { if (!it) stopSelf() }.launchIn(lifecycleScope)
@@ -101,6 +114,7 @@ class ControlSessionService : LifecycleService() {
     override fun onDestroy() {
         setActive(false)
         motion.stop()
+        headEye.stop()
         session.release()
         super.onDestroy()
     }
@@ -155,7 +169,7 @@ class ControlSessionService : LifecycleService() {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.session_channel_name), NotificationManager.IMPORTANCE_MIN))
         val open = PendingIntent.getActivity(this, 0, links.homeIntent(), PendingIntent.FLAG_IMMUTABLE)
-        val notification: Notification = NotificationCompat.Builder(this, CHANNEL)
+        notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification_car)
             .setContentTitle(getString(R.string.session_notification_title))
             .setContentText(getString(R.string.session_notification_text))
@@ -164,6 +178,22 @@ class ControlSessionService : LifecycleService() {
             .setSilent(true)
             .build()
         ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
+    }
+
+    /**
+     * Android 14+ يشترط نوع camera لخدمة المقدمة التي تستخدم الكاميرا، ولا يسمح به إلا والتطبيق ظاهر أو مستثنى؛
+     * إن رُفض نترك الكاميرا مطفأة بصمت (فحص الجاهزية يشرح السبب).
+     */
+    private fun setCamera(on: Boolean) {
+        if (!on) {
+            headEye.stop()
+            runCatching { ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE) }
+            return
+        }
+        if (!headEye.installed() || !headEye.cameraGranted()) return
+        val types = ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE or ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
+        if (runCatching { ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, types) }.isFailure) return
+        headEye.start(this, this) { key -> router.single(ControlMethod.HEAD_EYE, key, dispatcher::onInput) }
     }
 
     companion object {

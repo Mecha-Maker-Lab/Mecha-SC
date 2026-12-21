@@ -22,6 +22,10 @@ gradlePlugin {
             id = "supercontroller.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
+        register("androidDynamicFeature") {
+            id = "supercontroller.android.dynamic.feature"
+            implementationClass = "AndroidDynamicFeatureConventionPlugin"
+        }
         register("androidCompose") {
             id = "supercontroller.android.compose"
             implementationClass = "AndroidComposeConventionPlugin"

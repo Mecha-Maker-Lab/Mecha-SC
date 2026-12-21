@@ -49,6 +49,7 @@
     <string name="driving_mika">ミカと話す</string>
     <string name="driving_exit">運転モードを終了</string>
     <string name="mika_name">ミカ</string>
+    <string name="head_eye_module_title">頭と目で操作</string>
     <string name="mika_hint">「次へ」や「電気をつけて」のように、話すか入力してください。</string>
     <string name="mika_type">ミカに入力</string>
     <string name="mika_listen">ミカと話す</string>

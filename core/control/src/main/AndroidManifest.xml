@@ -8,6 +8,10 @@
     <!-- خدمة المقدمة أثناء اتصال السيارة: تبقي جلسة الوسائط حية لاستقبال الأزرار -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- التحكم بالرأس والعين: الكاميرا الأمامية تُحلَّل على الهاتف فقط، والطلب بعد إفصاح واضح وعند تفعيل الطريقة -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
 
     <application>
         <!-- خدمة Accessibility: يربطها النظام فقط (BIND_ACCESSIBILITY_SERVICE)، لذلك exported=true إلزامي -->
@@ -29,6 +33,6 @@
         <service
             android:name=".ControlSessionService"
             android:exported="false"
-            android:foregroundServiceType="connectedDevice" />
+            android:foregroundServiceType="connectedDevice|camera" />
     </application>
 </manifest>

@@ -2,7 +2,9 @@ package com.mmlab.supercontroller
 
 import android.app.Activity
 import android.app.Application
+import android.content.Context
 import android.os.Bundle
+import com.google.android.play.core.splitcompat.SplitCompat
 import com.mmlab.supercontroller.core.data.AppScope
 import com.mmlab.supercontroller.core.data.CurrentActivity
 import com.mmlab.supercontroller.core.sync.SyncScheduler
@@ -28,6 +30,12 @@ class SuperControllerApp : Application() {
 
     @Inject @AppScope
     lateinit var appScope: CoroutineScope
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        // الوحدات المنزّلة عند الطلب تصبح متاحة فورًا دون إعادة تشغيل التطبيق
+        SplitCompat.install(this)
+    }
 
     override fun onCreate() {
         super.onCreate()

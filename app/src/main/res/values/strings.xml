@@ -53,6 +53,7 @@ Device: %3$s
     <string name="driving_mika">Talk to Mika</string>
     <string name="driving_exit">Exit driving mode</string>
     <string name="mika_name">Mika</string>
+    <string name="head_eye_module_title">Head and eye control</string>
     <string name="mika_hint">Say or type what you want, like "next" or "turn on the light".</string>
     <string name="mika_type">Type to Mika</string>
     <string name="mika_listen">Talk to Mika</string>

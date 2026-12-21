@@ -49,6 +49,7 @@
     <string name="driving_mika">میکا سے بات کریں</string>
     <string name="driving_exit">ڈرائیونگ موڈ سے باہر نکلیں</string>
     <string name="mika_name">میکا</string>
+    <string name="head_eye_module_title">سر اور آنکھ سے کنٹرول</string>
     <string name="mika_hint">جو چاہیں بولیں یا لکھیں، جیسے \"اگلا\" یا \"لائٹ جلاؤ\"۔</string>
     <string name="mika_type">میکا کو لکھیں</string>
     <string name="mika_listen">میکا سے بات کریں</string>

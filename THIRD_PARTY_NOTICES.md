@@ -19,6 +19,10 @@ The in-app "Open-source licenses" screen lists every shipped library.
 | Firebase Crashlytics, Analytics (BOM) | 35.3.0 | Apache 2.0 / Firebase Terms of Service |
 | IBM Plex Sans Arabic, IBM Plex Mono (fonts, © IBM Corp.) | 1.x | SIL Open Font License 1.1 |
 | Material Symbols Rounded (icons, © Google) | — | Apache 2.0 |
+| MediaPipe Tasks Vision (Google) — head and eye module only, downloaded on demand | 1.5.0 | Apache 2.0 |
+| MediaPipe Face Landmarker model `face_landmarker.task` (float16, v1) | 1 | Apache 2.0 |
+| CameraX (AndroidX) — head and eye module only | 1.7.0 | Apache 2.0 |
+| Play Feature Delivery (Google) | 2.1.0 | Play Core SDK Terms of Service |
 | Infrared remote codes from Flipper-IRDB (`core/devices/src/main/assets/ir/codes.json`) | commit `677dcea` | CC0 1.0 Universal |
 
 ### Infrared codes — أكواد الأشعة تحت الحمراء

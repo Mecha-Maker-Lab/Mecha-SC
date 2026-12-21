@@ -97,9 +97,10 @@ fun MethodScreen(state: MethodUiState, onEvent: (MethodEvent) -> Unit, onBack: (
                 when (state.method) {
                     ControlMethod.AUTO_SCROLL -> AutoScrollCard(state, onEvent)
 
-                    ControlMethod.VOICE, ControlMethod.HEAD_EYE -> Unit
+                    ControlMethod.VOICE -> Unit
 
                     else -> {
+                        if (state.method == ControlMethod.HEAD_EYE) HeadEyeCard(state, onEvent)
                         TestCard(state, onEvent)
                         SectionTitle(stringResource(R.string.method_mapping))
                         RivetedCard(Modifier.fillMaxWidth()) {

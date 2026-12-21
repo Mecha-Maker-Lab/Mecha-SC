@@ -49,6 +49,7 @@
     <string name="driving_mika">Falar com a Mika</string>
     <string name="driving_exit">Sair do modo direção</string>
     <string name="mika_name">Mika</string>
+    <string name="head_eye_module_title">Controle por cabeça e olhos</string>
     <string name="mika_hint">Diga ou digite o que quer, como \"próximo\" ou \"acende a luz\".</string>
     <string name="mika_type">Escrever para a Mika</string>
     <string name="mika_listen">Falar com a Mika</string>

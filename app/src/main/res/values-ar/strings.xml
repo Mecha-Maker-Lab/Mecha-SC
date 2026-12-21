@@ -52,6 +52,7 @@ Android: %2$s
     <string name="driving_mika">كلّم ميكا</string>
     <string name="driving_exit">اخرج من وضع القيادة</string>
     <string name="mika_name">ميكا</string>
+    <string name="head_eye_module_title">التحكم بالرأس والعين</string>
     <string name="mika_hint">قل أو اكتب ما تريد، مثل «التالي» أو «شغّل النور».</string>
     <string name="mika_type">اكتب لميكا</string>
     <string name="mika_listen">كلّم ميكا</string>

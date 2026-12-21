@@ -49,6 +49,7 @@
     <string name="driving_mika">Mika ile konuş</string>
     <string name="driving_exit">Sürüş modundan çık</string>
     <string name="mika_name">Mika</string>
+    <string name="head_eye_module_title">Baş ve göz kontrolü</string>
     <string name="mika_hint">İstediğini söyle ya da yaz, örneğin \"sonraki\" veya \"ışığı aç\".</string>
     <string name="mika_type">Mika\'ya yaz</string>
     <string name="mika_listen">Mika ile konuş</string>

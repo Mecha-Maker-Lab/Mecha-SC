@@ -101,6 +101,9 @@ android {
         buildConfig = true
     }
 
+    // وحدات التنزيل عند الطلب (Play Feature Delivery)
+    dynamicFeatures += setOf(":feature:headeye")
+
     packaging {
         resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin")
     }
@@ -138,6 +141,7 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.ump)
     implementation(libs.play.review)
+    implementation(libs.play.feature.delivery)
     implementation(libs.play.update)
     implementation(libs.oss.licenses)
     implementation(libs.profileinstaller)
