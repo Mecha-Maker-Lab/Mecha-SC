@@ -1,4 +1,4 @@
-# تعلّم من OzTok
+# تعلّم من Super Controller
 
 كل مفهوم مستخدم في المشروع، باختصار، ومكانه في الشيفرة.
 
@@ -16,7 +16,7 @@
 | **AppResult** | نتيجة مغلقة (نجاح/فشل بنوع خطأ) بدل رمي الاستثناءات بين الطبقات | `AppResult.kt` |
 | **DataStore** | تخزين إعدادات صغير وآمن للخيوط | `DataStoreSettingsRepository`, `DataStoreAdBreakRepository` |
 | **MediaSession** | الطريقة التي يستقبل بها تطبيق أزرار الوسائط من السيارة والسماعات | `ControlSessionService` |
-| **AccessibilityService** | خدمة يفعّلها المستخدم؛ تقرأ التطبيق الظاهر وترسل إيماءات | `TikTokAccessibilityService`, `GesturePerformer` |
+| **AccessibilityService** | خدمة يفعّلها المستخدم؛ تقرأ التطبيق الظاهر وترسل إيماءات | `ControlAccessibilityService`, `GesturePerformer` |
 | **Foreground Service** | خدمة بإشعار ظاهر تبقى أثناء القيادة | `ControlSessionService` |
 | **Navigation Compose (type-safe)** | التنقل بمسارات `@Serializable` بدل نصوص | `nav/Routes.kt`, `SuperControllerNavHost` |
 | **SplashScreen API** | شاشة البداية الرسمية ثم الحركة المخصصة | `MainActivity`, `AnimatedSplash` |

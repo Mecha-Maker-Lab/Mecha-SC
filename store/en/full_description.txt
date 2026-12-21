@@ -1,32 +1,34 @@
-OzTok lets your car's Bluetooth media buttons control TikTok.
+Super Controller turns the buttons, voice and motions you already have into a remote for your phone apps, your smart home, your TV and your computer. Add on-phone automations, and Mika, a voice and text assistant, on top.
 
-• Next → next video
-• Previous → previous video
-• Play/Pause → pause or resume the video
+CONTROL
+• Short videos: next, previous, like, save, comments, share and play/pause in TikTok, YouTube Shorts, Instagram Reels, Facebook Reels and Snapchat Spotlight.
+• Reading and Quran apps: turn the page. Google Slides and PowerPoint: next or previous slide. Browsers: scroll one screen.
+• Use Bluetooth headphones, remotes and rings, game controllers and keyboards, the phone's volume buttons, voice, phone motions (tilt, flip, shake) or head and eye gestures with the front camera.
+• Single, double, triple or long press on any button, a test area and a learn mode.
+• Auto-scroll after each video ends or on a timer.
 
-How it works
-Choose your car once. When your phone connects to it and TikTok is open in front of you, OzTok catches presses on your steering-wheel or head-unit buttons and turns them into a swipe or tap on TikTok only. When TikTok closes or the car disconnects, everything stops on its own.
+SMART HOME, TV AND COMPUTER
+• Philips Hue, Home Assistant, MQTT and Wake-on-LAN on your home network, plus SmartThings and Tuya / Smart Life through their clouds.
+• Android TV / Google TV, Samsung, LG, Roku and Fire TV remotes over Wi-Fi.
+• Infrared on phones with an IR blaster.
+• Your phone as a Bluetooth touchpad, keyboard and presentation remote for your computer.
+• Alexa offers no public control API, so the app does not pretend to; use the Webhook action with a service you choose.
 
-Built for safety
-OzTok is for passengers and for when you are parked. Do not interact with your screen while driving, and always follow your local traffic laws.
+AUTOMATIONS: IF THIS, THEN THAT
+• Triggers: time, sunrise and sunset, Bluetooth, Wi-Fi, charging, battery, NFC tag, app opened, notification, screen, incoming call, device state and Bluetooth proximity.
+• Actions: open apps or links, notifications, speech, volume, Do Not Disturb, control your devices, webhooks and more.
+• Conditions, delays, cooldowns, a 30-day history and ready-made templates. Automations run on the phone.
 
-Completely free
-• No subscriptions and no sign-in.
-• A short ad break after every 50 scrolls, then 30, then 50 and so on; Play/Pause never counts.
-• No ads on first use, and never an ad over TikTok: scrolling stops, you tap to show the ad, then you go back.
+MIKA
+Ask Mika to run a command, create an automation from a sentence or tell you your balance. Call her with a floating bubble, a long press, the system assistant gesture or the optional wake word "Mika", which learns your own voice.
 
-Features
-• Works with TikTok and TikTok Lite.
-• Full Arabic and English, with right-to-left support.
-• Light and dark themes (pure black or soft dark).
-• Button test to see what your car sends.
-• Option to reverse the button direction.
-• One main switch turns everything off.
+FREE WITH ADS
+20 free tokens every day (1 token per automation run), ads with a short break every 25 commands, and rewarded ads for extra tokens or an ad-free hour. Optional token packs and Basic, Advanced and Pro subscriptions remove ads and add more.
 
-Why does OzTok need the Accessibility service?
-OzTok uses the AccessibilityService API only to perform a swipe or tap gesture inside TikTok when you press a button in your car. It does not read screen content, does not collect what you type, and does not act in any other app.
+PRIVACY
+Speech, camera and voice-pattern processing stays on the phone. Device passwords and tokens are encrypted on the phone and are never backed up or shared. No account is required.
 
-Privacy
-No account and no sign-in; your settings stay on your phone. We do not sell your data or share it for advertising beyond what AdMob ads need, after your consent.
+WHY THE ACCESSIBILITY SERVICE?
+Only to perform the swipe or tap you asked for inside the app in front, and to read the name of that app. It does not read screen content or what you type. Smart home, automations, TVs and Mika work without it.
 
-OzTok is an independent app and is not affiliated with TikTok or ByteDance.
+For adults 18+. Do not operate your phone while driving; control is for passengers and parked cars. Super Controller is independent and not affiliated with TikTok, Google, Meta, Snap, Microsoft, Amazon or any device maker.

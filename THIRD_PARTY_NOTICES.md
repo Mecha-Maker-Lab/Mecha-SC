@@ -1,6 +1,6 @@
 # Third-Party Notices — إشعارات المكونات الخارجية
 
-OzTok includes the following third-party components, used under the licenses listed. Full texts:
+Super Controller includes the following third-party components, used under the licenses listed. Full texts:
 Apache 2.0 at https://www.apache.org/licenses/LICENSE-2.0, SIL OFL 1.1 at https://openfontlicense.org.
 The in-app "Open-source licenses" screen lists every shipped library.
 
