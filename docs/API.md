@@ -9,7 +9,7 @@
 |---|---|
 | `Authorization` | `Bearer <Firebase ID token>` (دخول مجهول) |
 | `X-Firebase-AppCheck` | رمز App Check (Play Integrity) |
-| `X-Install-Id` | معرّف التثبيت العشوائي (8–64 من الحروف والأرقام و`-`). يُربط بأول مستخدم يرسله |
+| `X-Install-Id` | معرّف التثبيت العشوائي (8–64 من الحروف والأرقام و`-`). يُربط بأول مستخدم يرسله، ويُنقل فقط لمستخدم سجّل بحساب Google (لا لمجهول) |
 
 الأخطاء ترجع دائمًا بالشكل `{"error":"<code>"}` ومعها `Cache-Control: no-store`.
 

@@ -37,6 +37,7 @@ import com.mmlab.supercontroller.core.control.CarConnectionMonitor
 import com.mmlab.supercontroller.core.domain.repo.CrashLogRepository
 import com.mmlab.supercontroller.core.domain.repo.DarkStyle
 import com.mmlab.supercontroller.core.domain.repo.ThemeMode
+import com.mmlab.supercontroller.core.sync.GoogleAuth
 import com.mmlab.supercontroller.crash.CrashGuard
 import com.mmlab.supercontroller.crash.Telemetry
 import com.mmlab.supercontroller.designsystem.component.PillButton
@@ -78,6 +79,8 @@ class MainActivity : AppCompatActivity() {
 
     @Inject lateinit var car: CarConnectionMonitor
 
+    @Inject lateinit var google: GoogleAuth
+
     private val viewModel: MainViewModel by viewModels()
 
     // وجهة مطلوبة من نية: الاستراحة الإعلانية من خدمة التحكم، أو اختصارات التطبيق
@@ -90,7 +93,7 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) consumeIntent(intent)
         // تطبيق مفتوح ⇒ يسمح النظام ببدء خدمة المقدمة إن احتاجتها أتمتة
         runtime.start()
-        val actions = ActivitySettingsActions(this, ads, crashLog)
+        val actions = ActivitySettingsActions(this, ads, crashLog, google)
         val skipIntro = savedInstanceState == null && pendingDestination.value != null
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()

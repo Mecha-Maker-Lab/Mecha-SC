@@ -89,6 +89,33 @@ gcloud pubsub topics add-iam-policy-binding play-rtdn --member=serviceAccount:go
 - مثال: `{"dailyFreeTokens": 25}`
 - المفاتيح المقبولة هي حقول `AppConfig` في `server/functions/src/config.ts`. أي مفتاح آخر يُتجاهل.
 
+## 9. ربط حساب Google ومزامنة Drive
+
+الربط والمزامنة اختياريان دائمًا. التطبيق يعمل كاملًا بدونهما.
+
+1. Firebase Console ← Authentication ← Sign-in method: فعّل **Google** (مع Anonymous المفعّل سابقًا).
+2. Google Cloud Console للمشروع نفسه ← APIs & Services: فعّل **Google Drive API**.
+3. OAuth consent screen:
+   - النوع External، واسم التطبيق Super Controller، وبريد الدعم.
+   - رابط سياسة الخصوصية: `https://mecha-maker-lab.github.io/privacy/supercontroller/`
+   - النطاق الوحيد: `https://www.googleapis.com/auth/drive.appdata` (مجلد بيانات التطبيق المخفي فقط، لا يرى ملفات المستخدم).
+   - انشر الشاشة (In production).
+4. Credentials ← Create credentials ← OAuth client ID ← **Android**:
+   - الحزمة `com.mmlab.supercontroller` وبصمة SHA-1 لمفتاح Play App Signing.
+   - عميل ثانٍ بالحزمة نفسها وبصمة SHA-1 لمفتاح الرفع.
+   - لنسخة المالك: عميل بالحزمة `com.mmlab.supercontroller.owner` وبصمة مفتاح الرفع.
+5. انسخ **Client ID** لعميل الويب الذي أنشأه Firebase تلقائيًا (Web client (auto created by Google Service)).
+   ضعه في GitHub secret باسم `SC_GOOGLE_WEB_CLIENT_ID` وفي `.env` محليًا. ليس سرًا، لكنه يبقى خارج الكود.
+6. نقل التثبيت: إن سجّل المستخدم بحساب Google مرتبط سابقًا (إعادة تثبيت أو هاتف جديد)، يقبل الخادم نقل معرّف التثبيت إلى هذا الحساب، ولا يقبله أبدًا لمستخدم مجهول.
+
+### اختبار يدوي واحد بحساب حقيقي قبل الإصدار
+
+1. على هاتف أ: الإعدادات ← اربط حساب Google ← وافق. أنشئ أتمتة وغيّر المظهر، ثم «زامن الآن».
+2. على هاتف ب (أو بعد إعادة التثبيت): اربط الحساب نفسه. تظهر الأتمتة والمظهر خلال دقيقة، ويعود رصيد الرموز.
+3. عدّل اسم الأتمتة على أ ومفتاحها على ب، ثم زامن الاثنين: يبقى التعديلان معًا.
+4. من myaccount.google.com ← Security ← Third-party access: أزل وصول التطبيق. على الهاتف «زامن الآن»:
+   تظهر رسالة وزر «أعد الربط»، والبيانات المحلية سليمة.
+
 ## الاختبار محليًا
 
 ```bash

@@ -49,7 +49,6 @@
     <string name="st_clear">Verilerimi temizle</string>
     <string name="st_clear_title">Bu telefondaki verilerin temizlensin mi?</string>
     <string name="st_clear_body">Ayarlar, düğme eylemleri, otomasyonlar, geçmiş, istatistikler ve kayıtlı cihaz anahtarları silinecek. Satın alımlar hesabında kalır.</string>
-    <string name="st_clear_confirm">Temizle</string>
     <string name="st_version">Sürüm %1$s · MMLab</string>
     <string name="faq_q1">Uygulama neden erişilebilirlik hizmetine ihtiyaç duyuyor?</string>
     <string name="faq_a1">Yalnızca bir düğmeye bastığında desteklenen uygulamalarda kaydırma ve dokunma yapmak ve ses ile klavye basışlarını almak için. Ekran içeriğini okumaz veya göndermez.</string>
@@ -72,4 +71,27 @@
     <string name="bat_vivo">Ayarlar › Pil › Arka plan güç tüketimi › Super Controller › İzin ver.</string>
     <string name="bat_oneplus">Ayarlar › Pil › Pil optimizasyonu › Super Controller › Optimize etme.</string>
     <string name="bat_pixel">Ayarlar › Uygulamalar › Super Controller › Uygulama pil kullanımı › Kısıtlanmamış.</string>
+    <string name="st_section_sync">Google hesabı ve eşitleme</string>
+    <string name="st_sync_intro">İsteğe bağlı. Yeniden yükler ya da telefon değiştirirsen jeton bakiyen kalsın diye ve otomasyonları, düğme eylemlerini, cihazları ve ayarları kendi Google Drive’ındaki gizli bir klasörde eşitlemek için Google hesabını bağla. Parolalar ve cihaz anahtarları bu telefondan asla çıkmaz.</string>
+    <string name="st_sync_connect">Google hesabını bağla</string>
+    <string name="st_sync_account">Hesap: %1$s</string>
+    <string name="st_sync_toggle">Google Drive ile eşitle</string>
+    <string name="st_sync_last">Son eşitleme: %1$s</string>
+    <string name="st_sync_never">Henüz eşitlenmedi</string>
+    <string name="st_sync_running">Eşitleniyor…</string>
+    <string name="st_sync_now">Şimdi eşitle</string>
+    <string name="st_sync_disconnect">Bağlantıyı kes</string>
+    <string name="st_sync_err_offline">Bağlantı yok. Çevrimiçi olunca eşitleme yeniden denenecek.</string>
+    <string name="st_sync_err_revoked">Google Drive erişimi kaldırıldı. Bu telefondaki verilerin güvende. Eşitlemeye devam etmek için yeniden bağlan.</string>
+    <string name="st_sync_err_full">Depolama dolu. Hiçbir şey kaybolmadı. Telefonda ya da Google Drive’da yer açıp yeniden dene.</string>
+    <string name="st_sync_err_update">Eşitlenen verilerin uygulamanın daha yeni bir sürümüyle kaydedildi. Eşitlemeye devam etmek için uygulamayı güncelle.</string>
+    <string name="st_sync_err_failed">Eşitleme tamamlanmadı. Hiçbir şey kaybolmadı. Daha sonra yeniden dene.</string>
+    <string name="st_sync_reconnect">Yeniden bağlan</string>
+    <string name="st_sync_update">Uygulamayı güncelle</string>
+    <string name="st_sync_connected">Google hesabı bağlandı. Eşitleme açık.</string>
+    <string name="st_sync_linked">Google hesabı bağlandı. Bakiyen artık hesabınla birlikte saklanıyor.</string>
+    <string name="st_sync_connect_failed">Google hesabı bağlanamadı. Bağlantını kontrol edip yeniden dene.</string>
+    <string name="st_clear_phone">Bu telefondan</string>
+    <string name="st_clear_phone_drive">Bu telefondan ve Google Drive’dan</string>
+    <string name="st_clear_drive_failed">Google Drive kopyası silinemedi. Bağlantını kontrol edip yeniden dene. Hiçbir şey silinmedi.</string>
 </resources>

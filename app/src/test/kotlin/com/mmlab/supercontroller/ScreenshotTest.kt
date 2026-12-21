@@ -32,6 +32,11 @@ class ScreenshotTest {
         compose.onNode(isRoot()).captureRoboImage("src/test/screenshots/$name.png")
     }
 
+    // صفحة طويلة لتظهر بطاقة الحساب والمزامنة
+    @Test
+    @Config(qualifiers = "ar-ldrtl-w411dp-h2200dp-xxhdpi")
+    fun settings_sync_ar_light() = shot("settings_sync_ar_light") { Shots.SettingsSync() }
+
     @Test
     @Config(qualifiers = "+ar-ldrtl")
     fun home_ar_light() = shot("home_ar_light") { Shots.Home() }

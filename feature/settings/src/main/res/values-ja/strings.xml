@@ -49,7 +49,6 @@
     <string name="st_clear">データを消去</string>
     <string name="st_clear_title">このスマホのデータを消去しますか？</string>
     <string name="st_clear_body">設定、ボタンの割り当て、オートメーション、履歴、統計、保存したデバイスの鍵が削除されます。購入はアカウントに残ります。</string>
-    <string name="st_clear_confirm">消去</string>
     <string name="st_version">バージョン %1$s · MMLab</string>
     <string name="faq_q1">なぜユーザー補助サービスが必要なのですか？</string>
     <string name="faq_a1">ボタンを押したときに対応アプリでスワイプやタップを行い、音量やキーボードの入力を受け取るためだけです。画面の内容を読み取ったり送信したりはしません。</string>
@@ -72,4 +71,27 @@
     <string name="bat_vivo">設定 › バッテリー › バックグラウンドでの電力消費 › Super Controller › 許可。</string>
     <string name="bat_oneplus">設定 › バッテリー › バッテリーの最適化 › Super Controller › 最適化しない。</string>
     <string name="bat_pixel">設定 › アプリ › Super Controller › アプリのバッテリー使用量 › 制限なし。</string>
+    <string name="st_section_sync">Google アカウントと同期</string>
+    <string name="st_sync_intro">任意です。Google アカウントを接続すると、再インストールや機種変更をしてもトークン残高が残り、オートメーション、ボタンの動作、デバイス、設定をあなた自身の Google ドライブの非表示フォルダに同期できます。パスワードやデバイスのキーがこのスマホの外に出ることはありません。</string>
+    <string name="st_sync_connect">Google アカウントを接続</string>
+    <string name="st_sync_account">アカウント：%1$s</string>
+    <string name="st_sync_toggle">Google ドライブと同期</string>
+    <string name="st_sync_last">最終同期：%1$s</string>
+    <string name="st_sync_never">まだ同期していません</string>
+    <string name="st_sync_running">同期中…</string>
+    <string name="st_sync_now">今すぐ同期</string>
+    <string name="st_sync_disconnect">接続を解除</string>
+    <string name="st_sync_err_offline">接続がありません。オンラインになると同期を再試行します。</string>
+    <string name="st_sync_err_revoked">Google ドライブへのアクセスが削除されました。このスマホのデータは無事です。同期を続けるには再接続してください。</string>
+    <string name="st_sync_err_full">ストレージがいっぱいです。データは失われていません。スマホか Google ドライブの空き容量を増やしてから再試行してください。</string>
+    <string name="st_sync_err_update">同期データは新しいバージョンのアプリで保存されています。同期を続けるにはアプリを更新してください。</string>
+    <string name="st_sync_err_failed">同期が完了しませんでした。データは失われていません。後でもう一度お試しください。</string>
+    <string name="st_sync_reconnect">再接続</string>
+    <string name="st_sync_update">アプリを更新</string>
+    <string name="st_sync_connected">Google アカウントを接続しました。同期はオンです。</string>
+    <string name="st_sync_linked">Google アカウントをリンクしました。残高はアカウントと一緒に保存されます。</string>
+    <string name="st_sync_connect_failed">Google アカウントを接続できませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="st_clear_phone">このスマホから</string>
+    <string name="st_clear_phone_drive">このスマホと Google ドライブから</string>
+    <string name="st_clear_drive_failed">Google ドライブのコピーを削除できませんでした。接続を確認してもう一度お試しください。何も削除されていません。</string>
 </resources>

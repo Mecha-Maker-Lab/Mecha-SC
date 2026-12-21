@@ -49,7 +49,6 @@
     <string name="st_clear">میرا ڈیٹا صاف کریں</string>
     <string name="st_clear_title">اس فون پر اپنا ڈیٹا صاف کریں؟</string>
     <string name="st_clear_body">ترتیبات، بٹن اعمال، آٹومیشنز، ہسٹری، اعداد و شمار اور محفوظ ڈیوائس کیز حذف ہو جائیں گی۔ خریداریاں آپ کے اکاؤنٹ کے ساتھ رہیں گی۔</string>
-    <string name="st_clear_confirm">صاف کریں</string>
     <string name="st_version">ورژن %1$s · MMLab کی طرف سے</string>
     <string name="faq_q1">ایپ کو ایکسیسبیلٹی سروس کی ضرورت کیوں ہے؟</string>
     <string name="faq_a1">صرف اس لیے کہ بٹن دبانے پر معاون ایپس میں سوائپ اور ٹیپ کرے، اور والیوم و کی بورڈ کے دباؤ وصول کرے۔ یہ اسکرین کا مواد نہیں پڑھتی یا بھیجتی۔</string>
@@ -72,4 +71,27 @@
     <string name="bat_vivo">Settings › Battery › Background power consumption › Super Controller › Allow۔</string>
     <string name="bat_oneplus">Settings › Battery › Battery optimization › Super Controller › Don’t optimize۔</string>
     <string name="bat_pixel">Settings › Apps › Super Controller › App battery usage › Unrestricted۔</string>
+    <string name="st_section_sync">Google اکاؤنٹ اور ہم آہنگی</string>
+    <string name="st_sync_intro">اختیاری۔ دوبارہ انسٹال کرنے یا فون بدلنے پر ٹوکن بیلنس محفوظ رکھنے کے لیے، اور آٹومیشنز، بٹن کے کام، آلات اور ترتیبات اپنی Google Drive کے ایک پوشیدہ فولڈر میں ہم آہنگ کرنے کے لیے اپنا Google اکاؤنٹ جوڑیں۔ پاس ورڈ اور آلات کی کلیدیں کبھی اس فون سے باہر نہیں جاتیں۔</string>
+    <string name="st_sync_connect">Google اکاؤنٹ جوڑیں</string>
+    <string name="st_sync_account">اکاؤنٹ: %1$s</string>
+    <string name="st_sync_toggle">Google Drive کے ساتھ ہم آہنگ کریں</string>
+    <string name="st_sync_last">آخری ہم آہنگی: %1$s</string>
+    <string name="st_sync_never">ابھی ہم آہنگ نہیں ہوا</string>
+    <string name="st_sync_running">ہم آہنگ ہو رہا ہے…</string>
+    <string name="st_sync_now">ابھی ہم آہنگ کریں</string>
+    <string name="st_sync_disconnect">منقطع کریں</string>
+    <string name="st_sync_err_offline">کنکشن نہیں۔ آن لائن ہونے پر ہم آہنگی دوبارہ کوشش کرے گی۔</string>
+    <string name="st_sync_err_revoked">Google Drive تک رسائی ہٹا دی گئی۔ اس فون پر آپ کا ڈیٹا محفوظ ہے۔ ہم آہنگی جاری رکھنے کے لیے دوبارہ جوڑیں۔</string>
+    <string name="st_sync_err_full">جگہ بھر گئی ہے۔ کچھ ضائع نہیں ہوا۔ فون یا Google Drive میں جگہ خالی کر کے دوبارہ کوشش کریں۔</string>
+    <string name="st_sync_err_update">آپ کا ہم آہنگ ڈیٹا ایپ کے نئے ورژن سے محفوظ ہوا تھا۔ ہم آہنگی جاری رکھنے کے لیے ایپ اپ ڈیٹ کریں۔</string>
+    <string name="st_sync_err_failed">ہم آہنگی مکمل نہیں ہوئی۔ کچھ ضائع نہیں ہوا۔ بعد میں دوبارہ کوشش کریں۔</string>
+    <string name="st_sync_reconnect">دوبارہ جوڑیں</string>
+    <string name="st_sync_update">ایپ اپ ڈیٹ کریں</string>
+    <string name="st_sync_connected">Google اکاؤنٹ جڑ گیا۔ ہم آہنگی آن ہے۔</string>
+    <string name="st_sync_linked">Google اکاؤنٹ منسلک ہو گیا۔ آپ کا بیلنس اب آپ کے اکاؤنٹ کے ساتھ محفوظ ہے۔</string>
+    <string name="st_sync_connect_failed">Google اکاؤنٹ نہیں جڑ سکا۔ کنکشن چیک کر کے دوبارہ کوشش کریں۔</string>
+    <string name="st_clear_phone">اس فون سے</string>
+    <string name="st_clear_phone_drive">اس فون اور Google Drive سے</string>
+    <string name="st_clear_drive_failed">Google Drive کی کاپی حذف نہیں ہو سکی۔ کنکشن چیک کر کے دوبارہ کوشش کریں۔ کچھ حذف نہیں ہوا۔</string>
 </resources>

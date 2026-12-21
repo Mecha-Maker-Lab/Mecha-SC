@@ -7,7 +7,8 @@ import { KeySource, verifySsv } from "./ssv";
 /** ما يلزم للتحقق من الطلب (يُستبدل في الاختبارات). */
 export interface Verifiers {
   appCheck(token: string): Promise<boolean>;
-  idToken(token: string): Promise<string | null>;
+  /** linked: المستخدم مسجَّل بحساب Google (ليس مجهولًا). */
+  idToken(token: string): Promise<{ uid: string; linked: boolean } | null>;
 }
 
 type Handler = (uid: string, installId: string, body: Record<string, unknown>) => Promise<unknown>;
@@ -46,11 +47,12 @@ export function makeApi(service: Service, verifiers: Verifiers, ssvKeys: KeySour
       const appCheck = req.header("X-Firebase-AppCheck");
       if (!appCheck || !(await verifiers.appCheck(appCheck))) return send(res, 401, { error: "app_check_failed" });
       const bearer = req.header("Authorization")?.match(/^Bearer (.+)$/)?.[1];
-      const uid = bearer ? await verifiers.idToken(bearer) : null;
-      if (!uid) return send(res, 401, { error: "unauthenticated" });
+      const user = bearer ? await verifiers.idToken(bearer) : null;
+      if (!user) return send(res, 401, { error: "unauthenticated" });
+      const uid = user.uid;
       const installId = req.header("X-Install-Id") ?? "";
       await service.rateLimit(uid, await service.config());
-      await service.bindInstall(uid, installId);
+      await service.bindInstall(uid, installId, user.linked);
       const body = (typeof req.body === "object" && req.body) || {};
       send(res, 200, await handler(uid, installId, body as Record<string, unknown>));
     } catch (e) {

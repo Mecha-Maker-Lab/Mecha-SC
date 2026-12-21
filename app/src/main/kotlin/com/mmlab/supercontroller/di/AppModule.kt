@@ -10,6 +10,7 @@ import com.mmlab.supercontroller.core.domain.monetization.SpendResult
 import com.mmlab.supercontroller.core.domain.monetization.TokenWallet
 import com.mmlab.supercontroller.core.domain.repo.CrashLogRepository
 import com.mmlab.supercontroller.core.domain.repo.InterstitialAds
+import com.mmlab.supercontroller.core.domain.sync.SyncConfig
 import com.mmlab.supercontroller.crash.FileCrashLogRepository
 import com.mmlab.supercontroller.links.AppLinksImpl
 import dagger.Binds
@@ -33,6 +34,9 @@ abstract class AppModule {
         @Provides
         @Named("entitlementPublicKey")
         fun entitlementKey(): ByteArray = runCatching { Base64.decode(BuildConfig.ENTITLEMENT_PUBLIC_KEY, Base64.DEFAULT) }.getOrDefault(ByteArray(0))
+
+        @Provides
+        fun syncConfig(): SyncConfig = SyncConfig(BuildConfig.GOOGLE_WEB_CLIENT_ID)
 
         // المحفظة: نسخة المالك بلا حدود؛ نسخة المتجر إيجار موقّع أو المنحة اليومية المجانية
         @Provides

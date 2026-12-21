@@ -13,4 +13,10 @@ interface SettingsActions {
     val adPrivacyRequired: Boolean
     fun notificationSettings()
     fun batteryOptimizationSettings()
+
+    /** ربط حساب Google (اختيار الحساب وموافقة Drive، وربط الرصيد في نسخة المتجر). */
+    suspend fun connectGoogle(): ConnectOutcome
 }
+
+/** نتيجة ربط الحساب كما تعرضها الإعدادات. */
+enum class ConnectOutcome { CONNECTED, LINKED, CANCELLED, FAILED }

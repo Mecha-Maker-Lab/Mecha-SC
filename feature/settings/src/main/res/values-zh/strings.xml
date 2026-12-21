@@ -49,7 +49,6 @@
     <string name="st_clear">清除我的数据</string>
     <string name="st_clear_title">清除此手机上的数据？</string>
     <string name="st_clear_body">设置、按键操作、自动化、记录、统计和已保存的设备密钥将被删除。购买记录仍保留在你的账号中。</string>
-    <string name="st_clear_confirm">清除</string>
     <string name="st_version">版本 %1$s · MMLab 出品</string>
     <string name="faq_q1">为什么应用需要无障碍服务？</string>
     <string name="faq_a1">仅用于在你按下按键时，在受支持的应用中执行滑动和点按，并接收音量键和键盘输入。它不会读取或发送屏幕内容。</string>
@@ -72,4 +71,27 @@
     <string name="bat_vivo">设置 › 电池 › 后台耗电管理 › Super Controller › 允许。</string>
     <string name="bat_oneplus">设置 › 电池 › 电池优化 › Super Controller › 不优化。</string>
     <string name="bat_pixel">设置 › 应用 › Super Controller › 应用的电池用量 › 不受限制。</string>
+    <string name="st_section_sync">Google 账号与同步</string>
+    <string name="st_sync_intro">可选。关联 Google 账号后，重新安装或更换手机时代币余额会保留，并可把自动化、按键动作、设备和设置同步到你自己的 Google 云端硬盘中的隐藏文件夹。密码和设备密钥绝不会离开这部手机。</string>
+    <string name="st_sync_connect">关联 Google 账号</string>
+    <string name="st_sync_account">账号：%1$s</string>
+    <string name="st_sync_toggle">与 Google 云端硬盘同步</string>
+    <string name="st_sync_last">上次同步：%1$s</string>
+    <string name="st_sync_never">尚未同步</string>
+    <string name="st_sync_running">正在同步…</string>
+    <string name="st_sync_now">立即同步</string>
+    <string name="st_sync_disconnect">断开</string>
+    <string name="st_sync_err_offline">没有网络。联网后会自动重试同步。</string>
+    <string name="st_sync_err_revoked">Google 云端硬盘的访问权限已被移除。这部手机上的数据安然无恙。重新关联即可继续同步。</string>
+    <string name="st_sync_err_full">存储空间已满。没有任何数据丢失。请清理手机或 Google 云端硬盘的空间后重试。</string>
+    <string name="st_sync_err_update">同步的数据由更新版本的应用保存。请更新应用以继续同步。</string>
+    <string name="st_sync_err_failed">同步未完成。没有任何数据丢失。请稍后重试。</string>
+    <string name="st_sync_reconnect">重新关联</string>
+    <string name="st_sync_update">更新应用</string>
+    <string name="st_sync_connected">Google 账号已关联，同步已开启。</string>
+    <string name="st_sync_linked">Google 账号已绑定。你的余额现在随账号保存。</string>
+    <string name="st_sync_connect_failed">无法关联 Google 账号。请检查网络后重试。</string>
+    <string name="st_clear_phone">仅此手机</string>
+    <string name="st_clear_phone_drive">此手机和 Google 云端硬盘</string>
+    <string name="st_clear_drive_failed">无法删除 Google 云端硬盘中的副本。请检查网络后重试。未删除任何内容。</string>
 </resources>

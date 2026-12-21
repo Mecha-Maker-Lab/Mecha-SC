@@ -16,20 +16,22 @@ import com.mmlab.supercontroller.core.domain.repo.Settings
 import com.mmlab.supercontroller.core.domain.repo.SettingsChange
 import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
 import com.mmlab.supercontroller.core.domain.repo.ThemeMode
+import com.mmlab.supercontroller.core.domain.sync.SyncController
+import com.mmlab.supercontroller.core.domain.sync.SyncStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-data class SettingsUiState(val settings: Settings = Settings(), val hasCrashReport: Boolean = false)
+data class SettingsUiState(val settings: Settings = Settings(), val hasCrashReport: Boolean = false, val sync: SyncStatus = SyncStatus())
 
 sealed interface SettingsEvent {
     data class SetTheme(val mode: ThemeMode) : SettingsEvent
@@ -37,7 +39,12 @@ sealed interface SettingsEvent {
     data class Change(val change: SettingsChange) : SettingsEvent
     data class SetHaptics(val on: Boolean) : SettingsEvent
     data class SetSound(val on: Boolean) : SettingsEvent
-    data object ClearData : SettingsEvent
+
+    /** alsoDrive: يحذف نسخ Drive أيضًا. في الحالتين تُفصل المزامنة كي لا يُرسل المسح المحلي حذفًا إلى Drive. */
+    data class ClearData(val alsoDrive: Boolean) : SettingsEvent
+    data class SetSync(val on: Boolean) : SettingsEvent
+    data object SyncNow : SettingsEvent
+    data object Disconnect : SettingsEvent
     data class Import(val text: String) : SettingsEvent
 }
 
@@ -45,7 +52,8 @@ sealed interface SettingsEvent {
 @Serializable
 data class SettingsBackup(val format: Int = 1, val bindings: Map<String, String> = emptyMap(), val automations: List<Automation> = emptyList())
 
-enum class BackupResult { IMPORTED, INVALID }
+/** رسائل قصيرة تظهر أسفل الإعدادات. */
+enum class SettingsMessage { IMPORTED, INVALID, DRIVE_CLEAR_FAILED }
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
@@ -57,12 +65,13 @@ class SettingsViewModel @Inject constructor(
     private val stats: CommandStatsRepository,
     private val credentials: CredentialRepository,
     private val devices: java.util.Optional<com.mmlab.supercontroller.core.domain.devices.DeviceHub>,
+    private val sync: SyncController,
 ) : ViewModel() {
-    val uiState: StateFlow<SettingsUiState> = settings.settings.map { SettingsUiState(it, crashLog.report() != null) }
+    val uiState: StateFlow<SettingsUiState> = combine(settings.settings, sync.status) { s, st -> SettingsUiState(s, crashLog.report() != null, st) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), SettingsUiState())
 
-    private val resultsFlow = MutableSharedFlow<BackupResult>(extraBufferCapacity = 2)
-    val results: SharedFlow<BackupResult> = resultsFlow
+    private val resultsFlow = MutableSharedFlow<SettingsMessage>(extraBufferCapacity = 2)
+    val results: SharedFlow<SettingsMessage> = resultsFlow
 
     fun onEvent(event: SettingsEvent) {
         viewModelScope.launch {
@@ -77,8 +86,13 @@ class SettingsViewModel @Inject constructor(
 
                 is SettingsEvent.SetSound -> settings.setCommandSound(event.on)
 
-                // «امسح بياناتي» على الهاتف: الإعدادات والربط والأتمتة والسجل والإحصاءات وبيانات الاعتماد
-                SettingsEvent.ClearData -> {
+                // «امسح بياناتي» من الهاتف (ومن Drive إن اختار): الإعدادات والربط والأتمتة والسجل والإحصاءات وبيانات الاعتماد
+                is SettingsEvent.ClearData -> {
+                    if (event.alsoDrive && !sync.clearRemote()) {
+                        resultsFlow.emit(SettingsMessage.DRIVE_CLEAR_FAILED)
+                        return@launch
+                    }
+                    sync.disconnect()
                     settings.clear()
                     bindings.reset()
                     automations.all().forEach { automations.delete(it.id) }
@@ -90,6 +104,12 @@ class SettingsViewModel @Inject constructor(
                 }
 
                 is SettingsEvent.Import -> resultsFlow.emit(import(event.text))
+
+                is SettingsEvent.SetSync -> sync.setEnabled(event.on)
+
+                SettingsEvent.SyncNow -> sync.requestSync()
+
+                SettingsEvent.Disconnect -> sync.disconnect()
             }
         }
     }
@@ -101,17 +121,17 @@ class SettingsViewModel @Inject constructor(
         return json.encodeToString(SettingsBackup.serializer(), SettingsBackup(bindings = b, automations = list))
     }
 
-    private suspend fun import(text: String): BackupResult {
-        if (text.length > MAX_FILE) return BackupResult.INVALID
-        val backup = runCatching { json.decodeFromString(SettingsBackup.serializer(), text) }.getOrNull() ?: return BackupResult.INVALID
-        if (backup.format != 1) return BackupResult.INVALID
+    private suspend fun import(text: String): SettingsMessage {
+        if (text.length > MAX_FILE) return SettingsMessage.INVALID
+        val backup = runCatching { json.decodeFromString(SettingsBackup.serializer(), text) }.getOrNull() ?: return SettingsMessage.INVALID
+        if (backup.format != 1) return SettingsMessage.INVALID
         backup.bindings.forEach { (k, v) ->
             val key = Bindings.decodeKey(k) ?: return@forEach
             val (ok, a) = Bindings.decode(v)
             if (ok) bindings.set(key, a)
         }
         backup.automations.forEach { automations.save(it) }
-        return BackupResult.IMPORTED
+        return SettingsMessage.IMPORTED
     }
 
     private companion object {

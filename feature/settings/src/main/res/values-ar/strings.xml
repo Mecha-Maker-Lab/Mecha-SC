@@ -48,7 +48,6 @@
     <string name="st_clear">امسح بياناتي</string>
     <string name="st_clear_title">مسح بياناتك على هذا الهاتف؟</string>
     <string name="st_clear_body">ستُحذف الإعدادات وأعمال الأزرار والأتمتة والسجل والإحصاءات ومفاتيح الأجهزة المحفوظة. المشتريات تبقى في حسابك.</string>
-    <string name="st_clear_confirm">امسح</string>
     <string name="st_version">الإصدار %1$s · من MMLab</string>
     <string name="faq_q1">لماذا يحتاج التطبيق خدمة إمكانية الوصول؟</string>
     <string name="faq_a1">فقط لتنفيذ السحب والنقر في التطبيقات المدعومة عند ضغط زر، ولاستقبال ضغطات أزرار الصوت ولوحة المفاتيح. لا يقرأ محتوى الشاشة ولا يرسله.</string>
@@ -71,4 +70,27 @@
     <string name="bat_vivo">الإعدادات › البطارية › استهلاك الطاقة في الخلفية › Super Controller › سماح.</string>
     <string name="bat_oneplus">الإعدادات › البطارية › تحسين البطارية › Super Controller › عدم التحسين.</string>
     <string name="bat_pixel">الإعدادات › التطبيقات › Super Controller › استخدام البطارية › غير مقيّد.</string>
+    <string name="st_section_sync">حساب Google والمزامنة</string>
+    <string name="st_sync_intro">اختياري. اربط حساب Google ليبقى رصيد رموزك إن أعدت التثبيت أو غيّرت هاتفك، ولمزامنة الأتمتة وأعمال الأزرار والأجهزة والإعدادات في مجلد مخفي داخل Google Drive الخاص بك. كلمات المرور ومفاتيح الأجهزة لا تغادر هذا الهاتف أبدًا.</string>
+    <string name="st_sync_connect">اربط حساب Google</string>
+    <string name="st_sync_account">الحساب: %1$s</string>
+    <string name="st_sync_toggle">المزامنة مع Google Drive</string>
+    <string name="st_sync_last">آخر مزامنة: %1$s</string>
+    <string name="st_sync_never">لم تتم المزامنة بعد</string>
+    <string name="st_sync_running">جارٍ المزامنة…</string>
+    <string name="st_sync_now">زامن الآن</string>
+    <string name="st_sync_disconnect">افصل</string>
+    <string name="st_sync_err_offline">لا يوجد اتصال. ستعيد المزامنة المحاولة عند الاتصال.</string>
+    <string name="st_sync_err_revoked">أُزيل إذن الوصول إلى Google Drive. بياناتك على هذا الهاتف سليمة. أعد الربط لتستمر المزامنة.</string>
+    <string name="st_sync_err_full">المساحة ممتلئة. لم يضع شيء. أفرغ بعض المساحة في هاتفك أو في Google Drive ثم أعد المحاولة.</string>
+    <string name="st_sync_err_update">بياناتك المتزامنة حُفظت بإصدار أحدث من التطبيق. حدّث التطبيق لتستمر المزامنة.</string>
+    <string name="st_sync_err_failed">لم تكتمل المزامنة. لم يضع شيء. أعد المحاولة لاحقًا.</string>
+    <string name="st_sync_reconnect">أعد الربط</string>
+    <string name="st_sync_update">حدّث التطبيق</string>
+    <string name="st_sync_connected">رُبط حساب Google. المزامنة مفعّلة.</string>
+    <string name="st_sync_linked">رُبط حساب Google. رصيدك محفوظ الآن مع حسابك.</string>
+    <string name="st_sync_connect_failed">تعذّر ربط حساب Google. تحقق من الاتصال وأعد المحاولة.</string>
+    <string name="st_clear_phone">من هذا الهاتف</string>
+    <string name="st_clear_phone_drive">من هذا الهاتف ومن Google Drive</string>
+    <string name="st_clear_drive_failed">تعذّر حذف نسختك في Google Drive. تحقق من الاتصال وأعد المحاولة. لم يُحذف شيء.</string>
 </resources>

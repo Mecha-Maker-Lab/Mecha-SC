@@ -54,6 +54,8 @@ test("an install binds to one user only", async () => {
   await svc.bindInstall("u1", "install-aaaaaaaa");
   await rejects(svc.bindInstall("u2", "install-aaaaaaaa"), "install_conflict");
   await rejects(svc.bindInstall("u1", "x"), "invalid_install");
+  await svc.bindInstall("u3", "install-aaaaaaaa", true);
+  await rejects(svc.bindInstall("u1", "install-aaaaaaaa"), "install_conflict");
 });
 
 test("rate limit per minute", async () => {

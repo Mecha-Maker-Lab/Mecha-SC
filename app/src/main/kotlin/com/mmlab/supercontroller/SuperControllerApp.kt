@@ -3,13 +3,16 @@ package com.mmlab.supercontroller
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import com.mmlab.supercontroller.core.data.AppScope
 import com.mmlab.supercontroller.core.data.CurrentActivity
+import com.mmlab.supercontroller.core.sync.SyncScheduler
 import com.mmlab.supercontroller.crash.CrashGuard
 import com.mmlab.supercontroller.crash.Telemetry
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineScope
 
-/** نقطة البداية: معالج الأعطال أولًا، ثم Crashlytics والتحليلات، ثم تتبع النشاط الظاهر لواجهات Google. */
+/** نقطة البداية: معالج الأعطال أولًا، ثم Crashlytics والتحليلات، ثم المزامنة الاختيارية، ثم تتبع النشاط الظاهر لواجهات Google. */
 @HiltAndroidApp
 class SuperControllerApp : Application() {
     @Inject lateinit var crashGuard: CrashGuard
@@ -18,11 +21,18 @@ class SuperControllerApp : Application() {
 
     @Inject lateinit var currentActivity: CurrentActivity
 
+    @Inject lateinit var sync: SyncScheduler
+
+    @Inject @AppScope
+    lateinit var appScope: CoroutineScope
+
     override fun onCreate() {
         super.onCreate()
         crashGuard.install()
         crashGuard.onProcessStart()
         telemetry.init()
+        // المزامنة الاختيارية: لا تعمل إلا إن فعّلها المستخدم
+        sync.start(appScope)
         registerActivityLifecycleCallbacks(
             object : ActivityLifecycleCallbacks {
                 override fun onActivityResumed(activity: Activity) = currentActivity.set(activity)

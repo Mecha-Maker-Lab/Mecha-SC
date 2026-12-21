@@ -49,7 +49,6 @@
     <string name="st_clear">Borrar mis datos</string>
     <string name="st_clear_title">¿Borrar tus datos en este teléfono?</string>
     <string name="st_clear_body">Se eliminarán los ajustes, acciones de botones, automatizaciones, historial, estadísticas y claves de dispositivos guardadas. Las compras siguen en tu cuenta.</string>
-    <string name="st_clear_confirm">Borrar</string>
     <string name="st_version">Versión %1$s · de MMLab</string>
     <string name="faq_q1">¿Por qué la app necesita el servicio de accesibilidad?</string>
     <string name="faq_a1">Solo para deslizar y tocar en las apps compatibles cuando pulsas un botón, y para recibir pulsaciones de volumen y teclado. No lee ni envía el contenido de la pantalla.</string>
@@ -72,4 +71,27 @@
     <string name="bat_vivo">Ajustes › Batería › Consumo en segundo plano › Super Controller › Permitir.</string>
     <string name="bat_oneplus">Ajustes › Batería › Optimización de batería › Super Controller › No optimizar.</string>
     <string name="bat_pixel">Ajustes › Aplicaciones › Super Controller › Uso de batería de la aplicación › Sin restricciones.</string>
+    <string name="st_section_sync">Cuenta de Google y sincronización</string>
+    <string name="st_sync_intro">Opcional. Conecta tu cuenta de Google para conservar tu saldo de fichas si reinstalas o cambias de teléfono, y para sincronizar automatizaciones, acciones de botones, dispositivos y ajustes en una carpeta oculta de tu propio Google Drive. Las contraseñas y claves de dispositivos nunca salen de este teléfono.</string>
+    <string name="st_sync_connect">Conectar cuenta de Google</string>
+    <string name="st_sync_account">Cuenta: %1$s</string>
+    <string name="st_sync_toggle">Sincronizar con Google Drive</string>
+    <string name="st_sync_last">Última sincronización: %1$s</string>
+    <string name="st_sync_never">Aún sin sincronizar</string>
+    <string name="st_sync_running">Sincronizando…</string>
+    <string name="st_sync_now">Sincronizar ahora</string>
+    <string name="st_sync_disconnect">Desconectar</string>
+    <string name="st_sync_err_offline">Sin conexión. Se volverá a intentar cuando estés en línea.</string>
+    <string name="st_sync_err_revoked">Se quitó el acceso a Google Drive. Tus datos en este teléfono están a salvo. Vuelve a conectar para seguir sincronizando.</string>
+    <string name="st_sync_err_full">Almacenamiento lleno. No se perdió nada. Libera espacio en el teléfono o en Google Drive y vuelve a intentarlo.</string>
+    <string name="st_sync_err_update">Tus datos sincronizados se guardaron con una versión más nueva de la app. Actualízala para seguir sincronizando.</string>
+    <string name="st_sync_err_failed">La sincronización no terminó. No se perdió nada. Inténtalo más tarde.</string>
+    <string name="st_sync_reconnect">Volver a conectar</string>
+    <string name="st_sync_update">Actualizar app</string>
+    <string name="st_sync_connected">Cuenta de Google conectada. Sincronización activada.</string>
+    <string name="st_sync_linked">Cuenta de Google vinculada. Tu saldo ahora se guarda con tu cuenta.</string>
+    <string name="st_sync_connect_failed">No se pudo conectar la cuenta de Google. Revisa la conexión e inténtalo de nuevo.</string>
+    <string name="st_clear_phone">De este teléfono</string>
+    <string name="st_clear_phone_drive">De este teléfono y de Google Drive</string>
+    <string name="st_clear_drive_failed">No se pudo borrar la copia de Google Drive. Revisa la conexión e inténtalo de nuevo. No se borró nada.</string>
 </resources>

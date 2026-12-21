@@ -49,6 +49,8 @@ android {
         buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL") ?: "osam4hyazea@gmail.com"}\"")
         // المفتاح العام لتوقيع الاستحقاقات (ليس سرًا)؛ فارغ ⇒ لا امتيازات مدفوعة تُقبل
         buildConfigField("String", "ENTITLEMENT_PUBLIC_KEY", "\"${secret("SC_ENTITLEMENT_PUBLIC_KEY").orEmpty()}\"")
+        // معرّف عميل الويب في Google Cloud لربط الحساب (ليس سرًا)؛ فارغ ⇒ مزامنة Drive وحدها بلا ربط الرصيد
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${secret("SC_GOOGLE_WEB_CLIENT_ID").orEmpty()}\"")
         buildConfigField("String", "MORE_APPS_URL", "\"https://play.google.com/store/apps/dev?id=MMLab\"")
     }
 
@@ -118,6 +120,7 @@ dependencies {
     implementation(project(":feature:devices"))
     implementation(project(":core:automation"))
     implementation(project(":core:devices"))
+    implementation(project(":core:sync"))
 
     implementation(libs.core.ktx)
     implementation(libs.appcompat)

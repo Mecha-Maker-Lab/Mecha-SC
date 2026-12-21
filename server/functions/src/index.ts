@@ -38,7 +38,8 @@ const verifiers = {
   },
   idToken: async (token: string) => {
     try {
-      return (await getAuth().verifyIdToken(token)).uid;
+      const t = await getAuth().verifyIdToken(token);
+      return { uid: t.uid, linked: t.firebase.sign_in_provider === "google.com" };
     } catch {
       return null;
     }

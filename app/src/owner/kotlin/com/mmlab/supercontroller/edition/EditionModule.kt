@@ -7,6 +7,7 @@ import com.mmlab.supercontroller.core.domain.monetization.RewardedAds
 import com.mmlab.supercontroller.core.domain.monetization.ServerApi
 import com.mmlab.supercontroller.core.domain.monetization.StoreGateway
 import com.mmlab.supercontroller.core.domain.monetization.StoreState
+import com.mmlab.supercontroller.core.domain.sync.AccountLinker
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -29,6 +30,9 @@ object EditionModule {
 
     @Provides
     fun server(): ServerApi = OwnerServer
+
+    @Provides
+    fun linker(): AccountLinker = NoLinker
 }
 
 /** فتح المالك: موجود في مصدر owner وحده، ويتحقق اختبار من غيابه عن APK المتجر. */
@@ -54,4 +58,10 @@ private object OwnerServer : ServerApi {
     override suspend fun entitlement(): String? = null
     override suspend fun lease(): String? = null
     override suspend fun reconcile(runIds: List<Pair<String, String>>): Set<String> = emptySet()
+}
+
+// نسخة المالك بلا خادم ولا رصيد: المزامنة مع Drive وحدها
+private object NoLinker : AccountLinker {
+    override val available = false
+    override suspend fun link(idToken: String) = false
 }

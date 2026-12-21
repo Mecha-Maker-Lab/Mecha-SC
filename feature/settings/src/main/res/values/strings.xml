@@ -48,7 +48,6 @@
     <string name="st_clear">Clear my data</string>
     <string name="st_clear_title">Clear your data on this phone?</string>
     <string name="st_clear_body">Settings, button actions, automations, history, statistics and saved device keys will be deleted. Purchases stay with your account.</string>
-    <string name="st_clear_confirm">Clear</string>
     <string name="st_version">Version %1$s · by MMLab</string>
     <string name="faq_q1">Why does the app need the accessibility service?</string>
     <string name="faq_a1">Only to perform swipes and taps in the supported apps when you press a button, and to receive volume and keyboard presses. It does not read or send screen content.</string>
@@ -71,4 +70,27 @@
     <string name="bat_vivo">Settings › Battery › Background power consumption › Super Controller › Allow.</string>
     <string name="bat_oneplus">Settings › Battery › Battery optimization › Super Controller › Don’t optimize.</string>
     <string name="bat_pixel">Settings › Apps › Super Controller › App battery usage › Unrestricted.</string>
+    <string name="st_section_sync">Google account &amp; sync</string>
+    <string name="st_sync_intro">Optional. Connect your Google account to keep your token balance if you reinstall or change phones, and to sync automations, button actions, devices and settings to a hidden folder in your own Google Drive. Passwords and device keys never leave this phone.</string>
+    <string name="st_sync_connect">Connect Google account</string>
+    <string name="st_sync_account">Account: %1$s</string>
+    <string name="st_sync_toggle">Sync with Google Drive</string>
+    <string name="st_sync_last">Last sync: %1$s</string>
+    <string name="st_sync_never">Not synced yet</string>
+    <string name="st_sync_running">Syncing…</string>
+    <string name="st_sync_now">Sync now</string>
+    <string name="st_sync_disconnect">Disconnect</string>
+    <string name="st_sync_err_offline">No connection. Sync will try again when you are online.</string>
+    <string name="st_sync_err_revoked">Google Drive access was removed. Your data on this phone is safe. Reconnect to keep syncing.</string>
+    <string name="st_sync_err_full">Storage is full. Nothing was lost. Free some space on your phone or Google Drive, then try again.</string>
+    <string name="st_sync_err_update">Your synced data was saved by a newer version of the app. Update the app to keep syncing.</string>
+    <string name="st_sync_err_failed">Sync did not finish. Nothing was lost. Try again later.</string>
+    <string name="st_sync_reconnect">Reconnect</string>
+    <string name="st_sync_update">Update app</string>
+    <string name="st_sync_connected">Google account connected. Sync is on.</string>
+    <string name="st_sync_linked">Google account linked. Your balance is now kept with your account.</string>
+    <string name="st_sync_connect_failed">Could not connect the Google account. Check your connection and try again.</string>
+    <string name="st_clear_phone">From this phone</string>
+    <string name="st_clear_phone_drive">From this phone and Google Drive</string>
+    <string name="st_clear_drive_failed">Could not delete your Google Drive copy. Check your connection and try again. Nothing was deleted.</string>
 </resources>

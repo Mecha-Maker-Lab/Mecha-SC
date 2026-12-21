@@ -51,13 +51,19 @@ export class Service {
   }
 
   /** ربط التثبيت بالمستخدم أول مرة؛ تثبيت مربوط بمستخدم آخر يُرفض. */
-  async bindInstall(uid: string, installId: string): Promise<void> {
+  /**
+   * يربط التثبيت بمستخدم واحد. يُسمح بنقله فقط لمستخدم سجّل بحساب Google
+   * (استعادة الرصيد بعد إعادة التثبيت)، ولا يُنقل أبدًا لمستخدم مجهول.
+   */
+  async bindInstall(uid: string, installId: string, linked = false): Promise<void> {
     if (!/^[A-Za-z0-9-]{8,64}$/.test(installId)) throw new ApiError(400, "invalid_install");
     const ref = this.db.collection("installs").doc(installId);
     await this.db.runTransaction(async (tx) => {
       const snap = await tx.get(ref);
       if (!snap.exists) tx.set(ref, { uid, createdAt: this.now() });
-      else if (snap.get("uid") !== uid) throw new ApiError(403, "install_conflict");
+      else if (snap.get("uid") === uid) return;
+      else if (linked) tx.set(ref, { uid, createdAt: snap.get("createdAt"), movedAt: this.now() });
+      else throw new ApiError(403, "install_conflict");
     });
   }
 

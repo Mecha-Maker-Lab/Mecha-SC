@@ -15,6 +15,8 @@ import com.mmlab.supercontroller.core.domain.monetization.StoreProduct
 import com.mmlab.supercontroller.core.domain.monetization.StoreState
 import com.mmlab.supercontroller.core.domain.repo.QuickMode
 import com.mmlab.supercontroller.core.domain.repo.Settings
+import com.mmlab.supercontroller.core.domain.sync.SyncError
+import com.mmlab.supercontroller.core.domain.sync.SyncStatus
 import com.mmlab.supercontroller.feature.automations.AutomationsNav
 import com.mmlab.supercontroller.feature.automations.AutomationsScreen
 import com.mmlab.supercontroller.feature.automations.AutomationsUiState
@@ -23,6 +25,7 @@ import com.mmlab.supercontroller.feature.home.Balance
 import com.mmlab.supercontroller.feature.home.HomeNav
 import com.mmlab.supercontroller.feature.home.HomeScreen
 import com.mmlab.supercontroller.feature.home.HomeUiState
+import com.mmlab.supercontroller.feature.settings.ConnectOutcome
 import com.mmlab.supercontroller.feature.settings.SettingsActions
 import com.mmlab.supercontroller.feature.settings.SettingsScreen
 import com.mmlab.supercontroller.feature.settings.SettingsUiState
@@ -55,11 +58,25 @@ object Shots {
         override fun adPrivacyChoices() = Unit
         override fun notificationSettings() = Unit
         override fun batteryOptimizationSettings() = Unit
+        override suspend fun connectGoogle() = ConnectOutcome.CANCELLED
     }
 
     @Composable fun Home(state: HomeUiState = home) = HomeScreen(state, {}, noNav, {})
 
     @Composable fun Settings() = SettingsScreen(SettingsUiState(Settings(onboardingDone = true)), {}, NoActions, {}, {}, {})
+
+    // المزامنة مفعّلة مع إذن مسحوب: رسالة وزر «أعد الربط»
+    @Composable fun SettingsSync() = SettingsScreen(
+        SettingsUiState(
+            Settings(onboardingDone = true),
+            sync = SyncStatus(available = true, enabled = true, account = "user@example.com", lastSyncAt = 0, error = SyncError.REVOKED),
+        ),
+        {},
+        NoActions,
+        {},
+        {},
+        {},
+    )
 
     @Composable fun Automations() = AutomationsScreen(
         AutomationsUiState(

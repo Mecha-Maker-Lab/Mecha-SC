@@ -1,22 +1,30 @@
 package com.mmlab.supercontroller.links
 
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity
 import com.mmlab.supercontroller.BuildConfig
 import com.mmlab.supercontroller.R
 import com.mmlab.supercontroller.ads.AdsManager
 import com.mmlab.supercontroller.core.domain.repo.CrashLogRepository
+import com.mmlab.supercontroller.core.sync.ConnectResult
+import com.mmlab.supercontroller.core.sync.GoogleAuth
+import com.mmlab.supercontroller.feature.settings.ConnectOutcome
 import com.mmlab.supercontroller.feature.settings.SettingsActions
 
 /** إجراءات الإعدادات التي تخرج من التطبيق: كلها نوايا صريحة أو عامة آمنة، بلا أذونات إضافية. */
-class ActivitySettingsActions(private val activity: Activity, private val ads: AdsManager, private val crashLog: CrashLogRepository) : SettingsActions {
+class ActivitySettingsActions(
+    private val activity: AppCompatActivity,
+    private val ads: AdsManager,
+    private val crashLog: CrashLogRepository,
+    private val google: GoogleAuth,
+) : SettingsActions {
     override val versionName: String = BuildConfig.VERSION_NAME
     override val adPrivacyRequired: Boolean get() = ads.privacyOptionsRequired.value
 
@@ -64,6 +72,12 @@ class ActivitySettingsActions(private val activity: Activity, private val ads: A
     override fun privacyPolicy() = open(BuildConfig.PRIVACY_URL.toUri())
 
     override fun adPrivacyChoices() = ads.showPrivacyOptions(activity)
+
+    override suspend fun connectGoogle(): ConnectOutcome = when (val r = google.connect(activity)) {
+        is ConnectResult.Connected -> if (r.linked) ConnectOutcome.LINKED else ConnectOutcome.CONNECTED
+        ConnectResult.Cancelled -> ConnectOutcome.CANCELLED
+        ConnectResult.Failed -> ConnectOutcome.FAILED
+    }
 
     private fun open(uri: Uri) {
         start(Intent(Intent.ACTION_VIEW, uri))

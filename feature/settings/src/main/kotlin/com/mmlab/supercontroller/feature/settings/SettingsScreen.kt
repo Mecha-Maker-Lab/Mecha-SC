@@ -94,7 +94,24 @@ fun SettingsRoute(actions: SettingsActions, onStore: () -> Unit, viewModel: Sett
     val scope = rememberCoroutineScope()
     LaunchedEffect(viewModel) {
         viewModel.results.collect {
-            snack.showSnackbar(context.getString(if (it == BackupResult.IMPORTED) R.string.st_import_ok else R.string.st_import_bad))
+            val text = when (it) {
+                SettingsMessage.IMPORTED -> R.string.st_import_ok
+                SettingsMessage.INVALID -> R.string.st_import_bad
+                SettingsMessage.DRIVE_CLEAR_FAILED -> R.string.st_clear_drive_failed
+            }
+            snack.showSnackbar(context.getString(text))
+        }
+    }
+    // ربط الحساب يحتاج النشاط (اختيار الحساب وموافقة Google)، والنتيجة رسالة قصيرة
+    val connect: () -> Unit = {
+        scope.launch {
+            val text = when (actions.connectGoogle()) {
+                ConnectOutcome.LINKED -> R.string.st_sync_linked
+                ConnectOutcome.CONNECTED -> R.string.st_sync_connected
+                ConnectOutcome.FAILED -> R.string.st_sync_connect_failed
+                ConnectOutcome.CANCELLED -> null
+            }
+            text?.let { snack.showSnackbar(context.getString(it)) }
         }
     }
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -118,6 +135,7 @@ fun SettingsRoute(actions: SettingsActions, onStore: () -> Unit, viewModel: Sett
                 onStore,
                 onExport = { exporter.launch("supercontroller-settings.json") },
                 onImport = { importer.launch(arrayOf("application/json", "text/plain")) },
+                onConnect = connect,
             )
         }
         SnackbarHost(snack)
@@ -132,11 +150,12 @@ fun SettingsScreen(
     onStore: () -> Unit,
     onExport: () -> Unit,
     onImport: () -> Unit,
+    onConnect: () -> Unit = {},
 ) {
     var page by rememberSaveable { mutableStateOf(Page.MAIN) }
     BackHandler(enabled = page != Page.MAIN) { page = Page.MAIN }
     when (page) {
-        Page.MAIN -> MainPage(state, onEvent, actions, onStore, onExport, onImport) { page = it }
+        Page.MAIN -> MainPage(state, onEvent, actions, PageCallbacks(onStore, onExport, onImport, onConnect)) { page = it }
 
         Page.FAQ -> SubPage(R.string.st_faq, { page = Page.MAIN }) { FaqContent() }
 
@@ -159,15 +178,7 @@ private fun SubPage(title: Int, onBack: () -> Unit, content: @Composable () -> U
 }
 
 @Composable
-private fun MainPage(
-    state: SettingsUiState,
-    onEvent: (SettingsEvent) -> Unit,
-    actions: SettingsActions,
-    onStore: () -> Unit,
-    onExport: () -> Unit,
-    onImport: () -> Unit,
-    open: (Page) -> Unit,
-) {
+private fun MainPage(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, actions: SettingsActions, cb: PageCallbacks, open: (Page) -> Unit) {
     val c = Oz.colors
     val s = state.settings
     var clearDialog by remember { mutableStateOf(false) }
@@ -219,7 +230,7 @@ private fun MainPage(
 
             SectionTitle(stringResource(R.string.st_section_store))
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                LinkItem(DsR.drawable.ic_ads_click, stringResource(R.string.st_store), onStore)
+                LinkItem(DsR.drawable.ic_ads_click, stringResource(R.string.st_store), cb.onStore)
             }
 
             SectionTitle(stringResource(R.string.st_section_data))
@@ -230,10 +241,13 @@ private fun MainPage(
                     horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
                     verticalArrangement = Arrangement.spacedBy(Spacing.sm),
                 ) {
-                    PillButton(stringResource(R.string.st_export), onExport, filled = false, icon = DsR.drawable.ic_share)
-                    PillButton(stringResource(R.string.st_import), onImport, filled = false)
+                    PillButton(stringResource(R.string.st_export), cb.onExport, filled = false, icon = DsR.drawable.ic_share)
+                    PillButton(stringResource(R.string.st_import), cb.onImport, filled = false)
                 }
             }
+
+            SectionTitle(stringResource(R.string.st_section_sync))
+            SyncCard(state.sync, onEvent, cb.onConnect, actions::rate)
 
             SectionTitle(stringResource(R.string.st_section_advanced))
             RivetedCard(Modifier.fillMaxWidth()) {
@@ -280,10 +294,19 @@ private fun MainPage(
             title = { Text(stringResource(R.string.st_clear_title)) },
             text = { Text(stringResource(R.string.st_clear_body)) },
             confirmButton = {
-                TextButton(onClick = {
-                    clearDialog = false
-                    onEvent(SettingsEvent.ClearData)
-                }, modifier = Modifier.filterTouchesWhenObscured()) { Text(stringResource(R.string.st_clear_confirm), color = c.error) }
+                // خياران: من الهاتف، أو من الهاتف وDrive (الثاني فقط والمزامنة مفعّلة)
+                Column(horizontalAlignment = Alignment.End) {
+                    TextButton(onClick = {
+                        clearDialog = false
+                        onEvent(SettingsEvent.ClearData(alsoDrive = false))
+                    }, modifier = Modifier.filterTouchesWhenObscured()) { Text(stringResource(R.string.st_clear_phone), color = c.error) }
+                    if (state.sync.enabled) {
+                        TextButton(onClick = {
+                            clearDialog = false
+                            onEvent(SettingsEvent.ClearData(alsoDrive = true))
+                        }, modifier = Modifier.filterTouchesWhenObscured()) { Text(stringResource(R.string.st_clear_phone_drive), color = c.error) }
+                    }
+                }
             },
             dismissButton = { TextButton(onClick = { clearDialog = false }) { Text(stringResource(R.string.st_cancel)) } },
         )
@@ -391,3 +414,6 @@ private fun LinkItem(icon: Int, label: String, onClick: () -> Unit) {
         Text(label, style = MaterialTheme.typography.bodyLarge, color = Oz.colors.ink)
     }
 }
+
+/** إجراءات الصفحة الرئيسية مجمّعة (تبقي توقيع الدالة قصيرًا). */
+private data class PageCallbacks(val onStore: () -> Unit, val onExport: () -> Unit, val onImport: () -> Unit, val onConnect: () -> Unit)

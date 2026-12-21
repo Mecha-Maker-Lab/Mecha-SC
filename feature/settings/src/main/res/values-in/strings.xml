@@ -49,7 +49,6 @@
     <string name="st_clear">Hapus data saya</string>
     <string name="st_clear_title">Hapus data Anda di ponsel ini?</string>
     <string name="st_clear_body">Setelan, tindakan tombol, otomatisasi, riwayat, statistik, dan kunci perangkat tersimpan akan dihapus. Pembelian tetap ada di akun Anda.</string>
-    <string name="st_clear_confirm">Hapus</string>
     <string name="st_version">Versi %1$s · oleh MMLab</string>
     <string name="faq_q1">Mengapa aplikasi memerlukan layanan aksesibilitas?</string>
     <string name="faq_a1">Hanya untuk melakukan geser dan ketuk di aplikasi yang didukung saat Anda menekan tombol, dan untuk menerima tekanan volume dan keyboard. Aplikasi tidak membaca atau mengirim konten layar.</string>
@@ -72,4 +71,27 @@
     <string name="bat_vivo">Setelan › Baterai › Konsumsi daya latar belakang › Super Controller › Izinkan.</string>
     <string name="bat_oneplus">Setelan › Baterai › Optimasi baterai › Super Controller › Jangan optimalkan.</string>
     <string name="bat_pixel">Setelan › Aplikasi › Super Controller › Penggunaan baterai aplikasi › Tidak dibatasi.</string>
+    <string name="st_section_sync">Akun Google &amp; sinkronisasi</string>
+    <string name="st_sync_intro">Opsional. Hubungkan akun Google agar saldo token tetap ada jika Anda memasang ulang atau ganti ponsel, dan untuk menyinkronkan otomatisasi, aksi tombol, perangkat, dan pengaturan ke folder tersembunyi di Google Drive Anda sendiri. Kata sandi dan kunci perangkat tidak pernah keluar dari ponsel ini.</string>
+    <string name="st_sync_connect">Hubungkan akun Google</string>
+    <string name="st_sync_account">Akun: %1$s</string>
+    <string name="st_sync_toggle">Sinkronkan dengan Google Drive</string>
+    <string name="st_sync_last">Sinkronisasi terakhir: %1$s</string>
+    <string name="st_sync_never">Belum disinkronkan</string>
+    <string name="st_sync_running">Menyinkronkan…</string>
+    <string name="st_sync_now">Sinkronkan sekarang</string>
+    <string name="st_sync_disconnect">Putuskan</string>
+    <string name="st_sync_err_offline">Tidak ada koneksi. Sinkronisasi akan dicoba lagi saat Anda online.</string>
+    <string name="st_sync_err_revoked">Akses Google Drive telah dicabut. Data di ponsel ini aman. Hubungkan lagi untuk melanjutkan sinkronisasi.</string>
+    <string name="st_sync_err_full">Penyimpanan penuh. Tidak ada yang hilang. Kosongkan ruang di ponsel atau Google Drive, lalu coba lagi.</string>
+    <string name="st_sync_err_update">Data sinkronisasi Anda disimpan oleh versi aplikasi yang lebih baru. Perbarui aplikasi untuk melanjutkan.</string>
+    <string name="st_sync_err_failed">Sinkronisasi tidak selesai. Tidak ada yang hilang. Coba lagi nanti.</string>
+    <string name="st_sync_reconnect">Hubungkan lagi</string>
+    <string name="st_sync_update">Perbarui aplikasi</string>
+    <string name="st_sync_connected">Akun Google terhubung. Sinkronisasi aktif.</string>
+    <string name="st_sync_linked">Akun Google ditautkan. Saldo Anda kini tersimpan bersama akun Anda.</string>
+    <string name="st_sync_connect_failed">Tidak dapat menghubungkan akun Google. Periksa koneksi dan coba lagi.</string>
+    <string name="st_clear_phone">Dari ponsel ini</string>
+    <string name="st_clear_phone_drive">Dari ponsel ini dan Google Drive</string>
+    <string name="st_clear_drive_failed">Tidak dapat menghapus salinan di Google Drive. Periksa koneksi dan coba lagi. Tidak ada yang dihapus.</string>
 </resources>

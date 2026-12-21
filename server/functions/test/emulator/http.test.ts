@@ -15,7 +15,7 @@ const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "prime
 const ssvKeys = async () => new Map([["1", publicKey.export({ format: "pem", type: "spki" }).toString()]]);
 const verifiers = {
   appCheck: async (t: string) => t === "ok",
-  idToken: async (t: string) => (t.startsWith("uid:") ? t.slice(4) : null),
+  idToken: async (t: string) => (t.startsWith("uid:") ? { uid: t.slice(4).replace(/^g:/, ""), linked: t.startsWith("uid:g:") } : null),
 };
 const nullPlay = { getProduct: async () => null, acknowledgeProduct: async () => {}, getSubscription: async () => null, acknowledgeSubscription: async () => {} };
 const key = testKey();
@@ -51,6 +51,9 @@ test("entitlement envelope, and another user cannot reuse the install", async ()
   assert.equal(ok.status, 200);
   assert.ok((ok.body as { envelope: { sig: string } }).envelope.sig);
   assert.deepEqual(await call("POST", "/v1/lease", auth("u2", "install-1")), { status: 403, body: { error: "install_conflict" } });
+  // حساب Google مرتبط يستعيد التثبيت (إعادة تثبيت أو هاتف جديد)
+  assert.equal((await call("POST", "/v1/entitlement", auth("g:u3", "install-1"))).status, 200);
+  assert.equal((await call("POST", "/v1/entitlement", auth("u1", "install-1"))).status, 403);
 });
 
 test("reconcile and purchase errors map to codes", async () => {
