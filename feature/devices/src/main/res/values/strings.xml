@@ -85,4 +85,10 @@
     <string name="dv_k_ch_up">Ch +</string>
     <string name="dv_k_ch_down">Ch −</string>
     <string name="dv_k_play">Play/Pause</string>
+    <string name="dv_p_ir">Infrared remote</string>
+    <string name="dv_g_ir">Choose your device\'s remote. The codes come from an open database and may not match every model: if a button does nothing, try another model from the same brand.</string>
+    <string name="dv_ir_search">Search by brand or model</string>
+    <string name="dv_ir_none">No remote matches. Try the brand name only.</string>
+    <string name="dv_ir_aim">Point the top of the phone at the device.</string>
+    <string name="dv_e_ir">Nothing was sent. Point the phone at the device and try again.</string>
 </resources>

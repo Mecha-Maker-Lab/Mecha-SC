@@ -10,6 +10,7 @@ import com.mmlab.supercontroller.core.devices.LinkResult
 import com.mmlab.supercontroller.core.devices.Remote
 import com.mmlab.supercontroller.core.devices.TvKey
 import com.mmlab.supercontroller.core.devices.TvSetup
+import com.mmlab.supercontroller.core.devices.ir.IrConnector
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.devices.Device
 import com.mmlab.supercontroller.core.domain.devices.Platform
@@ -37,7 +38,16 @@ sealed interface Setup {
 
     /** لوحة تحكم التلفاز. */
     data class TvRemote(val device: Device) : Setup
+
+    /** اختيار ريموت أشعة تحت الحمراء من القاعدة. */
+    data class IrPick(val query: String, val results: List<IrChoice>) : Setup
+
+    /** أزرار ريموت الأشعة كما في القاعدة. */
+    data class IrRemote(val device: Device, val buttons: List<String>) : Setup
 }
+
+/** نتيجة بحث في قاعدة الأشعة. */
+data class IrChoice(val id: String, val title: String, val category: String)
 
 data class DevicesUiState(
     val devices: List<Device> = emptyList(),
@@ -47,6 +57,8 @@ data class DevicesUiState(
     val busy: Boolean = false,
     /** خطأ الإعداد الحالي (مفتاح نص)؛ null = لا خطأ. */
     val error: SetupError? = null,
+    /** للهاتف باعث أشعة تحت الحمراء؟ (وإلا يُخفى خيار IR) */
+    val irAvailable: Boolean = false,
 )
 
 enum class SetupError { PRESS_BUTTON, BAD_CREDENTIALS, UNREACHABLE, NOT_ALLOWED, INVALID, NEEDS_PERMISSION, WRONG_CODE }
@@ -64,11 +76,20 @@ sealed interface DevicesEvent {
     data object Remove : DevicesEvent
     data class OpenRemote(val device: Device) : DevicesEvent
     data class Key(val key: TvKey) : DevicesEvent
+    data class IrSearch(val query: String) : DevicesEvent
+    data class IrPick(val remoteId: String) : DevicesEvent
+    data class IrButton(val name: String) : DevicesEvent
 }
 
 @HiltViewModel
-class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, private val tvs: TvSetup, private val discovery: Discovery) : ViewModel() {
-    private val local = MutableStateFlow(DevicesUiState())
+class DevicesViewModel @Inject constructor(
+    private val hub: DeviceHubImpl,
+    private val tvs: TvSetup,
+    private val ir: IrConnector,
+    private val discovery: Discovery,
+) : ViewModel() {
+    private val local = MutableStateFlow(DevicesUiState(irAvailable = ir.available))
+    private var irSearch: Job? = null
     private var scan: Job? = null
 
     val uiState: StateFlow<DevicesUiState> = combine(hub.devices, local) { d, s -> s.copy(devices = d) }
@@ -82,7 +103,11 @@ class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, priva
         when (e) {
             DevicesEvent.Scan -> scan()
 
-            is DevicesEvent.Add -> local.update { it.copy(setup = Setup.Form(e.platform, e.host, e.name), error = null) }
+            is DevicesEvent.Add -> if (e.platform == Platform.IR) {
+                searchIr("")
+            } else {
+                local.update { it.copy(setup = Setup.Form(e.platform, e.host, e.name), error = null) }
+            }
 
             is DevicesEvent.Submit -> submit(e.fields)
 
@@ -103,9 +128,15 @@ class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, priva
 
             DevicesEvent.Remove -> remove()
 
-            is DevicesEvent.OpenRemote -> local.update { it.copy(setup = Setup.TvRemote(e.device), error = null) }
+            is DevicesEvent.OpenRemote -> openRemote(e.device)
 
-            is DevicesEvent.Key -> key(e.key)
+            is DevicesEvent.Key -> send(TvKey.ATTRIBUTE, e.key.name)
+
+            is DevicesEvent.IrSearch -> searchIr(e.query)
+
+            is DevicesEvent.IrPick -> pickIr(e.remoteId)
+
+            is DevicesEvent.IrButton -> send(IrConnector.ATTR_BUTTON, e.name)
         }
     }
 
@@ -203,11 +234,43 @@ class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, priva
         }
     }
 
-    /** زر من لوحة التلفاز؛ الفشل يظهر سطرًا تحت اللوحة. */
-    private fun key(k: TvKey) {
-        val d = (local.value.setup as? Setup.TvRemote)?.device ?: return
+    private fun openRemote(d: Device) {
+        if (d.platform != Platform.IR) {
+            local.update { it.copy(setup = Setup.TvRemote(d), error = null) }
+            return
+        }
+        viewModelScope.launch { local.update { it.copy(setup = Setup.IrRemote(d, ir.buttons(d.id)), error = null) } }
+    }
+
+    // البحث يُلغى ويُعاد مع كل حرف
+    private fun searchIr(query: String) {
+        irSearch?.cancel()
+        irSearch = viewModelScope.launch {
+            val results = ir.search(query).map { IrChoice(it.id, it.title, it.category.replace('_', ' ')) }
+            local.update { it.copy(setup = Setup.IrPick(query, results), error = null) }
+        }
+    }
+
+    private fun pickIr(id: String) {
         viewModelScope.launch {
-            val r = hub.setValue(d.id, TvKey.ATTRIBUTE, k.name)
+            local.update { s ->
+                when (val r = ir.add(id)) {
+                    is LinkResult.Ready -> s.copy(setup = Setup.Choose(r.link, r.remotes, r.remotes.map { it.remoteId }.toSet()))
+                    else -> s.copy(error = r.toError())
+                }
+            }
+        }
+    }
+
+    /** زر من لوحة التلفاز أو ريموت الأشعة؛ الفشل يظهر سطرًا تحت اللوحة. */
+    private fun send(attribute: String, value: String) {
+        val d = when (val s = local.value.setup) {
+            is Setup.TvRemote -> s.device
+            is Setup.IrRemote -> s.device
+            else -> return
+        }
+        viewModelScope.launch {
+            val r = hub.setValue(d.id, attribute, value)
             local.update { it.copy(error = if (r == ActionResult.Done) null else SetupError.UNREACHABLE) }
         }
     }

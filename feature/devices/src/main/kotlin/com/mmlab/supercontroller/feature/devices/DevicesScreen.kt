@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -40,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.supercontroller.core.devices.LocalNetwork
@@ -116,7 +118,10 @@ fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEv
             item {
                 SectionTitle(stringResource(R.string.dv_add_manually))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                    MANUAL.forEach { p -> PillButton(stringResource(platformName(p)), { onEvent(DevicesEvent.Add(p)) }, filled = false) }
+                    // خيار الأشعة يظهر فقط إن كان للهاتف باعث
+                    (if (state.irAvailable) MANUAL + Platform.IR else MANUAL).forEach { p ->
+                        PillButton(stringResource(platformName(p)), { onEvent(DevicesEvent.Add(p)) }, filled = false)
+                    }
                 }
             }
             item {
@@ -132,6 +137,8 @@ fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEv
         is Setup.Choose -> ChooseDialog(s, onEvent)
         is Setup.Edit -> EditDialog(s.device, onEvent)
         is Setup.TvRemote -> TvRemoteDialog(s.device, state.error, onEvent)
+        is Setup.IrPick -> IrPickDialog(s, state.error, onEvent)
+        is Setup.IrRemote -> IrRemoteDialog(s, state.error, onEvent)
         null -> Unit
     }
 }
@@ -153,7 +160,9 @@ private fun DeviceCard(d: Device, modifier: Modifier, onEvent: (DevicesEvent) ->
                 d.platform == Platform.WAKE_ON_LAN -> PillButton(stringResource(R.string.dv_wake), { onEvent(DevicesEvent.Power(d, true)) }, filled = false)
 
                 // التلفاز: لوحة التحكم تحوي زر التشغيل
-                d.platform in TVS -> PillButton(stringResource(R.string.dv_remote), { onEvent(DevicesEvent.OpenRemote(d)) }, filled = false)
+                d.platform in TVS || d.platform == Platform.IR -> PillButton(stringResource(R.string.dv_remote), {
+                    onEvent(DevicesEvent.OpenRemote(d))
+                }, filled = false)
 
                 d.platform == Platform.MQTT || d.on == null -> Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     PillButton(stringResource(R.string.dv_on), { onEvent(DevicesEvent.Power(d, true)) }, filled = false, enabled = d.reachable)
@@ -321,6 +330,7 @@ private fun platformName(p: Platform) = when (p) {
     Platform.LG_WEBOS -> R.string.dv_p_lg
     Platform.ANDROID_TV -> R.string.dv_p_atv
     Platform.FIRE_TV -> R.string.dv_p_fire
+    Platform.IR -> R.string.dv_p_ir
     else -> R.string.dv_p_other
 }
 
@@ -383,3 +393,60 @@ private fun TvRemoteDialog(d: Device, error: SetupError?, onEvent: (DevicesEvent
         dismissButton = { TextButton({ onEvent(DevicesEvent.Open(d)) }) { Text(stringResource(R.string.dv_edit)) } },
     )
 }
+
+@Composable
+private fun IrPickDialog(s: Setup.IrPick, error: SetupError?, onEvent: (DevicesEvent) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onEvent(DevicesEvent.Dismiss) },
+        title = { Text(stringResource(R.string.dv_p_ir)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                Text(stringResource(R.string.dv_g_ir), color = Oz.colors.inkMuted)
+                OutlinedTextField(
+                    s.query,
+                    { onEvent(DevicesEvent.IrSearch(it)) },
+                    label = { Text(stringResource(R.string.dv_ir_search)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                if (s.results.isEmpty()) Text(stringResource(R.string.dv_ir_none))
+                // القائمة داخل النافذة قابلة للتمرير وحدها
+                LazyColumn(Modifier.heightIn(max = IR_LIST_HEIGHT)) {
+                    items(s.results, key = { it.id }) { r ->
+                        TextButton({ onEvent(DevicesEvent.IrPick(r.id)) }, Modifier.fillMaxWidth()) {
+                            Column(Modifier.fillMaxWidth()) {
+                                Text(r.title, color = Oz.colors.ink)
+                                Text(r.category, style = MaterialTheme.typography.bodySmall, color = Oz.colors.inkMuted)
+                            }
+                        }
+                    }
+                }
+                error?.let { StatusLine(DsR.drawable.ic_warning, stringResource(errorText(it)), Oz.colors.error) }
+            }
+        },
+        confirmButton = { TextButton({ onEvent(DevicesEvent.Dismiss) }) { Text(stringResource(R.string.dv_cancel)) } },
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun IrRemoteDialog(s: Setup.IrRemote, error: SetupError?, onEvent: (DevicesEvent) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onEvent(DevicesEvent.Dismiss) },
+        title = { Text(s.device.name) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                Text(stringResource(R.string.dv_ir_aim), color = Oz.colors.inkMuted)
+                // أسماء الأزرار كما في قاعدة الأكواد
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    s.buttons.forEach { b -> PillButton(b.replace('_', ' '), { onEvent(DevicesEvent.IrButton(b)) }, filled = false) }
+                }
+                error?.let { StatusLine(DsR.drawable.ic_warning, stringResource(R.string.dv_e_ir), Oz.colors.error) }
+            }
+        },
+        confirmButton = { TextButton({ onEvent(DevicesEvent.Dismiss) }) { Text(stringResource(R.string.dv_close)) } },
+        dismissButton = { TextButton({ onEvent(DevicesEvent.Open(s.device)) }) { Text(stringResource(R.string.dv_edit)) } },
+    )
+}
+
+private val IR_LIST_HEIGHT = 320.dp

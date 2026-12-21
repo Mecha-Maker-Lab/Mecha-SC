@@ -3,6 +3,10 @@ package com.mmlab.supercontroller.core.devices
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
+import com.mmlab.supercontroller.core.devices.ir.IrConnector
+import com.mmlab.supercontroller.core.devices.ir.IrDatabase
+import com.mmlab.supercontroller.core.devices.ir.IrEmitter
+import com.mmlab.supercontroller.core.devices.ir.IrTransmission
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.automation.RunReason
 import com.mmlab.supercontroller.core.domain.devices.DeviceKind
@@ -37,9 +41,19 @@ class DeviceHubTest {
     }
     private val io = Dispatchers.Unconfined
     private val http = LanHttp(io)
+
+    // باعث وهمي يسجّل ما يُرسل
+    private val emitter = object : IrEmitter {
+        var has = true
+        val sent = mutableListOf<IrTransmission>()
+        override val available get() = has
+        override fun transmit(t: IrTransmission) = sent.add(t)
+    }
+    private val devicesStore = DevicesStore(context)
+    private val ir = IrConnector(IrDatabase(context, io), emitter, devicesStore)
     private val hub = DeviceHubImpl(
         context,
-        DevicesStore(context),
+        devicesStore,
         secrets,
         HueConnector(http),
         HomeAssistantConnector(http),
@@ -47,6 +61,7 @@ class DeviceHubTest {
         MqttConnector(io),
         WakeOnLanConnector(io),
         TvSetup(context, secrets, SamsungConnector(http, io), WebOsConnector(io), AndroidTvConnector(FakeIdentity, io), FireTvConnector(FakeIdentity, io)),
+        ir,
     )
 
     // هوية بلا Keystore (لا تُستعمل في هذه الاختبارات)
@@ -119,5 +134,28 @@ class DeviceHubTest {
         val r = hub.addMqtt("Cloud", "8.8.8.8", 1883, false, "t", "1", "0", "", "") as LinkResult.Ready
         hub.confirm(r.link, r.remotes)
         assertThat(hub.power(hub.devices.first().single().id, true)).isEqualTo(ActionResult.Failed(RunReason.URL_NOT_ALLOWED))
+    }
+
+    @Test fun infraredRemoteSendsButtonsWithoutNetwork() = runBlocking {
+        // الأشعة لا تحتاج إذن الشبكة المحلية
+        shadowOf(ApplicationProvider.getApplicationContext<android.app.Application>()).denyPermissions(LocalNetwork.PERMISSION)
+        val remote = ir.search("samsung tv").first()
+        val r = ir.add(remote.id) as LinkResult.Ready
+        hub.confirm(r.link, r.remotes)
+        val tv = hub.devices.first().single()
+        assertThat(tv.platform).isEqualTo(Platform.IR)
+        assertThat(tv.kind).isEqualTo(DeviceKind.TV)
+        assertThat(hub.power(tv.id, true)).isEqualTo(ActionResult.Done)
+        assertThat(hub.setValue(tv.id, TvKey.ATTRIBUTE, "VOLUME_UP")).isEqualTo(ActionResult.Done)
+        assertThat(ir.buttons(tv.id)).contains("Mute")
+        assertThat(hub.setValue(tv.id, IrConnector.ATTR_BUTTON, "Mute")).isEqualTo(ActionResult.Done)
+        assertThat(hub.setValue(tv.id, IrConnector.ATTR_BUTTON, "No such button")).isEqualTo(ActionResult.Failed(RunReason.UNKNOWN))
+        assertThat(emitter.sent).hasSize(3)
+        assertThat(emitter.sent.first().frequency).isGreaterThan(30_000)
+    }
+
+    @Test fun infraredIsUnavailableWithoutEmitter() = runBlocking {
+        emitter.has = false
+        assertThat(ir.add(ir.search("tv").first().id)).isEqualTo(LinkResult.Unreachable)
     }
 }

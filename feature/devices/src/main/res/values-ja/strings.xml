@@ -86,4 +86,10 @@
     <string name="dv_k_ch_up">チャンネル +</string>
     <string name="dv_k_ch_down">チャンネル −</string>
     <string name="dv_k_play">再生/一時停止</string>
+    <string name="dv_p_ir">赤外線リモコン</string>
+    <string name="dv_g_ir">お使いの機器のリモコンを選んでください。コードはオープンなデータベースのもので、すべての機種に合うとは限りません。ボタンが反応しない場合は、同じメーカーの別の機種を試してください。</string>
+    <string name="dv_ir_search">メーカーまたは型番で検索</string>
+    <string name="dv_ir_none">一致するリモコンがありません。メーカー名だけで試してください。</string>
+    <string name="dv_ir_aim">スマートフォンの上端を機器に向けてください。</string>
+    <string name="dv_e_ir">何も送信されませんでした。スマートフォンを機器に向けてもう一度お試しください。</string>
 </resources>

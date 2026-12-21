@@ -86,4 +86,10 @@
     <string name="dv_k_ch_up">Ch +</string>
     <string name="dv_k_ch_down">Ch −</string>
     <string name="dv_k_play">Putar/Jeda</string>
+    <string name="dv_p_ir">Remote inframerah</string>
+    <string name="dv_g_ir">Pilih remote perangkat Anda. Kode berasal dari database terbuka dan mungkin tidak cocok untuk semua model: jika tombol tidak berfungsi, coba model lain dari merek yang sama.</string>
+    <string name="dv_ir_search">Cari menurut merek atau model</string>
+    <string name="dv_ir_none">Tidak ada remote yang cocok. Coba nama mereknya saja.</string>
+    <string name="dv_ir_aim">Arahkan bagian atas ponsel ke perangkat.</string>
+    <string name="dv_e_ir">Tidak ada yang terkirim. Arahkan ponsel ke perangkat dan coba lagi.</string>
 </resources>

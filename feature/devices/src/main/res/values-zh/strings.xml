@@ -86,4 +86,10 @@
     <string name="dv_k_ch_up">频道 +</string>
     <string name="dv_k_ch_down">频道 −</string>
     <string name="dv_k_play">播放/暂停</string>
+    <string name="dv_p_ir">红外遥控器</string>
+    <string name="dv_g_ir">选择你的设备的遥控器。代码来自开放数据库，可能不适用于所有型号：如果某个按钮没有反应，请尝试同一品牌的其他型号。</string>
+    <string name="dv_ir_search">按品牌或型号搜索</string>
+    <string name="dv_ir_none">没有匹配的遥控器。请只输入品牌名称。</string>
+    <string name="dv_ir_aim">将手机顶部对准设备。</string>
+    <string name="dv_e_ir">未发送任何信号。请将手机对准设备后重试。</string>
 </resources>

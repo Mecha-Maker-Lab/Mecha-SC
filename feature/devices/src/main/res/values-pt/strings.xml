@@ -86,4 +86,10 @@
     <string name="dv_k_ch_up">Canal +</string>
     <string name="dv_k_ch_down">Canal −</string>
     <string name="dv_k_play">Reproduzir/Pausar</string>
+    <string name="dv_p_ir">Controle infravermelho</string>
+    <string name="dv_g_ir">Escolha o controle do seu aparelho. Os códigos vêm de um banco de dados aberto e podem não servir para todos os modelos: se um botão não funcionar, tente outro modelo da mesma marca.</string>
+    <string name="dv_ir_search">Pesquisar por marca ou modelo</string>
+    <string name="dv_ir_none">Nenhum controle corresponde. Tente só o nome da marca.</string>
+    <string name="dv_ir_aim">Aponte a parte de cima do telefone para o aparelho.</string>
+    <string name="dv_e_ir">Nada foi enviado. Aponte o telefone para o aparelho e tente de novo.</string>
 </resources>

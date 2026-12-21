@@ -86,4 +86,10 @@
     <string name="dv_k_ch_up">Ch +</string>
     <string name="dv_k_ch_down">Ch −</string>
     <string name="dv_k_play">Lecture/Pause</string>
+    <string name="dv_p_ir">Télécommande infrarouge</string>
+    <string name="dv_g_ir">Choisissez la télécommande de votre appareil. Les codes viennent d’une base ouverte et peuvent ne pas convenir à tous les modèles : si un bouton ne fait rien, essayez un autre modèle de la même marque.</string>
+    <string name="dv_ir_search">Rechercher par marque ou modèle</string>
+    <string name="dv_ir_none">Aucune télécommande ne correspond. Essayez seulement le nom de la marque.</string>
+    <string name="dv_ir_aim">Pointez le haut du téléphone vers l’appareil.</string>
+    <string name="dv_e_ir">Rien n’a été envoyé. Pointez le téléphone vers l’appareil et réessayez.</string>
 </resources>

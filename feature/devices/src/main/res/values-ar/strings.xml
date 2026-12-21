@@ -85,4 +85,10 @@
     <string name="dv_k_ch_up">قناة +</string>
     <string name="dv_k_ch_down">قناة −</string>
     <string name="dv_k_play">تشغيل/إيقاف مؤقت</string>
+    <string name="dv_p_ir">ريموت الأشعة تحت الحمراء</string>
+    <string name="dv_g_ir">اختر ريموت جهازك. الأكواد من قاعدة بيانات مفتوحة وقد لا تطابق كل طراز: إن لم يستجب زر، جرّب طرازًا آخر من الشركة نفسها.</string>
+    <string name="dv_ir_search">ابحث بالشركة أو الطراز</string>
+    <string name="dv_ir_none">لا يوجد ريموت مطابق. جرّب اسم الشركة فقط.</string>
+    <string name="dv_ir_aim">وجّه أعلى الهاتف نحو الجهاز.</string>
+    <string name="dv_e_ir">لم يُرسل شيء. وجّه الهاتف نحو الجهاز وحاول مرة أخرى.</string>
 </resources>

@@ -86,4 +86,10 @@
     <string name="dv_k_ch_up">Kanal +</string>
     <string name="dv_k_ch_down">Kanal −</string>
     <string name="dv_k_play">Oynat/Duraklat</string>
+    <string name="dv_p_ir">Kızılötesi kumanda</string>
+    <string name="dv_g_ir">Cihazınızın kumandasını seçin. Kodlar açık bir veritabanından gelir ve her modele uymayabilir: bir düğme çalışmazsa aynı markanın başka bir modelini deneyin.</string>
+    <string name="dv_ir_search">Marka veya modele göre ara</string>
+    <string name="dv_ir_none">Eşleşen kumanda yok. Yalnızca marka adını deneyin.</string>
+    <string name="dv_ir_aim">Telefonun üst kısmını cihaza doğrultun.</string>
+    <string name="dv_e_ir">Hiçbir şey gönderilmedi. Telefonu cihaza doğrultup yeniden deneyin.</string>
 </resources>

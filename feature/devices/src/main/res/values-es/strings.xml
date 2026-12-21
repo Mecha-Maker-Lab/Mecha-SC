@@ -86,4 +86,10 @@
     <string name="dv_k_ch_up">Canal +</string>
     <string name="dv_k_ch_down">Canal −</string>
     <string name="dv_k_play">Reproducir/Pausa</string>
+    <string name="dv_p_ir">Mando infrarrojo</string>
+    <string name="dv_g_ir">Elige el mando de tu dispositivo. Los códigos vienen de una base de datos abierta y puede que no sirvan para todos los modelos: si un botón no hace nada, prueba otro modelo de la misma marca.</string>
+    <string name="dv_ir_search">Buscar por marca o modelo</string>
+    <string name="dv_ir_none">Ningún mando coincide. Prueba solo con el nombre de la marca.</string>
+    <string name="dv_ir_aim">Apunta la parte superior del teléfono al dispositivo.</string>
+    <string name="dv_e_ir">No se envió nada. Apunta el teléfono al dispositivo e inténtalo de nuevo.</string>
 </resources>

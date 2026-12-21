@@ -1,6 +1,7 @@
 package com.mmlab.supercontroller.core.devices
 
 import android.content.Context
+import com.mmlab.supercontroller.core.devices.ir.IrConnector
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.automation.RunReason
 import com.mmlab.supercontroller.core.domain.automation.TriggerEvent
@@ -36,11 +37,12 @@ class DeviceHubImpl @Inject constructor(
     mqtt: MqttConnector,
     wol: WakeOnLanConnector,
     tvs: TvSetup,
+    ir: IrConnector,
 ) : DeviceHub {
     private val hueConnector = hue
     private val haConnector = ha
     private val connectors: Map<Platform, Connector> =
-        (listOf(hue, ha, roku, mqtt, wol) + tvs.connectors).associateBy { it.platform }
+        (listOf(hue, ha, roku, mqtt, wol, ir) + tvs.connectors).associateBy { it.platform }
 
     /** حالة التشغيل المعروفة لكل جهاز، والأجهزة التي لم تُجب في آخر تحديث. */
     private val power = MutableStateFlow<Map<String, Boolean?>>(emptyMap())
@@ -120,8 +122,8 @@ class DeviceHubImpl @Inject constructor(
         }
     }
 
-    /** Home Assistant عبر HTTPS عام لا يحتاج إذن الشبكة المحلية؛ كل ما عداه محلي. */
-    private fun needsLan(link: Link) = !(link.platform == Platform.HOME_ASSISTANT && link.host.startsWith("https://", true))
+    /** Home Assistant عبر HTTPS عام والأشعة تحت الحمراء لا يحتاجان إذن الشبكة المحلية؛ كل ما عداهما محلي. */
+    private fun needsLan(link: Link) = link.platform != Platform.IR && !(link.platform == Platform.HOME_ASSISTANT && link.host.startsWith("https://", true))
 
     // ——— الإعداد والاقتران (من شاشة الأجهزة) ———
 

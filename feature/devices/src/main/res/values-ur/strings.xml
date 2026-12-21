@@ -86,4 +86,10 @@
     <string name="dv_k_ch_up">چینل +</string>
     <string name="dv_k_ch_down">چینل −</string>
     <string name="dv_k_play">چلائیں/روکیں</string>
+    <string name="dv_p_ir">انفراریڈ ریموٹ</string>
+    <string name="dv_g_ir">اپنے آلے کا ریموٹ منتخب کریں۔ کوڈ ایک کھلے ڈیٹا بیس سے ہیں اور ہو سکتا ہے ہر ماڈل سے میل نہ کھائیں: اگر کوئی بٹن کام نہ کرے تو اسی کمپنی کا دوسرا ماڈل آزمائیں۔</string>
+    <string name="dv_ir_search">کمپنی یا ماڈل سے تلاش کریں</string>
+    <string name="dv_ir_none">کوئی ریموٹ نہیں ملا۔ صرف کمپنی کا نام آزمائیں۔</string>
+    <string name="dv_ir_aim">فون کا اوپری حصہ آلے کی طرف کریں۔</string>
+    <string name="dv_e_ir">کچھ نہیں بھیجا گیا۔ فون کو آلے کی طرف کر کے دوبارہ کوشش کریں۔</string>
 </resources>
