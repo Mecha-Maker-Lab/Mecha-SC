@@ -92,4 +92,16 @@
     <string name="dv_ir_none">一致するリモコンがありません。メーカー名だけで試してください。</string>
     <string name="dv_ir_aim">スマートフォンの上端を機器に向けてください。</string>
     <string name="dv_e_ir">何も送信されませんでした。スマートフォンを機器に向けてもう一度お試しください。</string>
+    <string name="dv_p_ble">Bluetooth機器</string>
+    <string name="dv_g_ble">システムの画面から機器を選んでください。鳴らせるタグ（Find Me）や、Bluetooth規格で電池残量・温度・湿度を送るセンサーに対応しています。位置情報へのアクセスは不要です。</string>
+    <string name="dv_ble_choose">機器を選択</string>
+    <string name="dv_ble_connecting">機器に接続しています…</string>
+    <string name="dv_ring">鳴らす</string>
+    <string name="dv_silence">止める</string>
+    <string name="dv_r_temperature">%1$s °C</string>
+    <string name="dv_r_humidity">湿度 %1$s%%</string>
+    <string name="dv_r_battery">電池 %1$s%%</string>
+    <string name="dv_e_no_gatt">この機器には、アプリが使える標準のBluetooth機能（アラート、電池、温度）がありません。</string>
+    <string name="dv_e_bluetooth">機器の一覧を開けないか、機器に接続できませんでした。Bluetoothをオンにし、機器を近づけてもう一度お試しください。</string>
+    <string name="dv_e_ble_permission">接続するには付近のデバイスへのアクセスを許可してください。</string>
 </resources>

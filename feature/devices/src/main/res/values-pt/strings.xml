@@ -92,4 +92,16 @@
     <string name="dv_ir_none">Nenhum controle corresponde. Tente só o nome da marca.</string>
     <string name="dv_ir_aim">Aponte a parte de cima do telefone para o aparelho.</string>
     <string name="dv_e_ir">Nada foi enviado. Aponte o telefone para o aparelho e tente de novo.</string>
+    <string name="dv_p_ble">Dispositivo Bluetooth</string>
+    <string name="dv_g_ble">Escolha o dispositivo na janela do sistema. Funciona com etiquetas que tocam (Find Me) e sensores que informam bateria, temperatura ou umidade pelo padrão Bluetooth. Não precisa de acesso à localização.</string>
+    <string name="dv_ble_choose">Escolher dispositivo</string>
+    <string name="dv_ble_connecting">Conectando ao dispositivo…</string>
+    <string name="dv_ring">Tocar</string>
+    <string name="dv_silence">Silenciar</string>
+    <string name="dv_r_temperature">%1$s °C</string>
+    <string name="dv_r_humidity">Umidade %1$s%%</string>
+    <string name="dv_r_battery">Bateria %1$s%%</string>
+    <string name="dv_e_no_gatt">Este dispositivo não tem recursos Bluetooth padrão que o app possa usar (alerta, bateria ou temperatura).</string>
+    <string name="dv_e_bluetooth">Não foi possível abrir a lista de dispositivos nem alcançar o dispositivo. Ative o Bluetooth, deixe o dispositivo perto e tente de novo.</string>
+    <string name="dv_e_ble_permission">Permita o acesso a dispositivos próximos para se conectar.</string>
 </resources>

@@ -225,4 +225,12 @@
     <string name="ed_k_ch_up">قناة +</string>
     <string name="ed_k_ch_down">قناة −</string>
     <string name="ed_k_play">تشغيل/إيقاف مؤقت</string>
+    <string name="ed_ble_hint">ابحث عن المنارة وهي قريبة من الهاتف. اكتشاف المنارات يحتاج الوصول إلى الأجهزة القريبة والموقع الدقيق، ويُطلب الآن فقط. يعمل الاكتشاف ما دامت الأتمتة تعمل؛ وبعد إعادة تشغيل الهاتف افتح التطبيق مرة.</string>
+    <string name="ed_ble_search">ابحث عن المنارات</string>
+    <string name="ed_ble_searching">جارٍ البحث…</string>
+    <string name="ed_ble_none">لم تُعثر على منارات بعد. قرّب المنارة وابحث مرة أخرى.</string>
+    <string name="ed_ble_denied">بدون هذه الأذونات لا يستطيع الهاتف اكتشاف المنارات.</string>
+    <string name="ed_ble_signal">الإشارة %1$d dBm</string>
+    <string name="ed_ble_near">تقترب</string>
+    <string name="ed_ble_far">تبتعد</string>
 </resources>

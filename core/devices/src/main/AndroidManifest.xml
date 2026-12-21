@@ -9,4 +9,13 @@
     <!-- الأشعة تحت الحمراء: إذن عادي، والميزة اختيارية فلا يُستبعد هاتف بلا باعث -->
     <uses-permission android:name="android.permission.TRANSMIT_IR" />
     <uses-feature android:name="android.hardware.consumerir" android:required="false" />
+    <!-- Bluetooth LE: الاتصال بجهاز اختاره المستخدم من نافذة النظام (CompanionDeviceManager) -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- البحث عن المنارات لمُشغِّل القرب فقط: بلا neverForLocation لأنها تُرشِّح المنارات، فيلزم الموقع الدقيق (يُطلب عند إنشاء المُشغِّل) -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <uses-feature android:name="android.software.companion_device_setup" android:required="false" />
 </manifest>

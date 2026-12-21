@@ -91,4 +91,16 @@
     <string name="dv_ir_none">لا يوجد ريموت مطابق. جرّب اسم الشركة فقط.</string>
     <string name="dv_ir_aim">وجّه أعلى الهاتف نحو الجهاز.</string>
     <string name="dv_e_ir">لم يُرسل شيء. وجّه الهاتف نحو الجهاز وحاول مرة أخرى.</string>
+    <string name="dv_p_ble">جهاز Bluetooth</string>
+    <string name="dv_g_ble">اختر الجهاز من نافذة النظام. يعمل مع العلامات التي ترنّ (Find Me) والمستشعرات التي ترسل البطارية أو الحرارة أو الرطوبة بمعيار Bluetooth. لا يلزم الوصول إلى الموقع.</string>
+    <string name="dv_ble_choose">اختر الجهاز</string>
+    <string name="dv_ble_connecting">جارٍ الاتصال بالجهاز…</string>
+    <string name="dv_ring">رنين</string>
+    <string name="dv_silence">إسكات</string>
+    <string name="dv_r_temperature">%1$s °م</string>
+    <string name="dv_r_humidity">الرطوبة %1$s%%</string>
+    <string name="dv_r_battery">البطارية %1$s%%</string>
+    <string name="dv_e_no_gatt">هذا الجهاز لا يحوي ميزات Bluetooth قياسية يستخدمها التطبيق (تنبيه أو بطارية أو حرارة).</string>
+    <string name="dv_e_bluetooth">تعذّر فتح قائمة الأجهزة أو الوصول إلى الجهاز. شغّل Bluetooth وقرّب الجهاز وحاول مرة أخرى.</string>
+    <string name="dv_e_ble_permission">اسمح بالوصول إلى الأجهزة القريبة للاتصال به.</string>
 </resources>

@@ -92,4 +92,16 @@
     <string name="dv_ir_none">Tidak ada remote yang cocok. Coba nama mereknya saja.</string>
     <string name="dv_ir_aim">Arahkan bagian atas ponsel ke perangkat.</string>
     <string name="dv_e_ir">Tidak ada yang terkirim. Arahkan ponsel ke perangkat dan coba lagi.</string>
+    <string name="dv_p_ble">Perangkat Bluetooth</string>
+    <string name="dv_g_ble">Pilih perangkat dari jendela sistem. Berfungsi dengan tag yang berbunyi (Find Me) dan sensor yang melaporkan baterai, suhu, atau kelembapan dengan standar Bluetooth. Tidak perlu akses lokasi.</string>
+    <string name="dv_ble_choose">Pilih perangkat</string>
+    <string name="dv_ble_connecting">Menghubungkan ke perangkat…</string>
+    <string name="dv_ring">Bunyikan</string>
+    <string name="dv_silence">Senyapkan</string>
+    <string name="dv_r_temperature">%1$s °C</string>
+    <string name="dv_r_humidity">Kelembapan %1$s%%</string>
+    <string name="dv_r_battery">Baterai %1$s%%</string>
+    <string name="dv_e_no_gatt">Perangkat ini tidak punya fitur Bluetooth standar yang dapat digunakan aplikasi (peringatan, baterai, atau suhu).</string>
+    <string name="dv_e_bluetooth">Tidak dapat membuka daftar perangkat atau menjangkau perangkat. Aktifkan Bluetooth, dekatkan perangkat, lalu coba lagi.</string>
+    <string name="dv_e_ble_permission">Izinkan akses ke perangkat di sekitar untuk terhubung.</string>
 </resources>

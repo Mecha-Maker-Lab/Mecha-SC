@@ -226,4 +226,12 @@
     <string name="ed_k_ch_up">Ch +</string>
     <string name="ed_k_ch_down">Ch −</string>
     <string name="ed_k_play">Lecture/Pause</string>
+    <string name="ed_ble_hint">Recherchez la balise lorsqu’elle est près du téléphone. La détection des balises nécessite l’accès aux appareils à proximité et à la position précise, demandé uniquement maintenant. La détection fonctionne tant que les automatisations tournent ; après un redémarrage du téléphone, ouvrez l’application une fois.</string>
+    <string name="ed_ble_search">Rechercher des balises</string>
+    <string name="ed_ble_searching">Recherche…</string>
+    <string name="ed_ble_none">Aucune balise trouvée pour l’instant. Rapprochez la balise et relancez la recherche.</string>
+    <string name="ed_ble_denied">Sans ces autorisations, le téléphone ne peut pas détecter les balises.</string>
+    <string name="ed_ble_signal">Signal %1$d dBm</string>
+    <string name="ed_ble_near">S’approche</string>
+    <string name="ed_ble_far">S’éloigne</string>
 </resources>

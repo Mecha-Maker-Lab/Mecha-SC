@@ -3,6 +3,10 @@
 
 package com.mmlab.supercontroller.feature.automations
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -17,6 +21,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
@@ -27,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,11 +49,13 @@ import com.mmlab.supercontroller.core.domain.automation.SunEventType
 import com.mmlab.supercontroller.core.domain.automation.Trigger
 import com.mmlab.supercontroller.core.domain.automation.VolumeStream
 import com.mmlab.supercontroller.core.domain.control.ControlMethod
+import com.mmlab.supercontroller.core.domain.devices.BeaconSighting
 import com.mmlab.supercontroller.core.domain.devices.Device
 import com.mmlab.supercontroller.core.domain.devices.DeviceKind
 import com.mmlab.supercontroller.core.domain.devices.Scene
 import com.mmlab.supercontroller.core.domain.devices.TvKey
 import com.mmlab.supercontroller.core.domain.repo.QuickMode
+import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.PlainItem
 import com.mmlab.supercontroller.designsystem.format.latinString
 import com.mmlab.supercontroller.designsystem.theme.Oz
@@ -207,6 +215,7 @@ fun TriggerForm(
     apps: List<LaunchableApp>,
     devices: List<PairedDevice>,
     home: List<Device>,
+    beacons: BeaconSearch,
     onDone: (Trigger) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -222,6 +231,7 @@ fun TriggerForm(
     var app by remember { mutableStateOf<String?>(null) }
     var homeDevice by remember { mutableStateOf<Device?>(null) }
     var on by remember { mutableStateOf(true) }
+    var beacon by remember { mutableStateOf<String?>(null) }
     val build: () -> Trigger? = {
         when (kind) {
             TriggerKind.TIME -> Trigger.TimeOfDay(hour.toInt(), minute.toInt(), days)
@@ -255,7 +265,7 @@ fun TriggerForm(
             // حالة التشغيل هي ما تبلّغ عنه كل المنصات
             TriggerKind.DEVICE -> homeDevice?.let { Trigger.DeviceState(it.id, POWER, if (on) "on" else "off") }
 
-            TriggerKind.BLE -> null
+            TriggerKind.BLE -> beacon?.let { Trigger.BleProximity(it, on) }
         }
     }
     FormDialog(kind.label, onDismiss, onDone, build) {
@@ -301,7 +311,10 @@ fun TriggerForm(
                 Choice(listOf(true, false), on, { stringResource(if (it) R.string.ed_turns_on else R.string.ed_turns_off) }) { on = it }
             }
 
-            TriggerKind.BLE -> Text(stringResource(R.string.ed_needs_device), color = Oz.colors.inkMuted)
+            TriggerKind.BLE -> {
+                BeaconPicker(beacons, beacon) { beacon = it }
+                Choice(listOf(true, false), on, { stringResource(if (it) R.string.ed_ble_near else R.string.ed_ble_far) }) { on = it }
+            }
 
             else -> Text(stringResource(R.string.ed_no_options), color = Oz.colors.inkMuted)
         }
@@ -529,6 +542,43 @@ private fun HomeDevicePicker(devices: List<Device>, selected: String?, onPick: (
         PlainItem(Modifier.fillMaxWidth(), onClick = { onPick(d) }) {
             RadioButton(selected = d.id == selected, onClick = null)
             Text(if (d.room.isBlank()) d.name else "${d.name} · ${d.room}", Modifier.padding(start = Spacing.sm), color = Oz.colors.ink)
+        }
+    }
+}
+
+/** المنارات القريبة وزر البحث عنها. */
+data class BeaconSearch(val found: List<BeaconSighting>, val scanning: Boolean, val onScan: () -> Unit)
+
+/** أذونات البحث عن المنارات: البحث عن الأجهزة القريبة (Android 12+) والموقع الدقيق، تُطلب هنا فقط. */
+private val BEACON_PERMISSIONS = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.ACCESS_FINE_LOCATION)
+} else {
+    arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+}
+
+@Composable
+private fun BeaconPicker(search: BeaconSearch, selected: String?, onPick: (String) -> Unit) {
+    var denied by rememberSaveable { mutableStateOf(false) }
+    val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+        denied = !granted.values.all { it }
+        if (!denied) search.onScan()
+    }
+    Text(stringResource(R.string.ed_ble_hint), color = Oz.colors.inkMuted)
+    PillButton(
+        stringResource(if (search.scanning) R.string.ed_ble_searching else R.string.ed_ble_search),
+        { permissions.launch(BEACON_PERMISSIONS) },
+        filled = false,
+        enabled = !search.scanning,
+    )
+    if (denied) Text(stringResource(R.string.ed_ble_denied), color = Oz.colors.error)
+    if (!search.scanning && search.found.isEmpty() && !denied) Text(stringResource(R.string.ed_ble_none), color = Oz.colors.inkMuted)
+    search.found.forEach { b ->
+        PlainItem(Modifier.fillMaxWidth(), onClick = { onPick(b.id) }) {
+            RadioButton(selected = b.id == selected, onClick = null)
+            Column(Modifier.padding(start = Spacing.sm)) {
+                Text(b.name, color = Oz.colors.ink)
+                Text(latinString(R.string.ed_ble_signal, b.rssi), style = MaterialTheme.typography.bodySmall, color = Oz.colors.inkMuted)
+            }
         }
     }
 }

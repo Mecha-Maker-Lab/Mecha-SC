@@ -57,7 +57,7 @@ class AutomationRuntime @Inject constructor(
         notifier.ensureChannels()
         repo.automations.onEach { list ->
             planner.rescheduleAll()
-            AutomationService.sync(context, needsMonitoring(list))
+            AutomationService.sync(context, needsMonitoring(list), beacons(list).isNotEmpty())
             // الويدجت يعرض أسماء الأتمتات: يُحدَّث عند أي تعديل أو حذف
             surfaces.refresh()
         }.launchIn(scope)
@@ -76,6 +76,12 @@ class AutomationRuntime @Inject constructor(
                 .flatMapLatest { needed -> if (needed) d.events else emptyFlow() }
                 .onEach { hub.dispatch(it) }
                 .launchIn(scope)
+            // المنارات تُراقب فقط ما دامت أتمتة مفعّلة تعتمد عليها، وبمرشحات لمعرّفاتها وحدها
+            repo.automations.map { beacons(it) }
+                .distinctUntilChanged()
+                .flatMapLatest { ids -> if (ids.isEmpty()) emptyFlow() else d.proximity(ids) }
+                .onEach { hub.dispatch(it) }
+                .launchIn(scope)
         }
         scope.launch { history.purgeOlderThan(System.currentTimeMillis() - HISTORY_MS) }
     }
@@ -83,7 +89,7 @@ class AutomationRuntime @Inject constructor(
     suspend fun refresh(fromBoot: Boolean) {
         start()
         planner.rescheduleAll()
-        if (fromBoot) AutomationService.sync(context, needsMonitoring(repo.all()))
+        if (fromBoot) repo.all().let { AutomationService.sync(context, needsMonitoring(it), beacons(it).isNotEmpty()) }
     }
 
     companion object {
@@ -94,11 +100,14 @@ class AutomationRuntime @Inject constructor(
         fun needsMonitoring(list: List<Automation>): Boolean = list.any { a ->
             a.enabled && when (a.trigger) {
                 is Trigger.BluetoothDevice, is Trigger.WifiNetwork, is Trigger.Charging, is Trigger.Battery,
-                is Trigger.Screen, Trigger.IncomingCall, is Trigger.DeviceState,
+                is Trigger.Screen, Trigger.IncomingCall, is Trigger.DeviceState, is Trigger.BleProximity,
                 -> true
 
                 else -> false
             }
         }
+
+        /** معرّفات المنارات في الأتمتات المفعّلة. */
+        fun beacons(list: List<Automation>): Set<String> = list.filter { it.enabled }.mapNotNull { (it.trigger as? Trigger.BleProximity)?.beaconId }.toSet()
     }
 }

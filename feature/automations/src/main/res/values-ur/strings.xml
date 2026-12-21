@@ -226,4 +226,12 @@
     <string name="ed_k_ch_up">چینل +</string>
     <string name="ed_k_ch_down">چینل −</string>
     <string name="ed_k_play">چلائیں/روکیں</string>
+    <string name="ed_ble_hint">بیکن کو اس وقت تلاش کریں جب وہ فون کے قریب ہو۔ بیکن کا پتہ لگانے کے لیے قریبی آلات اور درست مقام تک رسائی چاہیے، جو صرف ابھی مانگی جاتی ہے۔ پتہ لگانا آٹومیشن چلنے تک جاری رہتا ہے؛ فون دوبارہ شروع کرنے کے بعد ایپ ایک بار کھولیں۔</string>
+    <string name="ed_ble_search">بیکن تلاش کریں</string>
+    <string name="ed_ble_searching">تلاش جاری ہے…</string>
+    <string name="ed_ble_none">ابھی تک کوئی بیکن نہیں ملا۔ بیکن قریب لائیں اور دوبارہ تلاش کریں۔</string>
+    <string name="ed_ble_denied">ان اجازتوں کے بغیر فون بیکن کا پتہ نہیں لگا سکتا۔</string>
+    <string name="ed_ble_signal">سگنل %1$d dBm</string>
+    <string name="ed_ble_near">قریب آئے</string>
+    <string name="ed_ble_far">دور جائے</string>
 </resources>

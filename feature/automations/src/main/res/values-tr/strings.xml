@@ -226,4 +226,12 @@
     <string name="ed_k_ch_up">Kanal +</string>
     <string name="ed_k_ch_down">Kanal −</string>
     <string name="ed_k_play">Oynat/Duraklat</string>
+    <string name="ed_ble_hint">İşaretçiyi telefona yakınken arayın. İşaretçileri algılamak yakındaki cihazlara ve hassas konuma erişim gerektirir; yalnızca şimdi istenir. Algılama otomasyonlar çalıştığı sürece çalışır; telefonu yeniden başlattıktan sonra uygulamayı bir kez açın.</string>
+    <string name="ed_ble_search">İşaretçi ara</string>
+    <string name="ed_ble_searching">Aranıyor…</string>
+    <string name="ed_ble_none">Henüz işaretçi bulunamadı. İşaretçiyi yaklaştırıp yeniden arayın.</string>
+    <string name="ed_ble_denied">Bu izinler olmadan telefon işaretçileri algılayamaz.</string>
+    <string name="ed_ble_signal">Sinyal %1$d dBm</string>
+    <string name="ed_ble_near">Yaklaşınca</string>
+    <string name="ed_ble_far">Uzaklaşınca</string>
 </resources>

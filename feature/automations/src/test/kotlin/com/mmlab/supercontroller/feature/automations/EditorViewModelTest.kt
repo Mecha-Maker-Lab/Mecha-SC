@@ -8,6 +8,7 @@ import com.mmlab.supercontroller.core.domain.automation.Automation
 import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
 import com.mmlab.supercontroller.core.domain.automation.Trigger
 import com.mmlab.supercontroller.core.domain.automation.TriggerEvent
+import com.mmlab.supercontroller.core.domain.devices.BeaconSighting
 import com.mmlab.supercontroller.core.domain.devices.Device
 import com.mmlab.supercontroller.core.domain.devices.DeviceHub
 import com.mmlab.supercontroller.core.domain.devices.DeviceKind
@@ -18,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -41,6 +43,8 @@ class EditorViewModelTest {
         override suspend fun refresh() {
             refreshed = true
         }
+        override fun scanBeacons() =
+            flowOf(BeaconSighting("ibeacon:x:1:1", "Far", -90), BeaconSighting("mac:AA", "Keys", -50), BeaconSighting("ibeacon:x:1:1", "Far", -70))
     }
     private val saved = mutableListOf<Automation>()
     private val repo = object : AutomationRepository {
@@ -88,5 +92,18 @@ class EditorViewModelTest {
         vm.onEvent(EditorEvent.Save)
         assertThat(vm.uiState.value.errors).containsExactly("trigger")
         assertThat(saved).isEmpty()
+    }
+
+    @Test fun beaconSearchListsEachBeaconOnceStrongestFirst() {
+        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.of(hub))
+        vm.onEvent(EditorEvent.ScanBeacons)
+        val s = vm.uiState.value
+        assertThat(s.scanningBeacons).isFalse()
+        assertThat(s.beacons.map { it.id to it.rssi }).containsExactly("mac:AA" to -50, "ibeacon:x:1:1" to -70).inOrder()
+        vm.onEvent(EditorEvent.Name("Home"))
+        vm.onEvent(EditorEvent.SetTrigger(Trigger.BleProximity("mac:AA", near = true)))
+        vm.onEvent(EditorEvent.AddAction(Action.RunScene("h/relax"), 0))
+        vm.onEvent(EditorEvent.Save)
+        assertThat(saved.single().trigger).isEqualTo(Trigger.BleProximity("mac:AA", near = true))
     }
 }

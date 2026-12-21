@@ -92,4 +92,16 @@
     <string name="dv_ir_none">Eşleşen kumanda yok. Yalnızca marka adını deneyin.</string>
     <string name="dv_ir_aim">Telefonun üst kısmını cihaza doğrultun.</string>
     <string name="dv_e_ir">Hiçbir şey gönderilmedi. Telefonu cihaza doğrultup yeniden deneyin.</string>
+    <string name="dv_p_ble">Bluetooth cihazı</string>
+    <string name="dv_g_ble">Cihazı sistem penceresinden seçin. Çalan etiketler (Find Me) ve pil, sıcaklık veya nemi Bluetooth standardıyla bildiren sensörlerle çalışır. Konum erişimi gerekmez.</string>
+    <string name="dv_ble_choose">Cihaz seç</string>
+    <string name="dv_ble_connecting">Cihaza bağlanılıyor…</string>
+    <string name="dv_ring">Çaldır</string>
+    <string name="dv_silence">Sustur</string>
+    <string name="dv_r_temperature">%1$s °C</string>
+    <string name="dv_r_humidity">Nem %%%1$s</string>
+    <string name="dv_r_battery">Pil %%%1$s</string>
+    <string name="dv_e_no_gatt">Bu cihazda uygulamanın kullanabileceği standart Bluetooth özelliği yok (uyarı, pil veya sıcaklık).</string>
+    <string name="dv_e_bluetooth">Cihaz listesi açılamadı veya cihaza ulaşılamadı. Bluetooth’u açın, cihazı yakın tutun ve yeniden deneyin.</string>
+    <string name="dv_e_ble_permission">Bağlanmak için yakındaki cihazlara erişime izin verin.</string>
 </resources>

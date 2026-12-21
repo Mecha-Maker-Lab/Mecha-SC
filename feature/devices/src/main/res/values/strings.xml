@@ -91,4 +91,16 @@
     <string name="dv_ir_none">No remote matches. Try the brand name only.</string>
     <string name="dv_ir_aim">Point the top of the phone at the device.</string>
     <string name="dv_e_ir">Nothing was sent. Point the phone at the device and try again.</string>
+    <string name="dv_p_ble">Bluetooth device</string>
+    <string name="dv_g_ble">Choose the device from the system window. It works with tags that ring (Find Me) and sensors that report battery, temperature or humidity using the Bluetooth standard. No location access is needed.</string>
+    <string name="dv_ble_choose">Choose device</string>
+    <string name="dv_ble_connecting">Connecting to the device…</string>
+    <string name="dv_ring">Ring</string>
+    <string name="dv_silence">Silence</string>
+    <string name="dv_r_temperature">%1$s °C</string>
+    <string name="dv_r_humidity">Humidity %1$s%%</string>
+    <string name="dv_r_battery">Battery %1$s%%</string>
+    <string name="dv_e_no_gatt">This device has no standard Bluetooth features the app can use (alert, battery or temperature).</string>
+    <string name="dv_e_bluetooth">Could not open the device list or reach the device. Turn on Bluetooth, keep the device close and try again.</string>
+    <string name="dv_e_ble_permission">Allow access to nearby devices to connect to it.</string>
 </resources>

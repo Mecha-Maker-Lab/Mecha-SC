@@ -173,10 +173,23 @@ fun EditorScreen(state: EditorUiState, onEvent: (EditorEvent) -> Unit, onBack: (
         }
     }
     triggerForm?.let { k ->
-        TriggerForm(k, apps, devices, state.homeDevices, onDone = {
-            onEvent(EditorEvent.SetTrigger(it))
-            triggerForm = null
-        }, onDismiss = { triggerForm = null })
+        TriggerForm(
+            k,
+            apps,
+            devices,
+            state.homeDevices,
+            BeaconSearch(state.beacons, state.scanningBeacons) {
+                onEvent(EditorEvent.ScanBeacons)
+            },
+            onDone = {
+                onEvent(EditorEvent.SetTrigger(it))
+                triggerForm = null
+            },
+            onDismiss = {
+                onEvent(EditorEvent.StopBeacons)
+                triggerForm = null
+            },
+        )
     }
     conditionForm?.let { k ->
         ConditionForm(k, devices, onDone = {

@@ -1,6 +1,7 @@
 package com.mmlab.supercontroller.feature.devices
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -45,8 +46,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.supercontroller.core.devices.LocalNetwork
+import com.mmlab.supercontroller.core.devices.ble.BlePermissions
 import com.mmlab.supercontroller.core.domain.devices.Device
+import com.mmlab.supercontroller.core.domain.devices.DeviceKind
 import com.mmlab.supercontroller.core.domain.devices.Platform
+import com.mmlab.supercontroller.core.domain.devices.Readings
 import com.mmlab.supercontroller.core.domain.devices.TvKey
 import com.mmlab.supercontroller.designsystem.R as DsR
 import com.mmlab.supercontroller.designsystem.component.OzTopBar
@@ -68,9 +72,22 @@ fun DevicesRoute(onBack: () -> Unit, viewModel: DevicesViewModel = hiltViewModel
         pending?.takeIf { granted }?.let(viewModel::onEvent)
         pending = null
     }
+    // نافذة النظام لاختيار جهاز Bluetooth، ثم إذن الاتصال قبلها (Android 12+)
+    val chooser = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { r ->
+        BlePairing.chosen(r.data)?.let { viewModel.onEvent(DevicesEvent.BleChosen(it.address, it.name)) }
+    }
+    val openChooser = {
+        BlePairing.associate(context, { chooser.launch(IntentSenderRequest.Builder(it).build()) }) { viewModel.onEvent(DevicesEvent.BleFailed(false)) }
+    }
+    val connect = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+        if (granted.values.all { it }) openChooser() else viewModel.onEvent(DevicesEvent.BleFailed(true))
+    }
     DevicesScreen(state, onBack) { e ->
         val needsLan = e is DevicesEvent.Scan || e is DevicesEvent.Submit
-        if (needsLan && !LocalNetwork.granted(context)) {
+        if (e == DevicesEvent.BlePair) {
+            viewModel.onEvent(e)
+            if (BlePermissions.granted(context, BlePermissions.CONNECT)) openChooser() else connect.launch(BlePermissions.CONNECT)
+        } else if (needsLan && !LocalNetwork.granted(context)) {
             pending = e
             permission.launch(LocalNetwork.PERMISSION)
         } else {
@@ -118,8 +135,9 @@ fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEv
             item {
                 SectionTitle(stringResource(R.string.dv_add_manually))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                    // خيار الأشعة يظهر فقط إن كان للهاتف باعث
-                    (if (state.irAvailable) MANUAL + Platform.IR else MANUAL).forEach { p ->
+                    // خيارا الأشعة وBluetooth يظهران فقط إن دعمهما الهاتف
+                    val options = MANUAL + listOfNotNull(Platform.IR.takeIf { state.irAvailable }, Platform.BLE.takeIf { state.bleAvailable })
+                    options.forEach { p ->
                         PillButton(stringResource(platformName(p)), { onEvent(DevicesEvent.Add(p)) }, filled = false)
                     }
                 }
@@ -139,6 +157,7 @@ fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEv
         is Setup.TvRemote -> TvRemoteDialog(s.device, state.error, onEvent)
         is Setup.IrPick -> IrPickDialog(s, state.error, onEvent)
         is Setup.IrRemote -> IrRemoteDialog(s, state.error, onEvent)
+        Setup.Ble -> BleDialog(state.busy, state.error, onEvent)
         null -> Unit
     }
 }
@@ -154,8 +173,18 @@ private fun DeviceCard(d: Device, modifier: Modifier, onEvent: (DevicesEvent) ->
                     if (d.reachable) stringResource(platformName(d.platform)) else stringResource(R.string.dv_unreachable),
                     color = if (d.reachable) c.inkMuted else c.error,
                 )
+                readingsText(d.readings)?.let { Text(it, color = c.ink) }
             }
             when {
+                // مستشعر Bluetooth: قراءات فقط
+                d.platform == Platform.BLE && d.kind == DeviceKind.SENSOR -> Unit
+
+                // جهاز Bluetooth بالتنبيه الفوري: رنين لإيجاده
+                d.platform == Platform.BLE -> Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    PillButton(stringResource(R.string.dv_ring), { onEvent(DevicesEvent.Power(d, true)) }, filled = false)
+                    PillButton(stringResource(R.string.dv_silence), { onEvent(DevicesEvent.Power(d, false)) }, filled = false)
+                }
+
                 // Wake-on-LAN يشغّل فقط
                 d.platform == Platform.WAKE_ON_LAN -> PillButton(stringResource(R.string.dv_wake), { onEvent(DevicesEvent.Power(d, true)) }, filled = false)
 
@@ -173,6 +202,17 @@ private fun DeviceCard(d: Device, modifier: Modifier, onEvent: (DevicesEvent) ->
             }
         }
     }
+}
+
+/** سطر القراءات بوحداتها ولغة الواجهة؛ null إن لم توجد قراءات. */
+@Composable
+private fun readingsText(r: Map<String, String>): String? {
+    val parts = listOfNotNull(
+        r[Readings.TEMPERATURE]?.let { stringResource(R.string.dv_r_temperature, it) },
+        r[Readings.HUMIDITY]?.let { stringResource(R.string.dv_r_humidity, it) },
+        r[Readings.BATTERY]?.let { stringResource(R.string.dv_r_battery, it) },
+    )
+    return parts.takeIf { it.isNotEmpty() }?.joinToString(" · ")
 }
 
 /** الحقول لكل منصة: (المفتاح، النص، نوع لوحة المفاتيح، سري؟) */
@@ -331,6 +371,7 @@ private fun platformName(p: Platform) = when (p) {
     Platform.ANDROID_TV -> R.string.dv_p_atv
     Platform.FIRE_TV -> R.string.dv_p_fire
     Platform.IR -> R.string.dv_p_ir
+    Platform.BLE -> R.string.dv_p_ble
     else -> R.string.dv_p_other
 }
 
@@ -354,6 +395,26 @@ private fun errorText(e: SetupError) = when (e) {
     SetupError.INVALID -> R.string.dv_e_invalid
     SetupError.NEEDS_PERMISSION -> R.string.dv_e_permission
     SetupError.WRONG_CODE -> R.string.dv_e_code
+    SetupError.NO_GATT -> R.string.dv_e_no_gatt
+    SetupError.BLUETOOTH -> R.string.dv_e_bluetooth
+    SetupError.BLE_PERMISSION -> R.string.dv_e_ble_permission
+}
+
+@Composable
+private fun BleDialog(busy: Boolean, error: SetupError?, onEvent: (DevicesEvent) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onEvent(DevicesEvent.Dismiss) },
+        title = { Text(stringResource(R.string.dv_p_ble)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                Text(stringResource(R.string.dv_g_ble), color = Oz.colors.inkMuted)
+                if (busy) StatusLine(DsR.drawable.ic_info, stringResource(R.string.dv_ble_connecting), Oz.colors.ink)
+                error?.let { StatusLine(DsR.drawable.ic_warning, stringResource(errorText(it)), Oz.colors.error) }
+            }
+        },
+        confirmButton = { TextButton({ onEvent(DevicesEvent.BlePair) }, enabled = !busy) { Text(stringResource(R.string.dv_ble_choose)) } },
+        dismissButton = { TextButton({ onEvent(DevicesEvent.Dismiss) }) { Text(stringResource(R.string.dv_cancel)) } },
+    )
 }
 
 /** صفوف لوحة التلفاز: كل زر (المفتاح، النص). */

@@ -1,10 +1,12 @@
 package com.mmlab.supercontroller.core.automation
 
+import android.Manifest
 import android.bluetooth.BluetoothDevice
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.net.ConnectivityManager
 import android.net.Network
@@ -88,6 +90,24 @@ class AutomationService : LifecycleService() {
         runCatching { getSystemService(ConnectivityManager::class.java).registerNetworkCallback(request, wifiCallback) }
     }
 
+    /** مراقبة المنارات في الخلفية تحتاج نوع «موقع» للخدمة؛ يُضاف فقط مع إذن الموقع الدقيق، وإلا تبقى «استخدام خاص». */
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val wantsLocation = intent?.getBooleanExtra(EXTRA_LOCATION, false) == true &&
+            checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        if (wantsLocation && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            // البدء بنوع الموقع من الخلفية ممنوع؛ حينها تعمل المراقبة ما دام التطبيق ظاهرًا وتعود عند فتحه
+            runCatching {
+                ServiceCompat.startForeground(
+                    this,
+                    RunNotifier.SERVICE_ID,
+                    notifier.serviceNotification(0),
+                    FGS_TYPE or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION,
+                )
+            }
+        }
+        return super.onStartCommand(intent, flags, startId)
+    }
+
     private fun toEvent(i: Intent): TriggerEvent? = when (i.action) {
         BluetoothDevice.ACTION_ACL_CONNECTED, BluetoothDevice.ACTION_ACL_DISCONNECTED ->
             IntentCompat.getParcelableExtra(i, BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)?.let {
@@ -126,11 +146,12 @@ class AutomationService : LifecycleService() {
     companion object {
         private const val PERCENT = 100
         private const val UNKNOWN_SSID = "<unknown ssid>"
+        private const val EXTRA_LOCATION = "location"
         private val FGS_TYPE = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
 
         /** يشغّل الخدمة أو يوقفها حسب الحاجة. بدء خدمة مقدمة من الخلفية قد يُمنع؛ نعيد المحاولة عند فتح التطبيق. */
-        fun sync(context: Context, needed: Boolean) {
-            val intent = Intent(context, AutomationService::class.java)
+        fun sync(context: Context, needed: Boolean, beacons: Boolean = false) {
+            val intent = Intent(context, AutomationService::class.java).putExtra(EXTRA_LOCATION, beacons)
             if (needed) runCatching { ContextCompat.startForegroundService(context, intent) } else context.stopService(intent)
         }
     }

@@ -226,4 +226,12 @@
     <string name="ed_k_ch_up">频道 +</string>
     <string name="ed_k_ch_down">频道 −</string>
     <string name="ed_k_play">播放/暂停</string>
+    <string name="ed_ble_hint">请在信标靠近手机时搜索。检测信标需要访问附近设备和精确位置的权限，仅在此时请求。自动化运行期间会持续检测；手机重启后，请打开一次应用。</string>
+    <string name="ed_ble_search">搜索信标</string>
+    <string name="ed_ble_searching">正在搜索…</string>
+    <string name="ed_ble_none">尚未找到信标。请将信标靠近后重新搜索。</string>
+    <string name="ed_ble_denied">没有这些权限，手机无法检测信标。</string>
+    <string name="ed_ble_signal">信号 %1$d dBm</string>
+    <string name="ed_ble_near">靠近时</string>
+    <string name="ed_ble_far">远离时</string>
 </resources>

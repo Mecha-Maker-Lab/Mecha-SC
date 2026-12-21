@@ -2,6 +2,8 @@ package com.mmlab.supercontroller.core.devices.di
 
 import com.mmlab.supercontroller.core.devices.DeviceHubImpl
 import com.mmlab.supercontroller.core.devices.DevicesSyncSection
+import com.mmlab.supercontroller.core.devices.ble.AndroidGattOpener
+import com.mmlab.supercontroller.core.devices.ble.GattOpener
 import com.mmlab.supercontroller.core.devices.ir.ConsumerIrEmitter
 import com.mmlab.supercontroller.core.devices.ir.IrEmitter
 import com.mmlab.supercontroller.core.devices.net.KeystoreIdentity
@@ -29,4 +31,7 @@ abstract class DevicesModule {
 
     // باعث الأشعة تحت الحمراء في الهاتف
     @Binds abstract fun irEmitter(impl: ConsumerIrEmitter): IrEmitter
+
+    // اتصال GATT بأجهزة Bluetooth LE
+    @Binds abstract fun gattOpener(impl: AndroidGattOpener): GattOpener
 }

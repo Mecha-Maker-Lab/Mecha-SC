@@ -92,4 +92,16 @@
     <string name="dv_ir_none">کوئی ریموٹ نہیں ملا۔ صرف کمپنی کا نام آزمائیں۔</string>
     <string name="dv_ir_aim">فون کا اوپری حصہ آلے کی طرف کریں۔</string>
     <string name="dv_e_ir">کچھ نہیں بھیجا گیا۔ فون کو آلے کی طرف کر کے دوبارہ کوشش کریں۔</string>
+    <string name="dv_p_ble">بلوٹوتھ آلہ</string>
+    <string name="dv_g_ble">سسٹم کی ونڈو سے آلہ منتخب کریں۔ یہ بجنے والے ٹیگز (Find Me) اور بلوٹوتھ معیار سے بیٹری، درجہ حرارت یا نمی بتانے والے سینسرز کے ساتھ کام کرتا ہے۔ مقام تک رسائی کی ضرورت نہیں۔</string>
+    <string name="dv_ble_choose">آلہ منتخب کریں</string>
+    <string name="dv_ble_connecting">آلے سے جڑ رہا ہے…</string>
+    <string name="dv_ring">بجائیں</string>
+    <string name="dv_silence">خاموش کریں</string>
+    <string name="dv_r_temperature">%1$s °C</string>
+    <string name="dv_r_humidity">نمی %1$s%%</string>
+    <string name="dv_r_battery">بیٹری %1$s%%</string>
+    <string name="dv_e_no_gatt">اس آلے میں ایپ کے استعمال کے قابل کوئی معیاری بلوٹوتھ خصوصیت نہیں (الرٹ، بیٹری یا درجہ حرارت)۔</string>
+    <string name="dv_e_bluetooth">آلات کی فہرست نہیں کھل سکی یا آلے تک رسائی نہیں ہوئی۔ بلوٹوتھ آن کریں، آلہ قریب رکھیں اور دوبارہ کوشش کریں۔</string>
+    <string name="dv_e_ble_permission">جڑنے کے لیے قریبی آلات تک رسائی کی اجازت دیں۔</string>
 </resources>

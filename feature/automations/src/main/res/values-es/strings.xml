@@ -226,4 +226,12 @@
     <string name="ed_k_ch_up">Canal +</string>
     <string name="ed_k_ch_down">Canal −</string>
     <string name="ed_k_play">Reproducir/Pausa</string>
+    <string name="ed_ble_hint">Busca la baliza mientras está cerca del teléfono. Detectar balizas requiere acceso a dispositivos cercanos y a la ubicación precisa, que se pide solo ahora. La detección funciona mientras las automatizaciones están activas; tras reiniciar el teléfono, abre la app una vez.</string>
+    <string name="ed_ble_search">Buscar balizas</string>
+    <string name="ed_ble_searching">Buscando…</string>
+    <string name="ed_ble_none">Aún no se encontraron balizas. Acerca la baliza y busca de nuevo.</string>
+    <string name="ed_ble_denied">Sin estos permisos el teléfono no puede detectar balizas.</string>
+    <string name="ed_ble_signal">Señal %1$d dBm</string>
+    <string name="ed_ble_near">Se acerca</string>
+    <string name="ed_ble_far">Se aleja</string>
 </resources>

@@ -92,4 +92,16 @@
     <string name="dv_ir_none">Aucune télécommande ne correspond. Essayez seulement le nom de la marque.</string>
     <string name="dv_ir_aim">Pointez le haut du téléphone vers l’appareil.</string>
     <string name="dv_e_ir">Rien n’a été envoyé. Pointez le téléphone vers l’appareil et réessayez.</string>
+    <string name="dv_p_ble">Appareil Bluetooth</string>
+    <string name="dv_g_ble">Choisissez l’appareil dans la fenêtre du système. Fonctionne avec les balises qui sonnent (Find Me) et les capteurs qui indiquent la batterie, la température ou l’humidité selon la norme Bluetooth. Aucun accès à la position n’est nécessaire.</string>
+    <string name="dv_ble_choose">Choisir l’appareil</string>
+    <string name="dv_ble_connecting">Connexion à l’appareil…</string>
+    <string name="dv_ring">Sonner</string>
+    <string name="dv_silence">Silence</string>
+    <string name="dv_r_temperature">%1$s °C</string>
+    <string name="dv_r_humidity">Humidité %1$s %%</string>
+    <string name="dv_r_battery">Batterie %1$s %%</string>
+    <string name="dv_e_no_gatt">Cet appareil n’a aucune fonction Bluetooth standard utilisable par l’application (alerte, batterie ou température).</string>
+    <string name="dv_e_bluetooth">Impossible d’ouvrir la liste des appareils ou de joindre l’appareil. Activez le Bluetooth, gardez l’appareil à proximité et réessayez.</string>
+    <string name="dv_e_ble_permission">Autorisez l’accès aux appareils à proximité pour vous y connecter.</string>
 </resources>

@@ -7,6 +7,7 @@ import com.mmlab.supercontroller.core.devices.Discovery
 import com.mmlab.supercontroller.core.devices.Found
 import com.mmlab.supercontroller.core.devices.Link
 import com.mmlab.supercontroller.core.devices.LinkResult
+import com.mmlab.supercontroller.core.devices.PhoneConnectors
 import com.mmlab.supercontroller.core.devices.Remote
 import com.mmlab.supercontroller.core.devices.TvSetup
 import com.mmlab.supercontroller.core.devices.ir.IrConnector
@@ -44,6 +45,9 @@ sealed interface Setup {
 
     /** أزرار ريموت الأشعة كما في القاعدة. */
     data class IrRemote(val device: Device, val buttons: List<String>) : Setup
+
+    /** إضافة جهاز Bluetooth: شرح وزر يفتح نافذة النظام لاختياره. */
+    data object Ble : Setup
 }
 
 /** نتيجة بحث في قاعدة الأشعة. */
@@ -59,9 +63,11 @@ data class DevicesUiState(
     val error: SetupError? = null,
     /** للهاتف باعث أشعة تحت الحمراء؟ (وإلا يُخفى خيار IR) */
     val irAvailable: Boolean = false,
+    /** للهاتف Bluetooth LE؟ (وإلا يُخفى خيار Bluetooth) */
+    val bleAvailable: Boolean = false,
 )
 
-enum class SetupError { PRESS_BUTTON, BAD_CREDENTIALS, UNREACHABLE, NOT_ALLOWED, INVALID, NEEDS_PERMISSION, WRONG_CODE }
+enum class SetupError { PRESS_BUTTON, BAD_CREDENTIALS, UNREACHABLE, NOT_ALLOWED, INVALID, NEEDS_PERMISSION, WRONG_CODE, NO_GATT, BLUETOOTH, BLE_PERMISSION }
 
 sealed interface DevicesEvent {
     data object Scan : DevicesEvent
@@ -79,16 +85,24 @@ sealed interface DevicesEvent {
     data class IrSearch(val query: String) : DevicesEvent
     data class IrPick(val remoteId: String) : DevicesEvent
     data class IrButton(val name: String) : DevicesEvent
+
+    /** فتح نافذة النظام لاختيار جهاز Bluetooth (تتولاها الشاشة بعد الإذن). */
+    data object BlePair : DevicesEvent
+    data class BleChosen(val address: String, val name: String) : DevicesEvent
+
+    /** تعذّر فتح النافذة أو رُفض الإذن. */
+    data class BleFailed(val permission: Boolean) : DevicesEvent
 }
 
 @HiltViewModel
 class DevicesViewModel @Inject constructor(
     private val hub: DeviceHubImpl,
     private val tvs: TvSetup,
-    private val ir: IrConnector,
+    private val phone: PhoneConnectors,
     private val discovery: Discovery,
 ) : ViewModel() {
-    private val local = MutableStateFlow(DevicesUiState(irAvailable = ir.available))
+    private val ir: IrConnector get() = phone.ir
+    private val local = MutableStateFlow(DevicesUiState(irAvailable = phone.ir.available, bleAvailable = phone.scanner.supported))
     private var irSearch: Job? = null
     private var scan: Job? = null
 
@@ -103,10 +117,10 @@ class DevicesViewModel @Inject constructor(
         when (e) {
             DevicesEvent.Scan -> scan()
 
-            is DevicesEvent.Add -> if (e.platform == Platform.IR) {
-                searchIr("")
-            } else {
-                local.update { it.copy(setup = Setup.Form(e.platform, e.host, e.name), error = null) }
+            is DevicesEvent.Add -> when (e.platform) {
+                Platform.IR -> searchIr("")
+                Platform.BLE -> local.update { it.copy(setup = Setup.Ble, error = null) }
+                else -> local.update { it.copy(setup = Setup.Form(e.platform, e.host, e.name), error = null) }
             }
 
             is DevicesEvent.Submit -> submit(e.fields)
@@ -137,6 +151,12 @@ class DevicesViewModel @Inject constructor(
             is DevicesEvent.IrPick -> pickIr(e.remoteId)
 
             is DevicesEvent.IrButton -> send(IrConnector.ATTR_BUTTON, e.name)
+
+            DevicesEvent.BlePair -> local.update { it.copy(error = null) }
+
+            is DevicesEvent.BleChosen -> addBle(e)
+
+            is DevicesEvent.BleFailed -> local.update { it.copy(busy = false, error = if (e.permission) SetupError.BLE_PERMISSION else SetupError.BLUETOOTH) }
         }
     }
 
@@ -220,8 +240,7 @@ class DevicesViewModel @Inject constructor(
     private fun edit(e: DevicesEvent.SaveEdit) {
         val d = (local.value.setup as? Setup.Edit)?.device ?: return
         viewModelScope.launch {
-            hub.rename(d.id, e.name)
-            hub.setRoom(d.id, e.room)
+            hub.rename(d.id, e.name, e.room)
             local.update { it.copy(setup = null) }
         }
     }
@@ -262,6 +281,21 @@ class DevicesViewModel @Inject constructor(
         }
     }
 
+    private fun addBle(e: DevicesEvent.BleChosen) {
+        local.update { it.copy(busy = true, error = null) }
+        viewModelScope.launch {
+            val r = phone.ble.add(e.address, e.name)
+            local.update { s ->
+                if (r is LinkResult.Ready) {
+                    s.copy(busy = false, setup = Setup.Choose(r.link, r.remotes, r.remotes.map { it.remoteId }.toSet()))
+                } else {
+                    // رفض إذن Bluetooth له نص خاص؛ وتعذّر الاتصال يعني غالبًا أن Bluetooth مغلق أو الجهاز بعيد
+                    s.copy(busy = false, error = if (r == LinkResult.NeedsPermission) SetupError.BLE_PERMISSION else r.toError())
+                }
+            }
+        }
+    }
+
     /** زر من لوحة التلفاز أو ريموت الأشعة؛ الفشل يظهر سطرًا تحت اللوحة. */
     private fun send(attribute: String, value: String) {
         val d = when (val s = local.value.setup) {
@@ -281,6 +315,7 @@ class DevicesViewModel @Inject constructor(
         LinkResult.NotAllowed -> SetupError.NOT_ALLOWED
         LinkResult.NeedsPermission -> SetupError.NEEDS_PERMISSION
         LinkResult.Invalid -> SetupError.INVALID
+        LinkResult.NoStandardServices -> SetupError.NO_GATT
         else -> SetupError.UNREACHABLE
     }
 

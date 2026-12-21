@@ -226,4 +226,12 @@
     <string name="ed_k_ch_up">Ch +</string>
     <string name="ed_k_ch_down">Ch −</string>
     <string name="ed_k_play">Putar/Jeda</string>
+    <string name="ed_ble_hint">Cari beacon saat berada dekat ponsel. Mendeteksi beacon memerlukan akses ke perangkat di sekitar dan lokasi akurat, yang diminta hanya sekarang. Deteksi berjalan selama otomatisasi berjalan; setelah ponsel dimulai ulang, buka aplikasi sekali.</string>
+    <string name="ed_ble_search">Cari beacon</string>
+    <string name="ed_ble_searching">Mencari…</string>
+    <string name="ed_ble_none">Belum ada beacon yang ditemukan. Dekatkan beacon dan cari lagi.</string>
+    <string name="ed_ble_denied">Tanpa izin ini ponsel tidak dapat mendeteksi beacon.</string>
+    <string name="ed_ble_signal">Sinyal %1$d dBm</string>
+    <string name="ed_ble_near">Mendekat</string>
+    <string name="ed_ble_far">Menjauh</string>
 </resources>

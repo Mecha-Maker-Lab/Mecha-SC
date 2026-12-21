@@ -38,7 +38,14 @@ data class Paired(
 data class DevicesData(val links: List<Link> = emptyList(), val devices: List<Paired> = emptyList())
 
 /** جهاز كما تعرضه المنصة قبل أن يؤكد المستخدم إضافته. */
-data class Remote(val remoteId: String, val name: String, val kind: DeviceKind, val on: Boolean? = null, val room: String = "")
+data class Remote(
+    val remoteId: String,
+    val name: String,
+    val kind: DeviceKind,
+    val on: Boolean? = null,
+    val room: String = "",
+    val readings: Map<String, String> = emptyMap(),
+)
 
 /** نتيجة إعداد اتصال جديد. */
 sealed interface LinkResult {
@@ -50,6 +57,9 @@ sealed interface LinkResult {
 
     /** Android TV يعرض رمزًا ينتظر كتابته. */
     data object EnterCode : LinkResult
+
+    /** جهاز Bluetooth بلا خدمة GATT قياسية ندعمها. */
+    data object NoStandardServices : LinkResult
     data object BadCredentials : LinkResult
     data object Unreachable : LinkResult
     data object NotAllowed : LinkResult

@@ -11,6 +11,7 @@ import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
 import com.mmlab.supercontroller.core.domain.automation.Condition
 import com.mmlab.supercontroller.core.domain.automation.IdGenerator
 import com.mmlab.supercontroller.core.domain.automation.Trigger
+import com.mmlab.supercontroller.core.domain.devices.BeaconSighting
 import com.mmlab.supercontroller.core.domain.devices.Device
 import com.mmlab.supercontroller.core.domain.devices.DeviceHub
 import com.mmlab.supercontroller.core.domain.devices.Scene
@@ -18,6 +19,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.Optional
 import javax.inject.Inject
 import kotlin.jvm.optionals.getOrNull
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -28,6 +30,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** خطوات المحرر بالترتيب: المُشغِّل ← الشروط ← الإجراءات ← الحفظ. */
 enum class EditorStep { TRIGGER, CONDITIONS, ACTIONS, SAVE }
@@ -48,6 +51,9 @@ data class EditorUiState(
     /** أجهزة «أجهزتي» ومشاهدها لاختيارها في المُشغِّل والإجراءات. */
     val homeDevices: List<Device> = emptyList(),
     val scenes: List<Scene> = emptyList(),
+    /** منارات Bluetooth القريبة (الأقوى إشارة أولًا) لمُشغِّل القرب. */
+    val beacons: List<BeaconSighting> = emptyList(),
+    val scanningBeacons: Boolean = false,
 )
 
 sealed interface EditorEvent {
@@ -63,6 +69,10 @@ sealed interface EditorEvent {
     data class OncePerDay(val on: Boolean) : EditorEvent
     data class Notify(val on: Boolean) : EditorEvent
     data object Save : EditorEvent
+
+    /** بحث قصير عن المنارات (بعد منح الإذن في الشاشة) وإيقافه. */
+    data object ScanBeacons : EditorEvent
+    data object StopBeacons : EditorEvent
 }
 
 /** نتيجة الحفظ: [isNew] يحدد عرض الإعلان البيني بعد حفظ أتمتة جديدة. */
@@ -75,6 +85,8 @@ class EditorViewModel @Inject constructor(
     private val ids: IdGenerator,
     hub: Optional<DeviceHub>,
 ) : ViewModel() {
+    private val hub: DeviceHub? = hub.getOrNull()
+    private var beaconScan: Job? = null
     private val id: String? = handle.get<String>(ARG)?.takeIf { it.isNotBlank() }
     private var original: Automation? = null
     private val state = MutableStateFlow(EditorUiState())
@@ -98,7 +110,7 @@ class EditorViewModel @Inject constructor(
             }
         }
         // قائمة الأجهزة والمشاهد تتبع المحور؛ والتحديث يجلب المشاهد من المنصات
-        hub.getOrNull()?.let { h ->
+        this.hub?.let { h ->
             combine(h.devices, h.scenes) { d, sc -> d to sc }
                 .onEach { (d, sc) -> state.update { it.copy(homeDevices = d, scenes = sc) } }
                 .launchIn(viewModelScope)
@@ -108,7 +120,32 @@ class EditorViewModel @Inject constructor(
 
     fun onEvent(e: EditorEvent) {
         // الحفظ يقرأ الحالة ويكتبها بنفسه، فلا يمر بالمختزل
-        if (e == EditorEvent.Save) save() else state.update { s -> reduce(s, e) }
+        when (e) {
+            EditorEvent.Save -> save()
+            EditorEvent.ScanBeacons -> scanBeacons()
+            EditorEvent.StopBeacons -> stopBeacons()
+            else -> state.update { s -> reduce(s, e) }
+        }
+    }
+
+    /** يجمع المنارات لثوانٍ ثم يتوقف وحده؛ كل منارة تظهر مرة بآخر قوة إشارة. */
+    private fun scanBeacons() {
+        val h = hub ?: return
+        if (beaconScan?.isActive == true) return
+        state.update { it.copy(scanningBeacons = true, beacons = emptyList()) }
+        beaconScan = viewModelScope.launch {
+            withTimeoutOrNull(BEACON_SCAN_MS) {
+                h.scanBeacons().collect { b ->
+                    state.update { s -> s.copy(beacons = (s.beacons.filterNot { it.id == b.id } + b).sortedByDescending { it.rssi }) }
+                }
+            }
+            state.update { it.copy(scanningBeacons = false) }
+        }
+    }
+
+    private fun stopBeacons() {
+        beaconScan?.cancel()
+        state.update { it.copy(scanningBeacons = false) }
     }
 
     private fun reduce(s: EditorUiState, e: EditorEvent): EditorUiState = when (e) {
@@ -116,7 +153,7 @@ class EditorViewModel @Inject constructor(
 
         is EditorEvent.Name -> s.copy(name = e.value.take(AutomationLimits.MAX_NAME))
 
-        is EditorEvent.SetTrigger -> s.copy(trigger = e.trigger, step = EditorStep.CONDITIONS)
+        is EditorEvent.SetTrigger -> s.copy(trigger = e.trigger, step = EditorStep.CONDITIONS).also { beaconScan?.cancel() }.copy(scanningBeacons = false)
 
         is EditorEvent.AddCondition -> s.copy(conditions = s.conditions + e.condition)
 
@@ -140,7 +177,7 @@ class EditorViewModel @Inject constructor(
 
         is EditorEvent.Notify -> s.copy(notifyOnRun = e.on)
 
-        EditorEvent.Save -> s
+        EditorEvent.Save, EditorEvent.ScanBeacons, EditorEvent.StopBeacons -> s
     }
 
     /** الحفظ بعد التحقق؛ رابط Webhook يُرفض إن خالف سياسة الشبكة المحلية. */
@@ -173,5 +210,6 @@ class EditorViewModel @Inject constructor(
 
     companion object {
         const val ARG = "id"
+        private const val BEACON_SCAN_MS = 20_000L
     }
 }

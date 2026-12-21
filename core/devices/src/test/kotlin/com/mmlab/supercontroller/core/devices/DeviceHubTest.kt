@@ -3,6 +3,11 @@ package com.mmlab.supercontroller.core.devices
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
+import com.mmlab.supercontroller.core.devices.ble.BleConnector
+import com.mmlab.supercontroller.core.devices.ble.BleScanner
+import com.mmlab.supercontroller.core.devices.ble.FakeGatt
+import com.mmlab.supercontroller.core.devices.ble.Gatt
+import com.mmlab.supercontroller.core.devices.ble.GattOpener
 import com.mmlab.supercontroller.core.devices.ir.IrConnector
 import com.mmlab.supercontroller.core.devices.ir.IrDatabase
 import com.mmlab.supercontroller.core.devices.ir.IrEmitter
@@ -50,6 +55,9 @@ class DeviceHubTest {
         override val available get() = has
         override fun transmit(t: IrTransmission) = sent.add(t)
     }
+
+    // جهاز Bluetooth وهمي: تنبيه وبطارية
+    private val gatt = GattOpener { FakeGatt(listOf(Gatt.IMMEDIATE_ALERT, Gatt.BATTERY), mapOf(Gatt.BATTERY_LEVEL to byteArrayOf(77))) }
     private val devicesStore = DevicesStore(context)
     private val ir = IrConnector(IrDatabase(context, io), emitter, devicesStore)
     private val hub = DeviceHubImpl(
@@ -62,7 +70,7 @@ class DeviceHubTest {
         MqttConnector(io),
         WakeOnLanConnector(io),
         TvSetup(context, secrets, SamsungConnector(http, io), WebOsConnector(io), AndroidTvConnector(FakeIdentity, io), FireTvConnector(FakeIdentity, io)),
-        ir,
+        PhoneConnectors(ir, BleConnector(gatt), BleScanner(context)),
     )
 
     // هوية بلا Keystore (لا تُستعمل في هذه الاختبارات)
@@ -101,8 +109,7 @@ class DeviceHubTest {
         val mqtt = hub.addMqtt("Lamp", "192.168.1.3", 1883, false, "home/lamp", "1", "0", "", "") as LinkResult.Ready
         hub.confirm(mqtt.link, mqtt.remotes)
         val lamp = hub.devices.first().first { it.platform == Platform.MQTT }
-        hub.setRoom(lamp.id, "Bedroom")
-        hub.rename(lamp.id, "Night lamp")
+        hub.rename(lamp.id, "Night lamp", "Bedroom")
         val list = hub.devices.first()
         // الأجهزة ذات الغرفة أولًا، وما بلا غرفة في الآخر
         assertThat(list.map { it.name }).containsExactly("Night lamp", "PC").inOrder()
@@ -158,5 +165,17 @@ class DeviceHubTest {
     @Test fun infraredIsUnavailableWithoutEmitter() = runBlocking {
         emitter.has = false
         assertThat(ir.add(ir.search("tv").first().id)).isEqualTo(LinkResult.Unreachable)
+    }
+
+    @Test fun bluetoothDeviceShowsReadingsWithoutLocalNetwork() = runBlocking {
+        val r = BleConnector(gatt).add("aa:bb:cc:dd:ee:ff", "Keys") as LinkResult.Ready
+        hub.confirm(r.link, r.remotes)
+        shadowOf(ApplicationProvider.getApplicationContext<android.app.Application>()).denyPermissions(LocalNetwork.PERMISSION)
+        hub.refresh()
+        val d = hub.devices.first().single()
+        assertThat(d.platform).isEqualTo(Platform.BLE)
+        assertThat(d.kind).isEqualTo(DeviceKind.OTHER)
+        assertThat(d.reachable).isTrue()
+        assertThat(d.readings).containsEntry("battery", "77")
     }
 }

@@ -3,6 +3,7 @@ package com.mmlab.supercontroller.core.domain.devices
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.automation.TriggerEvent
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 
 /** منصة الجهاز الذكي. كل منصة تتصل مباشرة من الهاتف أو عبر خادمنا (لا جسر وسيط). */
 enum class Platform {
@@ -36,7 +37,19 @@ data class Device(
     val room: String = "",
     val on: Boolean? = null,
     val reachable: Boolean = true,
+    /** قراءات المستشعرات بمفاتيح [Readings] (قيم نصية بلا وحدات). */
+    val readings: Map<String, String> = emptyMap(),
 )
+
+/** مفاتيح القراءات المعروفة؛ الواجهة تضيف الوحدة واللغة. */
+object Readings {
+    const val BATTERY = "battery"
+    const val TEMPERATURE = "temperature"
+    const val HUMIDITY = "humidity"
+}
+
+/** منارة Bluetooth ظهرت أثناء البحث (لاختيارها مُشغِّلًا). */
+data class BeaconSighting(val id: String, val name: String, val rssi: Int)
 
 /** مشهد من المنصة (Home Assistant / Hue / SmartThings). */
 data class Scene(val id: String, val name: String, val platform: Platform)
@@ -55,6 +68,12 @@ interface DeviceHub {
 
     /** يقرأ الحالة والمشاهد من المنصات الآن (للشاشات التي تحتاج قائمة حديثة). */
     suspend fun refresh() = Unit
+
+    /** بحث قصير عن منارات قريبة (يحتاج إذن البحث والموقع الدقيق). */
+    fun scanBeacons(): Flow<BeaconSighting> = emptyFlow()
+
+    /** مراقبة اقتراب/ابتعاد المنارات [beaconIds] كأحداث [TriggerEvent.BeaconChanged]. */
+    fun proximity(beaconIds: Set<String>): Flow<TriggerEvent> = emptyFlow()
 
     /** حذف كل الأجهزة وأسرارها (من «مسح بيانات هذا الهاتف»). */
     suspend fun forgetAll()

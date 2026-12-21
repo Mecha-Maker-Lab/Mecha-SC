@@ -1,10 +1,10 @@
 package com.mmlab.supercontroller.core.devices
 
 import android.content.Context
-import com.mmlab.supercontroller.core.devices.ir.IrConnector
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.automation.RunReason
 import com.mmlab.supercontroller.core.domain.automation.TriggerEvent
+import com.mmlab.supercontroller.core.domain.devices.BeaconSighting
 import com.mmlab.supercontroller.core.domain.devices.Device
 import com.mmlab.supercontroller.core.domain.devices.DeviceHub
 import com.mmlab.supercontroller.core.domain.devices.DeviceKind
@@ -37,23 +37,24 @@ class DeviceHubImpl @Inject constructor(
     mqtt: MqttConnector,
     wol: WakeOnLanConnector,
     tvs: TvSetup,
-    ir: IrConnector,
+    private val phone: PhoneConnectors,
 ) : DeviceHub {
     private val hueConnector = hue
     private val haConnector = ha
     private val connectors: Map<Platform, Connector> =
-        (listOf(hue, ha, roku, mqtt, wol, ir) + tvs.connectors).associateBy { it.platform }
+        (listOf(hue, ha, roku, mqtt, wol) + tvs.connectors + phone.connectors).associateBy { it.platform }
 
     /** حالة التشغيل المعروفة لكل جهاز، والأجهزة التي لم تُجب في آخر تحديث. */
     private val power = MutableStateFlow<Map<String, Boolean?>>(emptyMap())
     private val unreachable = MutableStateFlow<Set<String>>(emptySet())
     private val sceneList = MutableStateFlow<List<Scene>>(emptyList())
+    private val readings = MutableStateFlow<Map<String, Map<String, String>>>(emptyMap())
 
-    override val devices: Flow<List<Device>> = combine(store.data, power, unreachable) { data, on, down ->
+    override val devices: Flow<List<Device>> = combine(store.data, power, unreachable, readings) { data, on, down, values ->
         val links = data.links.associateBy { it.id }
         data.devices.mapNotNull { p ->
             val link = links[p.linkId] ?: return@mapNotNull null
-            Device(p.id, p.name, link.platform, p.kind, p.room, on[p.id], p.id !in down)
+            Device(p.id, p.name, link.platform, p.kind, p.room, on[p.id], p.id !in down, values[p.id].orEmpty())
         }.sortedWith(compareBy({ it.room.ifBlank { "\uFFFF" } }, { it.name }))
     }
 
@@ -76,22 +77,26 @@ class DeviceHubImpl @Inject constructor(
     /** يقرأ حالة كل الأجهزة والمشاهد من منصاتها. */
     override suspend fun refresh() {
         val data = store.current()
-        if (!LocalNetwork.granted(context) && data.links.any { needsLan(it) }) return
+        val lan = LocalNetwork.granted(context)
         val on = mutableMapOf<String, Boolean?>()
         val down = mutableSetOf<String>()
+        val values = mutableMapOf<String, Map<String, String>>()
         val scenes = mutableListOf<Scene>()
-        data.links.forEach { link ->
+        // بلا إذن الشبكة المحلية تُتخطّى الاتصالات المحلية وتبقى أجهزة الهاتف (IR وBLE)
+        data.links.filter { lan || !needsLan(it) }.forEach { link ->
             val c = connectors[link.platform] ?: return@forEach
             val secret = credentials.get(link.secretKey)
             val remotes = c.list(link, secret)
             data.devices.filter { it.linkId == link.id }.forEach { p ->
                 val r = remotes?.firstOrNull { it.remoteId == p.remoteId }
                 if (remotes == null) down += p.id else on[p.id] = r?.on
+                r?.readings?.takeIf { it.isNotEmpty() }?.let { values[p.id] = it }
             }
             c.scenes(link, secret).forEach { scenes += Scene("${link.id}/${it.remoteId}", it.name, link.platform) }
         }
         power.value = on
         unreachable.value = down
+        readings.value = values
         sceneList.value = scenes
     }
 
@@ -122,8 +127,9 @@ class DeviceHubImpl @Inject constructor(
         }
     }
 
-    /** Home Assistant عبر HTTPS عام والأشعة تحت الحمراء لا يحتاجان إذن الشبكة المحلية؛ كل ما عداهما محلي. */
-    private fun needsLan(link: Link) = link.platform != Platform.IR && !(link.platform == Platform.HOME_ASSISTANT && link.host.startsWith("https://", true))
+    override fun scanBeacons(): Flow<BeaconSighting> = phone.scanner.nearby()
+
+    override fun proximity(beaconIds: Set<String>): Flow<TriggerEvent> = phone.scanner.proximity(beaconIds)
 
     // ——— الإعداد والاقتران (من شاشة الأجهزة) ———
 
@@ -222,12 +228,12 @@ class DeviceHubImpl @Inject constructor(
             d.copy(links = links, devices = devices)
         }
         power.value = power.value + chosen.associate { "${link.id}/${it.remoteId}" to it.on }
+        readings.value = readings.value + chosen.filter { it.readings.isNotEmpty() }.associate { "${link.id}/${it.remoteId}" to it.readings }
     }
 
-    suspend fun setRoom(deviceId: String, room: String) = edit(deviceId) { it.copy(room = room.trim().take(MAX_NAME)) }
-
-    suspend fun rename(deviceId: String, name: String) {
-        if (name.isNotBlank()) edit(deviceId) { it.copy(name = name.trim().take(MAX_NAME)) }
+    /** تعديل الاسم (يُتجاهل الفارغ) والغرفة معًا. */
+    suspend fun rename(deviceId: String, name: String, room: String) = edit(deviceId) {
+        it.copy(name = name.trim().take(MAX_NAME).ifBlank { it.name }, room = room.trim().take(MAX_NAME))
     }
 
     private suspend fun edit(deviceId: String, change: (Paired) -> Paired) = store.update { d ->
@@ -270,3 +276,7 @@ class DeviceHubImpl @Inject constructor(
         private val HTTP_OK_RANGE = 200..299
     }
 }
+
+/** Home Assistant عبر HTTPS عام وأجهزة الهاتف (IR وBLE) لا تحتاج إذن الشبكة المحلية؛ كل ما عداها محلي. */
+private fun needsLan(link: Link) =
+    link.platform != Platform.IR && link.platform != Platform.BLE && !(link.platform == Platform.HOME_ASSISTANT && link.host.startsWith("https://", true))

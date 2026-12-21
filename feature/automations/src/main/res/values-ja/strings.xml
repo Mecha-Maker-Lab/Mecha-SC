@@ -226,4 +226,12 @@
     <string name="ed_k_ch_up">チャンネル +</string>
     <string name="ed_k_ch_down">チャンネル −</string>
     <string name="ed_k_play">再生/一時停止</string>
+    <string name="ed_ble_hint">ビーコンがスマートフォンの近くにある状態で検索してください。ビーコンの検出には付近のデバイスと正確な位置情報へのアクセスが必要で、今だけ許可を求めます。検出はオートメーションの実行中に動作します。スマートフォンの再起動後はアプリを一度開いてください。</string>
+    <string name="ed_ble_search">ビーコンを検索</string>
+    <string name="ed_ble_searching">検索中…</string>
+    <string name="ed_ble_none">まだビーコンが見つかりません。ビーコンを近づけてもう一度検索してください。</string>
+    <string name="ed_ble_denied">これらの権限がないとビーコンを検出できません。</string>
+    <string name="ed_ble_signal">信号 %1$d dBm</string>
+    <string name="ed_ble_near">近づいたとき</string>
+    <string name="ed_ble_far">離れたとき</string>
 </resources>
