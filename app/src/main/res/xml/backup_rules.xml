@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- النسخ الاحتياطي التلقائي (Android 11 وأقدم): الإعدادات وعدّاد الإعلانات فقط، ولا نحفظ سجل الأعطال -->
+<!-- النسخ الاحتياطي التلقائي (Android 11 وأقدم): الإعدادات والربط والأتمتة وعدّاد الإعلانات؛ لا بيانات اعتماد ولا معرّف تثبيت ولا استحقاق، ولا نحفظ سجل الأعطال -->
 <full-backup-content>
     <include domain="file" path="datastore/settings.preferences_pb" />
     <include domain="file" path="datastore/ad_breaks.preferences_pb" />
+    <include domain="file" path="datastore/bindings.preferences_pb" />
+    <include domain="file" path="datastore/automation_state.preferences_pb" />
+    <include domain="database" path="supercontroller.db" />
 </full-backup-content>

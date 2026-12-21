@@ -42,7 +42,9 @@ android {
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBanner\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitial\"")
         buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/supercontroller/\"")
-        buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL").orEmpty()}\"")
+        buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL") ?: "osam4hyazea@gmail.com"}\"")
+        // المفتاح العام لتوقيع الاستحقاقات (ليس سرًا)؛ فارغ ⇒ لا امتيازات مدفوعة تُقبل
+        buildConfigField("String", "ENTITLEMENT_PUBLIC_KEY", "\"${secret("SC_ENTITLEMENT_PUBLIC_KEY").orEmpty()}\"")
         buildConfigField("String", "MORE_APPS_URL", "\"https://play.google.com/store/apps/dev?id=MMLab\"")
     }
 

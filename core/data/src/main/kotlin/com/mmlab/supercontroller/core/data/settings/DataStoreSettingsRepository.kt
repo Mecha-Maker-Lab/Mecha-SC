@@ -7,6 +7,8 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.mmlab.supercontroller.core.data.AppScope
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.mmlab.supercontroller.core.domain.control.ControlMethod
 import com.mmlab.supercontroller.core.domain.repo.DarkStyle
 import com.mmlab.supercontroller.core.domain.repo.Settings
 import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
@@ -42,6 +44,9 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
         val theme = stringPreferencesKey("theme_mode")
         val darkStyle = stringPreferencesKey("dark_style")
         val sessions = intPreferencesKey("session_count")
+        val methods = stringSetPreferencesKey("enabled_methods")
+        val haptics = booleanPreferencesKey("haptics")
+        val sound = booleanPreferencesKey("command_sound")
     }
 
     private val cached: StateFlow<Settings?> = context.settingsStore.data.map { p ->
@@ -56,6 +61,11 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
             themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
             darkStyle = p[Keys.darkStyle]?.let { runCatching { DarkStyle.valueOf(it) }.getOrNull() } ?: DarkStyle.PURE_BLACK,
             sessionCount = p[Keys.sessions] ?: 0,
+            // قيم محفوظة غير معروفة (من إصدار أحدث مثلًا) تُتجاهل بدل أن تُعطل التطبيق
+            enabledMethods = p[Keys.methods]?.mapNotNull { runCatching { ControlMethod.valueOf(it) }.getOrNull() }?.toSet()
+                ?: setOf(ControlMethod.BLUETOOTH_MEDIA),
+            haptics = p[Keys.haptics] ?: true,
+            commandSound = p[Keys.sound] ?: true,
         )
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
@@ -75,6 +85,12 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
     override suspend fun setThemeMode(mode: ThemeMode) = edit { it[Keys.theme] = mode.name }
     override suspend fun setDarkStyle(style: DarkStyle) = edit { it[Keys.darkStyle] = style.name }
     override suspend fun incrementSession() = edit { it[Keys.sessions] = (it[Keys.sessions] ?: 0) + 1 }
+    override suspend fun setMethodEnabled(method: ControlMethod, enabled: Boolean) = edit {
+        val current = it[Keys.methods] ?: setOf(ControlMethod.BLUETOOTH_MEDIA.name)
+        it[Keys.methods] = if (enabled) current + method.name else current - method.name
+    }
+    override suspend fun setHaptics(enabled: Boolean) = edit { it[Keys.haptics] = enabled }
+    override suspend fun setCommandSound(enabled: Boolean) = edit { it[Keys.sound] = enabled }
 
     // نبقي عدّاد الجلسات كي لا تظهر الإعلانات في جلسة "أولى" جديدة بعد المسح
     override suspend fun clear() = edit { prefs ->

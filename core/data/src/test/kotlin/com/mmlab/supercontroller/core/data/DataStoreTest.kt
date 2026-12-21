@@ -5,9 +5,8 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.mmlab.supercontroller.core.data.ads.DataStoreAdBreakRepository
 import com.mmlab.supercontroller.core.data.settings.DataStoreSettingsRepository
-import com.mmlab.supercontroller.core.domain.ads.AdBreakSchedule
 import com.mmlab.supercontroller.core.domain.ads.AdBreakState
-import com.mmlab.supercontroller.core.domain.ads.ScrollResult
+import com.mmlab.supercontroller.core.domain.ads.CommandResult
 import com.mmlab.supercontroller.core.domain.repo.DarkStyle
 import com.mmlab.supercontroller.core.domain.repo.ThemeMode
 import kotlinx.coroutines.CoroutineScope
@@ -93,29 +92,27 @@ class DataStoreTest {
     }
 
     @Test(timeout = 30_000)
-    fun adBreakCounterSurvivesRestartAndAlternates() = runBlocking {
+    fun adBreakCounterSurvivesRestart() = runBlocking {
         val repo = DataStoreAdBreakRepository(context, scope)
-        // نصل إلى بداية فترة الخمسين أيًا كانت الحالة المحفوظة من اختبار سابق
-        var s = repo.snapshot()
-        while (AdBreakSchedule.threshold(s) != 50 || s.scrollsSinceBreak != 0) {
+        // نبدأ من صفر أيًا كانت الحالة المحفوظة من اختبار سابق
+        while (repo.snapshot().commandsSinceBreak != 0) {
             do {
-                val result = repo.onScroll()
-            } while (result != ScrollResult.BreakDue)
+                val result = repo.onCommand()
+            } while (result != CommandResult.BreakDue)
             repo.complete()
-            s = repo.snapshot()
         }
-        repeat(10) { repo.onScroll() }
-        assertThat(repo.untilBreak.first { it == 40 }).isEqualTo(40)
+        repeat(10) { repo.onCommand() }
+        assertThat(repo.untilBreak.first { it == 15 }).isEqualTo(15)
 
         // بعد "إعادة التشغيل" يكمل العدّ من حيث توقف
-        val again = reopenedWith(AdBreakState(scrollsSinceBreak = 10, intervalIndex = s.intervalIndex))
-        repeat(40) { assertThat(again.onScroll()).isInstanceOf(ScrollResult.Allowed::class.java) }
-        assertThat(again.onScroll()).isEqualTo(ScrollResult.BreakDue)
+        val again = reopenedWith(AdBreakState(commandsSinceBreak = 10))
+        repeat(15) { assertThat(again.onCommand()).isInstanceOf(CommandResult.Allowed::class.java) }
+        assertThat(again.onCommand()).isEqualTo(CommandResult.BreakDue)
 
-        // الاستراحة المستحقة تبقى مستحقة بعد إعادة التشغيل، ثم تأتي فترة الثلاثين
-        val due = reopenedWith(AdBreakState(scrollsSinceBreak = 50, intervalIndex = s.intervalIndex))
-        assertThat(due.onScroll()).isEqualTo(ScrollResult.BreakDue)
+        // الاستراحة المستحقة تبقى مستحقة بعد إعادة التشغيل، ثم يبدأ العد من 25
+        val due = reopenedWith(AdBreakState(commandsSinceBreak = 25))
+        assertThat(due.onCommand()).isEqualTo(CommandResult.BreakDue)
         due.complete()
-        assertThat(due.untilBreak.first { it == 30 }).isEqualTo(30)
+        assertThat(due.untilBreak.first { it == 25 }).isEqualTo(25)
     }
 }

@@ -7,7 +7,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.mmlab.supercontroller.core.data.AppScope
 import com.mmlab.supercontroller.core.domain.ads.AdBreakSchedule
 import com.mmlab.supercontroller.core.domain.ads.AdBreakState
-import com.mmlab.supercontroller.core.domain.ads.ScrollResult
+import com.mmlab.supercontroller.core.domain.ads.CommandResult
 import com.mmlab.supercontroller.core.domain.repo.AdBreakRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -27,16 +27,16 @@ import kotlinx.coroutines.sync.withLock
 private val Context.adBreakStore by preferencesDataStore("ad_breaks")
 
 /**
- * عدّاد الاستراحات الإعلانية: الحالة في الذاكرة كي تُحسب كل ضغطة فورًا دون انتظار القرص،
+ * عدّاد الاستراحات الإعلانية: الحالة في الذاكرة كي تُحسب كل أمر فورًا دون انتظار القرص،
  * وتُحفظ في DataStore في الخلفية كي لا يُصفَّر العدّاد بإغلاق التطبيق أو إعادة تشغيل الهاتف.
  * لا يُمسح مع "مسح البيانات" حتى لا يصير المسح طريقًا لتخطي الإعلان.
  */
 @Singleton
 class DataStoreAdBreakRepository @Inject constructor(@ApplicationContext private val context: Context, @AppScope private val scope: CoroutineScope) :
     AdBreakRepository {
+    // المفتاح القديم نفسه: يبقى العدّاد المحفوظ من الإصدار السابق
     private object Keys {
-        val scrolls = intPreferencesKey("scrolls_since_break")
-        val index = intPreferencesKey("interval_index")
+        val commands = intPreferencesKey("scrolls_since_break")
     }
 
     private val mutex = Mutex()
@@ -45,13 +45,13 @@ class DataStoreAdBreakRepository @Inject constructor(@ApplicationContext private
     // التحميل الأول من القرص مرة واحدة؛ كل عملية تنتظره قبل أن تعدّل الحالة
     private val loaded = scope.async {
         val p = context.adBreakStore.data.first()
-        state.value = AdBreakState(scrollsSinceBreak = p[Keys.scrolls] ?: 0, intervalIndex = p[Keys.index] ?: 0)
+        state.value = AdBreakState(commandsSinceBreak = p[Keys.commands] ?: 0)
     }
 
     override val untilBreak: StateFlow<Int> = state.map(AdBreakSchedule::untilBreak)
         .stateIn(scope, SharingStarted.Eagerly, AdBreakSchedule.untilBreak(state.value))
 
-    override suspend fun onScroll(): ScrollResult = update { AdBreakSchedule.onScroll(it) }
+    override suspend fun onCommand(): CommandResult = update { AdBreakSchedule.onCommand(it) }
 
     override suspend fun complete() {
         update { AdBreakSchedule.complete(it) to Unit }
@@ -78,8 +78,7 @@ class DataStoreAdBreakRepository @Inject constructor(@ApplicationContext private
 
     private suspend fun save(s: AdBreakState) {
         context.adBreakStore.edit {
-            it[Keys.scrolls] = s.scrollsSinceBreak
-            it[Keys.index] = s.intervalIndex
+            it[Keys.commands] = s.commandsSinceBreak
         }
     }
 }

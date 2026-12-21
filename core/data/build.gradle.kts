@@ -1,12 +1,19 @@
-// طبقة البيانات: الإعدادات المحلية وعدّاد الاستراحات الإعلانية (DataStore)
+// طبقة البيانات: Room (الأتمتة، السجل، الإحصاءات)، DataStore (الإعدادات، الربط، الإيجار)، Tink (بيانات الاعتماد)
 plugins {
     id("supercontroller.android.library")
     id("supercontroller.hilt")
     alias(libs.plugins.kover)
+    alias(libs.plugins.room)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
     namespace = "com.mmlab.supercontroller.core.data"
+}
+
+// تصدير مخططات Room لاختبارات الترحيل من كل إصدار سابق
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {
@@ -14,6 +21,11 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.datastore.preferences)
     implementation(libs.core.ktx)
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
+    implementation(libs.tink.android)
+    testImplementation(libs.room.testing)
     testImplementation(libs.turbine)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
