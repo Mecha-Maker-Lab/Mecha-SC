@@ -100,6 +100,9 @@ class MikaViewModel @Inject constructor(
         viewModelScope.launch { execute(pending) }
     }
 
+    /** رسالة سريعة طلبها زر: يسأل «أكيد؟» قبل أي إرسال. */
+    fun confirmQuickMessage(targetPackage: String, text: String) = ask(MikaIntent.QuickMessage(targetPackage, text))
+
     fun consumedNavigation() = state.update { it.copy(openStore = false, openEditor = false) }
 
     private suspend fun context(): MikaContext {
@@ -219,6 +222,20 @@ class MikaViewModel @Inject constructor(
             }
 
             is MikaIntent.Simple -> simple(intent.phrase)
+
+            // مشاركة النص مع التطبيق المختار؛ المستخدم يضغط «إرسال» فيه بنفسه
+            is MikaIntent.QuickMessage -> {
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, intent.text)
+                    .setPackage(intent.targetPackage).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (runCatching {
+                        context.startActivity(send)
+                    }.isSuccess
+                ) {
+                    done(R.string.mika_ok)
+                } else {
+                    say(context.getString(R.string.mika_unknown), MikaState.ERROR)
+                }
+            }
 
             is MikaIntent.CreateAutomation -> {
                 say(context.getString(R.string.mika_create))

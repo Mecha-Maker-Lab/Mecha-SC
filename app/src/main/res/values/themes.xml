@@ -13,4 +13,11 @@
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
         <item name="postSplashScreenTheme">@style/Theme.SuperController</item>
     </style>
+
+    <!-- لوحة ميكا فوق التطبيقات: نافذة شفافة، والتعتيم من لوحة Compose نفسها -->
+    <style name="Theme.SuperController.Mika" parent="Theme.SuperController">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>

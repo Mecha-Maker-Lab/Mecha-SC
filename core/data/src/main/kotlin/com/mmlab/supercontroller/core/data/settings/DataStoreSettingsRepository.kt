@@ -19,6 +19,7 @@ import com.mmlab.supercontroller.core.domain.repo.Settings
 import com.mmlab.supercontroller.core.domain.repo.SettingsChange
 import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
 import com.mmlab.supercontroller.core.domain.repo.ThemeMode
+import com.mmlab.supercontroller.core.domain.repo.WakeWordMode
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -62,6 +63,8 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
         val shizuku = booleanPreferencesKey("shizuku")
         val scrollAfterEnd = booleanPreferencesKey("auto_scroll_after_end")
         val scrollSeconds = intPreferencesKey("auto_scroll_seconds")
+        val bubble = booleanPreferencesKey("mika_bubble")
+        val wakeWord = stringPreferencesKey("wake_word")
     }
 
     private val cached: StateFlow<Settings?> = context.settingsStore.data.map { p ->
@@ -90,6 +93,8 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
             shizuku = p[Keys.shizuku] ?: false,
             autoScrollAfterEnd = p[Keys.scrollAfterEnd] ?: true,
             autoScrollSeconds = (p[Keys.scrollSeconds] ?: 15).coerceIn(3, 300),
+            mikaBubble = p[Keys.bubble] ?: false,
+            wakeWord = p[Keys.wakeWord]?.let { runCatching { WakeWordMode.valueOf(it) }.getOrNull() } ?: WakeWordMode.OFF,
         )
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
@@ -136,6 +141,10 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
                 p[Keys.scrollAfterEnd] = change.afterEnd
                 p[Keys.scrollSeconds] = change.seconds.coerceIn(3, 300)
             }
+
+            is SettingsChange.MikaBubble -> p[Keys.bubble] = change.on
+
+            is SettingsChange.WakeWord -> p[Keys.wakeWord] = change.mode.name
         }
     }
 

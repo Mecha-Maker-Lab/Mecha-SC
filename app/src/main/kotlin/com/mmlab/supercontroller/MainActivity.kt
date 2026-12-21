@@ -53,6 +53,7 @@ import com.mmlab.supercontroller.nav.DevicesRoute
 import com.mmlab.supercontroller.nav.DrivingRoute
 import com.mmlab.supercontroller.nav.EditorRoute
 import com.mmlab.supercontroller.nav.OnboardingRoute
+import com.mmlab.supercontroller.nav.StoreTab
 import com.mmlab.supercontroller.play.PlayEngagement
 import com.mmlab.supercontroller.shell.AppShell
 import com.mmlab.supercontroller.shell.ShellCallbacks
@@ -166,6 +167,7 @@ class MainActivity : AppCompatActivity() {
                 DESTINATION_AUTOMATIONS -> nav.navigate(AutomationsTab) { launchSingleTop = true }
                 DESTINATION_NEW_AUTOMATION -> nav.navigate(EditorRoute())
                 DESTINATION_DEVICES -> nav.navigate(DevicesRoute) { launchSingleTop = true }
+                DESTINATION_STORE -> nav.navigate(StoreTab) { launchSingleTop = true }
             }
             pendingDestination.value = null
         }
@@ -250,10 +252,11 @@ class MainActivity : AppCompatActivity() {
         const val DESTINATION_DRIVING = "driving"
         const val DESTINATION_AUTOMATIONS = "automations"
         const val DESTINATION_NEW_AUTOMATION = "new_automation"
+        const val DESTINATION_STORE = "store"
         private const val DESTINATION_DEVICES = "devices"
         private const val CLOUD_SCHEME = "supercontroller"
         private const val CLOUD_HOST = "cloud"
-        private val DESTINATIONS = setOf(DESTINATION_AD_BREAK, DESTINATION_DRIVING, DESTINATION_AUTOMATIONS, DESTINATION_NEW_AUTOMATION)
+        private val DESTINATIONS = setOf(DESTINATION_AD_BREAK, DESTINATION_DRIVING, DESTINATION_AUTOMATIONS, DESTINATION_NEW_AUTOMATION, DESTINATION_STORE)
         private const val INTERSTITIAL_TIMEOUT_MS = 5_000L
     }
 }

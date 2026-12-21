@@ -14,6 +14,15 @@ interface SettingsActions {
     fun notificationSettings()
     fun batteryOptimizationSettings()
 
+    /** هل يمكن رسم فقاعة ميكا الآن؟ (خدمة Accessibility مفعّلة أو إذن الرسم فوق التطبيقات ممنوح) */
+    fun bubbleReady(): Boolean = true
+
+    /** صفحة إذن الرسم فوق التطبيقات لهذا التطبيق. */
+    fun overlaySettings() = Unit
+
+    /** صفحة المساعد الرقمي الافتراضي في النظام (يختار المستخدم ميكا بنفسه). */
+    fun assistantSettings() = Unit
+
     /** ربط حساب Google (اختيار الحساب وموافقة Drive، وربط الرصيد في نسخة المتجر). */
     suspend fun connectGoogle(): ConnectOutcome
 }

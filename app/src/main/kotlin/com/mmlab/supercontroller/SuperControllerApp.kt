@@ -8,6 +8,7 @@ import com.mmlab.supercontroller.core.data.CurrentActivity
 import com.mmlab.supercontroller.core.sync.SyncScheduler
 import com.mmlab.supercontroller.crash.CrashGuard
 import com.mmlab.supercontroller.crash.Telemetry
+import com.mmlab.supercontroller.mika.MikaLauncher
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
@@ -23,6 +24,8 @@ class SuperControllerApp : Application() {
 
     @Inject lateinit var sync: SyncScheduler
 
+    @Inject lateinit var mika: MikaLauncher
+
     @Inject @AppScope
     lateinit var appScope: CoroutineScope
 
@@ -33,6 +36,8 @@ class SuperControllerApp : Application() {
         telemetry.init()
         // المزامنة الاختيارية: لا تعمل إلا إن فعّلها المستخدم
         sync.start(appScope)
+        // ميكا من زر أو رسالة سريعة: تفتح لوحتها فوق التطبيق الظاهر
+        mika.start()
         registerActivityLifecycleCallbacks(
             object : ActivityLifecycleCallbacks {
                 override fun onActivityResumed(activity: Activity) = currentActivity.set(activity)

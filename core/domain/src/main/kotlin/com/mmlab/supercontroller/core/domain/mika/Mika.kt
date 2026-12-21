@@ -33,6 +33,9 @@ sealed interface MikaIntent {
     data class DevicePower(val deviceId: String, val on: Boolean) : MikaIntent
     data class DeviceStatus(val deviceId: String) : MikaIntent
     data class RunAutomation(val automationId: String) : MikaIntent
+
+    /** رسالة سريعة من زر: تُرسل فقط بعد «أكيد؟». */
+    data class QuickMessage(val targetPackage: String, val text: String) : MikaIntent
     data class Faq(val id: String) : MikaIntent
 
     /** جملة قاعدة («لما أركب السيارة شغّل التحكم»): تُحلَّل إلى مسودة وتُعرض للتأكيد. */

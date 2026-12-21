@@ -17,6 +17,9 @@ enum class ControlGoal { CAR, HOME, APPS }
 /** الأوضاع السريعة في شاشة التحكم (كل وضع حزمة إعدادات وأتمتة يعدّلها المستخدم). */
 enum class QuickMode { CAR, HOME, SLEEP, READING }
 
+/** متى تستمع كلمة التنبيه «ميكا»: مطفأة افتراضيًا. */
+enum class WakeWordMode { OFF, ALWAYS, CHARGING, CAR }
+
 /** إعدادات المستخدم المحفوظة على الجهاز. */
 data class Settings(
     val enabled: Boolean = true,
@@ -51,6 +54,9 @@ data class Settings(
     /** التمرير التلقائي: بعد انتهاء الفيديو (إن أمكن) أو بمؤقت، والفاصل بالثواني. */
     val autoScrollAfterEnd: Boolean = true,
     val autoScrollSeconds: Int = 15,
+    /** فقاعة ميكا العائمة فوق التطبيقات. */
+    val mikaBubble: Boolean = false,
+    val wakeWord: WakeWordMode = WakeWordMode.OFF,
 )
 
 /** تغييرات الإعدادات الإضافية في دالة واحدة بدل دالة لكل مفتاح. */
@@ -63,6 +69,8 @@ sealed interface SettingsChange {
     data class TipSeen(val tip: String) : SettingsChange
     data class Shizuku(val on: Boolean) : SettingsChange
     data class AutoScroll(val afterEnd: Boolean, val seconds: Int) : SettingsChange
+    data class MikaBubble(val on: Boolean) : SettingsChange
+    data class WakeWord(val mode: WakeWordMode) : SettingsChange
 }
 
 interface SettingsRepository {

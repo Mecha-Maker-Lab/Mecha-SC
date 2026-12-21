@@ -16,6 +16,8 @@
 
     <!-- الميكروفون لميكا فقط، يُطلب عند أول ضغطة على زر ميكا (التعرف على الكلام على الجهاز) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- فقاعة ميكا فوق التطبيقات حين تكون خدمة Accessibility متوقفة (اختياري، يمنحه المستخدم يدويًا) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <!-- التلفاز: الواجهة تعمل بالأسهم (D-pad) ولا تحتاج شاشة لمس -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -79,6 +81,21 @@
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- لوحة ميكا فوق أي تطبيق؛ وتُفتح بإيماءة المساعد إن اختارها المستخدم مساعدًا افتراضيًا -->
+        <activity
+            android:name=".mika.MikaActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.mika"
+            android:theme="@style/Theme.SuperController.Mika"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
         <!-- حفظ لغة التطبيق المختارة على Android 12 وأقدم -->

@@ -12,6 +12,7 @@ import com.google.android.gms.oss.licenses.OssLicensesMenuActivity
 import com.mmlab.supercontroller.BuildConfig
 import com.mmlab.supercontroller.R
 import com.mmlab.supercontroller.ads.AdsManager
+import com.mmlab.supercontroller.core.control.ControlAccessibilityService
 import com.mmlab.supercontroller.core.domain.repo.CrashLogRepository
 import com.mmlab.supercontroller.core.sync.ConnectResult
 import com.mmlab.supercontroller.core.sync.GoogleAuth
@@ -61,6 +62,19 @@ class ActivitySettingsActions(
 
     override fun batteryOptimizationSettings() {
         start(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+    }
+
+    override fun bubbleReady(): Boolean = ControlAccessibilityService.isEnabled(activity) || Settings.canDrawOverlays(activity)
+
+    override fun overlaySettings() {
+        start(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${activity.packageName}".toUri()))
+    }
+
+    override fun assistantSettings() {
+        // صفحة «التطبيق المساعد» مباشرة، وإلا صفحة التطبيقات الافتراضية
+        if (runCatching { activity.startActivity(Intent(Settings.ACTION_VOICE_INPUT_SETTINGS)) }.isFailure) {
+            start(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
+        }
     }
 
     override fun moreApps() = open(BuildConfig.MORE_APPS_URL.toUri())

@@ -40,6 +40,8 @@ class ControlAccessibilityService : AccessibilityService() {
 
     @Inject lateinit var settings: SettingsRepository
 
+    @Inject lateinit var overlay: OverlayHost
+
     @Inject @ControlScope
     lateinit var scope: CoroutineScope
 
@@ -56,6 +58,7 @@ class ControlAccessibilityService : AccessibilityService() {
         super.onServiceConnected()
         performer.attach(this)
         bus.onAccessibilityConnected(true)
+        overlay.attach(this)
         registerReceiver(btReceiver, CarConnectionMonitor.aclFilter())
         settings.settings.onEach {
             methods = it.enabledMethods
@@ -103,6 +106,7 @@ class ControlAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         runCatching { unregisterReceiver(btReceiver) }
         performer.detach()
+        overlay.detach()
         bus.onAccessibilityConnected(false)
         bus.onForegroundChanged(null)
         super.onDestroy()

@@ -31,6 +31,9 @@
     <string name="st_section_advanced">جدید</string>
     <string name="st_shizuku">Shizuku</string>
     <string name="st_shizuku_sub">اختیاری۔ آٹومیشنز کو Wi-Fi اور بلوٹوتھ آن/آف کرنے دیتا ہے اور خاص رسائی دینے میں مدد کرتا ہے۔ ایپ کبھی اس پر منحصر نہیں۔</string>
+    <string name="st_mika_bubble">میکا ببل</string>
+    <string name="st_mika_bubble_sub">دوسری ایپس کے اوپر تیرتا چھوٹا میکا۔ بات کرنے کے لیے ٹیپ کریں، ہٹانے کے لیے گھسیٹیں۔ ایکسیسبیلٹی سروس استعمال کرتا ہے، یا بند ہو تو دوسری ایپس پر دکھانے کی اجازت۔</string>
+    <string name="st_mika_assistant">میکا کو ڈیفالٹ اسسٹنٹ بنائیں</string>
     <string name="st_battery">بیٹری آپٹیمائزیشن گائیڈ</string>
     <string name="st_storage">اسٹوریج</string>
     <string name="st_storage_empty">کوئی اضافی ماڈل ڈاؤن لوڈ نہیں ہوا۔ سر اور آنکھ کنٹرول اور آواز کے ماڈل صرف آن کرنے پر ڈاؤن لوڈ ہوتے ہیں۔</string>

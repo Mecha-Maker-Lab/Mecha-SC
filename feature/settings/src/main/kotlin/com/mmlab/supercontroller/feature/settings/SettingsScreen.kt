@@ -258,6 +258,19 @@ private fun MainPage(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, a
                     subtitle = stringResource(R.string.st_shizuku_sub),
                 )
             }
+            // طرق استدعاء ميكا: الفقاعة العائمة ودور المساعد الافتراضي
+            RivetedCard(Modifier.fillMaxWidth()) {
+                SwitchRow(
+                    stringResource(R.string.st_mika_bubble),
+                    s.mikaBubble,
+                    { on ->
+                        onEvent(SettingsEvent.Change(SettingsChange.MikaBubble(on)))
+                        if (on && !actions.bubbleReady()) actions.overlaySettings()
+                    },
+                    subtitle = stringResource(R.string.st_mika_bubble_sub),
+                )
+            }
+            LinkItem(DsR.drawable.ic_info, stringResource(R.string.st_mika_assistant), actions::assistantSettings)
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 LinkItem(DsR.drawable.ic_info, stringResource(R.string.st_battery)) { open(Page.BATTERY) }
                 LinkItem(DsR.drawable.ic_description, stringResource(R.string.st_storage)) { open(Page.STORAGE) }

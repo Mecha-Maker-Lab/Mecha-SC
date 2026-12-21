@@ -31,6 +31,9 @@
     <string name="st_section_advanced">高级</string>
     <string name="st_shizuku">Shizuku</string>
     <string name="st_shizuku_sub">可选。允许自动化开关 Wi-Fi 和蓝牙，并帮助授予特殊权限。应用从不依赖它。</string>
+    <string name="st_mika_bubble">Mika 悬浮球</string>
+    <string name="st_mika_bubble_sub">悬浮在其他应用上方的小 Mika。点按即可对话，拖动可移动。使用无障碍服务；若服务已关闭，则使用悬浮窗权限。</string>
+    <string name="st_mika_assistant">将 Mika 设为默认助理</string>
     <string name="st_battery">电池优化指南</string>
     <string name="st_storage">存储</string>
     <string name="st_storage_empty">未下载额外模型。头眼控制和语音模型仅在你开启时下载。</string>

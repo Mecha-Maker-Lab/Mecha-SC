@@ -31,6 +31,9 @@
     <string name="st_section_advanced">Avanzado</string>
     <string name="st_shizuku">Shizuku</string>
     <string name="st_shizuku_sub">Opcional. Permite a las automatizaciones activar Wi-Fi y Bluetooth y ayuda a conceder accesos especiales. La app nunca depende de él.</string>
+    <string name="st_mika_bubble">Burbuja de Mika</string>
+    <string name="st_mika_bubble_sub">Un pequeño Mika flotante sobre otras apps. Toca para hablar y arrastra para mover. Usa el servicio de accesibilidad o, si está apagado, el permiso para mostrar sobre otras apps.</string>
+    <string name="st_mika_assistant">Usar Mika como asistente predeterminado</string>
     <string name="st_battery">Guía de optimización de batería</string>
     <string name="st_storage">Almacenamiento</string>
     <string name="st_storage_empty">No hay modelos adicionales descargados. Los modelos de cabeza y ojos y de voz solo se descargan al activarlos.</string>

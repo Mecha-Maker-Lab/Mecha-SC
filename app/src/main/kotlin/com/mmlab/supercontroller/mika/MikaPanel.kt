@@ -52,6 +52,7 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.supercontroller.R
+import com.mmlab.supercontroller.core.domain.control.Assignment
 import com.mmlab.supercontroller.designsystem.R as DsR
 import com.mmlab.supercontroller.designsystem.component.MikaFace
 import com.mmlab.supercontroller.designsystem.component.PillButton
@@ -66,8 +67,15 @@ import java.util.Locale
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MikaPanel(onDismiss: () -> Unit, onStore: () -> Unit, onNewAutomation: () -> Unit, viewModel: MikaViewModel = hiltViewModel()) {
+fun MikaPanel(
+    onDismiss: () -> Unit,
+    onStore: () -> Unit,
+    onNewAutomation: () -> Unit,
+    quickMessage: Assignment.QuickMessage? = null,
+    viewModel: MikaViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(quickMessage) { quickMessage?.let { viewModel.confirmQuickMessage(it.targetPackage, it.text) } }
     val context = LocalContext.current
     val c = Oz.colors
     var text by remember { mutableStateOf("") }
