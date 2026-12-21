@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة fr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="sx_owner">Édition propriétaire : toutes les fonctions sont débloquées, sans pubs ni achats.</string>
+    <string name="sx_loading">Chargement de la boutique…</string>
+    <string name="sx_unavailable">La boutique n’est pas disponible pour le moment. Vérifiez votre connexion et Google Play.</string>
+    <string name="sx_subscriptions">Abonnements</string>
+    <string name="sx_packs">Packs de jetons</string>
+    <string name="sx_tokens_rule">Chaque exécution d’automatisation utilise 1 jeton. Vous recevez 20 jetons gratuits chaque jour.</string>
+    <string name="sx_link_notice">Liez d’abord votre compte Google dans les Réglages, sinon votre solde pourrait être perdu si vous réinstallez ou changez de téléphone.</string>
+    <string name="sx_rewards">Regarder une pub (facultatif)</string>
+    <string name="sx_rewards_note">Les récompenses sont confirmées par notre serveur après la fin de la pub.</string>
+    <string name="sx_reward_hour">Une heure sans pub</string>
+    <string name="sx_reward_tokens">+30 jetons</string>
+    <string name="sx_reward_slot">+1 emplacement d’automatisation</string>
+    <string name="sx_restore">Restaurer les achats</string>
+    <string name="sx_manage">Gérer l’abonnement</string>
+    <string name="sx_legal">Les paiements sont gérés par Google Play. Les abonnements se renouvellent jusqu’à leur résiliation dans Google Play.</string>
+    <string name="sx_active">Actif</string>
+    <string name="sx_trial">7 jours gratuits, puis %1$s / mois</string>
+    <string name="sx_per_month">%1$s / mois</string>
+    <string name="sx_basic">Basic</string>
+    <string name="sx_advanced">Advanced</string>
+    <string name="sx_pro">Pro</string>
+    <string name="sx_basic_b">Sans pubs, et le double de jetons quotidiens.</string>
+    <string name="sx_advanced_b">Tout Basic, des automatisations illimitées et 1000 jetons chaque mois.</string>
+    <string name="sx_pro_b">Tout, avec des exécutions illimitées (usage raisonnable d’environ 2000 par jour).</string>
+    <string name="sx_pack_500">500 jetons</string>
+    <string name="sx_pack_2000">2000 jetons</string>
+    <string name="sx_pack_10000">10000 jetons</string>
+    <string name="sx_verified">C’est fait. Merci !</string>
+    <string name="sx_pending">En attente de confirmation…</string>
+    <string name="sx_cancelled">Annulé</string>
+    <string name="sx_offline">Vous êtes hors ligne. Ce sera confirmé à la connexion.</string>
+    <string name="sx_failed">Un problème est survenu. Rien n’a été facturé deux fois ; réessayez.</string>
+</resources>

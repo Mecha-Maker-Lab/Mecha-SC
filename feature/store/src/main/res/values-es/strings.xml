@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة es لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="sx_owner">Edición del propietario: todas las funciones desbloqueadas, sin anuncios ni compras.</string>
+    <string name="sx_loading">Cargando la tienda…</string>
+    <string name="sx_unavailable">La tienda no está disponible ahora. Comprueba tu conexión y Google Play.</string>
+    <string name="sx_subscriptions">Suscripciones</string>
+    <string name="sx_packs">Paquetes de fichas</string>
+    <string name="sx_tokens_rule">Cada ejecución de una automatización usa 1 ficha. Recibes 20 fichas gratis cada día.</string>
+    <string name="sx_link_notice">Vincula primero tu cuenta de Google en Ajustes, o podrías perder tu saldo si reinstalas o cambias de teléfono.</string>
+    <string name="sx_rewards">Ver un anuncio (opcional)</string>
+    <string name="sx_rewards_note">Nuestro servidor confirma las recompensas cuando termina el anuncio.</string>
+    <string name="sx_reward_hour">Una hora sin anuncios</string>
+    <string name="sx_reward_tokens">+30 fichas</string>
+    <string name="sx_reward_slot">+1 espacio de automatización</string>
+    <string name="sx_restore">Restaurar compras</string>
+    <string name="sx_manage">Gestionar suscripción</string>
+    <string name="sx_legal">Los pagos los gestiona Google Play. Las suscripciones se renuevan hasta que se cancelan en Google Play.</string>
+    <string name="sx_active">Activa</string>
+    <string name="sx_trial">7 días gratis, luego %1$s / mes</string>
+    <string name="sx_per_month">%1$s / mes</string>
+    <string name="sx_basic">Basic</string>
+    <string name="sx_advanced">Advanced</string>
+    <string name="sx_pro">Pro</string>
+    <string name="sx_basic_b">Sin anuncios y el doble de fichas diarias.</string>
+    <string name="sx_advanced_b">Todo lo de Basic, automatizaciones ilimitadas y 1000 fichas cada mes.</string>
+    <string name="sx_pro_b">Todo, con ejecuciones ilimitadas (uso razonable de unas 2000 al día).</string>
+    <string name="sx_pack_500">500 fichas</string>
+    <string name="sx_pack_2000">2000 fichas</string>
+    <string name="sx_pack_10000">10000 fichas</string>
+    <string name="sx_verified">Hecho. ¡Gracias!</string>
+    <string name="sx_pending">Esperando confirmación…</string>
+    <string name="sx_cancelled">Cancelado</string>
+    <string name="sx_offline">No tienes conexión. Se confirmará cuando te conectes.</string>
+    <string name="sx_failed">Algo salió mal. No se cobró dos veces; inténtalo de nuevo.</string>
+</resources>

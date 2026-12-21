@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة zh لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="au_ch_service">自动化服务</string>
+    <string name="au_ch_runs">自动化结果</string>
+    <string name="au_ch_user">你的自动化通知</string>
+    <string name="au_running">自动化正在运行</string>
+    <string name="au_tap_to_open">点按即可打开</string>
+    <string name="au_no_tokens">已跳过：今天的代币已用完。打开商店获取更多。</string>
+    <string name="au_failed">未完成：%1$s</string>
+    <string name="au_done">完成</string>
+    <string name="au_r_permission">缺少一项权限。打开应用进行修复。</string>
+    <string name="au_r_device">设备没有响应。</string>
+    <string name="au_r_network">没有网络或服务器未响应。</string>
+    <string name="au_r_url">不允许该链接（HTTP 仅在家庭网络中可用）。</string>
+    <string name="au_r_shizuku">此操作需要 Shizuku。</string>
+    <string name="au_r_background">Android 阻止了从后台打开。</string>
+    <string name="au_r_unknown">出了点问题。</string>
+    <string name="au_notification_access">Super Controller 自动化</string>
+    <plurals name="au_running_count">
+        <item quantity="other">%d 个自动化</item>
+    </plurals>
+</resources>

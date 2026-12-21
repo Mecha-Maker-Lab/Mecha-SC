@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ja لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="au_ch_service">オートメーション サービス</string>
+    <string name="au_ch_runs">オートメーションの結果</string>
+    <string name="au_ch_user">オートメーションからの通知</string>
+    <string name="au_running">オートメーション実行中</string>
+    <string name="au_tap_to_open">タップして開く</string>
+    <string name="au_no_tokens">スキップ：今日のトークンがありません。ストアで追加できます。</string>
+    <string name="au_failed">完了しませんでした：%1$s</string>
+    <string name="au_done">完了</string>
+    <string name="au_r_permission">権限が不足しています。アプリを開いて修正してください。</string>
+    <string name="au_r_device">デバイスが応答しませんでした。</string>
+    <string name="au_r_network">ネットワークがないか、サーバーが応答しませんでした。</string>
+    <string name="au_r_url">このリンクは許可されていません（HTTP は自宅のネットワークでのみ使えます）。</string>
+    <string name="au_r_shizuku">このアクションには Shizuku が必要です。</string>
+    <string name="au_r_background">Android がバックグラウンドからの起動をブロックしました。</string>
+    <string name="au_r_unknown">問題が発生しました。</string>
+    <string name="au_notification_access">Super Controller のオートメーション</string>
+    <plurals name="au_running_count">
+        <item quantity="other">%d 件のオートメーション</item>
+    </plurals>
+</resources>

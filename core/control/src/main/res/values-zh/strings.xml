@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة zh لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="accessibility_label">Super Controller</string>
+    <string name="accessibility_summary">通过蓝牙按键、音量键、语音或体感控制受支持的视频、阅读、演示和浏览器应用。</string>
+    <string name="accessibility_description">Super Controller 仅将此服务用于：(1) 了解屏幕上是哪个应用，从而只在你选择的受支持应用中操作；(2) 在你使用已设置的控制方式时执行滑动、点按或系统操作（返回、主屏幕、最近任务）；(3) 仅在受支持应用打开时接收你启用的音量键和蓝牙按键。它不会读取、存储或发送屏幕上的任何文字或内容，也不会记录你输入的内容。</string>
+    <string name="session_channel_name">控制会话</string>
+    <string name="session_notification_title">Super Controller 已就绪</string>
+    <string name="session_notification_text">受支持的应用打开时，你的按键即可控制它。</string>
+    <string name="session_title_plain">Super Controller</string>
+    <plurals name="head_unit_until_ad">
+        <item quantity="other">Super Controller — %d 条指令后播放广告</item>
+    </plurals>
+</resources>

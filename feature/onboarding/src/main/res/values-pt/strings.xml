@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة pt لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="onb_mika">Mika, o robô do Super Controller</string>
+    <string name="onb_welcome_title">Oi, eu sou a Mika</string>
+    <string name="onb_welcome_body">Ajudo você a controlar seus apps, sua casa e suas automações com os botões que você já tem, sua voz ou um movimento do celular.</string>
+    <string name="onb_continue">Continuar</string>
+    <string name="onb_goal_title">O que você quer controlar?</string>
+    <string name="onb_goal_car">O carro</string>
+    <string name="onb_goal_car_sub">Use os botões do carro para vídeos e leitura.</string>
+    <string name="onb_goal_home">Minha casa</string>
+    <string name="onb_goal_home_sub">Luzes, TVs e dispositivos inteligentes.</string>
+    <string name="onb_goal_apps">Meus apps</string>
+    <string name="onb_goal_apps_sub">Controles remotos, fones e os botões de volume.</string>
+    <string name="onb_access_title">Permitir controle de apps</string>
+    <string name="onb_access_disclosure_title">Como o Super Controller usa o serviço de acessibilidade</string>
+    <string name="onb_access_disclosure">• Verifica qual app está na tela, para agir só dentro dos apps compatíveis.\n• Faz um deslize, um toque ou voltar/início/recentes quando você usa um controle que configurou.\n• Recebe toques dos botões de volume e Bluetooth que você ativou, só enquanto um app compatível está aberto.\n• Não lê, coleta, armazena nem compartilha nenhum texto, conteúdo ou dado pessoal da sua tela.</string>
+    <string name="onb_access_button">Concordar e abrir configurações</string>
+    <string name="onb_access_hint">Nas configurações, abra \"Apps instalados\" ou \"Apps baixados\", escolha \"Super Controller\" e ative. Depois volte.</string>
+    <string name="onb_restricted">Se a chave estiver cinza (\"Configuração restrita\"): abra Informações do app do Super Controller, toque em ⋮ no topo, escolha \"Permitir configurações restritas\" e tente de novo.</string>
+    <string name="onb_access_done">O controle de apps está ativado</string>
+    <string name="onb_later">Depois</string>
+    <string name="onb_partial">Sem isso, casa inteligente, automações, Mika e TVs continuam funcionando. Só o controle de apps precisa disso.</string>
+    <string name="onb_safety_title">Segurança em primeiro lugar</string>
+    <string name="onb_safety_body">Não mexa no celular enquanto dirige. Deixe um passageiro usar ou use só com o carro estacionado.</string>
+    <string name="onb_safety_accept">Entendi</string>
+</resources>

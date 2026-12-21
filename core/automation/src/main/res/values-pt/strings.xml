@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة pt لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="au_ch_service">Serviço de automação</string>
+    <string name="au_ch_runs">Resultados das automações</string>
+    <string name="au_ch_user">Suas notificações de automação</string>
+    <string name="au_running">Automações em execução</string>
+    <string name="au_tap_to_open">Toque para abrir</string>
+    <string name="au_no_tokens">Ignorada: sem fichas hoje. Abra a loja para conseguir mais.</string>
+    <string name="au_failed">Não terminou: %1$s</string>
+    <string name="au_done">Pronto</string>
+    <string name="au_r_permission">falta uma permissão. Abra o app para corrigir.</string>
+    <string name="au_r_device">o dispositivo não respondeu.</string>
+    <string name="au_r_network">sem rede ou o servidor não respondeu.</string>
+    <string name="au_r_url">o link não é permitido (HTTP só funciona na rede de casa).</string>
+    <string name="au_r_shizuku">esta ação precisa do Shizuku.</string>
+    <string name="au_r_background">O Android bloqueou a abertura em segundo plano.</string>
+    <string name="au_r_unknown">algo deu errado.</string>
+    <string name="au_notification_access">Automações do Super Controller</string>
+    <plurals name="au_running_count">
+        <item quantity="one">%d automação</item>
+        <item quantity="many">%d automações</item>
+        <item quantity="other">%d automações</item>
+    </plurals>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة zh لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="onb_mika">Mika，Super Controller 的机器人</string>
+    <string name="onb_welcome_title">你好，我是 Mika</string>
+    <string name="onb_welcome_body">我可以帮你用现有的按键、语音或手机动作来控制你的应用、家居和自动化。</string>
+    <string name="onb_continue">继续</string>
+    <string name="onb_goal_title">你想控制什么？</string>
+    <string name="onb_goal_car">汽车</string>
+    <string name="onb_goal_car_sub">用车载按键看视频和阅读。</string>
+    <string name="onb_goal_home">我的家</string>
+    <string name="onb_goal_home_sub">灯光、电视和智能设备。</string>
+    <string name="onb_goal_apps">我的应用</string>
+    <string name="onb_goal_apps_sub">遥控器、耳机和音量键。</string>
+    <string name="onb_access_title">允许应用控制</string>
+    <string name="onb_access_disclosure_title">Super Controller 如何使用无障碍服务</string>
+    <string name="onb_access_disclosure">• 检查屏幕上是哪个应用，从而只在受支持的应用中操作。\n• 在你使用已设置的控制方式时，执行滑动、点按或返回/主屏幕/最近任务。\n• 仅在受支持应用打开时，接收你启用的音量键和蓝牙按键。\n• 不会读取、收集、存储或分享屏幕上的任何文字、内容或个人数据。</string>
+    <string name="onb_access_button">同意并打开设置</string>
+    <string name="onb_access_hint">在设置中打开\"已安装的应用\"或\"已下载的应用\"，选择\"Super Controller\"并开启。然后返回。</string>
+    <string name="onb_restricted">如果开关呈灰色（\"受限制的设置\"）：打开 Super Controller 的应用信息，点按顶部的 ⋮，选择\"允许受限制的设置\"，然后重试。</string>
+    <string name="onb_access_done">应用控制已开启</string>
+    <string name="onb_later">稍后</string>
+    <string name="onb_partial">没有此项，智能家居、自动化、Mika 和电视仍可使用。只有应用控制需要它。</string>
+    <string name="onb_safety_title">安全第一</string>
+    <string name="onb_safety_body">驾驶时请勿操作手机。请让乘客使用，或仅在停车时使用。</string>
+    <string name="onb_safety_accept">我明白了</string>
+</resources>

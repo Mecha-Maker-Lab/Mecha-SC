@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة es لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="accessibility_label">Super Controller</string>
+    <string name="accessibility_summary">Controla apps compatibles de vídeo, lectura, presentaciones y navegadores con tus botones Bluetooth, los botones de volumen, la voz o el movimiento.</string>
+    <string name="accessibility_description">Super Controller usa este servicio solo para: (1) saber qué app está en pantalla, de modo que actúe solo dentro de las apps compatibles que elegiste, (2) hacer un deslizamiento, un toque o una acción del sistema (atrás, inicio, recientes) cuando usas un control que configuraste, y (3) recibir pulsaciones de los botones de volumen y Bluetooth que activaste, solo mientras una app compatible está abierta. No lee, guarda ni envía ningún texto o contenido de tu pantalla y no registra lo que escribes.</string>
+    <string name="session_channel_name">Sesión de control</string>
+    <string name="session_notification_title">Super Controller está listo</string>
+    <string name="session_notification_text">Tus botones controlan la app compatible mientras está abierta.</string>
+    <string name="session_title_plain">Super Controller</string>
+    <plurals name="head_unit_until_ad">
+        <item quantity="one">Super Controller — anuncio tras %d comando</item>
+        <item quantity="many">Super Controller — anuncio tras %d comandos</item>
+        <item quantity="other">Super Controller — anuncio tras %d comandos</item>
+    </plurals>
+</resources>

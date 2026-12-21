@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة tr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="accessibility_label">Super Controller</string>
+    <string name="accessibility_summary">Desteklenen video, okuma, sunum ve tarayıcı uygulamalarını Bluetooth düğmelerin, ses düğmeleri, sesin ya da hareketle kontrol eder.</string>
+    <string name="accessibility_description">Super Controller bu hizmeti yalnızca şunlar için kullanır: (1) ekranda hangi uygulamanın olduğunu bilmek, böylece yalnızca seçtiğin desteklenen uygulamalarda işlem yapmak, (2) ayarladığın bir kontrolü kullandığında kaydırma, dokunma ya da sistem eylemi (geri, ana ekran, son uygulamalar) yapmak ve (3) etkinleştirdiğin ses ve Bluetooth düğmelerinin basışlarını yalnızca desteklenen bir uygulama açıkken almak. Ekranındaki hiçbir metni veya içeriği okumaz, saklamaz ya da göndermez ve yazdıklarını kaydetmez.</string>
+    <string name="session_channel_name">Kontrol oturumu</string>
+    <string name="session_notification_title">Super Controller hazır</string>
+    <string name="session_notification_text">Desteklenen uygulama açıkken düğmelerin onu kontrol eder.</string>
+    <string name="session_title_plain">Super Controller</string>
+    <plurals name="head_unit_until_ad">
+        <item quantity="one">Super Controller — %d komuttan sonra reklam</item>
+        <item quantity="other">Super Controller — %d komuttan sonra reklam</item>
+    </plurals>
+</resources>

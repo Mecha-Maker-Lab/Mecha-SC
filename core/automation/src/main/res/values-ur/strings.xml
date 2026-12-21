@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ur لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="au_ch_service">آٹومیشن سروس</string>
+    <string name="au_ch_runs">آٹومیشن کے نتائج</string>
+    <string name="au_ch_user">آپ کی آٹومیشن اطلاعات</string>
+    <string name="au_running">آٹومیشنز چل رہی ہیں</string>
+    <string name="au_tap_to_open">کھولنے کے لیے تھپتھپائیں</string>
+    <string name="au_no_tokens">چھوڑ دی گئی: آج ٹوکن ختم ہیں۔ مزید کے لیے اسٹور کھولیں۔</string>
+    <string name="au_failed">مکمل نہیں ہوئی: %1$s</string>
+    <string name="au_done">ہو گیا</string>
+    <string name="au_r_permission">ایک اجازت موجود نہیں۔ ٹھیک کرنے کے لیے ایپ کھولیں۔</string>
+    <string name="au_r_device">ڈیوائس نے جواب نہیں دیا۔</string>
+    <string name="au_r_network">نیٹ ورک نہیں یا سرور نے جواب نہیں دیا۔</string>
+    <string name="au_r_url">یہ لنک اجازت یافتہ نہیں (HTTP صرف گھر کے نیٹ ورک پر چلتا ہے)۔</string>
+    <string name="au_r_shizuku">اس عمل کے لیے Shizuku ضروری ہے۔</string>
+    <string name="au_r_background">Android نے پس منظر سے کھولنا روک دیا۔</string>
+    <string name="au_r_unknown">کچھ غلط ہو گیا۔</string>
+    <string name="au_notification_access">Super Controller آٹومیشنز</string>
+    <plurals name="au_running_count">
+        <item quantity="one">%d آٹومیشن</item>
+        <item quantity="other">%d آٹومیشنز</item>
+    </plurals>
+</resources>

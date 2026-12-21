@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة tr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="au_ch_service">Otomasyon hizmeti</string>
+    <string name="au_ch_runs">Otomasyon sonuçları</string>
+    <string name="au_ch_user">Otomasyon bildirimlerin</string>
+    <string name="au_running">Otomasyonlar çalışıyor</string>
+    <string name="au_tap_to_open">Açmak için dokun</string>
+    <string name="au_no_tokens">Atlandı: bugünlük jeton kalmadı. Daha fazlası için mağazayı aç.</string>
+    <string name="au_failed">Tamamlanmadı: %1$s</string>
+    <string name="au_done">Tamamlandı</string>
+    <string name="au_r_permission">bir izin eksik. Düzeltmek için uygulamayı aç.</string>
+    <string name="au_r_device">cihaz yanıt vermedi.</string>
+    <string name="au_r_network">ağ yok ya da sunucu yanıt vermedi.</string>
+    <string name="au_r_url">bağlantıya izin verilmiyor (HTTP yalnızca ev ağında çalışır).</string>
+    <string name="au_r_shizuku">bu eylem Shizuku gerektirir.</string>
+    <string name="au_r_background">Android arka plandan açılmasını engelledi.</string>
+    <string name="au_r_unknown">bir şeyler ters gitti.</string>
+    <string name="au_notification_access">Super Controller otomasyonları</string>
+    <plurals name="au_running_count">
+        <item quantity="one">%d otomasyon</item>
+        <item quantity="other">%d otomasyon</item>
+    </plurals>
+</resources>

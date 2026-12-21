@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ur لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="onb_mika">میکا، Super Controller کا روبوٹ</string>
+    <string name="onb_welcome_title">ہیلو، میں میکا ہوں</string>
+    <string name="onb_welcome_body">میں آپ کی ایپس، گھر اور آٹومیشنز کو آپ کے پاس موجود بٹنوں، آپ کی آواز یا فون کی حرکت سے کنٹرول کرنے میں مدد کرتی ہوں۔</string>
+    <string name="onb_continue">جاری رکھیں</string>
+    <string name="onb_goal_title">آپ کیا کنٹرول کرنا چاہتے ہیں؟</string>
+    <string name="onb_goal_car">گاڑی</string>
+    <string name="onb_goal_car_sub">ویڈیوز اور مطالعے کے لیے گاڑی کے بٹن استعمال کریں۔</string>
+    <string name="onb_goal_home">میرا گھر</string>
+    <string name="onb_goal_home_sub">روشنیاں، TV اور اسمارٹ ڈیوائسز۔</string>
+    <string name="onb_goal_apps">میری ایپس</string>
+    <string name="onb_goal_apps_sub">ریموٹ، ہیڈفون اور والیوم بٹن۔</string>
+    <string name="onb_access_title">ایپ کنٹرول کی اجازت دیں</string>
+    <string name="onb_access_disclosure_title">Super Controller ایکسیسبیلٹی سروس کیسے استعمال کرتا ہے</string>
+    <string name="onb_access_disclosure">• یہ دیکھتا ہے کہ اسکرین پر کون سی ایپ ہے، تاکہ صرف معاون ایپس کے اندر کام کرے۔\n• جب آپ اپنا ترتیب دیا ہوا کنٹرول استعمال کریں تو سوائپ، ٹیپ یا واپس/ہوم/حالیہ کرتا ہے۔\n• آپ کے فعال کیے ہوئے والیوم اور بلوٹوتھ بٹنوں کے دباؤ صرف معاون ایپ کھلی ہونے پر وصول کرتا ہے۔\n• یہ آپ کی اسکرین سے کوئی متن، مواد یا ذاتی ڈیٹا نہیں پڑھتا، جمع کرتا، محفوظ کرتا یا شیئر کرتا۔</string>
+    <string name="onb_access_button">متفق ہوں اور ترتیبات کھولیں</string>
+    <string name="onb_access_hint">ترتیبات میں \"انسٹال شدہ ایپس\" یا \"ڈاؤن لوڈ کردہ ایپس\" کھولیں، \"Super Controller\" منتخب کریں اور آن کریں۔ پھر واپس آئیں۔</string>
+    <string name="onb_restricted">اگر سوئچ دھندلا ہو (\"محدود ترتیب\"): Super Controller کی ایپ کی معلومات کھولیں، اوپر ⋮ پر تھپتھپائیں، \"محدود ترتیبات کی اجازت دیں\" منتخب کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="onb_access_done">ایپ کنٹرول آن ہے</string>
+    <string name="onb_later">بعد میں</string>
+    <string name="onb_partial">اس کے بغیر بھی اسمارٹ ہوم، آٹومیشنز، میکا اور TV کام کرتے ہیں۔ صرف ایپ کنٹرول کو اس کی ضرورت ہے۔</string>
+    <string name="onb_safety_title">حفاظت پہلے</string>
+    <string name="onb_safety_body">گاڑی چلاتے ہوئے فون استعمال نہ کریں۔ کسی مسافر کو استعمال کرنے دیں، یا صرف گاڑی کھڑی ہونے پر استعمال کریں۔</string>
+    <string name="onb_safety_accept">میں سمجھ گیا</string>
+</resources>

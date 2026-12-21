@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ur لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="sx_owner">مالک ایڈیشن: تمام فیچرز کھلے ہیں، نہ اشتہار نہ خریداری۔</string>
+    <string name="sx_loading">اسٹور لوڈ ہو رہا ہے…</string>
+    <string name="sx_unavailable">اسٹور ابھی دستیاب نہیں۔ اپنا کنکشن اور Google Play چیک کریں۔</string>
+    <string name="sx_subscriptions">سبسکرپشنز</string>
+    <string name="sx_packs">ٹوکن پیکس</string>
+    <string name="sx_tokens_rule">ہر آٹومیشن رن 1 ٹوکن استعمال کرتا ہے۔ آپ کو روزانہ 20 مفت ٹوکن ملتے ہیں۔</string>
+    <string name="sx_link_notice">پہلے ترتیبات میں اپنا Google اکاؤنٹ جوڑیں، ورنہ دوبارہ انسٹال کرنے یا فون بدلنے پر آپ کا بیلنس ضائع ہو سکتا ہے۔</string>
+    <string name="sx_rewards">اشتہار دیکھیں (اختیاری)</string>
+    <string name="sx_rewards_note">اشتہار ختم ہونے کے بعد انعامات کی تصدیق ہمارا سرور کرتا ہے۔</string>
+    <string name="sx_reward_hour">ایک گھنٹہ بغیر اشتہار</string>
+    <string name="sx_reward_tokens">+30 ٹوکن</string>
+    <string name="sx_reward_slot">+1 آٹومیشن جگہ</string>
+    <string name="sx_restore">خریداریاں بحال کریں</string>
+    <string name="sx_manage">سبسکرپشن کا انتظام</string>
+    <string name="sx_legal">ادائیگیاں Google Play کے ذریعے ہوتی ہیں۔ سبسکرپشنز Google Play میں منسوخ کیے جانے تک تجدید ہوتی رہتی ہیں۔</string>
+    <string name="sx_active">فعال</string>
+    <string name="sx_trial">7 دن مفت، پھر %1$s / ماہ</string>
+    <string name="sx_per_month">%1$s / ماہ</string>
+    <string name="sx_basic">Basic</string>
+    <string name="sx_advanced">Advanced</string>
+    <string name="sx_pro">Pro</string>
+    <string name="sx_basic_b">بغیر اشتہار، اور دگنے روزانہ ٹوکن۔</string>
+    <string name="sx_advanced_b">Basic کی ہر چیز، لامحدود آٹومیشنز، اور ہر ماہ 1000 ٹوکن۔</string>
+    <string name="sx_pro_b">سب کچھ، لامحدود رنز کے ساتھ (منصفانہ استعمال تقریباً 2000 روزانہ)۔</string>
+    <string name="sx_pack_500">500 ٹوکن</string>
+    <string name="sx_pack_2000">2000 ٹوکن</string>
+    <string name="sx_pack_10000">10000 ٹوکن</string>
+    <string name="sx_verified">ہو گیا۔ شکریہ!</string>
+    <string name="sx_pending">تصدیق کا انتظار ہے…</string>
+    <string name="sx_cancelled">منسوخ</string>
+    <string name="sx_offline">آپ آف لائن ہیں۔ کنیکٹ ہونے پر تصدیق ہو جائے گی۔</string>
+    <string name="sx_failed">کچھ غلط ہو گیا۔ کوئی دوہری کٹوتی نہیں ہوئی؛ دوبارہ کوشش کریں۔</string>
+</resources>

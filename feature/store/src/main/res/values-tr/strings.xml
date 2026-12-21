@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة tr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="sx_owner">Sahip sürümü: tüm özellikler açık, reklam ve satın alma yok.</string>
+    <string name="sx_loading">Mağaza yükleniyor…</string>
+    <string name="sx_unavailable">Mağaza şu anda kullanılamıyor. Bağlantını ve Google Play\'i kontrol et.</string>
+    <string name="sx_subscriptions">Abonelikler</string>
+    <string name="sx_packs">Jeton paketleri</string>
+    <string name="sx_tokens_rule">Her otomasyon çalıştırması 1 jeton kullanır. Her gün 20 ücretsiz jeton alırsın.</string>
+    <string name="sx_link_notice">Önce Ayarlar\'dan Google hesabını bağla; yoksa yeniden yüklediğinde ya da telefon değiştirdiğinde bakiyen kaybolabilir.</string>
+    <string name="sx_rewards">Reklam izle (isteğe bağlı)</string>
+    <string name="sx_rewards_note">Ödüller reklam bittikten sonra sunucumuz tarafından onaylanır.</string>
+    <string name="sx_reward_hour">Bir saat reklamsız</string>
+    <string name="sx_reward_tokens">+30 jeton</string>
+    <string name="sx_reward_slot">+1 otomasyon yuvası</string>
+    <string name="sx_restore">Satın alımları geri yükle</string>
+    <string name="sx_manage">Aboneliği yönet</string>
+    <string name="sx_legal">Ödemeler Google Play üzerinden yapılır. Abonelikler Google Play\'de iptal edilene kadar yenilenir.</string>
+    <string name="sx_active">Etkin</string>
+    <string name="sx_trial">7 gün ücretsiz, sonra ayda %1$s</string>
+    <string name="sx_per_month">Ayda %1$s</string>
+    <string name="sx_basic">Basic</string>
+    <string name="sx_advanced">Advanced</string>
+    <string name="sx_pro">Pro</string>
+    <string name="sx_basic_b">Reklamsız ve iki kat günlük jeton.</string>
+    <string name="sx_advanced_b">Basic\'teki her şey, sınırsız otomasyon ve her ay 1000 jeton.</string>
+    <string name="sx_pro_b">Her şey, sınırsız çalıştırmayla (adil kullanım günde yaklaşık 2000).</string>
+    <string name="sx_pack_500">500 jeton</string>
+    <string name="sx_pack_2000">2000 jeton</string>
+    <string name="sx_pack_10000">10000 jeton</string>
+    <string name="sx_verified">Tamam. Teşekkürler!</string>
+    <string name="sx_pending">Onay bekleniyor…</string>
+    <string name="sx_cancelled">İptal edildi</string>
+    <string name="sx_offline">Çevrimdışısın. Bağlandığında onaylanacak.</string>
+    <string name="sx_failed">Bir şeyler ters gitti. Hiçbir şey iki kez ücretlendirilmedi; tekrar dene.</string>
+</resources>

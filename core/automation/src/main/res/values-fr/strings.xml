@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة fr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="au_ch_service">Service d’automatisation</string>
+    <string name="au_ch_runs">Résultats des automatisations</string>
+    <string name="au_ch_user">Vos notifications d’automatisation</string>
+    <string name="au_running">Automatisations actives</string>
+    <string name="au_tap_to_open">Touchez pour ouvrir</string>
+    <string name="au_no_tokens">Ignorée : plus de jetons aujourd’hui. Ouvrez la boutique pour en obtenir.</string>
+    <string name="au_failed">Non terminée : %1$s</string>
+    <string name="au_done">Terminé</string>
+    <string name="au_r_permission">une autorisation manque. Ouvrez l’appli pour corriger.</string>
+    <string name="au_r_device">l’appareil n’a pas répondu.</string>
+    <string name="au_r_network">pas de réseau ou le serveur n’a pas répondu.</string>
+    <string name="au_r_url">le lien n’est pas autorisé (HTTP fonctionne uniquement sur le réseau domestique).</string>
+    <string name="au_r_shizuku">cette action nécessite Shizuku.</string>
+    <string name="au_r_background">Android a empêché l’ouverture en arrière-plan.</string>
+    <string name="au_r_unknown">un problème est survenu.</string>
+    <string name="au_notification_access">Automatisations Super Controller</string>
+    <plurals name="au_running_count">
+        <item quantity="one">%d automatisation</item>
+        <item quantity="many">%d automatisations</item>
+        <item quantity="other">%d automatisations</item>
+    </plurals>
+</resources>

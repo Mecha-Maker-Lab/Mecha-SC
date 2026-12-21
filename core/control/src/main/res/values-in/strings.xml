@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة in لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="accessibility_label">Super Controller</string>
+    <string name="accessibility_summary">Mengontrol aplikasi video, membaca, presentasi, dan browser yang didukung dengan tombol Bluetooth, tombol volume, suara, atau gerakan.</string>
+    <string name="accessibility_description">Super Controller menggunakan layanan ini hanya untuk: (1) mengetahui aplikasi mana yang ada di layar, agar hanya bertindak di aplikasi yang didukung yang Anda pilih, (2) melakukan geser, ketuk, atau tindakan sistem (kembali, beranda, terbaru) saat Anda memakai kontrol yang sudah diatur, dan (3) menerima tekanan tombol volume dan Bluetooth yang Anda aktifkan, hanya saat aplikasi yang didukung terbuka. Layanan ini tidak membaca, menyimpan, atau mengirim teks atau konten apa pun dari layar Anda, dan tidak merekam apa yang Anda ketik.</string>
+    <string name="session_channel_name">Sesi kontrol</string>
+    <string name="session_notification_title">Super Controller siap</string>
+    <string name="session_notification_text">Tombol Anda mengontrol aplikasi yang didukung selama aplikasi itu terbuka.</string>
+    <string name="session_title_plain">Super Controller</string>
+    <plurals name="head_unit_until_ad">
+        <item quantity="other">Super Controller — iklan setelah %d perintah</item>
+    </plurals>
+</resources>
