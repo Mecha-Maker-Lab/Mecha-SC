@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.mmlab.supercontroller.core.domain.repo.InterstitialState
 import com.mmlab.supercontroller.designsystem.theme.OzTheme
 import com.mmlab.supercontroller.feature.adbreak.AdBreakScreen
@@ -36,6 +37,15 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "ar-ldrtl-w411dp-h2200dp-xxhdpi")
     fun settings_sync_ar_light() = shot("settings_sync_ar_light") { Shots.SettingsSync() }
+
+    // النافذة خارج شجرة الجذر: لقطة الشاشة كلها
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
+    fun tv_remote_ar_light() {
+        compose.setContent { OzTheme(dark = false, navy = true, highContrast = false, reducedMotion = true) { Shots.TvRemote() } }
+        captureScreenRoboImage("src/test/screenshots/tv_remote_ar_light.png")
+    }
 
     @Test
     @Config(qualifiers = "+ar-ldrtl")

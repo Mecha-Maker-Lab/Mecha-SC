@@ -21,25 +21,32 @@ class WakeOnLanConnector @Inject constructor(@IoDispatcher private val io: Corou
 
     override suspend fun list(link: Link, secret: String?): List<Remote> = listOf(Remote(PC_ID, link.name, DeviceKind.COMPUTER))
 
-    override suspend fun power(link: Link, secret: String?, device: Paired, on: Boolean): ActionResult {
-        if (!on) return ActionResult.Failed(RunReason.UNKNOWN)
-        val packet = WakeOnLanPacket.build(link.host) ?: return ActionResult.Failed(RunReason.UNKNOWN)
+    override suspend fun power(link: Link, secret: String?, device: Paired, on: Boolean): ActionResult =
+        if (!on) ActionResult.Failed(RunReason.UNKNOWN) else WakeOnLanSender.send(link.host, link.extra["broadcast"].orEmpty(), io)
+
+    private companion object {
+        const val PC_ID = "pc"
+    }
+}
+
+/** إرسال حزمة الإيقاظ (للحاسوب، ولتشغيل التلفاز من وضع الاستعداد). */
+object WakeOnLanSender {
+    private const val PORT = 9
+    private const val BROADCAST = "255.255.255.255"
+
+    suspend fun send(mac: String, broadcast: String, io: CoroutineDispatcher): ActionResult {
+        val packet = WakeOnLanPacket.build(mac) ?: return ActionResult.Failed(RunReason.UNKNOWN)
         return withContext(io) {
             runCatching {
                 DatagramSocket().use { s ->
                     s.broadcast = true
-                    val targets = listOfNotNull(BROADCAST, link.extra["broadcast"]?.takeIf { it.isNotBlank() })
-                    targets.forEach { t -> s.send(DatagramPacket(packet, packet.size, InetAddress.getByName(t), PORT)) }
+                    listOfNotNull(BROADCAST, broadcast.takeIf { it.isNotBlank() }).forEach { t ->
+                        s.send(DatagramPacket(packet, packet.size, InetAddress.getByName(t), PORT))
+                    }
                 }
                 ActionResult.Done
             }.getOrElse { ActionResult.Failed(RunReason.NETWORK) }
         }
-    }
-
-    private companion object {
-        const val PORT = 9
-        const val BROADCAST = "255.255.255.255"
-        const val PC_ID = "pc"
     }
 }
 

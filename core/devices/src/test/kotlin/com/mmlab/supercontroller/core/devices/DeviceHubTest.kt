@@ -46,7 +46,15 @@ class DeviceHubTest {
         RokuConnector(http),
         MqttConnector(io),
         WakeOnLanConnector(io),
+        TvSetup(context, secrets, SamsungConnector(http, io), WebOsConnector(io), AndroidTvConnector(FakeIdentity, io), FireTvConnector(FakeIdentity, io)),
     )
+
+    // هوية بلا Keystore (لا تُستعمل في هذه الاختبارات)
+    private object FakeIdentity : com.mmlab.supercontroller.core.devices.net.RemoteIdentity {
+        override val publicKey get() = error("unused")
+        override fun keyManagers() = error("unused")
+        override fun signRaw(data: ByteArray) = error("unused")
+    }
 
     @Before fun grant() {
         shadowOf(ApplicationProvider.getApplicationContext<android.app.Application>()).grantPermissions(LocalNetwork.PERMISSION)

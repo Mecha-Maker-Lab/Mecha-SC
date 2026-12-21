@@ -119,10 +119,24 @@ object Shots {
                 Device("a/1", "Desk lamp", Platform.HUE, DeviceKind.LIGHT, "Office", on = true),
                 Device("b/tv", "Living TV", Platform.ROKU, DeviceKind.TV, "Living room", on = false, reachable = false),
                 Device("c/pc", "Gaming PC", Platform.WAKE_ON_LAN, DeviceKind.COMPUTER),
+                Device("d/tv", "Bedroom TV", Platform.SAMSUNG_TV, DeviceKind.TV, "Bedroom"),
             ),
             found = listOf(com.mmlab.supercontroller.core.devices.Found(Platform.HUE, "Hue Bridge", "192.168.1.5")),
         ),
         {},
         {},
     )
+
+    /** لوحة تحكم التلفاز فوق قائمة الأجهزة. */
+    @Composable fun TvRemote() {
+        val tv = Device("d/tv", "Bedroom TV", Platform.SAMSUNG_TV, DeviceKind.TV, "Bedroom")
+        com.mmlab.supercontroller.feature.devices.DevicesScreen(
+            com.mmlab.supercontroller.feature.devices.DevicesUiState(
+                devices = listOf(tv),
+                setup = com.mmlab.supercontroller.feature.devices.Setup.TvRemote(tv),
+            ),
+            {},
+            {},
+        )
+    }
 }

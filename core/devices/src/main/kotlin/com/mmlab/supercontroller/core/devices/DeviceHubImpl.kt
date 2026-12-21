@@ -11,7 +11,6 @@ import com.mmlab.supercontroller.core.domain.devices.Platform
 import com.mmlab.supercontroller.core.domain.devices.Scene
 import com.mmlab.supercontroller.core.domain.repo.CredentialRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.currentCoroutineContext
@@ -36,10 +35,12 @@ class DeviceHubImpl @Inject constructor(
     roku: RokuConnector,
     mqtt: MqttConnector,
     wol: WakeOnLanConnector,
+    tvs: TvSetup,
 ) : DeviceHub {
     private val hueConnector = hue
     private val haConnector = ha
-    private val connectors: Map<Platform, Connector> = listOf(hue, ha, roku, mqtt, wol).associateBy { it.platform }
+    private val connectors: Map<Platform, Connector> =
+        (listOf(hue, ha, roku, mqtt, wol) + tvs.connectors).associateBy { it.platform }
 
     /** حالة التشغيل المعروفة لكل جهاز، والأجهزة التي لم تُجب في آخر تحديث. */
     private val power = MutableStateFlow<Map<String, Boolean?>>(emptyMap())
@@ -123,9 +124,6 @@ class DeviceHubImpl @Inject constructor(
     private fun needsLan(link: Link) = !(link.platform == Platform.HOME_ASSISTANT && link.host.startsWith("https://", true))
 
     // ——— الإعداد والاقتران (من شاشة الأجهزة) ———
-
-    private fun newLink(platform: Platform, name: String, host: String, port: Int = 0, extra: Map<String, String> = emptyMap()) =
-        Link(UUID.randomUUID().toString().take(ID_LENGTH), platform, name, host, port, extra)
 
     private suspend fun ready(link: Link, secret: String?): LinkResult {
         val remotes = connectors.getValue(link.platform).list(link, secret) ?: return LinkResult.Unreachable
@@ -264,7 +262,6 @@ class DeviceHubImpl @Inject constructor(
     companion object {
         const val ATTR_POWER = "power"
         private const val POLL_MS = 30_000L
-        private const val ID_LENGTH = 8
         private const val MAX_NAME = 40
         private const val HTTP_UNAUTHORIZED = 401
         private const val HTTP_FORBIDDEN = 403

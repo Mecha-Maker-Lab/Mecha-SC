@@ -25,6 +25,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -34,12 +35,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.supercontroller.core.devices.LocalNetwork
+import com.mmlab.supercontroller.core.devices.TvKey
 import com.mmlab.supercontroller.core.domain.devices.Device
 import com.mmlab.supercontroller.core.domain.devices.Platform
 import com.mmlab.supercontroller.designsystem.R as DsR
@@ -127,6 +131,7 @@ fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEv
         is Setup.Form -> FormDialog(s, state.busy, state.error, onEvent)
         is Setup.Choose -> ChooseDialog(s, onEvent)
         is Setup.Edit -> EditDialog(s.device, onEvent)
+        is Setup.TvRemote -> TvRemoteDialog(s.device, state.error, onEvent)
         null -> Unit
     }
 }
@@ -147,6 +152,9 @@ private fun DeviceCard(d: Device, modifier: Modifier, onEvent: (DevicesEvent) ->
                 // Wake-on-LAN يشغّل فقط
                 d.platform == Platform.WAKE_ON_LAN -> PillButton(stringResource(R.string.dv_wake), { onEvent(DevicesEvent.Power(d, true)) }, filled = false)
 
+                // التلفاز: لوحة التحكم تحوي زر التشغيل
+                d.platform in TVS -> PillButton(stringResource(R.string.dv_remote), { onEvent(DevicesEvent.OpenRemote(d)) }, filled = false)
+
                 d.platform == Platform.MQTT || d.on == null -> Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     PillButton(stringResource(R.string.dv_on), { onEvent(DevicesEvent.Power(d, true)) }, filled = false, enabled = d.reachable)
                     PillButton(stringResource(R.string.dv_off), { onEvent(DevicesEvent.Power(d, false)) }, filled = false, enabled = d.reachable)
@@ -161,8 +169,12 @@ private fun DeviceCard(d: Device, modifier: Modifier, onEvent: (DevicesEvent) ->
 /** الحقول لكل منصة: (المفتاح، النص، نوع لوحة المفاتيح، سري؟) */
 private data class Field(val key: String, val label: Int, val type: KeyboardType = KeyboardType.Text, val secret: Boolean = false)
 
-private fun fieldsFor(p: Platform): List<Field> = when (p) {
+private fun fieldsFor(s: Setup.Form): List<Field> = when (s.platform) {
     Platform.HUE -> listOf(Field("host", R.string.dv_f_host, KeyboardType.Uri))
+
+    Platform.ANDROID_TV -> if (s.awaitingCode) listOf(Field("code", R.string.dv_f_code)) else listOf(Field("host", R.string.dv_f_host, KeyboardType.Uri))
+
+    Platform.SAMSUNG_TV, Platform.LG_WEBOS, Platform.FIRE_TV -> listOf(Field("host", R.string.dv_f_host, KeyboardType.Uri))
 
     Platform.HOME_ASSISTANT -> listOf(Field("url", R.string.dv_f_url, KeyboardType.Uri), Field("token", R.string.dv_f_token, secret = true))
 
@@ -212,8 +224,8 @@ private fun FormDialog(s: Setup.Form, busy: Boolean, error: SetupError?, onEvent
         title = { Text(stringResource(platformName(s.platform))) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                Text(stringResource(guideFor(s.platform)), color = Oz.colors.inkMuted)
-                fieldsFor(s.platform).forEach { f ->
+                Text(stringResource(if (s.awaitingCode) R.string.dv_g_atv_code else guideFor(s.platform)), color = Oz.colors.inkMuted)
+                fieldsFor(s).forEach { f ->
                     OutlinedTextField(
                         values[f.key].orEmpty(),
                         { values[f.key] = it },
@@ -230,6 +242,8 @@ private fun FormDialog(s: Setup.Form, busy: Boolean, error: SetupError?, onEvent
                         Switch(tls, { tls = it })
                     }
                 }
+                // التلفاز ينتظر موافقة على شاشته أثناء الاتصال
+                if (busy && s.platform in TVS && !s.awaitingCode) StatusLine(DsR.drawable.ic_info, stringResource(R.string.dv_wait_tv), Oz.colors.ink)
                 error?.let { StatusLine(DsR.drawable.ic_warning, stringResource(errorText(it)), Oz.colors.error) }
             }
         },
@@ -283,7 +297,19 @@ private fun EditDialog(d: Device, onEvent: (DevicesEvent) -> Unit) {
     )
 }
 
-private val MANUAL = listOf(Platform.HUE, Platform.HOME_ASSISTANT, Platform.MQTT, Platform.WAKE_ON_LAN, Platform.ROKU)
+private val TVS = setOf(Platform.SAMSUNG_TV, Platform.LG_WEBOS, Platform.ANDROID_TV, Platform.FIRE_TV)
+
+private val MANUAL = listOf(
+    Platform.HUE,
+    Platform.HOME_ASSISTANT,
+    Platform.MQTT,
+    Platform.WAKE_ON_LAN,
+    Platform.ROKU,
+    Platform.SAMSUNG_TV,
+    Platform.LG_WEBOS,
+    Platform.ANDROID_TV,
+    Platform.FIRE_TV,
+)
 
 private fun platformName(p: Platform) = when (p) {
     Platform.HUE -> R.string.dv_p_hue
@@ -291,6 +317,10 @@ private fun platformName(p: Platform) = when (p) {
     Platform.MQTT -> R.string.dv_p_mqtt
     Platform.WAKE_ON_LAN -> R.string.dv_p_wol
     Platform.ROKU -> R.string.dv_p_roku
+    Platform.SAMSUNG_TV -> R.string.dv_p_samsung
+    Platform.LG_WEBOS -> R.string.dv_p_lg
+    Platform.ANDROID_TV -> R.string.dv_p_atv
+    Platform.FIRE_TV -> R.string.dv_p_fire
     else -> R.string.dv_p_other
 }
 
@@ -299,6 +329,10 @@ private fun guideFor(p: Platform) = when (p) {
     Platform.HOME_ASSISTANT -> R.string.dv_g_ha
     Platform.MQTT -> R.string.dv_g_mqtt
     Platform.WAKE_ON_LAN -> R.string.dv_g_wol
+    Platform.SAMSUNG_TV -> R.string.dv_g_samsung
+    Platform.LG_WEBOS -> R.string.dv_g_lg
+    Platform.ANDROID_TV -> R.string.dv_g_atv
+    Platform.FIRE_TV -> R.string.dv_g_fire
     else -> R.string.dv_g_roku
 }
 
@@ -309,4 +343,43 @@ private fun errorText(e: SetupError) = when (e) {
     SetupError.NOT_ALLOWED -> R.string.dv_e_not_allowed
     SetupError.INVALID -> R.string.dv_e_invalid
     SetupError.NEEDS_PERMISSION -> R.string.dv_e_permission
+    SetupError.WRONG_CODE -> R.string.dv_e_code
+}
+
+/** صفوف لوحة التلفاز: كل زر (المفتاح، النص). */
+private val PAD = listOf(
+    listOf(TvKey.POWER to R.string.dv_k_power, TvKey.HOME to R.string.dv_k_home, TvKey.BACK to R.string.dv_k_back),
+    listOf(TvKey.UP to R.string.dv_k_up),
+    listOf(TvKey.LEFT to R.string.dv_k_left, TvKey.OK to R.string.dv_k_ok, TvKey.RIGHT to R.string.dv_k_right),
+    listOf(TvKey.DOWN to R.string.dv_k_down),
+    listOf(TvKey.VOLUME_DOWN to R.string.dv_k_vol_down, TvKey.MUTE to R.string.dv_k_mute, TvKey.VOLUME_UP to R.string.dv_k_vol_up),
+    listOf(TvKey.CHANNEL_DOWN to R.string.dv_k_ch_down, TvKey.PLAY_PAUSE to R.string.dv_k_play, TvKey.CHANNEL_UP to R.string.dv_k_ch_up),
+)
+
+@Composable
+private fun TvRemoteDialog(d: Device, error: SetupError?, onEvent: (DevicesEvent) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onEvent(DevicesEvent.Dismiss) },
+        title = { Text(d.name) },
+        text = {
+            // الاتجاهات تطابق التلفاز فعليًا، فلا تنعكس في الواجهة العربية؛ النص داخل الزر يبقى باتجاه اللغة
+            val textDirection = LocalLayoutDirection.current
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    PAD.forEach { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                            row.forEach { (k, label) ->
+                                CompositionLocalProvider(LocalLayoutDirection provides textDirection) {
+                                    PillButton(stringResource(label), { onEvent(DevicesEvent.Key(k)) }, filled = k == TvKey.OK)
+                                }
+                            }
+                        }
+                    }
+                    error?.let { StatusLine(DsR.drawable.ic_warning, stringResource(R.string.dv_e_tv), Oz.colors.error) }
+                }
+            }
+        },
+        confirmButton = { TextButton({ onEvent(DevicesEvent.Dismiss) }) { Text(stringResource(R.string.dv_close)) } },
+        dismissButton = { TextButton({ onEvent(DevicesEvent.Open(d)) }) { Text(stringResource(R.string.dv_edit)) } },
+    )
 }

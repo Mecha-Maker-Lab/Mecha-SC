@@ -5,7 +5,24 @@ import com.mmlab.supercontroller.core.domain.automation.TriggerEvent
 import kotlinx.coroutines.flow.Flow
 
 /** منصة الجهاز الذكي. كل منصة تتصل مباشرة من الهاتف أو عبر خادمنا (لا جسر وسيط). */
-enum class Platform { GOOGLE_HOME, TUYA, SMARTTHINGS, HUE, HOME_ASSISTANT, MQTT, WAKE_ON_LAN, ANDROID_TV, ROKU, LG_WEBOS, SAMSUNG_TV, IR, BLE, PC_HID, WEBHOOK }
+enum class Platform {
+    GOOGLE_HOME,
+    TUYA,
+    SMARTTHINGS,
+    HUE,
+    HOME_ASSISTANT,
+    MQTT,
+    WAKE_ON_LAN,
+    ANDROID_TV,
+    FIRE_TV,
+    ROKU,
+    LG_WEBOS,
+    SAMSUNG_TV,
+    IR,
+    BLE,
+    PC_HID,
+    WEBHOOK,
+}
 
 /** نوع الجهاز لعرض الأيقونة والإجراءات المناسبة. */
 enum class DeviceKind { LIGHT, PLUG, SWITCH, TV, SPEAKER, AC, FAN, LOCK, SENSOR, COMPUTER, OTHER }

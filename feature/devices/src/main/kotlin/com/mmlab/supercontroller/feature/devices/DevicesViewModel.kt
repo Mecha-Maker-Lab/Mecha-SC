@@ -8,6 +8,9 @@ import com.mmlab.supercontroller.core.devices.Found
 import com.mmlab.supercontroller.core.devices.Link
 import com.mmlab.supercontroller.core.devices.LinkResult
 import com.mmlab.supercontroller.core.devices.Remote
+import com.mmlab.supercontroller.core.devices.TvKey
+import com.mmlab.supercontroller.core.devices.TvSetup
+import com.mmlab.supercontroller.core.domain.automation.ActionResult
 import com.mmlab.supercontroller.core.domain.devices.Device
 import com.mmlab.supercontroller.core.domain.devices.Platform
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -25,12 +28,15 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** النافذة المفتوحة فوق قائمة الأجهزة. */
 sealed interface Setup {
     /** نموذج إعداد منصة (الحقول بحسب المنصة). */
-    data class Form(val platform: Platform, val host: String = "", val name: String = "") : Setup
+    data class Form(val platform: Platform, val host: String = "", val name: String = "", val awaitingCode: Boolean = false) : Setup
 
     /** اختيار الأجهزة التي يوافق المستخدم على إضافتها. */
     data class Choose(val link: Link, val remotes: List<Remote>, val chosen: Set<String>) : Setup
 
     data class Edit(val device: Device) : Setup
+
+    /** لوحة تحكم التلفاز. */
+    data class TvRemote(val device: Device) : Setup
 }
 
 data class DevicesUiState(
@@ -43,7 +49,7 @@ data class DevicesUiState(
     val error: SetupError? = null,
 )
 
-enum class SetupError { PRESS_BUTTON, BAD_CREDENTIALS, UNREACHABLE, NOT_ALLOWED, INVALID, NEEDS_PERMISSION }
+enum class SetupError { PRESS_BUTTON, BAD_CREDENTIALS, UNREACHABLE, NOT_ALLOWED, INVALID, NEEDS_PERMISSION, WRONG_CODE }
 
 sealed interface DevicesEvent {
     data object Scan : DevicesEvent
@@ -56,10 +62,12 @@ sealed interface DevicesEvent {
     data class Open(val device: Device) : DevicesEvent
     data class SaveEdit(val name: String, val room: String) : DevicesEvent
     data object Remove : DevicesEvent
+    data class OpenRemote(val device: Device) : DevicesEvent
+    data class Key(val key: TvKey) : DevicesEvent
 }
 
 @HiltViewModel
-class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, private val discovery: Discovery) : ViewModel() {
+class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, private val tvs: TvSetup, private val discovery: Discovery) : ViewModel() {
     private val local = MutableStateFlow(DevicesUiState())
     private var scan: Job? = null
 
@@ -94,6 +102,10 @@ class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, priva
             is DevicesEvent.SaveEdit -> edit(e)
 
             DevicesEvent.Remove -> remove()
+
+            is DevicesEvent.OpenRemote -> local.update { it.copy(setup = Setup.TvRemote(e.device), error = null) }
+
+            is DevicesEvent.Key -> key(e.key)
         }
     }
 
@@ -124,6 +136,18 @@ class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, priva
 
                 Platform.WAKE_ON_LAN -> hub.addWakeOnLan(f["name"].orEmpty(), f["mac"].orEmpty(), f["broadcast"].orEmpty())
 
+                Platform.SAMSUNG_TV -> tvs.addSamsung(f["host"].orEmpty())
+
+                Platform.LG_WEBOS -> tvs.addWebOs(f["host"].orEmpty())
+
+                Platform.ANDROID_TV -> if (form.awaitingCode) {
+                    tvs.finishAndroidTv(form.host, f["code"].orEmpty())
+                } else {
+                    tvs.startAndroidTv(f["host"].orEmpty())
+                }
+
+                Platform.FIRE_TV -> tvs.addFireTv(f["host"].orEmpty())
+
                 Platform.MQTT -> hub.addMqtt(
                     f["name"].orEmpty(), f["host"].orEmpty(), f["port"]?.toIntOrNull() ?: 0, f["tls"] == "true",
                     f["topic"].orEmpty(), f["on"].orEmpty(), f["off"].orEmpty(), f["user"].orEmpty(), f["password"].orEmpty(),
@@ -134,6 +158,13 @@ class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, priva
             local.update { s ->
                 when (r) {
                     is LinkResult.Ready -> s.copy(busy = false, setup = Setup.Choose(r.link, r.remotes, r.remotes.map { it.remoteId }.toSet()))
+
+                    // Android TV يعرض الرمز الآن: الخطوة الثانية في النموذج نفسه
+                    LinkResult.EnterCode -> s.copy(busy = false, setup = form.copy(host = f["host"].orEmpty().trim(), awaitingCode = true))
+
+                    LinkResult.BadCredentials if form.awaitingCode ->
+                        s.copy(busy = false, setup = form.copy(awaitingCode = false), error = SetupError.WRONG_CODE)
+
                     else -> s.copy(busy = false, error = r.toError())
                 }
             }
@@ -169,6 +200,15 @@ class DevicesViewModel @Inject constructor(private val hub: DeviceHubImpl, priva
         viewModelScope.launch {
             hub.remove(d.id)
             local.update { it.copy(setup = null) }
+        }
+    }
+
+    /** زر من لوحة التلفاز؛ الفشل يظهر سطرًا تحت اللوحة. */
+    private fun key(k: TvKey) {
+        val d = (local.value.setup as? Setup.TvRemote)?.device ?: return
+        viewModelScope.launch {
+            val r = hub.setValue(d.id, TvKey.ATTRIBUTE, k.name)
+            local.update { it.copy(error = if (r == ActionResult.Done) null else SetupError.UNREACHABLE) }
         }
     }
 

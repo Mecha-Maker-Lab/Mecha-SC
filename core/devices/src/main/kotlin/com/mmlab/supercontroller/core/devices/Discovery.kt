@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.isActive
 
 /**
- * «ابحث عن الأجهزة»: بحث واحد يجمع mDNS (Hue، Home Assistant، وسطاء MQTT) وSSDP (Roku، Hue)
+ * «ابحث عن الأجهزة»: بحث واحد يجمع mDNS (Hue، Home Assistant، وسطاء MQTT، Android TV، Fire TV) وSSDP (Roku، Hue، Samsung، LG)
  * ويُصدر كل جهاز يظهر. يتوقف بانتهاء جمع الـ Flow.
  */
 @Singleton
@@ -107,6 +107,8 @@ class Discovery @Inject constructor(@ApplicationContext private val context: Con
             "_hue._tcp." to Platform.HUE,
             "_home-assistant._tcp." to Platform.HOME_ASSISTANT,
             "_mqtt._tcp." to Platform.MQTT,
+            "_androidtvremote2._tcp." to Platform.ANDROID_TV,
+            "_amzn-wplay._tcp." to Platform.FIRE_TV,
         )
     }
 }
@@ -126,6 +128,8 @@ object SsdpParse {
         return when {
             st.contains("roku:ecp", true) -> Found(Platform.ROKU, "Roku", host, RokuConnector.PORT)
             server.contains("IpBridge", true) || headers.containsKey("hue-bridgeid") -> Found(Platform.HUE, "Hue Bridge", host)
+            st.contains("samsung.com:device:RemoteControlReceiver", true) -> Found(Platform.SAMSUNG_TV, "Samsung TV", host)
+            st.contains("lge-com:service:webos-second-screen", true) || server.contains("WebOS", true) -> Found(Platform.LG_WEBOS, "LG TV", host)
             else -> null
         }
     }

@@ -2,6 +2,7 @@ package com.mmlab.supercontroller.core.devices
 
 import com.mmlab.supercontroller.core.domain.devices.DeviceKind
 import com.mmlab.supercontroller.core.domain.devices.Platform
+import java.util.UUID
 import kotlinx.serialization.Serializable
 
 /**
@@ -12,6 +13,12 @@ import kotlinx.serialization.Serializable
 data class Link(val id: String, val platform: Platform, val name: String, val host: String, val port: Int = 0, val extra: Map<String, String> = emptyMap()) {
     val secretKey: String get() = "dev:$id"
 }
+
+/** اتصال جديد بمعرّف عشوائي قصير. */
+internal fun newLink(platform: Platform, name: String, host: String, port: Int = 0, extra: Map<String, String> = emptyMap()) =
+    Link(UUID.randomUUID().toString().take(LINK_ID_LENGTH), platform, name, host, port, extra)
+
+private const val LINK_ID_LENGTH = 8
 
 /** جهاز وافق المستخدم على إضافته. المعرّف ثابت: معرّف الاتصال + معرّف الجهاز في المنصة. */
 @Serializable
@@ -40,6 +47,9 @@ sealed interface LinkResult {
 
     /** جسر Hue ينتظر ضغط زره. */
     data object PressBridgeButton : LinkResult
+
+    /** Android TV يعرض رمزًا ينتظر كتابته. */
+    data object EnterCode : LinkResult
     data object BadCredentials : LinkResult
     data object Unreachable : LinkResult
     data object NotAllowed : LinkResult
