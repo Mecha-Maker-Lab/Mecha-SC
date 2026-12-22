@@ -1,6 +1,6 @@
-# Super Controller
+# Mecha 0
 
-**Super Controller** تطبيق أندرويد للتحكم والأتمتة من MMLab، ومعه المساعدة **ميكا**:
+**Mecha 0** تطبيق أندرويد للتحكم والأتمتة من MMLab، ومعه المساعد **ميكا**:
 
 - **تحكّم بالتطبيقات** (الفيديوهات القصيرة، القراءة والمصحف، Google Slides وPowerPoint، المتصفحات) بأزرار Bluetooth وأزرار الصوت ولوحات المفاتيح وأذرع الألعاب، أو بالصوت، أو بحركات الهاتف، أو بإيماءات الرأس وإغماض العين.
 - **أتمتة**: مشغّلات (وقت، شروق/غروب، Bluetooth، Wi-Fi، الشحن، البطارية، الإشعارات، المكالمات، NFC…) وإجراءات، وملفات قابلة للمشاركة بلا بيانات اعتماد.
@@ -124,7 +124,7 @@ gh secret set OZTOK_PLAY_SERVICE_ACCOUNT_JSON -R Mecha-Maker-Lab/Mecha-SC < ~/Do
 ```
 يرفع مفتاح حساب خدمة النشر في Play (غيّر المسار ثم احذف الملف).
 ```bash
-for k in OZTOK_ADMOB_APP_ID OZTOK_ADMOB_BANNER_ID OZTOK_ADMOB_INTERSTITIAL_ID OZTOK_ADMOB_REWARDED_ID OZTOK_CONTACT_EMAIL SC_SERVER_URL SC_ENTITLEMENT_PUBLIC_KEY SC_GOOGLE_WEB_CLIENT_ID; do [ -n "${!k}" ] && printf '%s' "${!k}" | gh secret set "$k" -R Mecha-Maker-Lab/Mecha-SC; done
+for k in OZTOK_ADMOB_APP_ID OZTOK_ADMOB_INTERSTITIAL_ID OZTOK_ADMOB_REWARDED_ID OZTOK_CONTACT_EMAIL SC_SERVER_URL SC_ENTITLEMENT_PUBLIC_KEY SC_GOOGLE_WEB_CLIENT_ID; do [ -n "${!k}" ] && printf '%s' "${!k}" | gh secret set "$k" -R Mecha-Maker-Lab/Mecha-SC; done
 ```
 يرفع معرّفات AdMob وبريد التواصل وإعدادات الخادم من `.env` (الفارغ يُتخطّى).
 
@@ -132,7 +132,7 @@ for k in OZTOK_ADMOB_APP_ID OZTOK_ADMOB_BANNER_ID OZTOK_ADMOB_INTERSTITIAL_ID OZ
 
 ### حساب خدمة Play (للنشر الآلي)
 1. Google Cloud Console ← IAM ← Service accounts ← Create ← Keys ← Add key ← JSON.
-2. Play Console ← Users and permissions ← Invite ← بريد حساب الخدمة ← لتطبيق Super Controller: *Release to testing tracks* و*Manage store presence*.
+2. Play Console ← Users and permissions ← Invite ← بريد حساب الخدمة ← لتطبيق Mecha 0: *Release to testing tracks* و*Manage store presence*.
 
 ---
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""مولّد صور المتجر لـ Super Controller (أداة بناء، خارج التطبيق).
+"""مولّد صور المتجر لـ Mecha 0 (أداة بناء، خارج التطبيق).
 
-- store/icon_512.png من docs/brand/mika_store_512.png (الأيقونة المعتمدة)، والبديلة للتجارب على خلفية ورقية
+- store/experiments/icon_alt_512.png: الأيقونة البديلة للتجارب على خلفية عنابية
 - store/feature_graphic_1024x500.png: وجه ميكا على كحلي الليل مع الاسم والوصف
 - store/<lang>/screenshots/<phone|tablet7|tablet10>/*.png: اللقطات الحقيقية من
   app/src/test/store (يسجلها StoreScreenshotTest) داخل إطار بألوان الهوية مع تعليق قصير.
@@ -20,8 +20,8 @@ BRAND = ROOT / "docs/brand"
 PAPER, INK, NAVY, MAROON, SOFT = "#FFFDF7", "#16161A", "#0B1120", "#6A2436", "#C9CEDB"
 
 CAPTIONS = {
-    "ar": ["تحكم بالتطبيقات بأزرارك وصوتك", "أتمتة على هاتفك: إذا حدث هذا فافعل ذاك", "رصيد مجاني يوميًا واشتراكات اختيارية", "عشر لغات وسمات مريحة للعين"],
-    "en": ["Control apps with buttons and voice", "On-phone automations: if this, then that", "Free daily tokens, optional plans", "10 languages, eye-friendly themes"],
+    "ar": ["تحكم بالتطبيقات بأزرارك وصوتك", "أتمتة على هاتفك: إذا حدث هذا فافعل ذاك", "رصيد مجاني يوميًا واشتراكات اختيارية", "ابحث عن أي شيء ونفّذه", "إعدادات مرتبة وعشر لغات"],
+    "en": ["Control apps with buttons and voice", "On-phone automations: if this, then that", "Free daily tokens, optional plans", "Search anything and run it", "Tidy settings, 10 languages"],
 }
 # المقاس النهائي لكل جهاز (نسبة أبعاد ≤ 2 كما يشترط Play)
 FRAMES = {"phone": (1080, 1920), "tablet7": (1200, 1920), "tablet10": (1600, 2560)}
@@ -40,8 +40,8 @@ def rivet(d: ImageDraw.ImageDraw, x: int, y: int, r: int, color: str = INK) -> N
 
 
 def icon_alt(path: pathlib.Path) -> None:
-    # بديل لتجربة الأيقونة في Play: الوجه نفسه على الخلفية الورقية
-    img = Image.new("RGBA", (512, 512), PAPER)
+    # بديل لتجربة الأيقونة في Play: الوجه كاملًا على العنابي
+    img = Image.new("RGBA", (512, 512), MAROON)
     img.alpha_composite(face(440), (36, 36))
     img.convert("RGB").save(path)
 
@@ -56,14 +56,10 @@ def text_center(d: ImageDraw.ImageDraw, box: tuple, text: str, f: ImageFont.Free
 def feature_graphic(path: pathlib.Path) -> None:
     img = Image.new("RGBA", (1024, 500), NAVY)
     d = ImageDraw.Draw(img)
-    # بطاقة ورقية مبرشمة بظل صلب، ووجه ميكا على اليسار
-    d.rounded_rectangle((70, 90, 390, 410), 24, fill=INK)
-    d.rounded_rectangle((58, 78, 378, 398), 24, fill=PAPER, outline=INK, width=6)
-    rivet(d, 82, 102, 6)
-    rivet(d, 354, 102, 6)
-    img.alpha_composite(face(290), (73, 93))
-    text_center(d, (420, 110, 990, 230), "Super Controller", font("bold", 76), PAPER, "en")
-    d.rounded_rectangle((560, 236, 850, 242), 3, fill=MAROON)
+    img.alpha_composite(face(400), (20, 50))
+    mark = Image.open(ROOT / "designsystem/src/main/res/drawable-nodpi/mecha0_wordmark.webp").convert("RGBA")
+    mark = mark.resize((540, round(mark.height * 540 / mark.width)), Image.LANCZOS)
+    img.alpha_composite(mark, (435, 225 - mark.height))
     text_center(d, (420, 255, 990, 325), "تحكم وأتمتة بأزرارك وصوتك", font("semibold", 44), PAPER, "ar")
     text_center(d, (420, 325, 990, 385), "Control and automate with buttons and voice", font("regular", 30), SOFT, "en")
     img.convert("RGB").save(path)
@@ -108,7 +104,7 @@ def screenshots() -> None:
 
 
 def design_preview() -> None:
-    names = ["home_ar_light", "home_ar_navy", "home_ar_pureBlack", "automations_ar_light", "devices_en_navy", "store_ar_light"]
+    names = ["home_ar_navy", "home_ar_light", "mika_ar_talking", "search_ar_results", "editor_ar_blocks", "gamepad_ar_portrait"]
     shots = [Image.open(ROOT / "app/src/test/screenshots" / f"{n}.png").convert("RGB") for n in names]
     tw = 400
     thumbs = [s.resize((tw, int(s.height * tw / s.width))) for s in shots]
@@ -121,7 +117,6 @@ def design_preview() -> None:
 
 if __name__ == "__main__":
     (ROOT / "store/experiments").mkdir(parents=True, exist_ok=True)
-    Image.open(BRAND / "mika_store_512.png").convert("RGB").save(ROOT / "store/icon_512.png")
     icon_alt(ROOT / "store/experiments/icon_alt_512.png")
     feature_graphic(ROOT / "store/feature_graphic_1024x500.png")
     screenshots()

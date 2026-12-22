@@ -1,11 +1,11 @@
-# دليل إصدار Super Controller خطوة بخطوة
+# دليل إصدار Mecha 0 خطوة بخطوة
 
 المسار: **اختبار داخلي** (تلقائي من CI على هاتفك) ← **اختبار مغلق** (12 مختبرًا × 14 يومًا) ← **الإنتاج**.
 
 ---
 
 ## 0. قبل أول رفع (مرة واحدة)
-1. أنشئ التطبيق في Play Console باسم `Super Controller` ولغة افتراضية **العربية**، والحزمة `com.mmlab.supercontroller`.
+1. أنشئ التطبيق في Play Console باسم `Mecha 0` ولغة افتراضية **العربية**، والحزمة `com.mmlab.supercontroller`.
 2. ارفع أول AAB **يدويًا** (Play لا يسمح بالرفع الآلي لتطبيق لم يُرفع له إصدار):
    - من آخر تشغيل لـ «Release» في GitHub Actions نزّل `supercontroller-release` واستخرج `app-play-release.aab`.
    - Play Console ← الاختبار ← الاختبار الداخلي ← إنشاء إصدار ← ارفع الملف.
@@ -31,7 +31,7 @@
 
 ### رسالة دعوة المختبرين (عربي)
 > مرحبًا 👋
-> أختبر تطبيقي الجديد **Super Controller**: تحكّم بتطبيقاتك وبيتك الذكي بالأزرار والصوت والحركات، مع أتمتة ومساعدة اسمها ميكا.
+> أختبر تطبيقي الجديد **Mecha 0**: تحكّم بتطبيقاتك وبيتك الذكي بالأزرار والصوت والحركات، مع أتمتة ومساعد اسمه ميكا.
 > أحتاج مساعدتك لمدة 14 يومًا فقط:
 > 1) افتح هذا الرابط من هاتف أندرويد واضغط «أصبح مختبرًا»: [رابط الاشتراك]
 > 2) نزّل التطبيق من Google Play وافتحه مرة على الأقل.
@@ -40,7 +40,7 @@
 
 ### Tester invitation (English)
 > Hi 👋
-> I'm testing my new app **Super Controller**: control your apps and smart home with buttons, voice and motions, with automations and an assistant called Mika.
+> I'm testing my new app **Mecha 0**: control your apps and smart home with buttons, voice and motions, with automations and an assistant called Mika.
 > I need your help for just 14 days:
 > 1) Open this link on an Android phone and tap "Become a tester": [opt-in link]
 > 2) Install the app from Google Play and open it at least once.
@@ -56,7 +56,7 @@
 ## 4. الإصلاح العاجل (Hotfix)
 1. أوقف الطرح (الفقرة 3-4).
 2. انسخ من Play Console: نص الخطأ من Android vitals (أول 30 سطرًا من الـ stack trace)، رقم الإصدار، طراز الجهاز وإصدار أندرويد.
-3. أرسل لـ Claude: «إصلاح عاجل لـ Super Controller» + ما نسخته + خطوات تكرار المشكلة إن عرفتها.
+3. أرسل لـ Claude: «إصلاح عاجل لـ Mecha 0» + ما نسخته + خطوات تكرار المشكلة إن عرفتها.
 4. Claude يصلح على فرع ويرفع `versionName` إلى إصدار تصحيحي (مثل 1.0.1) ويفتح PR.
 5. ادمج الـ PR ← يرفع CI تلقائيًا إلى الاختبار الداخلي ← جرّبه ← رقِّه إلى الإنتاج بطرح 20%.
 
@@ -75,7 +75,7 @@
 
 ## 7. اختبار الاستراحة الإعلانية يدويًا قبل الإنتاج
 1. ثبّت من الاختبار الداخلي وأكمل الإعداد الأولي. في **الجلسة الأولى** لا إعلانات.
-2. أغلق التطبيق وافتحه من جديد (جلسة ثانية) ← يظهر الشريط.
+2. أغلق التطبيق وافتحه من جديد (جلسة ثانية) ← نفّذ 25 أمرًا فتظهر الاستراحة الإعلانية.
 3. نفّذ 25 أمرًا بالأزرار في تطبيق مدعوم ← الأمر التالي يوقف التحكم ويفتح شاشة الاستراحة ← «شاهد الإعلان» ← بعد إغلاقه تعود لتطبيقك تلقائيًا.
 4. اقطع الإنترنت وكرر حتى الاستراحة ← «تعذّر تحميل الإعلان» مع زر «متابعة» ← تكمل بدون إعلان.
 5. على Android TV ومع اشتراك: لا إعلانات.
@@ -89,5 +89,5 @@
 ## 9. بناء المالك (لهاتفك فقط)
 1. يجب أن يكون المستودع **خاصًا**؛ إن كان عامًا يرفض العمل.
 2. GitHub ← Actions ← **Owner build** ← Run workflow.
-3. بعد انتهائه: Releases ← المسودة «Super Controller (owner)» ← نزّل الـ APK وثبّته (`adb install -r`). يُثبَّت بجانب نسخة المتجر (`com.mmlab.supercontroller.owner`).
+3. بعد انتهائه: Releases ← المسودة «Mecha 0 (owner)» ← نزّل الـ APK وثبّته (`adb install -r`). يُثبَّت بجانب نسخة المتجر (`com.mmlab.supercontroller.owner`).
 4. لا ترفعه إلى Play ولا تشاركه.

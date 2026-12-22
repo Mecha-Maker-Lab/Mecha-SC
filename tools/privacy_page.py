@@ -49,7 +49,7 @@ if __name__ == "__main__":
     ar, en = (ROOT / "privacy_policy.md").read_text(encoding="utf-8").split("\n---\n")
     page = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Super Controller — سياسة الخصوصية · Privacy Policy</title>
+<title>Mecha 0 — سياسة الخصوصية · Privacy Policy</title>
 <style>
 {CSS}
 </style></head><body><main>

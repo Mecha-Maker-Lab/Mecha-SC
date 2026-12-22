@@ -102,7 +102,7 @@ gcloud pubsub topics add-iam-policy-binding play-rtdn --member=serviceAccount:go
 1. Firebase Console ← Authentication ← Sign-in method: فعّل **Google** (مع Anonymous المفعّل سابقًا).
 2. Google Cloud Console للمشروع نفسه ← APIs & Services: فعّل **Google Drive API**.
 3. OAuth consent screen:
-   - النوع External، واسم التطبيق Super Controller، وبريد الدعم.
+   - النوع External، واسم التطبيق Mecha 0، وبريد الدعم.
    - رابط سياسة الخصوصية: `https://mecha-maker-lab.github.io/privacy/supercontroller/`
    - النطاق الوحيد: `https://www.googleapis.com/auth/drive.appdata` (مجلد بيانات التطبيق المخفي فقط، لا يرى ملفات المستخدم).
    - انشر الشاشة (In production).

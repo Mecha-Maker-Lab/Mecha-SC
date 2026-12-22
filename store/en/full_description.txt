@@ -1,4 +1,4 @@
-Super Controller turns the buttons, voice and motions you already have into a remote for your phone apps, your smart home, your TV and your computer. Add on-phone automations, and Mika, a voice and text assistant, on top.
+Mecha 0 turns the buttons, voice and motions you already have into a remote for your phone apps, your smart home, your TV and your computer. Add on-phone automations, and Mika, a voice and text assistant, on top.
 
 CONTROL
 • Short videos: next, previous, like, save, comments, share and play/pause in TikTok, YouTube Shorts, Instagram Reels, Facebook Reels and Snapchat Spotlight.
@@ -12,6 +12,7 @@ SMART HOME, TV AND COMPUTER
 • Android TV / Google TV, Samsung, LG, Roku and Fire TV remotes over Wi-Fi.
 • Infrared on phones with an IR blaster.
 • Your phone as a Bluetooth touchpad, keyboard and presentation remote for your computer.
+• An on-screen gamepad for computers and Android devices, with two layouts, movable buttons and a profile per game. It does not work with PlayStation or Xbox consoles.
 • Alexa offers no public control API, so the app does not pretend to; use the Webhook action with a service you choose.
 
 AUTOMATIONS: IF THIS, THEN THAT
@@ -20,15 +21,15 @@ AUTOMATIONS: IF THIS, THEN THAT
 • Conditions, delays, cooldowns, a 30-day history and ready-made templates. Automations run on the phone.
 
 MIKA
-Ask Mika to run a command, create an automation from a sentence or tell you your balance. Call her with a floating bubble, a long press, the system assistant gesture or the optional wake word "Mika", which learns your own voice.
+Ask Mika to run a command or tell you your balance. Call Mika with a floating bubble, a long press, the system assistant gesture or the optional wake word "Mika", which learns your own voice.
 
 FREE WITH ADS
 20 free tokens every day (1 token per automation run), ads with a short break every 25 commands, and rewarded ads for extra tokens or an ad-free hour. Optional token packs and Basic, Advanced and Pro subscriptions remove ads and add more.
 
 PRIVACY
-Speech, camera and voice-pattern processing stays on the phone. Device passwords and tokens are encrypted on the phone and are never backed up or shared. No account is required.
+Camera and voice-pattern processing stays on the phone. Speech is understood on the phone when your language is available there, otherwise by your phone's speech service. Device passwords and tokens are encrypted on the phone and are never backed up or shared. No account is required.
 
 WHY THE ACCESSIBILITY SERVICE?
 Only to perform the swipe or tap you asked for inside the app in front, and to read the name of that app. It does not read screen content or what you type. Smart home, automations, TVs and Mika work without it.
 
-For adults 18+. Do not operate your phone while driving; control is for passengers and parked cars. Super Controller is independent and not affiliated with TikTok, Google, Meta, Snap, Microsoft, Amazon or any device maker.
+For adults 18+. Do not operate your phone while driving; control is for passengers and parked cars. Mecha 0 is independent and not affiliated with TikTok, Google, Meta, Snap, Microsoft, Sony, Amazon or any device maker.

@@ -1,16 +1,16 @@
-# سياسة الخصوصية — Super Controller
+# سياسة الخصوصية — Mecha 0
 
 آخر تحديث: 21 ديسمبر 2026 · الناشر: MMLab (Mecha Maker Lab) · التواصل: osam4hyazea@gmail.com
 
 ## ما الذي يفعله التطبيق
-Super Controller يتحكم بتطبيقات هاتفك وبيتك الذكي وتلفازك وكمبيوترك بالأزرار والصوت والحركة، ويشغّل أتمتة («إذا حدث هذا فافعل ذاك») على هاتفك، مع ميكا: مساعدة بالصوت والكتابة. التطبيق للبالغين (18+).
+Mecha 0 يتحكم بتطبيقات هاتفك وبيتك الذكي وتلفازك وكمبيوترك بالأزرار والصوت والحركة، ويشغّل أتمتة («إذا حدث هذا فافعل ذاك») على هاتفك، مع ميكا: مساعد بالصوت والكتابة. التطبيق للبالغين (18+).
 
 ## ما يبقى على هاتفك فقط
 | البيانات | لماذا |
 |---|---|
 | الإعدادات، ربط الأزرار، الأتمتة، سجل التشغيل (30 يومًا)، إحصاءات الأوامر | تشغيل التطبيق وتذكّر اختياراتك |
 | كلمات مرور الأجهزة ورموزها (Hue، Home Assistant، MQTT، التلفاز…) | الاتصال بأجهزتك؛ **مشفّرة** بـ Tink ومفتاح Android Keystore، ولا تدخل النسخ الاحتياطي ولا المزامنة ولا ملفات المشاركة |
-| الكلام الذي تقوله لميكا | يُحوَّل إلى نص بخدمة التعرّف على الكلام في هاتفك ولا نحفظه |
+| الكلام الذي تقوله لميكا | يُحوَّل إلى نص بخدمة التعرّف على الكلام في هاتفك ولا نحفظه. نستخدم التعرّف على الجهاز أولًا؛ وإن لم تتوفر لغتك فيه تستخدم خدمة هاتفك (مثل خدمة Google) الإنترنت، ويخبرك ميكا بذلك |
 | الكاميرا الأمامية (التحكم بالرأس والعين، إن فعّلته) | تُحلَّل الصور على الهاتف لمعرفة اتجاه الرأس وإغماض العينين فقط، ولا تُحفظ ولا تُرسل |
 | الميكروفون لكلمة التنبيه «ميكا» (مطفأة افتراضيًا) | يُحلَّل الصوت على الهاتف ولا يُحفظ؛ تبقى بصمة صوت صغيرة من تسجيلاتك الثلاثة على الهاتف خارج النسخ الاحتياطي |
 | سجل الأعطال المحلي (اسم الخطأ وسطور الشيفرة فقط) | إصلاح الأعطال؛ لا يُرسل إلا إن أرفقته بنفسك في رسالة بريد |
@@ -37,7 +37,7 @@ Super Controller يتحكم بتطبيقات هاتفك وبيتك الذكي و
 - **الظهور فوق التطبيقات**: لفقاعة ميكا فقط حين تكون خدمة إمكانية الوصول متوقفة.
 
 ## الإعلانات
-التطبيق مجاني ويعتمد على إعلانات Google AdMob: شريط في الشاشات، واستراحة إعلانية كل 25 أمرًا (تبدأ من الجلسة الثانية) تُعرض داخل شاشة Super Controller وحدها ثم تعود إلى تطبيقك، وإعلان بعد حفظ أتمتة جديدة، وإعلانات بمكافأة اختيارية. قد تستخدم AdMob معرّف الإعلانات وبيانات الجهاز وفق [سياسة Google](https://policies.google.com/technologies/ads). نطلب موافقتك أولًا حيث يلزم القانون (UMP)، ويمكنك تغيير خيارات الخصوصية الإعلانية من الإعدادات. لا إعلانات في الاشتراكات ولا على Android TV.
+التطبيق مجاني ويعتمد على إعلانات Google AdMob: استراحة إعلانية كل 25 أمرًا (تبدأ من الجلسة الثانية) تُعرض داخل شاشة Mecha 0 وحدها ثم تعود إلى تطبيقك، وإعلان بعد حفظ أتمتة جديدة، وإعلانات بمكافأة اختيارية. قد تستخدم AdMob معرّف الإعلانات وبيانات الجهاز وفق [سياسة Google](https://policies.google.com/technologies/ads). نطلب موافقتك أولًا حيث يلزم القانون (UMP)، ويمكنك تغيير خيارات الخصوصية الإعلانية من الإعدادات. لا إعلانات في الاشتراكات ولا على Android TV.
 
 ## المشتريات
 باقات الرصيد والاشتراكات تتم عبر Google Play. نستلم إيصال الشراء للتحقق منه على خادمنا فقط، ولا نرى بيانات الدفع.
@@ -55,19 +55,19 @@ Super Controller يتحكم بتطبيقات هاتفك وبيتك الذكي و
 سننشر أي تعديل على هذه الصفحة مع تاريخ التحديث.
 
 ---
-# Privacy Policy — Super Controller
+# Privacy Policy — Mecha 0
 
 Last updated: December 21, 2026 · Publisher: MMLab (Mecha Maker Lab) · Contact: osam4hyazea@gmail.com
 
 ## What the app does
-Super Controller controls your phone apps, smart home, TV and computer with buttons, voice and motion, runs "if this, then that" automations on your phone, and includes Mika, a voice and text assistant. The app is for adults (18+).
+Mecha 0 controls your phone apps, smart home, TV and computer with buttons, voice and motion, runs "if this, then that" automations on your phone, and includes Mika, a voice and text assistant. The app is for adults (18+).
 
 ## What stays on your phone only
 | Data | Why |
 |---|---|
 | Settings, button mappings, automations, run history (30 days), command statistics | To run the app and remember your choices |
 | Device passwords and tokens (Hue, Home Assistant, MQTT, TVs…) | To reach your devices; **encrypted** with Tink and an Android Keystore key, never included in backups, sync or shared files |
-| What you say to Mika | Turned into text by your phone's speech recognition; we do not store it |
+| What you say to Mika | Turned into text by your phone's speech recognition; we do not store it. On-device recognition is used first; if your language is not available there, your phone's speech service (such as Google's) may use the internet, and Mika tells you so |
 | The front camera (head and eye control, if you turn it on) | Frames are analyzed on the phone for head direction and eye closure only, never saved or sent |
 | The microphone for the "Mika" wake word (off by default) | Sound is analyzed on the phone and never saved; a small voice pattern from your three recordings stays on the phone, outside backups |
 | The local crash log (error name and code lines only) | To fix crashes; sent only if you attach it to an email yourself |
@@ -94,7 +94,7 @@ We use the AccessibilityService API to perform the swipe, tap or button you aske
 - **Display over other apps**: only for the Mika bubble when the accessibility service is off.
 
 ## Ads
-The app is free and funded by Google AdMob ads: a banner on screens, an ad break every 25 commands (starting from your second session) shown only inside Super Controller's own screen before you return to your app, an ad after saving a new automation, and optional rewarded ads. AdMob may use the advertising ID and device data under [Google's policy](https://policies.google.com/technologies/ads). We ask for your consent first where the law requires it (UMP), and you can change ad privacy choices in Settings. No ads with a subscription or on Android TV.
+The app is free and funded by Google AdMob ads: an ad break every 25 commands (starting from your second session) shown only inside Mecha 0's own screen before you return to your app, an ad after saving a new automation, and optional rewarded ads. AdMob may use the advertising ID and device data under [Google's policy](https://policies.google.com/technologies/ads). We ask for your consent first where the law requires it (UMP), and you can change ad privacy choices in Settings. No ads with a subscription or on Android TV.
 
 ## Purchases
 Token packs and subscriptions go through Google Play. We receive the purchase receipt only to verify it on our server; we never see payment details.
