@@ -1,6 +1,6 @@
 # Third-Party Notices — إشعارات المكونات الخارجية
 
-Super Controller includes the following third-party components, used under the licenses listed. Full texts:
+Mecha SM includes the following third-party components, used under the licenses listed. Full texts:
 Apache 2.0 at https://www.apache.org/licenses/LICENSE-2.0, SIL OFL 1.1 at https://openfontlicense.org.
 The in-app "Open-source licenses" screen lists every shipped library.
 
@@ -17,24 +17,8 @@ The in-app "Open-source licenses" screen lists every shipped library.
 | Google Play In-App Review / In-App Updates | 2.0.2 / 2.1.0 | Play Core Software Development Kit Terms of Service |
 | Google Play services OSS Licenses | 17.5.3 | Apache 2.0 |
 | Firebase Crashlytics, Analytics (BOM) | 35.3.0 | Apache 2.0 / Firebase Terms of Service |
-| IBM Plex Sans Arabic, IBM Plex Mono (fonts, © IBM Corp.) | 1.x | SIL Open Font License 1.1 |
+| IBM Plex Sans Arabic (fonts, © IBM Corp.) | 1.x | SIL Open Font License 1.1 |
 | Material Symbols Rounded (icons, © Google) | — | Apache 2.0 |
-| MediaPipe Tasks Vision (Google) — head and eye module only, downloaded on demand | 1.5.0 | Apache 2.0 |
-| MediaPipe Face Landmarker model `face_landmarker.task` (float16, v1) | 1 | Apache 2.0 |
-| CameraX (AndroidX) — head and eye module only | 1.7.0 | Apache 2.0 |
-| Play Feature Delivery (Google) | 2.1.0 | Play Core SDK Terms of Service |
-| Infrared remote codes from Flipper-IRDB (`core/devices/src/main/assets/ir/codes.json`) | commit `677dcea` | CC0 1.0 Universal |
-
-### Infrared codes — أكواد الأشعة تحت الحمراء
-
-The bundled infrared codes come from Flipper-IRDB (https://github.com/Lucaslhm/Flipper-IRDB),
-dedicated to the public domain under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
-That project's CC0 dedication covers only files added after commit `2319685`, so only files created after
-it, with no earlier history, are included. `tools/ir/build_ir_db.py` selects them from the git history
-and rebuilds the file. Signals are converted to pulses in the app from the published protocol timings.
-The irdb database (probonopd/irdb) is not used: its license requires terms the project has not agreed to.
-
-الأكواد من Flipper-IRDB بترخيص CC0، ونأخذ فقط الملفات التي أُنشئت بعد التزام الترخيص 2319685.
 
 ## Development and testing only — للتطوير والاختبار فقط
 

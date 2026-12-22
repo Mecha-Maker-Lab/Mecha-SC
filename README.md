@@ -1,35 +1,32 @@
-# Mecha 0
+# Mecha SM
 
-**Mecha 0** تطبيق أندرويد للتحكم والأتمتة من MMLab، ومعه المساعد **ميكا**:
+**Mecha SM** تطبيق أندرويد من MMLab هدفه واحد: التحكم في تطبيقات السوشال ميديا دون لمس الشاشة.
 
-- **تحكّم بالتطبيقات** (الفيديوهات القصيرة، القراءة والمصحف، Google Slides وPowerPoint، المتصفحات) بأزرار Bluetooth وأزرار الصوت ولوحات المفاتيح وأذرع الألعاب، أو بالصوت، أو بحركات الهاتف، أو بإيماءات الرأس وإغماض العين.
-- **أتمتة**: مشغّلات (وقت، شروق/غروب، Bluetooth، Wi-Fi، الشحن، البطارية، الإشعارات، المكالمات، NFC…) وإجراءات، وملفات قابلة للمشاركة بلا بيانات اعتماد.
-- **البيت الذكي والأجهزة**: Hue وHome Assistant وMQTT وWake-on-LAN وأجهزة التلفاز وBLE وHID وIR، وSmartThings وTuya عبر الخادم.
-- **ميكا**: لوحة أوامر صوتية ونصية، وفقاعة عائمة، ودور المساعد الافتراضي، وكلمة تنبيه «ميكا» بصوت المستخدم.
-- **النموذج**: 20 رمزًا يوميًا مجانًا، وإعلانات مع استراحة كل 25 أمرًا، وإعلانات بمكافأة، وباقات رصيد واشتراكات (أساسي/متقدم/احترافي).
-- 10 لغات (العربية، الإنجليزية، الفرنسية، الإسبانية، البرتغالية، التركية، الإندونيسية، الأردية، الصينية، اليابانية)، RTL كامل، فاتح وداكن (أسود خالص أو كحلي).
+- **التطبيقات:** TikTok وInstagram (Reels) وYouTube (Shorts) وX وFacebook (Reels) وSnapchat (Spotlight) وThreads. لكل تطبيق بطاقة وزر «تشغيل».
+- **طرق التحكم:** أزرار الصوت في الهاتف، وسماعات وريموتات Bluetooth، والتمرير التلقائي، والصوت (كلمات يسجّلها المستخدم وتُفهم على الهاتف).
+- **الأزرار:** ضغطة = التالي، ضغطتان = إعجاب، ثلاث = السابق، مطوّلة = تشغيل/إيقاف. وكلها قابلة للتغيير.
+- **الرصيد:** 25 أمرًا، وعند الصفر استراحة إعلانية قصيرة تعيدها. ومن يريد أكثر يشاهد إعلانًا من الرئيسية (+50 كل مرة). لا مشتريات ولا حساب ولا خادم.
+- 10 لغات (العربية، الإنجليزية، الفرنسية، الإسبانية، البرتغالية، التركية، الإندونيسية، الأردية، الصينية، اليابانية)، RTL كامل، فاتح وداكن.
 
-الحزمة: `com.mmlab.supercontroller` · minSdk 29 · targetSdk 37 · Kotlin + Jetpack Compose · الخادم Firebase (`server/`).
+الحزمة: `com.mmlab.mechasm` · minSdk 29 · targetSdk 37 · Kotlin + Jetpack Compose.
+
+> المشروع السابق Mecha 0 (البيت الذكي والأتمتة وميكا) محفوظ كاملًا في فرع `mecha-0`.
 
 ---
 
 ## 1. البنية باختصار
 
 ```
-app/                  نقطة الدخول: التنقل، الإعلانات، الفوترة، ميكا، سجل الأعطال (نكهتا play وowner)
-core/domain/          منطق خالص بلا Android: التحكم، الأتمتة، الإعلانات، الرصيد، قواعد ميكا، كلمة التنبيه
-core/data/            Room وDataStore وTink والاستحقاقات الموقّعة
-core/control/         Accessibility، MediaSession، الحركات، الرأس والعين، كلمة التنبيه، الخدمات الأمامية
-core/automation/      تشغيل الأتمتة: المستقبِلات والمنبهات وتنفيذ الإجراءات
-core/devices/         موصلات الأجهزة والمنصات
-core/sync/            المزامنة الاختيارية مع Google Drive
-designsystem/         هوية MMLab وميكا
-feature/*             onboarding · home · automations · devices · store · settings · adbreak · headeye (عند الطلب)
-server/               Firebase Functions + قواعد Firestore + الاختبارات
-konsist/              اختبارات البنية والنصوص
+app/             نقطة الدخول: التنقل، الإعلانات، الصلاحيات، سجل الأعطال (نكهتا play وowner)
+core/domain/     منطق خالص بلا Android: الضغطات، الأوامر، التطبيقات المدعومة، الرصيد، مطابقة الكلمات
+core/data/       DataStore: الإعدادات وعمل الأزرار والرصيد
+core/control/    خدمة Accessibility، أزرار Bluetooth، التمرير التلقائي، الاستماع، ومنطقة التجربة
+designsystem/    هوية MMLab
+feature/*        onboarding · home · settings · adbreak
+konsist/         اختبارات البنية والنصوص
 ```
 
-التفاصيل والأسباب في [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)، والأمان في [`docs/SECURITY.md`](docs/SECURITY.md)، والخادم في [`docs/SERVER_SETUP.md`](docs/SERVER_SETUP.md) و[`docs/API.md`](docs/API.md).
+التفاصيل والأسباب في [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)، والأمان في [`docs/SECURITY.md`](docs/SECURITY.md).
 
 ---
 
@@ -52,15 +49,13 @@ echo "sdk.dir=$HOME/Android/Sdk" > local.properties
 
 ---
 
----
+## 3. Firebase (اختياري: Crashlytics وAnalytics)
 
-## 3. Firebase (الخادم وCrashlytics وAnalytics)
+التطبيق يعمل كاملًا بدون Firebase ولا يحتاج أي خادم.
 
-يعمل التحكم والأتمتة والأجهزة المحلية بدون Firebase. الرصيد والمشتريات والمنصات السحابية تحتاج الخادم: اتبع [`docs/SERVER_SETUP.md`](docs/SERVER_SETUP.md) (خطة Blaze مع تنبيه ميزانية؛ كل خطوة قرارك).
-
-1. في Firebase Console أضف تطبيق Android بالحزمة `com.mmlab.supercontroller` (وأضف `com.mmlab.supercontroller.owner` إن أردت بناء المالك).
+1. في Firebase Console أضف تطبيق Android بالحزمة `com.mmlab.mechasm`.
 2. نزّل `google-services.json` وضعه في `app/google-services.json` (مُستثنى من git). بدونه لا تُفعَّل إضافات Firebase.
-3. Crashlytics وAnalytics لا يرسلان شيئًا من نسخ debug، والمستخدم يستطيع إيقافهما من الإعدادات.
+3. لا يُرسل شيء من نسخ debug، والمستخدم يوقف التقارير من الإعدادات ← الخصوصية.
 
 ---
 
@@ -80,11 +75,6 @@ echo "sdk.dir=$HOME/Android/Sdk" > local.properties
 ./gradlew :app:recordRoborazziPlayDebug
 ```
 يعيد تسجيل لقطات الشاشات المرجعية بعد تغيير مقصود في الواجهة.
-
-```bash
-cd server/functions && npm ci && npm test
-```
-يختبر الخادم والقواعد على محاكي Firestore (يحتاج Java 25).
 
 ---
 
@@ -124,21 +114,21 @@ gh secret set OZTOK_PLAY_SERVICE_ACCOUNT_JSON -R Mecha-Maker-Lab/Mecha-SC < ~/Do
 ```
 يرفع مفتاح حساب خدمة النشر في Play (غيّر المسار ثم احذف الملف).
 ```bash
-for k in OZTOK_ADMOB_APP_ID OZTOK_ADMOB_INTERSTITIAL_ID OZTOK_ADMOB_REWARDED_ID OZTOK_CONTACT_EMAIL SC_SERVER_URL SC_ENTITLEMENT_PUBLIC_KEY SC_GOOGLE_WEB_CLIENT_ID; do [ -n "${!k}" ] && printf '%s' "${!k}" | gh secret set "$k" -R Mecha-Maker-Lab/Mecha-SC; done
+for k in OZTOK_ADMOB_APP_ID OZTOK_ADMOB_INTERSTITIAL_ID OZTOK_ADMOB_REWARDED_ID OZTOK_CONTACT_EMAIL; do [ -n "${!k}" ] && printf '%s' "${!k}" | gh secret set "$k" -R Mecha-Maker-Lab/Mecha-SC; done
 ```
-يرفع معرّفات AdMob وبريد التواصل وإعدادات الخادم من `.env` (الفارغ يُتخطّى).
+يرفع معرّفات AdMob وبريد التواصل من `.env` (الفارغ يُتخطّى).
 
 اختياري: `SLACK_WEBHOOK_URL` لإشعار فشل CI في Slack.
 
 ### حساب خدمة Play (للنشر الآلي)
 1. Google Cloud Console ← IAM ← Service accounts ← Create ← Keys ← Add key ← JSON.
-2. Play Console ← Users and permissions ← Invite ← بريد حساب الخدمة ← لتطبيق Mecha 0: *Release to testing tracks* و*Manage store presence*.
+2. Play Console ← Users and permissions ← Invite ← بريد حساب الخدمة ← لتطبيق Mecha SM: *Release to testing tracks* و*Manage store presence*.
 
 ---
 
 ## 6. بناء المالك (owner)
 
-نسخة خاصة بك (`com.mmlab.supercontroller.owner`) بلا إعلانات ولا حدود، تُبنى **يدويًا فقط** من GitHub Actions ← **Owner build** ← Run workflow. يرفض العمل إن كان المستودع عامًا، ولا يُرفع إلى Play أبدًا. الناتج APK شامل (فيه وحدة الرأس والعين) في إصدار GitHub خاص (مسودة). التفاصيل في [`store/release_guide.md`](store/release_guide.md).
+نسخة خاصة بك (`com.mmlab.mechasm.owner`) بلا إعلانات ولا حدود، تُبنى **يدويًا فقط** من GitHub Actions ← **Owner build** ← Run workflow. يرفض العمل إن كان المستودع عامًا، ولا يُرفع إلى Play أبدًا. الناتج APK شامل في إصدار GitHub خاص (مسودة). التفاصيل في [`store/release_guide.md`](store/release_guide.md).
 
 ---
 
@@ -162,11 +152,9 @@ adb install -r app/build/outputs/apk/play/debug/app-play-debug.apk
 
 ---
 
----
-
 ## 8. ملفات مهمة
-- المتجر: [`store/`](store/) · الخصوصية: [`privacy_policy.md`](privacy_policy.md) و[`docs/privacy/supercontroller/index.html`](docs/privacy/supercontroller/index.html)
+- المتجر: [`store/`](store/) · الخصوصية: [`privacy_policy.md`](privacy_policy.md) و[`docs/privacy/mechasm/index.html`](docs/privacy/mechasm/index.html)
 - إجابات Play Console: [`store/play_console_answers.md`](store/play_console_answers.md) · إعلان إمكانية الوصول: [`store/accessibility_declaration.md`](store/accessibility_declaration.md) · دليل الإصدار: [`store/release_guide.md`](store/release_guide.md)
-- `docs/app-ads.txt` ← يُنقل إلى جذر `mecha-maker-lab.github.io`. صفحة الخصوصية تُنشر على `https://mecha-maker-lab.github.io/privacy/supercontroller/`.
+- `docs/app-ads.txt` ← يُنقل إلى جذر `mecha-maker-lab.github.io`. صفحة الخصوصية تُنشر على `https://mecha-maker-lab.github.io/privacy/mechasm/`.
 - أدوات: `python3 tools/store_assets.py` (صور المتجر من لقطات `StoreScreenshotTest`)، `python3 tools/privacy_page.py`، `python3 tools/check_store.py`.
 - [`LEARNING.md`](LEARNING.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) · [`docs/ERRORS.md`](docs/ERRORS.md)

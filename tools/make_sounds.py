@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""يولّد مؤثرات Mecha 0 برمجيًا (لا ملفات من طرف ثالث): المقدمة، نقرة الأزرار، وبدء الاستماع.
+"""يولّد مؤثرات Mecha SM برمجيًا (لا ملفات من طرف ثالث): المقدمة ونقرة الأزرار.
 
 يُشغَّل: python3 tools/make_sounds.py (يحتاج numpy وffmpeg)
 """
@@ -60,14 +60,6 @@ def click():
     return low(rng.normal(size=len(x)), 4500) * np.exp(-x * 190) * 1.6 + .5 * np.sin(2 * np.pi * 1350 * x) * np.exp(-x * 130)
 
 
-def listen():
-    x = t(0.26)
-    a = np.sin(2 * np.pi * 620 * x) * np.exp(-x * 16)
-    b = np.sin(2 * np.pi * 930 * x) * np.exp(-x * 14)
-    b[: int(.09 * SR)] = 0
-    return a * .6 + np.roll(b, 0) * .8
-
-
 def save(name, x, peak):
     x = x / np.abs(x).max() * peak
     fade = np.minimum(1, np.minimum(np.arange(len(x)), np.arange(len(x))[::-1]) / 60)
@@ -79,4 +71,3 @@ def save(name, x, peak):
 if __name__ == "__main__":
     save("sfx_intro", intro(), 0.8)
     save("sfx_click", click(), 0.45)
-    save("sfx_listen", listen(), 0.4)

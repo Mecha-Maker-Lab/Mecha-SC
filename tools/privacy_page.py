@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""يولّد docs/privacy/supercontroller/index.html من privacy_policy.md (عربي ثم إنجليزي، مفصولان بـ ---)."""
+"""يولّد docs/privacy/mechasm/index.html من privacy_policy.md (عربي ثم إنجليزي، مفصولان بـ ---)."""
 import html
 import pathlib
 import re
@@ -49,7 +49,7 @@ if __name__ == "__main__":
     ar, en = (ROOT / "privacy_policy.md").read_text(encoding="utf-8").split("\n---\n")
     page = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mecha 0 — سياسة الخصوصية · Privacy Policy</title>
+<title>Mecha SM — سياسة الخصوصية · Privacy Policy</title>
 <style>
 {CSS}
 </style></head><body><main>
@@ -61,7 +61,7 @@ if __name__ == "__main__":
 </section>
 </main></body></html>
 """
-    out = ROOT / "docs/privacy/supercontroller/index.html"
+    out = ROOT / "docs/privacy/mechasm/index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
     print(out.relative_to(ROOT))

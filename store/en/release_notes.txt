@@ -1,1 +1,5 @@
-A big update, now called Mecha 0: a new look on every screen, a search tab that runs commands, an on-screen gamepad for your computer, a hologram Mika with a clearer voice, an easier automation editor with 21 templates, and tidy settings. The banner ad is gone.
+First release of Mecha SM:
+• Seven apps, each with its own card and Start button
+• Volume buttons, Bluetooth headphones and remotes, auto-scroll, and commands in your own voice
+• Try your button on a training video before you begin
+• 10 languages, light and dark

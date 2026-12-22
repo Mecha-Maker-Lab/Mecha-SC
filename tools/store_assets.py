@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""مولّد صور المتجر لـ Mecha 0 (أداة بناء، خارج التطبيق).
+"""مولّد صور المتجر لـ Mecha SM (أداة بناء، خارج التطبيق).
 
 - store/experiments/icon_alt_512.png: الأيقونة البديلة للتجارب على خلفية عنابية
 - store/feature_graphic_1024x500.png: وجه ميكا على كحلي الليل مع الاسم والوصف
@@ -16,12 +16,12 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "designsystem/src/main/res/font"
 BRAND = ROOT / "docs/brand"
-# كحلي الليل للخلفية، وورقي للنص والبطاقات، وحبري للحدود والظلال، وعنابي للتمييز (الأصفر لعيني ميكا فقط)
+# كحلي الليل للخلفية، وورقي للنص والبطاقات، وحبري للحدود والظلال، وعنابي للتمييز 
 PAPER, INK, NAVY, MAROON, SOFT = "#FFFDF7", "#16161A", "#0B1120", "#6A2436", "#C9CEDB"
 
 CAPTIONS = {
-    "ar": ["تحكم بالتطبيقات بأزرارك وصوتك", "أتمتة على هاتفك: إذا حدث هذا فافعل ذاك", "رصيد مجاني يوميًا واشتراكات اختيارية", "ابحث عن أي شيء ونفّذه", "إعدادات مرتبة وعشر لغات"],
-    "en": ["Control apps with buttons and voice", "On-phone automations: if this, then that", "Free daily tokens, optional plans", "Search anything and run it", "Tidy settings, 10 languages"],
+    "ar": ["اختر التطبيق واضغط تشغيل", "جرّب زرك قبل أن تبدأ", "أنت تقرر عمل كل ضغطة", "أو دعه ينتقل وحده", "أربع طرق للتحكم"],
+    "en": ["Pick an app and press Start", "Try your button before you begin", "You decide what each press does", "Or let it move on by itself", "Four ways to control"],
 }
 # المقاس النهائي لكل جهاز (نسبة أبعاد ≤ 2 كما يشترط Play)
 FRAMES = {"phone": (1080, 1920), "tablet7": (1200, 1920), "tablet10": (1600, 2560)}
@@ -33,10 +33,6 @@ def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
 
 def face(size: int) -> Image.Image:
     return Image.open(BRAND / "mika_face.png").convert("RGBA").resize((size, size), Image.LANCZOS)
-
-
-def rivet(d: ImageDraw.ImageDraw, x: int, y: int, r: int, color: str = INK) -> None:
-    d.ellipse((x - r, y - r, x + r, y + r), fill=color)
 
 
 def icon_alt(path: pathlib.Path) -> None:
@@ -57,11 +53,11 @@ def feature_graphic(path: pathlib.Path) -> None:
     img = Image.new("RGBA", (1024, 500), NAVY)
     d = ImageDraw.Draw(img)
     img.alpha_composite(face(400), (20, 50))
-    mark = Image.open(ROOT / "designsystem/src/main/res/drawable-nodpi/mecha0_wordmark.webp").convert("RGBA")
+    mark = Image.open(ROOT / "designsystem/src/main/res/drawable-nodpi/mechasm_wordmark.webp").convert("RGBA")
     mark = mark.resize((540, round(mark.height * 540 / mark.width)), Image.LANCZOS)
     img.alpha_composite(mark, (435, 225 - mark.height))
-    text_center(d, (420, 255, 990, 325), "تحكم وأتمتة بأزرارك وصوتك", font("semibold", 44), PAPER, "ar")
-    text_center(d, (420, 325, 990, 385), "Control and automate with buttons and voice", font("regular", 30), SOFT, "en")
+    text_center(d, (420, 255, 990, 325), "تحكم في تطبيقاتك أسرع", font("semibold", 44), PAPER, "ar")
+    text_center(d, (420, 325, 990, 385), "Control your apps faster", font("regular", 30), SOFT, "en")
     img.convert("RGB").save(path)
 
 
@@ -76,7 +72,7 @@ def framed(raw: Image.Image, size: tuple, caption: str, lang: str) -> Image.Imag
     while size > 20 and d.textlength(caption, font=font("bold", size), direction=direction) > w * 0.88:
         size -= 2
     text_center(d, (int(w * 0.06), 0, int(w * 0.94), cap_h), caption, font("bold", size), PAPER, lang)
-    # اللقطة كما هي (تصغير فقط) داخل إطار حبري مبرشم بظل صلب
+    # اللقطة كما هي (تصغير فقط) داخل إطار حبري بظل صلب
     avail_w, avail_h = int(w * 0.84), h - cap_h - int(h * 0.05)
     scale = min(avail_w / raw.width, avail_h / raw.height)
     shot = raw.convert("RGB").resize((int(raw.width * scale), int(raw.height * scale)), Image.LANCZOS)
@@ -85,8 +81,6 @@ def framed(raw: Image.Image, size: tuple, caption: str, lang: str) -> Image.Imag
     d.rounded_rectangle((x - b + s, y - b + s, x + shot.width + b + s, y + shot.height + b + s), 18, fill=INK)
     d.rounded_rectangle((x - b, y - b, x + shot.width + b, y + shot.height + b), 18, fill=INK)
     img.paste(shot, (x, y))
-    for rx in (x + 3 * b, x + shot.width - 3 * b):
-        rivet(d, rx, y - b // 2 - 1, max(3, b // 2 + 1), PAPER)
     return img.convert("RGB")
 
 
@@ -104,7 +98,7 @@ def screenshots() -> None:
 
 
 def design_preview() -> None:
-    names = ["home_ar_navy", "home_ar_light", "mika_ar_talking", "search_ar_results", "editor_ar_blocks", "gamepad_ar_portrait"]
+    names = ["home_ar_navy", "home_ar_light", "onboarding_ar_method", "onboarding_ar_tryDone", "method_ar_voice", "settings_ar_light"]
     shots = [Image.open(ROOT / "app/src/test/screenshots" / f"{n}.png").convert("RGB") for n in names]
     tw = 400
     thumbs = [s.resize((tw, int(s.height * tw / s.width))) for s in shots]

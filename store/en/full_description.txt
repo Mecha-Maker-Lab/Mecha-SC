@@ -1,35 +1,35 @@
-Mecha 0 turns the buttons, voice and motions you already have into a remote for your phone apps, your smart home, your TV and your computer. Add on-phone automations, and Mika, a voice and text assistant, on top.
+Control your apps faster. Pick an app, press Start, and move through videos without touching the screen.
 
-CONTROL
-• Short videos: next, previous, like, save, comments, share and play/pause in TikTok, YouTube Shorts, Instagram Reels, Facebook Reels and Snapchat Spotlight.
-• Reading and Quran apps: turn the page. Google Slides and PowerPoint: next or previous slide. Browsers: scroll one screen.
-• Use Bluetooth headphones, remotes and rings, game controllers and keyboards, the phone's volume buttons, voice, phone motions (tilt, flip, shake) or head and eye gestures with the front camera.
-• Single, double, triple or long press on any button, a test area and a learn mode.
-• Auto-scroll after each video ends or on a timer.
+APPS
+• TikTok
+• Instagram (Reels)
+• YouTube (Shorts)
+• X
+• Facebook (Reels)
+• Snapchat (Spotlight)
+• Threads
+Not every command is available in X and Threads.
 
-SMART HOME, TV AND COMPUTER
-• Philips Hue, Home Assistant, MQTT and Wake-on-LAN on your home network, plus SmartThings and Tuya / Smart Life through their clouds.
-• Android TV / Google TV, Samsung, LG, Roku and Fire TV remotes over Wi-Fi.
-• Infrared on phones with an IR blaster.
-• Your phone as a Bluetooth touchpad, keyboard and presentation remote for your computer.
-• An on-screen gamepad for computers and Android devices, with two layouts, movable buttons and a profile per game. It does not work with PlayStation or Xbox consoles.
-• Alexa offers no public control API, so the app does not pretend to; use the Webhook action with a service you choose.
+WAYS TO CONTROL
+• The volume buttons on the side of your phone
+• Bluetooth headphones, remotes and car buttons
+• Auto-scroll with the time you choose
+• Your voice: record a short word for each command, in any language
 
-AUTOMATIONS: IF THIS, THEN THAT
-• Triggers: time, sunrise and sunset, Bluetooth, Wi-Fi, charging, battery, NFC tag, app opened, notification, screen, incoming call, device state and Bluetooth proximity.
-• Actions: open apps or links, notifications, speech, volume, Do Not Disturb, control your devices, webhooks and more.
-• Conditions, delays, cooldowns, a 30-day history and ready-made templates. Automations run on the phone.
-
-MIKA
-Ask Mika to run a command or tell you your balance. Call Mika with a floating bubble, a long press, the system assistant gesture or the optional wake word "Mika", which learns your own voice.
+SIMPLE FROM THE FIRST PRESS
+• One press: next
+• Two presses: like
+• Three presses: previous
+• Long press: play or pause
+Change any press, and try it on a training video inside the app before you begin. Outside the supported apps, your volume buttons work as usual.
 
 FREE WITH ADS
-20 free tokens every day (1 token per automation run), ads with a short break every 25 commands, and rewarded ads for extra tokens or an ad-free hour. Optional token packs and Basic, Advanced and Pro subscriptions remove ads and add more.
+You have a balance of 25 commands. When it runs out, a short ad refills it. Want more ready? Choose to watch an ad and get 50 commands each time. No purchases and no subscriptions.
 
 PRIVACY
-Camera and voice-pattern processing stays on the phone. Speech is understood on the phone when your language is available there, otherwise by your phone's speech service. Device passwords and tokens are encrypted on the phone and are never backed up or shared. No account is required.
+No account needed. Sound is analyzed on your phone and is never saved or sent.
 
 WHY THE ACCESSIBILITY SERVICE?
-Only to perform the swipe or tap you asked for inside the app in front, and to read the name of that app. It does not read screen content or what you type. Smart home, automations, TVs and Mika work without it.
+So the app can swipe, tap or press like for you, know that the open app is supported, and receive your button presses. It does not read text or what you type, and it does not store or send anything from your screen.
 
-For adults 18+. Do not operate your phone while driving; control is for passengers and parked cars. Mecha 0 is independent and not affiliated with TikTok, Google, Meta, Snap, Microsoft, Sony, Amazon or any device maker.
+For adults 18+. Do not use your phone while driving; control is for a passenger or a parked car. Mecha SM is independent and not affiliated with TikTok, Meta, Google, X or Snap.
