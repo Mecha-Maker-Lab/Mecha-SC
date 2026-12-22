@@ -54,7 +54,6 @@ jobs:
           OZTOK_KEY_PASSWORD: ${{ secrets.OZTOK_KEYSTORE_PASSWORD }}
           OZTOK_KEY_ALIAS: upload
           OZTOK_ADMOB_APP_ID: ${{ secrets.OZTOK_ADMOB_APP_ID }}
-          OZTOK_ADMOB_BANNER_ID: ${{ secrets.OZTOK_ADMOB_BANNER_ID }}
           OZTOK_ADMOB_INTERSTITIAL_ID: ${{ secrets.OZTOK_ADMOB_INTERSTITIAL_ID }}
           OZTOK_ADMOB_REWARDED_ID: ${{ secrets.OZTOK_ADMOB_REWARDED_ID }}
           OZTOK_CONTACT_EMAIL: ${{ secrets.OZTOK_CONTACT_EMAIL }}
@@ -93,7 +92,6 @@ jobs:
           OZTOK_KEY_PASSWORD: ${{ secrets.OZTOK_KEYSTORE_PASSWORD }}
           OZTOK_KEY_ALIAS: upload
           OZTOK_ADMOB_APP_ID: ${{ secrets.OZTOK_ADMOB_APP_ID }}
-          OZTOK_ADMOB_BANNER_ID: ${{ secrets.OZTOK_ADMOB_BANNER_ID }}
           OZTOK_ADMOB_INTERSTITIAL_ID: ${{ secrets.OZTOK_ADMOB_INTERSTITIAL_ID }}
           OZTOK_ADMOB_REWARDED_ID: ${{ secrets.OZTOK_ADMOB_REWARDED_ID }}
           OZTOK_CONTACT_EMAIL: ${{ secrets.OZTOK_CONTACT_EMAIL }}
