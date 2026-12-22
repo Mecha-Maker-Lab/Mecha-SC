@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -41,21 +43,44 @@ object MikaEyes {
     const val RADIUS = 0.045f
 }
 
+/** فتحات الفم الخمس (مركز أفقي، أعلى، أسفل) كما في docs/brand/make_mouth.py على لوحة 1024. */
+object MikaMouth {
+    val slots = listOf(
+        Triple(432f, 752f, 868f),
+        Triple(472f, 740f, 888f),
+        Triple(512f, 734f, 896f),
+        Triple(552f, 740f, 888f),
+        Triple(592f, 752f, 868f),
+    )
+    const val CANVAS = 1024f
+    const val HALF = 9f
+
+    /** تفاوت الفتحات: الوسطى أعلى والأطراف أهدأ. */
+    val weight = floatArrayOf(0.6f, 0.88f, 1f, 0.88f, 0.6f)
+}
+
 /**
- * وجه ميكا المعتمد مع طبقات الحركة: نبض العين اليسرى الصفراء، وشرر العين المكسورة،
- * وحلقة الاستماع، وومضة التفكير، وتلوين النجاح أو الخطأ. مع إيقاف الحركة: الوجه ثابت.
+ * وجه ميكا المعتمد مع طبقات الحركة: نبض العين اليسرى الصفراء، وشرر العين المكسورة، ورمشة كل بضع ثوانٍ،
+ * وومضة التفكير، وتلوين النجاح أو الخطأ. [talk] شدة كلامه (تضيء فتحات الفم بالأزرق)، و[hear] شدة صوت المستخدم
+ * (تتوهج العينان). مع إيقاف الحركة: الوجه ثابت.
  */
 @Composable
-fun MikaFace(state: MikaState, modifier: Modifier = Modifier, description: String? = null) {
+fun MikaFace(state: MikaState, modifier: Modifier = Modifier, description: String? = null, talk: Float = 0f, hear: Float = 0f) {
     val reduced = Oz.reducedMotion
     val t = rememberInfiniteTransition(label = "mika")
     val pulse by t.animateFloat(0f, 1f, infiniteRepeatable(tween(PULSE_MS, easing = LinearEasing), RepeatMode.Reverse), label = "pulse")
     val tick by t.animateFloat(0f, 1f, infiniteRepeatable(tween(CRACKLE_MS, easing = LinearEasing)), label = "tick")
+    val blink by t.animateFloat(0f, 1f, infiniteRepeatable(tween(BLINK_EVERY_MS, easing = LinearEasing)), label = "blink")
     Box(modifier.aspectRatio(1f).let { m -> if (description != null) m.semantics { contentDescription = description } else m }) {
         Image(painterResource(R.drawable.mika_face), contentDescription = null, modifier = Modifier.fillMaxSize())
         Canvas(Modifier.fillMaxSize()) {
             val p = if (reduced) 0.6f else pulse
-            drawEyeGlow(MikaEyes.left, Palette.MikaYellow, 0.35f + 0.45f * p)
+            drawMouth(talk)
+            drawEyeGlow(MikaEyes.left, Palette.MikaYellow, 0.35f + 0.45f * p + hear * 0.4f)
+            if (hear > 0f) {
+                drawEyeGlow(MikaEyes.left, Color.White, hear * 0.5f)
+                drawEyeGlow(MikaEyes.right, Palette.MikaYellow, hear * 0.7f)
+            }
             drawCrackle(MikaEyes.right, if (reduced) 0 else (tick * FRAMES).toInt(), if (reduced) 0.5f else 0.4f + 0.6f * p)
             when (state) {
                 MikaState.LISTENING -> drawCircle(
@@ -74,8 +99,45 @@ fun MikaFace(state: MikaState, modifier: Modifier = Modifier, description: Strin
 
                 MikaState.IDLE -> Unit
             }
+            if (!reduced && blink > BLINK_AT) drawLid()
         }
     }
+}
+
+/** يضيء فتحات الفم من منتصفها إلى أطرافها بقدر [level]؛ الصامت يبقى أسود. */
+fun DrawScope.drawMouth(level: Float) {
+    if (level <= 0.02f) return
+    val k = size.minDimension / MikaMouth.CANVAS
+    MikaMouth.slots.forEachIndexed { i, (cx, top, bottom) ->
+        val v = (level * MikaMouth.weight[i]).coerceIn(0f, 1f)
+        val mid = (top + bottom) / 2
+        val h = (bottom - top) / 2 * (0.25f + 0.75f * v)
+        fun bar(half: Float, grow: Float, color: Color) = drawRoundRect(
+            color,
+            Offset((cx - half) * k, (mid - h - grow) * k),
+            Size(half * 2 * k, (h + grow) * 2 * k),
+            CornerRadius(half * k),
+        )
+        bar(MikaMouth.HALF * 2f, 6f, Palette.Holo.copy(alpha = 0.22f * v))
+        bar(MikaMouth.HALF, 0f, Palette.Holo.copy(alpha = 0.45f + 0.55f * v))
+        bar(MikaMouth.HALF * 0.4f, -4f, Color.White.copy(alpha = 0.85f * v))
+    }
+}
+
+/** جفن معدني يغطي العين السليمة لحظة الرمش. */
+private fun DrawScope.drawLid() {
+    val k = size.minDimension / MikaMouth.CANVAS
+    val lid = Path().apply {
+        moveTo(290f * k, 458f * k)
+        lineTo(338f * k, 460f * k)
+        lineTo(444f * k, 498f * k)
+        lineTo(420f * k, 524f * k)
+        lineTo(350f * k, 534f * k)
+        lineTo(302f * k, 494f * k)
+        close()
+    }
+    drawPath(lid, LID)
+    drawPath(lid, Color.Black, style = Stroke(5f * k))
 }
 
 /** توهج دائري ناعم حول العين. */
@@ -109,6 +171,9 @@ fun DrawScope.drawCrackle(eye: Offset, frame: Int, alpha: Float) {
     }
 }
 
+private val LID = Color(0xFF24395A)
+private const val BLINK_EVERY_MS = 4600
+private const val BLINK_AT = 0.972f
 private const val PULSE_MS = 1200
 private const val CRACKLE_MS = 900
 private const val FRAMES = 9f

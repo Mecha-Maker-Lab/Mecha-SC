@@ -21,26 +21,27 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mmlab.supercontroller.designsystem.R
@@ -95,12 +96,13 @@ private fun buildShards(cols: Int = 6, rows: Int = 10): List<Shard> {
 /**
  * مقدمة كل تشغيل بعد شاشة النظام السوداء: جدار أسود يتشقق، ثم يتكسّر شظايا هندسية مسطّحة تسقط،
  * فينكشف وجه ميكا، تضيء العين اليسرى بالأصفر وتومض المكسورة بالأحمر مع الشرر، ثم ترتفع علامة MMLAB تحته.
- * بعدها (4 ثوانٍ للمرحلتين): يختفي الوجه والعلامة تدريجيًا، ثم يظهر [title] براقًا فوق المنتصف قليلًا
- * وتحته [subtitle] بلغة المستخدم، على الخلفية السوداء نفسها. النقر يتخطى بعد ظهور العلامة.
+ * بعدها (5 ثوانٍ للمرحلتين): يختفي الوجه والعلامة تدريجيًا، ثم يظهر اسم التطبيق المرسوم ([title] لقارئ الشاشة)
+ * فوق المنتصف قليلًا ويعبره ضوء أزرق، وتحته [subtitle] ثم [tagline]. النقر يتخطى بعد ظهور العلامة.
+ * [onStart] يُستدعى مرة عند البداية (لتشغيل المؤثر الصوتي).
  * مع إيقاف الحركة: وجه ثابت، ثم عنوان ثابت بلا بريق.
  */
 @Composable
-fun WallBreakIntro(description: String, title: String, subtitle: String, onFinished: () -> Unit) {
+fun WallBreakIntro(description: String, title: String, subtitle: String, tagline: String, onStart: () -> Unit = {}, onFinished: () -> Unit) {
     val reduced = Oz.reducedMotion
     val finished by rememberUpdatedState(onFinished)
     val shards = remember { buildShards() }
@@ -112,6 +114,7 @@ fun WallBreakIntro(description: String, title: String, subtitle: String, onFinis
     val titleIn = remember { Animatable(0f) }
     val shine = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
+        onStart()
         if (reduced) {
             delay(REDUCED_HOLD_MS)
             faceOut.snapTo(0f)
@@ -124,7 +127,7 @@ fun WallBreakIntro(description: String, title: String, subtitle: String, onFinis
             delay(EYES_MS / 2L)
             mark.animateTo(1f, tween(MARK_MS))
             delay(HOLD_MS)
-            // المرحلة الأخيرة (4 ثوانٍ): اختفاء الوجه والعلامة، ثم العنوان البراق
+            // المرحلة الأخيرة (5 ثوانٍ): اختفاء الوجه والعلامة، ثم العنوان البراق
             faceOut.animateTo(0f, tween(FADE_OUT_MS))
             launch { titleIn.animateTo(1f, tween(TITLE_IN_MS)) }
             repeat(SHINE_SWEEPS) {
@@ -159,7 +162,7 @@ fun WallBreakIntro(description: String, title: String, subtitle: String, onFinis
                 modifier = Modifier.widthIn(max = 220.dp).fillMaxWidth(0.5f).offset(y = (24 * (1 - mark.value)).dp).alpha(mark.value),
             )
         }
-        if (titleIn.value > 0f) ShiningTitle(title, subtitle, titleIn.value, if (reduced) -1f else shine.value)
+        if (titleIn.value > 0f) ShiningTitle(title, subtitle, tagline, titleIn.value, if (reduced) -1f else shine.value)
         // الجدار فوق كل شيء حتى يتكسّر
         if (fall.value < 1f) {
             Canvas(Modifier.fillMaxSize()) {
@@ -190,48 +193,56 @@ fun WallBreakIntro(description: String, title: String, subtitle: String, onFinis
     }
 }
 
-/** العنوان اللاتيني البراق فوق المنتصف قليلًا، وتحته الاسم بلغة المستخدم (يُخفى إن كان فارغًا أو مطابقًا). */
+/** اسم التطبيق بحروف الشعار يعبره ضوء أزرق، وتحته الاسم بلغة المستخدم ثم سطر التعريف. */
 @Composable
-private fun ShiningTitle(title: String, subtitle: String, alpha: Float, shine: Float) {
-    var width by remember { mutableFloatStateOf(0f) }
-    // شريط ضوء يعبر النص من البداية للنهاية؛ قيمة سالبة ⇒ بلا بريق (إيقاف الحركة)
-    val band = width * 0.5f + 1f
-    val x = -band + shine * (width + band * 2)
-    val brush = if (shine < 0f) {
-        Brush.linearGradient(listOf(Palette.PaperText, Palette.PaperText))
-    } else {
-        Brush.linearGradient(
-            0f to TITLE_BASE,
-            0.25f to TITLE_BASE,
-            0.4f to Color.White,
-            0.5f to TITLE_GLINT,
-            0.6f to Color.White,
-            0.75f to TITLE_BASE,
-            1f to TITLE_BASE,
-            start = Offset(x - band, 0f),
-            end = Offset(x + band, band * 0.25f),
-        )
-    }
-    Box(Modifier.fillMaxSize().alpha(alpha), contentAlignment = BiasAlignment(0f, TITLE_BIAS)) {
+private fun ShiningTitle(title: String, subtitle: String, tagline: String, alpha: Float, shine: Float) {
+    Box(Modifier.fillMaxSize().alpha(alpha).padding(horizontal = 24.dp), contentAlignment = BiasAlignment(0f, TITLE_BIAS)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                title,
-                Modifier.onSizeChanged { width = it.width.toFloat() },
-                style = MaterialTheme.typography.displaySmall.copy(brush = brush, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
-            )
+            Wordmark(title, Modifier.widthIn(max = 420.dp).fillMaxWidth(0.86f), shine)
             if (subtitle.isNotBlank() && subtitle != title) {
                 Text(
                     subtitle,
-                    Modifier.padding(top = 8.dp),
-                    style = MaterialTheme.typography.titleLarge.copy(color = Palette.MutedNavy, textAlign = TextAlign.Center),
+                    Modifier.padding(top = 20.dp),
+                    style = MaterialTheme.typography.headlineMedium.copy(color = Palette.PaperText, textAlign = TextAlign.Center),
                 )
             }
+            Text(
+                tagline,
+                Modifier.padding(top = 12.dp),
+                style = MaterialTheme.typography.bodyLarge.copy(color = Palette.MutedNavy, textAlign = TextAlign.Center),
+            )
         }
     }
 }
 
-private val TITLE_BASE = Color(0xFFB9C0CE)
-private val TITLE_GLINT = Color(0xFFFFE27A)
+/** اسم Mecha 0 المرسوم. [shine] من 0 إلى 1 موضع شريط الضوء، وسالب ⇒ بلا بريق. */
+@Composable
+fun Wordmark(description: String, modifier: Modifier = Modifier, shine: Float = -1f) {
+    Image(
+        painterResource(R.drawable.mecha0_wordmark),
+        description,
+        modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+            drawContent()
+            if (shine >= 0f) {
+                // الضوء يعبر الحروف فقط (SrcAtop) من البداية إلى النهاية
+                val band = size.width * 0.28f
+                val x = -band + shine * (size.width + band * 2)
+                val light = Brush.linearGradient(
+                    0f to Color.Transparent,
+                    0.4f to Palette.Holo.copy(alpha = 0.55f),
+                    0.5f to Color.White.copy(alpha = 0.95f),
+                    0.6f to Palette.Holo.copy(alpha = 0.55f),
+                    1f to Color.Transparent,
+                    start = Offset(x - band, 0f),
+                    end = Offset(x + band, band * 0.35f),
+                )
+                drawRect(light, blendMode = BlendMode.SrcAtop)
+            }
+        },
+        contentScale = ContentScale.FillWidth,
+    )
+}
+
 private const val TITLE_BIAS = -0.22f
 private val WALL = Color(0xFF050608)
 private val CRACK = Color(0xFF5A5F6B)
@@ -242,9 +253,9 @@ private const val EYES_MS = 700
 private const val MARK_MS = 500
 private const val HOLD_MS = 450L
 private const val REDUCED_HOLD_MS = 1200L
-private const val REDUCED_TITLE_MS = 2000L
+private const val REDUCED_TITLE_MS = 3000L
 private const val FADE_OUT_MS = 900
 private const val TITLE_IN_MS = 700
 private const val SHINE_MS = 1300
 private const val SHINE_SWEEPS = 2
-private const val TITLE_HOLD_MS = 500L
+private const val TITLE_HOLD_MS = 1500L

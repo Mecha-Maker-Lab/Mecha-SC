@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- مفتاح فقاعة ميكا: لوح كحلي بزاويتين مقطوعتين وحافة هولوغرام -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="52dp" android:height="52dp" android:viewportWidth="52" android:viewportHeight="52">
+    <path android:pathData="M2,2 L40,2 L50,12 L50,50 L12,50 L2,40 Z" android:fillColor="#F20B1120"
+        android:strokeColor="#5FD3FF" android:strokeWidth="1.5" />
+</vector>

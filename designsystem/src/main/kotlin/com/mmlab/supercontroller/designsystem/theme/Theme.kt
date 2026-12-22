@@ -1,5 +1,6 @@
 package com.mmlab.supercontroller.designsystem.theme
 
+import android.app.ActivityManager
 import android.content.Context
 import android.os.PowerManager
 import android.provider.Settings
@@ -22,7 +23,9 @@ fun systemReducedMotion(): Boolean {
 fun reducedMotion(ctx: Context): Boolean {
     val scale = Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
     val saver = ctx.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
-    return scale == 0f || saver
+    // الهواتف محدودة الذاكرة تأخذ الوضع الخفيف تلقائيًا
+    val weak = ctx.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
+    return scale == 0f || saver || weak
 }
 
 /**

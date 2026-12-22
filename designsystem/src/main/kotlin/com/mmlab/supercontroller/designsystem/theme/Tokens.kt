@@ -5,8 +5,7 @@ import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.unit.dp
@@ -30,34 +29,39 @@ object Spacing {
 object Borders {
     val thick = 2.dp
     val thin = 1.dp
+    val focus = 3.dp
 }
 
-/** الظل الوحيد المسموح: نسخة صلبة بلا تمويه، 4dp للأسفل و4dp نحو جهة النهاية. */
-object HardShadow {
-    val offset = 4.dp
-}
-
-/** البرغي: قطر 4dp، يبعد 8dp عن الزاوية. */
+/** البرغي: قطر 6dp، يبعد 11dp عن الزاوية، في الزاويتين غير المقطوعتين. */
 object Rivet {
-    val diameter = 4.dp
-    val inset = 8.dp
+    val diameter = 6.dp
+    val inset = 11.dp
 }
 
-/** أنصاف الأقطار: البطاقات والحوارات 8dp، الحقول 6dp، الأزرار كبسولة. */
-object Radii {
-    val card = 8.dp
-    val field = 6.dp
+/** سماكة اللوح: حافة سفلية داكنة تعطيه وزنًا، والزر أسمك كي ينضغط بعمق. */
+object Depth {
+    val plate = 3.dp
+    val key = 5.dp
 }
+
+/** قطع الزوايا بدل التدوير: زاوية البداية السفلى وزاوية النهاية العليا (تنعكس في RTL). */
+object Radii {
+    val card = 16.dp
+    val field = 8.dp
+    val key = 10.dp
+}
+
+val CardShape = CutCornerShape(topEnd = Radii.card, bottomStart = Radii.card)
+val FieldShape = CutCornerShape(topEnd = Radii.field, bottomStart = Radii.field)
+val KeyShape = CutCornerShape(topEnd = Radii.key, bottomStart = Radii.key)
 
 val OzShapes = Shapes(
-    extraSmall = RoundedCornerShape(Radii.field),
-    small = RoundedCornerShape(Radii.field),
-    medium = RoundedCornerShape(Radii.card),
-    large = RoundedCornerShape(Radii.card),
-    extraLarge = RoundedCornerShape(Radii.card),
+    extraSmall = FieldShape,
+    small = FieldShape,
+    medium = CardShape,
+    large = CardShape,
+    extraLarge = CardShape,
 )
-
-val PillShape = CircleShape
 
 /** الحركة الميكانيكية: 140 / 220 / 420 مللي ثانية بمنحنى OutCubic، ونابض "استقرار" صغير. */
 object Motion {
