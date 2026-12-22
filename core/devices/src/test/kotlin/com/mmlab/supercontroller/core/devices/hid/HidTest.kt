@@ -22,9 +22,9 @@ class HidTest {
 
     @Test fun descriptorCollectionsAreBalanced() {
         val d = Hid.DESCRIPTOR.map { it.toInt() and 0xFF }
-        // ثلاث مجموعات تطبيق ومجموعة فيزيائية للفأرة، وكل واحدة تُغلق
-        assertThat(d.count { it == 0xA1 }).isEqualTo(4)
-        assertThat(d.count { it == 0xC0 }).isEqualTo(4)
+        // أربع مجموعات تطبيق ومجموعة فيزيائية للفأرة، وكل واحدة تُغلق
+        assertThat(d.count { it == 0xA1 }).isEqualTo(5)
+        assertThat(d.count { it == 0xC0 }).isEqualTo(5)
         assertThat(d.last()).isEqualTo(0xC0)
     }
 

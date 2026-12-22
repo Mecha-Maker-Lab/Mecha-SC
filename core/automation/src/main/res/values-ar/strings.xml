@@ -16,7 +16,7 @@
     <string name="au_r_shizuku">هذا الإجراء يحتاج Shizuku.</string>
     <string name="au_r_background">منع Android فتحه من الخلفية.</string>
     <string name="au_r_unknown">حدث خطأ ما.</string>
-    <string name="au_notification_access">أتمتة Super Controller</string>
+    <string name="au_notification_access">أتمتة Mecha 0</string>
     <plurals name="au_running_count"><item quantity="zero">لا أتمتة مفعّلة</item><item quantity="one">أتمتة واحدة مفعّلة</item><item quantity="two">أتمتتان مفعّلتان</item><item quantity="few">%d أتمتات مفعّلة</item><item quantity="many">%d أتمتة مفعّلة</item><item quantity="other">%d أتمتة مفعّلة</item></plurals>
     <string name="au_widget_label">تشغيل أتمتة</string>
     <string name="au_widget_desc">لمسة واحدة تشغّل أتمتة تختارها.</string>

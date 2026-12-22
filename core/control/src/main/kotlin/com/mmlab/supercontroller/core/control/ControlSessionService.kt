@@ -170,7 +170,7 @@ class ControlSessionService : LifecycleService() {
         nm.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.session_channel_name), NotificationManager.IMPORTANCE_MIN))
         val open = PendingIntent.getActivity(this, 0, links.homeIntent(), PendingIntent.FLAG_IMMUTABLE)
         notification = NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.ic_notification_car)
+            .setSmallIcon(R.drawable.ic_mecha_notification)
             .setContentTitle(getString(R.string.session_notification_title))
             .setContentText(getString(R.string.session_notification_text))
             .setContentIntent(open)

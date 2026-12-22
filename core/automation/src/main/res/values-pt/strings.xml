@@ -17,7 +17,7 @@
     <string name="au_r_shizuku">esta ação precisa do Shizuku.</string>
     <string name="au_r_background">O Android bloqueou a abertura em segundo plano.</string>
     <string name="au_r_unknown">algo deu errado.</string>
-    <string name="au_notification_access">Automações do Super Controller</string>
+    <string name="au_notification_access">Automações do Mecha 0</string>
     <string name="au_widget_label">Executar automação</string>
     <string name="au_widget_desc">Um toque executa a automação que você escolher.</string>
     <string name="au_widget_tap">Toque para executar</string>

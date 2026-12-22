@@ -17,7 +17,7 @@
     <string name="au_r_shizuku">此操作需要 Shizuku。</string>
     <string name="au_r_background">Android 阻止了从后台打开。</string>
     <string name="au_r_unknown">出了点问题。</string>
-    <string name="au_notification_access">Super Controller 自动化</string>
+    <string name="au_notification_access">Mecha 0 自动化</string>
     <string name="au_widget_label">运行自动化</string>
     <string name="au_widget_desc">轻点一下即可运行你选择的自动化。</string>
     <string name="au_widget_tap">轻点即可运行</string>

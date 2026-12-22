@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_label">Super Controller</string>
+    <string name="accessibility_label">Mecha 0</string>
     <string name="accessibility_summary">Controls supported video, reading, presentation and browser apps with your Bluetooth buttons, volume buttons, voice or motion.</string>
-    <string name="accessibility_description">Super Controller uses this service only to: (1) know which app is on screen, so it acts only inside the supported apps you chose, (2) perform a swipe, tap or system action (back, home, recents) when you use a control you set up, and (3) receive presses from the volume buttons and Bluetooth buttons you enabled, only while a supported app is open. It does not read, store or send any text or content from your screen, and it does not record what you type.</string>
+    <string name="accessibility_description">Mecha 0 uses this service only to: (1) know which app is on screen, so it acts only inside the supported apps you chose, (2) perform a swipe, tap or system action (back, home, recents) when you use a control you set up, and (3) receive presses from the volume buttons and Bluetooth buttons you enabled, only while a supported app is open. It does not read, store or send any text or content from your screen, and it does not record what you type.</string>
     <string name="session_channel_name">Control session</string>
-    <string name="session_notification_title">Super Controller is ready</string>
+    <string name="session_notification_title">Mecha 0 is ready</string>
     <string name="session_notification_text">Your buttons control the supported app while it is open.</string>
     <string name="wake_channel_name">Wake word</string>
     <string name="wake_notification_title">Mika is ready</string>
     <string name="wake_notification_text">Say “Mika” to call her. The microphone opens only under the condition you chose.</string>
-    <string name="session_title_plain">Super Controller</string>
+    <string name="session_title_plain">Mecha 0</string>
     <plurals name="head_unit_until_ad">
-        <item quantity="one">Super Controller — ad after %d command</item>
-        <item quantity="other">Super Controller — ad after %d commands</item>
+        <item quantity="one">Mecha 0 — ad after %d command</item>
+        <item quantity="other">Mecha 0 — ad after %d commands</item>
     </plurals>
 </resources>

@@ -2,6 +2,9 @@
 
 package com.mmlab.supercontroller.core.devices.hid
 
+import com.mmlab.supercontroller.core.devices.pad.PadButton
+import com.mmlab.supercontroller.core.devices.pad.PadState
+
 /** زر الفأرة. */
 enum class MouseButton(val bit: Int) { LEFT(1), RIGHT(2), MIDDLE(4) }
 
@@ -75,8 +78,9 @@ object Hid {
     const val KEYBOARD = 1
     const val MOUSE = 2
     const val CONSUMER = 3
+    const val GAMEPAD = 4
 
-    /** واصف التقارير: لوحة مفاتيح (1)، فأرة نسبية بعجلة (2)، تحكم الوسائط (3). */
+    /** واصف التقارير: لوحة مفاتيح (1)، فأرة نسبية بعجلة (2)، تحكم الوسائط (3)، يد ألعاب (4). */
     val DESCRIPTOR: ByteArray = intArrayOf(
         // لوحة المفاتيح: المعدِّلات، بايت محجوز، ستة مفاتيح
         0x05, 0x01, 0x09, 0x06, 0xA1, 0x01, 0x85, KEYBOARD,
@@ -93,6 +97,14 @@ object Hid {
         // الوسائط: رمز واحد من 16 بت
         0x05, 0x0C, 0x09, 0x01, 0xA1, 0x01, 0x85, CONSUMER,
         0x15, 0x00, 0x26, 0xFF, 0x03, 0x19, 0x00, 0x2A, 0xFF, 0x03, 0x75, 0x10, 0x95, 0x01, 0x81, 0x00,
+        0xC0,
+        // يد الألعاب: 16 زرًا بترتيب Linux وAndroid، ثم الأسهم، ثم العصوان (0..255)، ثم الزنادان
+        0x05, 0x01, 0x09, 0x05, 0xA1, 0x01, 0x85, GAMEPAD,
+        0x05, 0x09, 0x19, 0x01, 0x29, 0x10, 0x15, 0x00, 0x25, 0x01, 0x75, 0x01, 0x95, 0x10, 0x81, 0x02,
+        0x05, 0x01, 0x09, 0x39, 0x15, 0x00, 0x25, 0x07, 0x35, 0x00, 0x46, 0x3B, 0x01, 0x65, 0x14, 0x75, 0x04, 0x95, 0x01, 0x81, 0x42,
+        0x65, 0x00, 0x45, 0x00, 0x75, 0x04, 0x95, 0x01, 0x81, 0x01,
+        0x09, 0x30, 0x09, 0x31, 0x09, 0x32, 0x09, 0x35, 0x15, 0x00, 0x26, 0xFF, 0x00, 0x75, 0x08, 0x95, 0x04, 0x81, 0x02,
+        0x05, 0x02, 0x09, 0xC5, 0x09, 0xC4, 0x75, 0x08, 0x95, 0x02, 0x81, 0x02,
         0xC0,
     ).map { it.toByte() }.toByteArray()
 
@@ -111,6 +123,49 @@ object Hid {
 
     /** الحروف التي لا تُكتب (غير موجودة على لوحة US). */
     fun unsupported(text: String): Set<Char> = text.filter { keyOf(it) == null }.toSet()
+
+    /** حالة اليد كاملة: الأزرار، والأسهم، والعصوان، والزنادان. */
+    fun gamepad(s: PadState): HidReport {
+        val bits = s.pressed.filter { it.usage > 0 }.fold(0) { m, b -> m or (1 shl (b.usage - 1)) }
+        fun axis(v: Float) = (AXIS_CENTER + v.coerceIn(-1f, 1f) * MAX_STEP).toInt().toByte()
+        fun trigger(b: PadButton) = (if (b in s.pressed) AXIS_MAX else 0).toByte()
+        return HidReport(
+            GAMEPAD,
+            byteArrayOf(
+                bits.toByte(),
+                (bits shr 8).toByte(),
+                hat(s.pressed).toByte(),
+                axis(s.lx),
+                axis(s.ly),
+                axis(s.rx),
+                axis(s.ry),
+                trigger(PadButton.L2),
+                trigger(PadButton.R2),
+            ),
+        )
+    }
+
+    // الأسهم اتجاه واحد من ثمانية مع عقارب الساعة من الأعلى؛ و8 = بلا ضغط
+    private fun hat(p: Set<PadButton>): Int {
+        val x = (if (PadButton.RIGHT in p) 1 else 0) - (if (PadButton.LEFT in p) 1 else 0)
+        val y = (if (PadButton.DOWN in p) 1 else 0) - (if (PadButton.UP in p) 1 else 0)
+        return HAT.indexOf(x to y).takeIf { it >= 0 } ?: HAT.size
+    }
+
+    private val HAT = listOf(0 to -1, 1 to -1, 1 to 0, 1 to 1, 0 to 1, -1 to 1, -1 to 0, -1 to -1)
+    private const val AXIS_CENTER = 128
+    private const val AXIS_MAX = 255
+
+    /** مفاتيح ممسوكة معًا (ستة على الأكثر كما يسمح التقرير). */
+    fun held(usages: List<Int>, mods: Int): HidReport {
+        val keys = usages.distinct().take(MAX_KEYS)
+        return HidReport(KEYBOARD, ByteArray(MAX_KEYS + 2) { i -> if (i == 0) mods.toByte() else keys.getOrNull(i - 2)?.toByte() ?: 0 })
+    }
+
+    private const val MAX_KEYS = 6
+
+    /** حركة الفأرة مع أزرارها الممسوكة. */
+    fun pointer(buttons: Int, dx: Int, dy: Int): HidReport = mouse(buttons, dx.coerceIn(-MAX_STEP, MAX_STEP), dy.coerceIn(-MAX_STEP, MAX_STEP), 0)
 
     private fun press(usage: Int, mods: Int) = listOf(keyboard(mods, usage), keyboard(0, 0))
 

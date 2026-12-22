@@ -17,7 +17,7 @@
     <string name="au_r_shizuku">このアクションには Shizuku が必要です。</string>
     <string name="au_r_background">Android がバックグラウンドからの起動をブロックしました。</string>
     <string name="au_r_unknown">問題が発生しました。</string>
-    <string name="au_notification_access">Super Controller のオートメーション</string>
+    <string name="au_notification_access">Mecha 0 のオートメーション</string>
     <string name="au_widget_label">オートメーションを実行</string>
     <string name="au_widget_desc">タップ 1 回で選んだオートメーションを実行します。</string>
     <string name="au_widget_tap">タップして実行</string>

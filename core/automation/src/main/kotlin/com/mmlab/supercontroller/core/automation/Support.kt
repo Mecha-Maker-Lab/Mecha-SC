@@ -11,6 +11,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import com.mmlab.supercontroller.core.control.R as ControlR
 import com.mmlab.supercontroller.core.devices.LocalNetwork
 import com.mmlab.supercontroller.core.domain.automation.Action
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
@@ -51,7 +52,7 @@ class RunNotifier @Inject constructor(@ApplicationContext private val context: C
 
     /** إشعار «الأتمتة تعمل» لخدمة المقدمة. */
     fun serviceNotification(count: Int) = NotificationCompat.Builder(context, CH_SERVICE)
-        .setSmallIcon(R.drawable.au_ic_bolt)
+        .setSmallIcon(ControlR.drawable.ic_mecha_notification)
         .setContentTitle(context.getString(R.string.au_running))
         .setContentText(context.resources.getQuantityString(R.plurals.au_running_count, count).replace("%d", count.toString()))
         .setOngoing(true)
@@ -93,7 +94,7 @@ class RunNotifier @Inject constructor(@ApplicationContext private val context: C
     private fun post(channel: String, title: String, text: String, pi: PendingIntent?): Boolean {
         if (!allowed()) return false
         val n = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.au_ic_bolt)
+            .setSmallIcon(ControlR.drawable.ic_mecha_notification)
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
@@ -114,46 +115,6 @@ class RunNotifier @Inject constructor(@ApplicationContext private val context: C
         const val CH_USER = "automation_user"
         const val SERVICE_ID = 4100
         private const val FIRST_ID = 4200
-    }
-}
-
-/** نطق نص بمحرك TTS على الجهاز (بلغة التطبيق). */
-@Singleton
-class Speaker @Inject constructor(@ApplicationContext private val context: Context) {
-    suspend fun speak(text: String): Boolean = withContext(kotlinx.coroutines.Dispatchers.Main) {
-        withTimeoutOrNull(TIMEOUT_MS) {
-            suspendCancellableCoroutine { cont ->
-                var tts: TextToSpeech? = null
-                tts = TextToSpeech(context) { status ->
-                    val engine = tts
-                    if (status != TextToSpeech.SUCCESS || engine == null) {
-                        cont.resume(false)
-                        return@TextToSpeech
-                    }
-                    engine.language = Locale.getDefault()
-                    engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                        override fun onStart(id: String?) = Unit
-                        override fun onDone(id: String?) {
-                            engine.shutdown()
-                            if (cont.isActive) cont.resume(true)
-                        }
-
-                        @Deprecated("Deprecated in Java")
-                        override fun onError(id: String?) {
-                            engine.shutdown()
-                            if (cont.isActive) cont.resume(false)
-                        }
-                    })
-                    engine.speak(text.take(MAX_CHARS), TextToSpeech.QUEUE_ADD, null, "sc")
-                }
-                cont.invokeOnCancellation { tts?.shutdown() }
-            }
-        } ?: false
-    }
-
-    private companion object {
-        const val TIMEOUT_MS = 30_000L
-        const val MAX_CHARS = 500
     }
 }
 

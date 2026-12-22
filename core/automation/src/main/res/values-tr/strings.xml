@@ -17,7 +17,7 @@
     <string name="au_r_shizuku">bu eylem Shizuku gerektirir.</string>
     <string name="au_r_background">Android arka plandan açılmasını engelledi.</string>
     <string name="au_r_unknown">bir şeyler ters gitti.</string>
-    <string name="au_notification_access">Super Controller otomasyonları</string>
+    <string name="au_notification_access">Mecha 0 otomasyonları</string>
     <string name="au_widget_label">Otomasyon çalıştır</string>
     <string name="au_widget_desc">Tek dokunuşla seçtiğin otomasyonu çalıştırır.</string>
     <string name="au_widget_tap">Çalıştırmak için dokun</string>

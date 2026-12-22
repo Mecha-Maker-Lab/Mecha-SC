@@ -119,7 +119,7 @@ class WakeWordService : LifecycleService() {
         nm.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.wake_channel_name), NotificationManager.IMPORTANCE_MIN))
         val open = PendingIntent.getActivity(this, 0, links.homeIntent(), PendingIntent.FLAG_IMMUTABLE)
         val notification = NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.ic_notification_car)
+            .setSmallIcon(R.drawable.ic_mecha_notification)
             .setContentTitle(getString(R.string.wake_notification_title))
             .setContentText(getString(R.string.wake_notification_text))
             .setContentIntent(open)

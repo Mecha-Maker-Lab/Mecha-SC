@@ -24,6 +24,9 @@ import com.mmlab.supercontroller.core.domain.control.ControlMethod
 import com.mmlab.supercontroller.core.domain.devices.DeviceHub
 import com.mmlab.supercontroller.core.domain.repo.QuickMode
 import com.mmlab.supercontroller.core.domain.repo.SettingsChange
+import java.io.File
+import java.time.Duration
+import java.util.Locale
 import java.util.Optional
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +37,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowMediaPlayer
 import org.robolectric.shadows.ShadowTextToSpeech
 
 /** كل نوع إجراء يُنفَّذ أو يفشل بسبب واضح، دون Accessibility ولا Shizuku. */
@@ -53,7 +57,11 @@ class ActionExecutorTest {
         val dispatcher = ControlDispatcher(app, engine, performer, { emptyMap() }, bus, FakeLinks(), FakeStats(), scope)
         return ActionExecutorImpl(
             app, settings, performer, AutoScroller(app, dispatcher, bus, settings, scope), RunNotifier(app).also { it.ensureChannels() },
-            Speaker(app), WebhookClient(Dispatchers.Unconfined) { true }, ShizukuBridge(settings, Dispatchers.Unconfined), Optional.ofNullable(devices),
+            Speaker(app, settings, Dispatchers.Unconfined),
+            WebhookClient(Dispatchers.Unconfined) {
+                true
+            },
+            ShizukuBridge(settings, Dispatchers.Unconfined), Optional.ofNullable(devices),
         )
     }
 
@@ -90,19 +98,34 @@ class ActionExecutorTest {
         assertThat(run(Action.ShowNotification("t", "x"))).isEqualTo(ActionResult.Failed(RunReason.PERMISSION_MISSING))
     }
 
-    @Test fun speakWaitsForTheEngine() {
+    /** محرّك نطق وهمي: يعرف [known]، ويكتب ملفًا فارغًا إن طُلب ([writes]) ثم يقول «تم». */
+    private fun speak(known: Locale?, writes: Boolean = true): ActionResult {
+        ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(LINE_MS, 0) }
+        ShadowTextToSpeech.reset()
+        known?.let { ShadowTextToSpeech.addLanguageAvailability(it) }
         var initialised = false
-        val r = run(Action.Speak("مرحبا")) {
+        return run(Action.Speak("مرحبا")) {
             val tts = ShadowTextToSpeech.getLastTextToSpeechInstance() ?: return@run
             val shadow = shadowOf(tts)
             if (!initialised) {
                 initialised = true
                 shadow.onInitListener.onInit(TextToSpeech.SUCCESS)
-            } else {
-                shadow.utteranceProgressListener?.onDone("sc")
+            } else if (shadow.lastSynthesizeToFileText != null) {
+                val line = File(app.cacheDir, "mika_line.wav")
+                if (writes) line.writeBytes(ByteArray(1)) else line.delete()
+                shadow.utteranceProgressListener?.onDone("mika")
             }
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(LINE_MS.toLong()))
         }
-        assertThat(r).isEqualTo(ActionResult.Done)
+    }
+
+    @Test fun speakPlaysTheLineTheEngineRendered() {
+        assertThat(speak(Locale.getDefault())).isEqualTo(ActionResult.Done)
+    }
+
+    @Test fun speakFailsWhenTheLanguageIsMissingOrNothingWasRendered() {
+        assertThat(speak(null)).isInstanceOf(ActionResult.Failed::class.java)
+        assertThat(speak(Locale.getDefault(), writes = false)).isInstanceOf(ActionResult.Failed::class.java)
     }
 
     @Test fun volumeIsSetAsPercent() {
@@ -164,5 +187,6 @@ class ActionExecutorTest {
 
     private companion object {
         const val MAX_SPINS = 200
+        const val LINE_MS = 40
     }
 }

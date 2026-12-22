@@ -5,7 +5,7 @@ import com.mmlab.supercontroller.core.domain.control.ControlMethod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
-/** المظهر: يتبع النظام افتراضيًا. */
+/** المظهر: داكن كحلي افتراضيًا. */
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 /** نمط الداكن: ليل كحلي (افتراضي) أو أسود خالص. */
@@ -29,7 +29,7 @@ data class Settings(
     val safetyAccepted: Boolean = false,
     val onboardingDone: Boolean = false,
     val welcomeShown: Boolean = false,
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val themeMode: ThemeMode = ThemeMode.DARK,
     val darkStyle: DarkStyle = DarkStyle.NAVY_NIGHT,
     /** تباين عالٍ (نص ≥ 7:1). */
     val highContrast: Boolean = false,
@@ -56,8 +56,30 @@ data class Settings(
     val autoScrollSeconds: Int = 15,
     /** فقاعة ميكا العائمة فوق التطبيقات. */
     val mikaBubble: Boolean = false,
+    /** قطر الفقاعة بوحدة dp (يغيّره المستخدم). */
+    val bubbleSize: Int = BUBBLE_DEFAULT,
     val wakeWord: WakeWordMode = WakeWordMode.OFF,
-)
+    /** صوت النقرة الميكانيكية للأزرار: مطفأ افتراضيًا. */
+    val uiSounds: Boolean = false,
+    /** وضع المحترف: يُظهر الخيارات المتقدمة. الافتراضي وضع المبتدئ. */
+    val proMode: Boolean = false,
+    /** ترتيب بطاقات التحكم كما رتّبها المستخدم، والمثبّت منها في الأعلى (مفاتيح ثابتة). */
+    val cardOrder: List<String> = emptyList(),
+    val pinnedCards: Set<String> = emptySet(),
+    /** الاسم الذي يناديه به ميكا (اختياري، على الهاتف فقط). */
+    val userName: String = "",
+    /** صوت ميكا من أصوات الهاتف (null ⇒ أفضل صوت رجالي متاح). */
+    val mikaVoice: String? = null,
+    /** آخر عمليات البحث، الأحدث أولًا (على الهاتف فقط). */
+    val recentSearches: List<String> = emptyList(),
+) {
+    companion object {
+        const val BUBBLE_MIN = 56
+        const val BUBBLE_DEFAULT = 76
+        const val BUBBLE_MAX = 112
+        const val RECENT_MAX = 8
+    }
+}
 
 /** تغييرات الإعدادات الإضافية في دالة واحدة بدل دالة لكل مفتاح. */
 sealed interface SettingsChange {
@@ -71,6 +93,16 @@ sealed interface SettingsChange {
     data class AutoScroll(val afterEnd: Boolean, val seconds: Int) : SettingsChange
     data class MikaBubble(val on: Boolean) : SettingsChange
     data class WakeWord(val mode: WakeWordMode) : SettingsChange
+    data class BubbleSize(val dp: Int) : SettingsChange
+    data class UiSounds(val on: Boolean) : SettingsChange
+    data class ProMode(val on: Boolean) : SettingsChange
+    data class CardOrder(val keys: List<String>) : SettingsChange
+    data class PinCard(val key: String, val pinned: Boolean) : SettingsChange
+    data class UserName(val name: String) : SettingsChange
+    data class MikaVoice(val voice: String?) : SettingsChange
+
+    /** يضيف بحثًا إلى السجل؛ null يمسح السجل كله. */
+    data class RecentSearch(val query: String?) : SettingsChange
 }
 
 interface SettingsRepository {

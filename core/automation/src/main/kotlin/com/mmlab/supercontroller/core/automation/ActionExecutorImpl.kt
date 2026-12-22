@@ -58,7 +58,7 @@ class ActionExecutorImpl @Inject constructor(
 
         is Action.ShowNotification -> if (notifier.custom(a.title, a.text)) ActionResult.Done else failed(RunReason.PERMISSION_MISSING)
 
-        is Action.Speak -> if (speaker.speak(a.text)) ActionResult.Done else failed(RunReason.UNKNOWN)
+        is Action.Speak -> if (speaker.speak(a.text) == SpeakResult.DONE) ActionResult.Done else failed(RunReason.UNKNOWN)
 
         is Action.SetVolume -> volume(a.stream, a.percent)
 

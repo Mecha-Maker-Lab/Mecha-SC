@@ -51,6 +51,9 @@ interface HidLink {
     suspend fun ensure(address: String): Boolean
     fun disconnect()
     fun send(command: PcCommand): Boolean
+
+    /** تقارير جاهزة من يد الألعاب. */
+    fun send(reports: List<HidReport>): Boolean = false
 }
 
 /**
@@ -167,14 +170,16 @@ class HidHost @Inject constructor(@ApplicationContext private val context: Conte
         host?.let { runCatching { p.disconnect(it) } }
     }
 
-    override fun send(command: PcCommand): Boolean {
+    override fun send(command: PcCommand): Boolean = send(Hid.reports(command))
+
+    override fun send(reports: List<HidReport>): Boolean {
         if (state.value !is HidState.Connected) return false
-        Hid.reports(command).forEach { queue.trySend(it) }
+        reports.forEach { queue.trySend(it) }
         return true
     }
 
     private companion object {
-        const val NAME = "Super Controller"
+        const val NAME = "Mecha 0"
         const val START_MS = 5_000L
         const val CONNECT_MS = 10_000L
     }

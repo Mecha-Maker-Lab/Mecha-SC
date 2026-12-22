@@ -16,7 +16,7 @@
     <string name="au_r_shizuku">this action needs Shizuku.</string>
     <string name="au_r_background">Android blocked opening it from the background.</string>
     <string name="au_r_unknown">something went wrong.</string>
-    <string name="au_notification_access">Super Controller automations</string>
+    <string name="au_notification_access">Mecha 0 automations</string>
     <plurals name="au_running_count"><item quantity="one">%d automation</item><item quantity="other">%d automations</item></plurals>
     <string name="au_widget_label">Run automation</string>
     <string name="au_widget_desc">One tap runs an automation you choose.</string>

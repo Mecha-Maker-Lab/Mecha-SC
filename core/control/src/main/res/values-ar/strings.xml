@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_label">Super Controller</string>
+    <string name="accessibility_label">Mecha 0</string>
     <string name="accessibility_summary">يتحكم في تطبيقات الفيديو والقراءة والعروض والمتصفحات المدعومة بأزرار Bluetooth أو أزرار الصوت أو الصوت أو الحركة.</string>
-    <string name="accessibility_description">يستخدم Super Controller هذه الخدمة لثلاثة أمور فقط: (1) معرفة التطبيق الظاهر على الشاشة كي يعمل داخل التطبيقات المدعومة التي اخترتها فقط، و(2) تنفيذ سحبة أو نقرة أو إجراء نظام (رجوع، الرئيسية، التطبيقات الأخيرة) عند استخدام تحكم ضبطته، و(3) استقبال ضغطات أزرار الصوت وأزرار Bluetooth التي فعّلتها أثناء فتح تطبيق مدعوم فقط. لا تقرأ الخدمة أي نص أو محتوى من الشاشة ولا تحفظه ولا ترسله، ولا تسجّل ما تكتبه.</string>
+    <string name="accessibility_description">يستخدم Mecha 0 هذه الخدمة لثلاثة أمور فقط: (1) معرفة التطبيق الظاهر على الشاشة كي يعمل داخل التطبيقات المدعومة التي اخترتها فقط، و(2) تنفيذ سحبة أو نقرة أو إجراء نظام (رجوع، الرئيسية، التطبيقات الأخيرة) عند استخدام تحكم ضبطته، و(3) استقبال ضغطات أزرار الصوت وأزرار Bluetooth التي فعّلتها أثناء فتح تطبيق مدعوم فقط. لا تقرأ الخدمة أي نص أو محتوى من الشاشة ولا تحفظه ولا ترسله، ولا تسجّل ما تكتبه.</string>
     <string name="session_channel_name">جلسة التحكم</string>
-    <string name="session_notification_title">Super Controller جاهز</string>
+    <string name="session_notification_title">Mecha 0 جاهز</string>
     <string name="session_notification_text">أزرارك تتحكم في التطبيق المدعوم أثناء فتحه.</string>
     <string name="wake_channel_name">كلمة التنبيه</string>
     <string name="wake_notification_title">ميكا جاهزة</string>
     <string name="wake_notification_text">قل «ميكا» لتناديها. الميكروفون يعمل فقط بالشرط الذي اخترته.</string>
-    <string name="session_title_plain">Super Controller</string>
+    <string name="session_title_plain">Mecha 0</string>
     <plurals name="head_unit_until_ad">
-        <item quantity="zero">Super Controller — الإعلان الآن</item>
-        <item quantity="one">Super Controller — إعلان بعد أمر واحد</item>
-        <item quantity="two">Super Controller — إعلان بعد أمرين</item>
-        <item quantity="few">Super Controller — إعلان بعد %d أوامر</item>
-        <item quantity="many">Super Controller — إعلان بعد %d أمرًا</item>
-        <item quantity="other">Super Controller — إعلان بعد %d أمر</item>
+        <item quantity="zero">Mecha 0 — الإعلان الآن</item>
+        <item quantity="one">Mecha 0 — إعلان بعد أمر واحد</item>
+        <item quantity="two">Mecha 0 — إعلان بعد أمرين</item>
+        <item quantity="few">Mecha 0 — إعلان بعد %d أوامر</item>
+        <item quantity="many">Mecha 0 — إعلان بعد %d أمرًا</item>
+        <item quantity="other">Mecha 0 — إعلان بعد %d أمر</item>
     </plurals>
 </resources>

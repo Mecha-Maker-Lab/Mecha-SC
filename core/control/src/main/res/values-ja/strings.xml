@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة ja لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="accessibility_label">Super Controller</string>
+    <string name="accessibility_label">Mecha 0</string>
     <string name="accessibility_summary">対応する動画・読書・プレゼン・ブラウザアプリを、Bluetooth ボタン、音量ボタン、声、動きで操作します。</string>
-    <string name="accessibility_description">Super Controller がこのサービスを使うのは次の目的だけです：(1) 画面に表示中のアプリを把握し、選択した対応アプリの中でのみ動作するため、(2) 設定した操作を使ったときにスワイプ、タップ、システム操作（戻る、ホーム、最近使ったアプリ）を行うため、(3) 対応アプリが開いているときだけ、有効にした音量ボタンと Bluetooth ボタンの入力を受け取るため。画面上のテキストやコンテンツを読み取ったり、保存・送信したりすることはなく、入力内容を記録することもありません。</string>
+    <string name="accessibility_description">Mecha 0 がこのサービスを使うのは次の目的だけです：(1) 画面に表示中のアプリを把握し、選択した対応アプリの中でのみ動作するため、(2) 設定した操作を使ったときにスワイプ、タップ、システム操作（戻る、ホーム、最近使ったアプリ）を行うため、(3) 対応アプリが開いているときだけ、有効にした音量ボタンと Bluetooth ボタンの入力を受け取るため。画面上のテキストやコンテンツを読み取ったり、保存・送信したりすることはなく、入力内容を記録することもありません。</string>
     <string name="session_channel_name">操作セッション</string>
-    <string name="session_notification_title">Super Controller の準備ができました</string>
+    <string name="session_notification_title">Mecha 0 の準備ができました</string>
     <string name="session_notification_text">対応アプリを開いている間、ボタンでそのアプリを操作できます。</string>
     <string name="wake_channel_name">ウェイクワード</string>
     <string name="wake_notification_title">Mika は準備完了</string>
     <string name="wake_notification_text">「ミカ」と呼ぶと起動します。マイクは選んだ条件のときだけ使います。</string>
-    <string name="session_title_plain">Super Controller</string>
+    <string name="session_title_plain">Mecha 0</string>
     <plurals name="head_unit_until_ad">
-        <item quantity="other">Super Controller — あと %d 回の操作で広告</item>
+        <item quantity="other">Mecha 0 — あと %d 回の操作で広告</item>
     </plurals>
 </resources>

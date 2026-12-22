@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة pt لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="accessibility_label">Super Controller</string>
+    <string name="accessibility_label">Mecha 0</string>
     <string name="accessibility_summary">Controla apps compatíveis de vídeo, leitura, apresentação e navegadores com seus botões Bluetooth, botões de volume, voz ou movimento.</string>
-    <string name="accessibility_description">O Super Controller usa este serviço apenas para: (1) saber qual app está na tela, para agir só dentro dos apps compatíveis que você escolheu, (2) fazer um deslize, um toque ou uma ação do sistema (voltar, início, recentes) quando você usa um controle que configurou, e (3) receber toques dos botões de volume e Bluetooth que você ativou, só enquanto um app compatível está aberto. Ele não lê, armazena nem envia nenhum texto ou conteúdo da sua tela e não registra o que você digita.</string>
+    <string name="accessibility_description">O Mecha 0 usa este serviço apenas para: (1) saber qual app está na tela, para agir só dentro dos apps compatíveis que você escolheu, (2) fazer um deslize, um toque ou uma ação do sistema (voltar, início, recentes) quando você usa um controle que configurou, e (3) receber toques dos botões de volume e Bluetooth que você ativou, só enquanto um app compatível está aberto. Ele não lê, armazena nem envia nenhum texto ou conteúdo da sua tela e não registra o que você digita.</string>
     <string name="session_channel_name">Sessão de controle</string>
-    <string name="session_notification_title">Super Controller está pronto</string>
+    <string name="session_notification_title">Mecha 0 está pronto</string>
     <string name="session_notification_text">Seus botões controlam o app compatível enquanto ele está aberto.</string>
     <string name="wake_channel_name">Palavra de ativação</string>
     <string name="wake_notification_title">Mika está pronta</string>
     <string name="wake_notification_text">Diga “Mika” para chamá-la. O microfone só abre na condição que você escolheu.</string>
-    <string name="session_title_plain">Super Controller</string>
+    <string name="session_title_plain">Mecha 0</string>
     <plurals name="head_unit_until_ad">
-        <item quantity="one">Super Controller — anúncio após %d comando</item>
-        <item quantity="many">Super Controller — anúncio após %d comandos</item>
-        <item quantity="other">Super Controller — anúncio após %d comandos</item>
+        <item quantity="one">Mecha 0 — anúncio após %d comando</item>
+        <item quantity="many">Mecha 0 — anúncio após %d comandos</item>
+        <item quantity="other">Mecha 0 — anúncio após %d comandos</item>
     </plurals>
 </resources>

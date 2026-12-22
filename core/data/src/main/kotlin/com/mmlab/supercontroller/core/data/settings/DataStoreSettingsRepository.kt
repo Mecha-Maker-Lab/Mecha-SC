@@ -65,6 +65,14 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
         val scrollSeconds = intPreferencesKey("auto_scroll_seconds")
         val bubble = booleanPreferencesKey("mika_bubble")
         val wakeWord = stringPreferencesKey("wake_word")
+        val bubbleSize = intPreferencesKey("mika_bubble_size")
+        val uiSounds = booleanPreferencesKey("ui_sounds")
+        val pro = booleanPreferencesKey("pro_mode")
+        val cardOrder = stringPreferencesKey("card_order")
+        val pinned = stringSetPreferencesKey("pinned_cards")
+        val userName = stringPreferencesKey("user_name")
+        val mikaVoice = stringPreferencesKey("mika_voice")
+        val recent = stringPreferencesKey("recent_searches")
     }
 
     private val cached: StateFlow<Settings?> = context.settingsStore.data.map { p ->
@@ -76,7 +84,7 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
             safetyAccepted = p[Keys.safety] ?: false,
             onboardingDone = p[Keys.onboarding] ?: false,
             welcomeShown = p[Keys.welcome] ?: false,
-            themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
+            themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.DARK,
             darkStyle = p[Keys.darkStyle]?.let { runCatching { DarkStyle.valueOf(it) }.getOrNull() } ?: DarkStyle.NAVY_NIGHT,
             highContrast = p[Keys.contrast] ?: false,
             sessionCount = p[Keys.sessions] ?: 0,
@@ -95,6 +103,14 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
             autoScrollSeconds = (p[Keys.scrollSeconds] ?: 15).coerceIn(3, 300),
             mikaBubble = p[Keys.bubble] ?: false,
             wakeWord = p[Keys.wakeWord]?.let { runCatching { WakeWordMode.valueOf(it) }.getOrNull() } ?: WakeWordMode.OFF,
+            bubbleSize = (p[Keys.bubbleSize] ?: Settings.BUBBLE_DEFAULT).coerceIn(Settings.BUBBLE_MIN, Settings.BUBBLE_MAX),
+            uiSounds = p[Keys.uiSounds] ?: false,
+            proMode = p[Keys.pro] ?: false,
+            cardOrder = p[Keys.cardOrder].lines(),
+            pinnedCards = p[Keys.pinned].orEmpty(),
+            userName = p[Keys.userName].orEmpty(),
+            mikaVoice = p[Keys.mikaVoice],
+            recentSearches = p[Keys.recent].lines(),
         )
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
@@ -145,6 +161,32 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
             is SettingsChange.MikaBubble -> p[Keys.bubble] = change.on
 
             is SettingsChange.WakeWord -> p[Keys.wakeWord] = change.mode.name
+
+            is SettingsChange.BubbleSize -> p[Keys.bubbleSize] = change.dp.coerceIn(Settings.BUBBLE_MIN, Settings.BUBBLE_MAX)
+
+            is SettingsChange.UiSounds -> p[Keys.uiSounds] = change.on
+
+            is SettingsChange.ProMode -> p[Keys.pro] = change.on
+
+            is SettingsChange.CardOrder -> p[Keys.cardOrder] = change.keys.joinToString("\n")
+
+            is SettingsChange.PinCard -> p[Keys.pinned] = p[Keys.pinned].orEmpty().let { if (change.pinned) it + change.key else it - change.key }
+
+            is SettingsChange.UserName -> p[Keys.userName] = change.name.trim().take(NAME_MAX)
+
+            is SettingsChange.MikaVoice -> change.voice.let { v -> if (v == null) p.remove(Keys.mikaVoice) else p[Keys.mikaVoice] = v }
+
+            is SettingsChange.RecentSearch -> {
+                val q = change.query?.replace('\n', ' ')?.trim()
+                if (q ==
+                    null
+                ) {
+                    p.remove(Keys.recent)
+                } else {
+                    p[Keys.recent] =
+                        (listOf(q) + p[Keys.recent].lines().filter { it != q }).filter(String::isNotEmpty).take(Settings.RECENT_MAX).joinToString("\n")
+                }
+            }
         }
     }
 
@@ -153,6 +195,13 @@ class DataStoreSettingsRepository @Inject constructor(@ApplicationContext privat
         val sessions = prefs[Keys.sessions]
         prefs.clear()
         if (sessions != null) prefs[Keys.sessions] = sessions
+    }
+
+    /** قائمة نصوص محفوظة سطرًا سطرًا. */
+    private fun String?.lines(): List<String> = this?.split('\n')?.filter { it.isNotEmpty() }.orEmpty()
+
+    private companion object {
+        const val NAME_MAX = 40
     }
 
     private suspend fun edit(block: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {

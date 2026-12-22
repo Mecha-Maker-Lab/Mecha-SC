@@ -43,7 +43,7 @@ class DataStoreTest {
         val repo = DataStoreSettingsRepository(context, scope)
         val defaults = repo.current()
         assertThat(defaults.enabled).isTrue()
-        assertThat(defaults.themeMode).isEqualTo(ThemeMode.SYSTEM)
+        assertThat(defaults.themeMode).isEqualTo(ThemeMode.DARK)
         assertThat(defaults.darkStyle).isEqualTo(DarkStyle.NAVY_NIGHT)
         // عدّاد الجلسات يبقى بعد المسح عمدًا، لذلك نقيس الزيادة لا القيمة المطلقة
         val before = defaults.sessionCount

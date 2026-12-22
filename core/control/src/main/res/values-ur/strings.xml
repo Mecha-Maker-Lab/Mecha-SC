@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة ur لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="accessibility_label">Super Controller</string>
+    <string name="accessibility_label">Mecha 0</string>
     <string name="accessibility_summary">معاون ویڈیو، مطالعہ، پریزنٹیشن اور براؤزر ایپس کو آپ کے بلوٹوتھ بٹنوں، والیوم بٹنوں، آواز یا حرکت سے کنٹرول کرتا ہے۔</string>
-    <string name="accessibility_description">Super Controller یہ سروس صرف ان کاموں کے لیے استعمال کرتا ہے: (1) یہ جاننا کہ اسکرین پر کون سی ایپ ہے، تاکہ صرف آپ کی منتخب کردہ معاون ایپس کے اندر کام کرے، (2) جب آپ اپنا ترتیب دیا ہوا کنٹرول استعمال کریں تو سوائپ، ٹیپ یا سسٹم عمل (واپس، ہوم، حالیہ) کرنا، اور (3) آپ کے فعال کیے ہوئے والیوم اور بلوٹوتھ بٹنوں کے دباؤ وصول کرنا، صرف جب کوئی معاون ایپ کھلی ہو۔ یہ آپ کی اسکرین سے کوئی متن یا مواد نہیں پڑھتا، محفوظ کرتا یا بھیجتا، اور آپ کا لکھا ہوا ریکارڈ نہیں کرتا۔</string>
+    <string name="accessibility_description">Mecha 0 یہ سروس صرف ان کاموں کے لیے استعمال کرتا ہے: (1) یہ جاننا کہ اسکرین پر کون سی ایپ ہے، تاکہ صرف آپ کی منتخب کردہ معاون ایپس کے اندر کام کرے، (2) جب آپ اپنا ترتیب دیا ہوا کنٹرول استعمال کریں تو سوائپ، ٹیپ یا سسٹم عمل (واپس، ہوم، حالیہ) کرنا، اور (3) آپ کے فعال کیے ہوئے والیوم اور بلوٹوتھ بٹنوں کے دباؤ وصول کرنا، صرف جب کوئی معاون ایپ کھلی ہو۔ یہ آپ کی اسکرین سے کوئی متن یا مواد نہیں پڑھتا، محفوظ کرتا یا بھیجتا، اور آپ کا لکھا ہوا ریکارڈ نہیں کرتا۔</string>
     <string name="session_channel_name">کنٹرول سیشن</string>
-    <string name="session_notification_title">Super Controller تیار ہے</string>
+    <string name="session_notification_title">Mecha 0 تیار ہے</string>
     <string name="session_notification_text">معاون ایپ کھلی رہنے تک آپ کے بٹن اسے کنٹرول کرتے ہیں۔</string>
     <string name="wake_channel_name">جگانے والا لفظ</string>
     <string name="wake_notification_title">میکا تیار ہے</string>
     <string name="wake_notification_text">بلانے کے لیے “میکا” کہیں۔ مائیک صرف آپ کی چنی ہوئی صورت میں کھلتا ہے۔</string>
-    <string name="session_title_plain">Super Controller</string>
+    <string name="session_title_plain">Mecha 0</string>
     <plurals name="head_unit_until_ad">
-        <item quantity="one">Super Controller — %d کمانڈ کے بعد اشتہار</item>
-        <item quantity="other">Super Controller — %d کمانڈز کے بعد اشتہار</item>
+        <item quantity="one">Mecha 0 — %d کمانڈ کے بعد اشتہار</item>
+        <item quantity="other">Mecha 0 — %d کمانڈز کے بعد اشتہار</item>
     </plurals>
 </resources>
