@@ -61,6 +61,10 @@ def feature_graphic(path: pathlib.Path) -> None:
     img.convert("RGB").save(path)
 
 
+def rivet(d: ImageDraw.ImageDraw, x: int, y: int, r: int, color: str = INK) -> None:
+    d.ellipse((x - r, y - r, x + r, y + r), fill=color)
+
+
 def framed(raw: Image.Image, size: tuple, caption: str, lang: str) -> Image.Image:
     w, h = size
     img = Image.new("RGBA", size, NAVY)
@@ -81,6 +85,9 @@ def framed(raw: Image.Image, size: tuple, caption: str, lang: str) -> Image.Imag
     d.rounded_rectangle((x - b + s, y - b + s, x + shot.width + b + s, y + shot.height + b + s), 18, fill=INK)
     d.rounded_rectangle((x - b, y - b, x + shot.width + b, y + shot.height + b), 18, fill=INK)
     img.paste(shot, (x, y))
+    # نقطتان أعلى الإطار: شكل ثابت لصور متجر MMLab (CLAUDE.md)
+    for rx in (x + 3 * b, x + shot.width - 3 * b):
+        rivet(d, rx, y - b // 2 - 1, max(3, b // 2 + 1), PAPER)
     return img.convert("RGB")
 
 
