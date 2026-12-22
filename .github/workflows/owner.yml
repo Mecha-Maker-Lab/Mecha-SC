@@ -1,5 +1,5 @@
 # بناء المالك: يدوي فقط (workflow_dispatch)، ويرفض العمل إن كان المستودع عامًا، ولا يُرفع إلى Play أبدًا.
-# الناتج APK شامل (فيه وحدة الرأس والعين) موقّع بمفتاح الرفع نفسه، في إصدار GitHub مسودة لا يراه إلا أصحاب المستودع.
+# الناتج APK شامل موقّع بمفتاح الرفع نفسه، في إصدار GitHub مسودة لا يراه إلا أصحاب المستودع.
 name: Owner build
 
 on:
@@ -43,7 +43,7 @@ jobs:
             exit 1
           fi
           echo "OZTOK_KEYSTORE_PATH=$RUNNER_TEMP/upload.p12" >> "$GITHUB_ENV"
-      # نسخة المالك بلا خادم ولا Firebase، فلا نحتاج google-services.json
+      # نسخة المالك بلا Firebase، فلا نحتاج google-services.json
       - name: Build owner bundle
         env:
           OZTOK_KEYSTORE_PASSWORD: ${{ secrets.OZTOK_KEYSTORE_PASSWORD }}
@@ -52,7 +52,7 @@ jobs:
           OZTOK_CONTACT_EMAIL: ${{ secrets.OZTOK_CONTACT_EMAIL }}
           OZTOK_VERSION_CODE: ${{ github.run_number }}
         run: ./gradlew :app:bundleOwnerRelease --stacktrace
-      # APK شامل واحد من الحزمة بكل الوحدات، بأداة bundletool الرسمية
+      # APK شامل واحد من الحزمة، بأداة bundletool الرسمية
       - name: Build universal APK
         run: |
           curl -sfLo "$RUNNER_TEMP/bundletool.jar" https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
@@ -61,7 +61,7 @@ jobs:
             --ks="$RUNNER_TEMP/upload.p12" --ks-key-alias=upload --ks-pass="file:$RUNNER_TEMP/ks.pass" --key-pass="file:$RUNNER_TEMP/ks.pass"
           unzip -o -q "$RUNNER_TEMP/owner.apks" universal.apk -d "$RUNNER_TEMP"
           V=$(grep -m1 'versionName' app/build.gradle.kts | cut -d'"' -f2)
-          mv "$RUNNER_TEMP/universal.apk" "SuperController-owner-$V.apk"
+          mv "$RUNNER_TEMP/universal.apk" "MechaSM-owner-$V.apk"
           echo "OWNER_VERSION=$V" >> "$GITHUB_ENV"
       - name: Remove secret files
         if: always()
@@ -71,5 +71,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "owner-v${OWNER_VERSION}-${GITHUB_RUN_NUMBER}" "SuperController-owner-${OWNER_VERSION}.apk" \
-            --draft --title "Super Controller (owner) ${OWNER_VERSION}" --notes "بناء المالك الخاص. لا تشاركه ولا ترفعه إلى Play."
+          gh release create "owner-v${OWNER_VERSION}-${GITHUB_RUN_NUMBER}" "MechaSM-owner-${OWNER_VERSION}.apk" \
+            --draft --title "Mecha SM (owner) ${OWNER_VERSION}" --notes "بناء المالك الخاص. لا تشاركه ولا ترفعه إلى Play."

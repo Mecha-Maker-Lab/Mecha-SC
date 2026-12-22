@@ -57,9 +57,6 @@ jobs:
           OZTOK_ADMOB_INTERSTITIAL_ID: ${{ secrets.OZTOK_ADMOB_INTERSTITIAL_ID }}
           OZTOK_ADMOB_REWARDED_ID: ${{ secrets.OZTOK_ADMOB_REWARDED_ID }}
           OZTOK_CONTACT_EMAIL: ${{ secrets.OZTOK_CONTACT_EMAIL }}
-          SC_SERVER_URL: ${{ secrets.SC_SERVER_URL }}
-          SC_ENTITLEMENT_PUBLIC_KEY: ${{ secrets.SC_ENTITLEMENT_PUBLIC_KEY }}
-          SC_GOOGLE_WEB_CLIENT_ID: ${{ secrets.SC_GOOGLE_WEB_CLIENT_ID }}
           OZTOK_VERSION_CODE: ${{ github.run_number }}
         run: ./gradlew :app:assemblePlayRelease :app:bundlePlayRelease --stacktrace
       - name: Verify signature and 16 KB alignment
@@ -95,9 +92,6 @@ jobs:
           OZTOK_ADMOB_INTERSTITIAL_ID: ${{ secrets.OZTOK_ADMOB_INTERSTITIAL_ID }}
           OZTOK_ADMOB_REWARDED_ID: ${{ secrets.OZTOK_ADMOB_REWARDED_ID }}
           OZTOK_CONTACT_EMAIL: ${{ secrets.OZTOK_CONTACT_EMAIL }}
-          SC_SERVER_URL: ${{ secrets.SC_SERVER_URL }}
-          SC_ENTITLEMENT_PUBLIC_KEY: ${{ secrets.SC_ENTITLEMENT_PUBLIC_KEY }}
-          SC_GOOGLE_WEB_CLIENT_ID: ${{ secrets.SC_GOOGLE_WEB_CLIENT_ID }}
           OZTOK_VERSION_CODE: ${{ github.run_number }}
         run: |
           if [ -z "$ANDROID_PUBLISHER_CREDENTIALS" ]; then echo "Play service account not set; skipping upload"; exit 0; fi
@@ -108,7 +102,7 @@ jobs:
         run: rm -f "$RUNNER_TEMP/upload.p12" app/google-services.json
       - uses: actions/upload-artifact@v4
         with:
-          name: supercontroller-release
+          name: mechasm-release
           path: |
             app/build/outputs/apk/play/release/app-play-release.apk
             app/build/outputs/bundle/playRelease/app-play-release.aab
@@ -118,6 +112,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(grep -m1 'versionName' app/build.gradle.kts | cut -d'"' -f2)
-          cp app/build/outputs/apk/play/release/app-play-release.apk "SuperController-$V.apk"
-          gh release create "v$V-${GITHUB_RUN_NUMBER}" "SuperController-$V.apk" app/build/outputs/mapping/playRelease/mapping.txt \
-            --title "Super Controller $V" --notes-file CHANGELOG.md || echo "release exists"
+          cp app/build/outputs/apk/play/release/app-play-release.apk "MechaSM-$V.apk"
+          gh release create "v$V-${GITHUB_RUN_NUMBER}" "MechaSM-$V.apk" app/build/outputs/mapping/playRelease/mapping.txt \
+            --title "Mecha SM $V" --notes-file CHANGELOG.md || echo "release exists"

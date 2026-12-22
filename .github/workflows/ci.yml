@@ -38,7 +38,7 @@ jobs:
       - name: Owner code absent from the store build
         run: |
           DD=$(ls "$ANDROID_HOME"/build-tools/*/dexdump | sort -V | tail -1)
-          if "$DD" app/build/outputs/apk/play/debug/app-play-debug.apk | grep -q 'supercontroller/edition/Owner'; then
+          if "$DD" app/build/outputs/apk/play/debug/app-play-debug.apk | grep -q 'mechasm/edition/Owner'; then
             echo "::error::كود نسخة المالك موجود في نسخة play"
             exit 1
           fi
@@ -49,30 +49,6 @@ jobs:
           path: |
             **/build/reports/**
             **/build/outputs/roborazzi/**
-
-  server:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: server/functions
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: server/functions/package-lock.json
-      # محاكي Firestore يحتاج Java 25 أو أحدث
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "25"
-      - run: npm ci
-      # اختبارات الوحدة ثم المنطق والقواعد على محاكي Firestore (بلا أي مشروع حقيقي)
-      - run: npm test
-      - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=high
 
   store:
     runs-on: ubuntu-latest
@@ -140,12 +116,12 @@ jobs:
           target: google_apis
           script: |
             ./gradlew :app:installPlayDebug
-            adb shell am start -W -n com.mmlab.supercontroller/.MainActivity
+            adb shell am start -W -n com.mmlab.mechasm/.MainActivity
             sleep 8
-            adb shell pidof com.mmlab.supercontroller
-            adb shell am start -W -n com.mmlab.supercontroller/.MainActivity --es com.mmlab.supercontroller.extra.DESTINATION ad_break
+            adb shell pidof com.mmlab.mechasm
+            adb shell am start -W -n com.mmlab.mechasm/.MainActivity --es com.mmlab.mechasm.extra.DESTINATION ad_break
             sleep 4
-            adb shell pidof com.mmlab.supercontroller
+            adb shell pidof com.mmlab.mechasm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 29
@@ -153,14 +129,14 @@ jobs:
           target: google_apis
           script: |
             ./gradlew :app:installPlayDebug
-            adb shell am start -W -n com.mmlab.supercontroller/.MainActivity
+            adb shell am start -W -n com.mmlab.mechasm/.MainActivity
             sleep 8
-            adb shell pidof com.mmlab.supercontroller
+            adb shell pidof com.mmlab.mechasm
 
   # إشعار Slack عند فشل أي مهمة (فقط إن ضُبط السر SLACK_WEBHOOK_URL)
   notify:
     runs-on: ubuntu-latest
-    needs: [android, server, store, security, emulator]
+    needs: [android, store, security, emulator]
     if: failure()
     steps:
       - name: Slack failure notice
