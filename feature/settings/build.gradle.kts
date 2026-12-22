@@ -1,13 +1,12 @@
 // ميزة: settings
 plugins {
-    id("supercontroller.android.library")
-    id("supercontroller.android.compose")
-    id("supercontroller.hilt")
-    alias(libs.plugins.kotlin.serialization)
+    id("mechasm.android.library")
+    id("mechasm.android.compose")
+    id("mechasm.hilt")
 }
 
 android {
-    namespace = "com.mmlab.supercontroller.feature.settings"
+    namespace = "com.mmlab.mechasm.feature.settings"
 }
 
 dependencies {

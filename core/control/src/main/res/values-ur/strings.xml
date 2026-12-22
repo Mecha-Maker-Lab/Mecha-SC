@@ -1,18 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة ur لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="accessibility_label">Mecha 0</string>
-    <string name="accessibility_summary">معاون ویڈیو، مطالعہ، پریزنٹیشن اور براؤزر ایپس کو آپ کے بلوٹوتھ بٹنوں، والیوم بٹنوں، آواز یا حرکت سے کنٹرول کرتا ہے۔</string>
-    <string name="accessibility_description">Mecha 0 یہ سروس صرف ان کاموں کے لیے استعمال کرتا ہے: (1) یہ جاننا کہ اسکرین پر کون سی ایپ ہے، تاکہ صرف آپ کی منتخب کردہ معاون ایپس کے اندر کام کرے، (2) جب آپ اپنا ترتیب دیا ہوا کنٹرول استعمال کریں تو سوائپ، ٹیپ یا سسٹم عمل (واپس، ہوم، حالیہ) کرنا، اور (3) آپ کے فعال کیے ہوئے والیوم اور بلوٹوتھ بٹنوں کے دباؤ وصول کرنا، صرف جب کوئی معاون ایپ کھلی ہو۔ یہ آپ کی اسکرین سے کوئی متن یا مواد نہیں پڑھتا، محفوظ کرتا یا بھیجتا، اور آپ کا لکھا ہوا ریکارڈ نہیں کرتا۔</string>
-    <string name="session_channel_name">کنٹرول سیشن</string>
-    <string name="session_notification_title">Mecha 0 تیار ہے</string>
-    <string name="session_notification_text">معاون ایپ کھلی رہنے تک آپ کے بٹن اسے کنٹرول کرتے ہیں۔</string>
-    <string name="wake_channel_name">جگانے والا لفظ</string>
-    <string name="wake_notification_title">میکا تیار ہے</string>
-    <string name="wake_notification_text">بلانے کے لیے “میکا” کہیں۔ مائیک صرف آپ کی چنی ہوئی صورت میں کھلتا ہے۔</string>
-    <string name="session_title_plain">Mecha 0</string>
-    <plurals name="head_unit_until_ad">
-        <item quantity="one">Mecha 0 — %d کمانڈ کے بعد اشتہار</item>
-        <item quantity="other">Mecha 0 — %d کمانڈز کے بعد اشتہار</item>
-    </plurals>
+    <string name="accessibility_label">Mecha SM</string>
+    <string name="accessibility_summary">والیوم بٹن، ہیڈفون، آواز یا خودکار اسکرول سے TikTok، Instagram، YouTube اور دیگر معاون ایپس کو کنٹرول کرتا ہے۔</string>
+    <string name="accessibility_description">Mecha SM یہ سروس صرف ان کاموں کے لیے استعمال کرتا ہے: (1) یہ جاننا کہ اسکرین پر کون سی ایپ ہے تاکہ صرف معاون ایپس میں کام کرے، (2) آپ کے مقرر کردہ کنٹرول پر آپ کی جگہ سوائپ، ٹیپ یا لائک کا بٹن دبانا، اور (3) صرف معاون ایپ کھلی ہونے پر آپ کے فعال کردہ والیوم اور Bluetooth بٹنوں کے دباؤ وصول کرنا۔ یہ آپ کی اسکرین کا کوئی متن یا مواد نہ پڑھتا ہے، نہ محفوظ کرتا ہے، نہ بھیجتا ہے، اور آپ کی ٹائپنگ ریکارڈ نہیں کرتا۔</string>
+    <string name="session_channel_name">کنٹرول</string>
+    <string name="session_notification_title">Mecha SM تیار ہے</string>
+    <string name="session_notification_text">معاون ایپ کھلی ہونے تک کنٹرول چالو رہتا ہے۔</string>
+    <string name="session_title_plain">Mecha SM</string>
+    <string name="session_title_balance">Mecha SM · باقی کمانڈز: %1$s</string>
+    <string name="c_next">اگلا</string>
+    <string name="c_previous">پچھلا</string>
+    <string name="c_like">پسند</string>
+    <string name="c_save">محفوظ کریں</string>
+    <string name="c_comments">تبصرے کھولیں</string>
+    <string name="c_share">شیئر</string>
+    <string name="c_play_pause">چلائیں / روکیں</string>
+    <string name="c_seek_forward">10 سیکنڈ آگے</string>
+    <string name="c_seek_back">10 سیکنڈ پیچھے</string>
+    <string name="p_single">دبانا</string>
+    <string name="p_double">دو بار دبانا</string>
+    <string name="p_triple">تین بار دبانا</string>
+    <string name="p_long">دیر تک دبانا</string>
+    <string name="m_volume">والیوم بٹن</string>
+    <string name="m_auto_scroll">خودکار اسکرول</string>
+    <string name="m_bluetooth">Bluetooth ہیڈفون اور ریموٹ</string>
+    <string name="m_voice">آپ کی آواز</string>
+    <string name="mh_volume">فون کی سائیڈ کے بٹن دبائیں۔</string>
+    <string name="mh_bluetooth">ہیڈفون، گاڑی کے بٹن یا چھوٹا ریموٹ۔</string>
+    <string name="mh_auto_scroll">ویڈیوز ہاتھ لگائے بغیر خود آگے بڑھتی ہیں۔</string>
+    <string name="mh_voice">اپنا منتخب لفظ بولیں اور کام ہو جائے۔</string>
+    <string name="c_none">کچھ نہیں</string>
+    <string name="k_volume_up">والیوم بڑھائیں</string>
+    <string name="k_volume_down">والیوم کم کریں</string>
+    <string name="k_next">اگلا بٹن</string>
+    <string name="k_previous">پچھلا بٹن</string>
+    <string name="k_play">پلے بٹن</string>
+    <string name="try_feed">مشقی ویڈیو %1$d</string>
+    <string name="try_volume">ابھی والیوم بٹن دبائیں۔ ایک بار دبانے سے اگلی ویڈیو آتی ہے۔</string>
+    <string name="try_bluetooth">ابھی ہیڈفون یا ریموٹ پر پلے یا اگلا بٹن دبائیں۔</string>
+    <string name="try_auto_scroll">بس دیکھیں، ویڈیو خود آگے بڑھتی ہے۔</string>
+    <string name="try_voice">اپنے ریکارڈ کیے ہوئے الفاظ میں سے ایک بولیں۔</string>
 </resources>

@@ -1,12 +1,12 @@
 // ميزة: الاستراحة الإعلانية (إعلان إجباري بعد 50 ثم 30 تمريرة بالتناوب)
 plugins {
-    id("supercontroller.android.library")
-    id("supercontroller.android.compose")
-    id("supercontroller.hilt")
+    id("mechasm.android.library")
+    id("mechasm.android.compose")
+    id("mechasm.hilt")
 }
 
 android {
-    namespace = "com.mmlab.supercontroller.feature.adbreak"
+    namespace = "com.mmlab.mechasm.feature.adbreak"
 }
 
 dependencies {

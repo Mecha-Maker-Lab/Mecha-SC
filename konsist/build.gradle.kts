@@ -1,6 +1,6 @@
 // اختبارات البنية: تفحص الشيفرة المصدرية لكل الوحدات وتمنع كسر طبقات Clean Architecture
 plugins {
-    id("supercontroller.jvm.library")
+    id("mechasm.jvm.library")
 }
 
 dependencies {

@@ -4,11 +4,11 @@
     <string name="ab_title">Pausa publicitaria</string>
     <string name="ab_back">Atrás</string>
     <string name="ab_heading">Hora de un anuncio corto</string>
-    <string name="ab_body">El desplazamiento sigue justo después del anuncio. Los anuncios mantienen Mecha 0 gratis.</string>
+    <string name="ab_body">Se acabó tu saldo. Tras el anuncio recibes %1$d comandos y vuelves a tu app.</string>
     <string name="ab_watch">Ver el anuncio y continuar</string>
     <string name="ab_loading">Cargando el anuncio</string>
     <string name="ab_unavailable">No hay anuncios disponibles ahora. Puedes continuar sin él.</string>
     <string name="ab_continue">Continuar</string>
     <string name="ab_retry">Reintentar</string>
-    <string name="ab_returning">Volviendo a TikTok</string>
+    <string name="ab_returning">Volviendo a tu app</string>
 </resources>

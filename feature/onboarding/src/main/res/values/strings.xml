@@ -1,29 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="onb_mika">Mika, the Mecha 0 robot</string>
-    <string name="onb_welcome_title">Hi, I’m Mika</string>
-    <string name="onb_welcome_body">I help you control your apps, your home and your automations with the buttons you already have, your voice or a phone motion.</string>
     <string name="onb_continue">Continue</string>
-    <string name="onb_goal_title">What do you want to control?</string>
-    <string name="onb_goal_car">The car</string>
-    <string name="onb_goal_car_sub">Use the car’s buttons for videos and reading.</string>
-    <string name="onb_goal_home">My home</string>
-    <string name="onb_goal_home_sub">Lights, TVs and smart devices.</string>
-    <string name="onb_goal_apps">My apps</string>
-    <string name="onb_goal_apps_sub">Remotes, headphones and the volume buttons.</string>
-    <string name="onb_access_title">Allow app control</string>
-    <string name="onb_access_disclosure_title">How Mecha 0 uses the Accessibility service</string>
-    <string name="onb_access_disclosure">• It checks which app is on screen, so it acts only inside the supported apps.
-• It performs a swipe, a tap, or back/home/recents when you use a control you set up.
-• It receives presses of the volume and Bluetooth buttons you enabled, only while a supported app is open.
-• It does not read, collect, store or share any text, content or personal data from your screen.</string>
+    <string name="onb_access_title">Allow control</string>
+    <string name="onb_access_disclosure_title">How Mecha SM uses the Accessibility service</string>
+    <string name="onb_access_disclosure">• It checks which app is on screen, so it acts only inside the supported apps.\n• It swipes, taps, or presses the like button when you use your control method.\n• It receives presses of the volume and Bluetooth buttons you turned on, only while a supported app is open.\n• It does not read, collect, store or share any text, content or personal data from your screen.</string>
     <string name="onb_access_button">Agree and open settings</string>
-    <string name="onb_access_hint">In settings, open "Installed apps" or "Downloaded apps", choose "Mecha 0" and turn it on. Then come back.</string>
-    <string name="onb_restricted">If the switch is greyed out ("Restricted setting"): open App info for Mecha 0, tap ⋮ at the top, choose "Allow restricted settings", then try again.</string>
+    <string name="onb_access_hint">In settings, open "Installed apps" or "Downloaded apps", choose "Mecha SM" and turn it on. Then come back.</string>
+    <string name="onb_restricted">If the switch is greyed out ("Restricted setting"): open App info for Mecha SM, tap ⋮ at the top, choose "Allow restricted settings", then try again.</string>
     <string name="onb_access_done">App control is on</string>
     <string name="onb_later">Later</string>
-    <string name="onb_partial">Without it, smart home, automations, Mika and TVs still work. Only app control needs it.</string>
-    <string name="onb_safety_title">Safety first</string>
-    <string name="onb_safety_body">Do not operate the phone while driving. Let a passenger use it, or use it only while the car is parked.</string>
-    <string name="onb_safety_accept">I understand</string>
+    <string name="onb_step">Step %1$d of %2$d</string>
+    <string name="onb_method_title">How do you want to control?</string>
+    <string name="onb_method_more">You can change it or add voice commands later in Settings.</string>
+    <string name="onb_try_title">Try it now</string>
+    <string name="onb_finish">It works, let’s start</string>
+    <string name="onb_skip">Skip the trial</string>
+    <string name="onb_safety">Do not use the phone while driving. Control is for a passenger or a parked car.</string>
 </resources>

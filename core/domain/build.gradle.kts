@@ -1,14 +1,12 @@
 // طبقة المجال: Kotlin خالص بلا أي اعتماد على Android
 plugins {
-    id("supercontroller.jvm.library")
+    id("mechasm.jvm.library")
     alias(libs.plugins.kover)
     alias(libs.plugins.pitest)
-    alias(libs.plugins.kotlin.serialization)
 }
 
 dependencies {
     implementation(libs.kotlinx.coroutines.core)
-    api(libs.kotlinx.serialization.json)
     implementation("javax.inject:javax.inject:1")
 }
 
@@ -23,8 +21,8 @@ kover {
 
 // اختبار الطفرات: 60% على الأقل من الطفرات تُقتل
 pitest {
-    targetClasses.set(listOf("com.mmlab.supercontroller.core.domain.*"))
-    excludedClasses.set(listOf("com.mmlab.supercontroller.core.domain.di.*", "com.mmlab.supercontroller.core.domain.repo.*", "*\$\$serializer", "*\$Companion"))
+    targetClasses.set(listOf("com.mmlab.mechasm.core.domain.*"))
+    excludedClasses.set(listOf("com.mmlab.mechasm.core.domain.di.*", "com.mmlab.mechasm.core.domain.repo.*", "*\$Companion"))
     // فحوص null التي يولّدها Kotlin ليست منطقًا نختبره
     avoidCallsTo.set(listOf("kotlin.jvm.internal"))
     mutationThreshold.set(60)

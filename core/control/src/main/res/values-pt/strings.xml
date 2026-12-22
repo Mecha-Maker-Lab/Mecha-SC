@@ -1,19 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة pt لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="accessibility_label">Mecha 0</string>
-    <string name="accessibility_summary">Controla apps compatíveis de vídeo, leitura, apresentação e navegadores com seus botões Bluetooth, botões de volume, voz ou movimento.</string>
-    <string name="accessibility_description">O Mecha 0 usa este serviço apenas para: (1) saber qual app está na tela, para agir só dentro dos apps compatíveis que você escolheu, (2) fazer um deslize, um toque ou uma ação do sistema (voltar, início, recentes) quando você usa um controle que configurou, e (3) receber toques dos botões de volume e Bluetooth que você ativou, só enquanto um app compatível está aberto. Ele não lê, armazena nem envia nenhum texto ou conteúdo da sua tela e não registra o que você digita.</string>
-    <string name="session_channel_name">Sessão de controle</string>
-    <string name="session_notification_title">Mecha 0 está pronto</string>
-    <string name="session_notification_text">Seus botões controlam o app compatível enquanto ele está aberto.</string>
-    <string name="wake_channel_name">Palavra de ativação</string>
-    <string name="wake_notification_title">Mika está pronta</string>
-    <string name="wake_notification_text">Diga “Mika” para chamá-la. O microfone só abre na condição que você escolheu.</string>
-    <string name="session_title_plain">Mecha 0</string>
-    <plurals name="head_unit_until_ad">
-        <item quantity="one">Mecha 0 — anúncio após %d comando</item>
-        <item quantity="many">Mecha 0 — anúncio após %d comandos</item>
-        <item quantity="other">Mecha 0 — anúncio após %d comandos</item>
-    </plurals>
+    <string name="accessibility_label">Mecha SM</string>
+    <string name="accessibility_summary">Controla TikTok, Instagram, YouTube e outros apps compatíveis com os botões de volume, o fone, a voz ou a rolagem automática.</string>
+    <string name="accessibility_description">O Mecha SM usa este serviço apenas para: (1) saber qual app está na tela e agir somente nos apps compatíveis, (2) deslizar, tocar ou apertar o botão Curtir por você quando usa um controle configurado, e (3) receber toques dos botões de volume e Bluetooth ativados, só com um app compatível aberto. Ele não lê, salva nem envia texto ou conteúdo da sua tela e não registra o que você digita.</string>
+    <string name="session_channel_name">Controle</string>
+    <string name="session_notification_title">Mecha SM está pronto</string>
+    <string name="session_notification_text">O controle fica ativo enquanto um app compatível estiver aberto.</string>
+    <string name="session_title_plain">Mecha SM</string>
+    <string name="session_title_balance">Mecha SM · comandos restantes: %1$s</string>
+    <string name="c_next">Próximo</string>
+    <string name="c_previous">Anterior</string>
+    <string name="c_like">Curtir</string>
+    <string name="c_save">Salvar</string>
+    <string name="c_comments">Abrir comentários</string>
+    <string name="c_share">Compartilhar</string>
+    <string name="c_play_pause">Reproduzir / pausar</string>
+    <string name="c_seek_forward">Avançar 10 s</string>
+    <string name="c_seek_back">Voltar 10 s</string>
+    <string name="p_single">Toque</string>
+    <string name="p_double">Toque duplo</string>
+    <string name="p_triple">Toque triplo</string>
+    <string name="p_long">Toque longo</string>
+    <string name="m_volume">Botões de volume</string>
+    <string name="m_auto_scroll">Rolagem automática</string>
+    <string name="m_bluetooth">Fones e controles Bluetooth</string>
+    <string name="m_voice">Sua voz</string>
+    <string name="mh_volume">Aperte os botões na lateral do telefone.</string>
+    <string name="mh_bluetooth">Fone, botões do carro ou um pequeno controle.</string>
+    <string name="mh_auto_scroll">Os vídeos avançam sozinhos, sem as mãos.</string>
+    <string name="mh_voice">Diga uma palavra que você escolher e pronto.</string>
+    <string name="c_none">Nada</string>
+    <string name="k_volume_up">Aumentar volume</string>
+    <string name="k_volume_down">Diminuir volume</string>
+    <string name="k_next">Botão próximo</string>
+    <string name="k_previous">Botão anterior</string>
+    <string name="k_play">Botão de reprodução</string>
+    <string name="try_feed">Vídeo de treino %1$d</string>
+    <string name="try_volume">Aperte agora um botão de volume. Um toque passa para o próximo vídeo.</string>
+    <string name="try_bluetooth">Aperte agora reproduzir ou próximo no fone ou controle.</string>
+    <string name="try_auto_scroll">É só olhar: o vídeo avança sozinho.</string>
+    <string name="try_voice">Diga uma das palavras gravadas.</string>
 </resources>

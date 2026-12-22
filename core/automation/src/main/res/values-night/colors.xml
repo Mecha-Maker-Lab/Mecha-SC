@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="au_widget_surface">#FF141C2E</color>
-    <color name="au_widget_ink">#FFFFFDF7</color>
-    <color name="au_widget_muted">#FFB7BDCC</color>
-    <color name="au_widget_accent">#FF6A2436</color>
-</resources>

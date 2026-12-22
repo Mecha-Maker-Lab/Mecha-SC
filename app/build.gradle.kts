@@ -2,9 +2,9 @@
 import java.util.Properties
 
 plugins {
-    id("supercontroller.android.application")
-    id("supercontroller.android.compose")
-    id("supercontroller.hilt")
+    id("mechasm.android.application")
+    id("mechasm.android.compose")
+    id("mechasm.hilt")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.oss.licenses)
     alias(libs.plugins.roborazzi)
@@ -30,25 +30,19 @@ val admobInterstitial = secret("OZTOK_ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-394
 val admobRewarded = secret("OZTOK_ADMOB_REWARDED_ID") ?: "ca-app-pub-3940256099942544/5224354917"
 
 android {
-    namespace = "com.mmlab.supercontroller"
+    namespace = "com.mmlab.mechasm"
 
     defaultConfig {
         // معرّف الحزمة ثابت بعد الإصدار الأول ولا يتغير أبدًا
-        applicationId = "com.mmlab.supercontroller"
+        applicationId = "com.mmlab.mechasm"
         // في CI يأتي رقم الإصدار من رقم التشغيل حتى يزيد مع كل رفع إلى Play
         versionCode = System.getenv("OZTOK_VERSION_CODE")?.toIntOrNull() ?: 1
-        versionName = "1.1.0"
+        versionName = "1.0.0"
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitial\"")
         buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewarded\"")
-        // عنوان خادم Firebase Functions (ليس سرًا)؛ فارغ ⇒ التطبيق يعمل دون خادم بالمنحة المجانية فقط
-        buildConfigField("String", "SERVER_URL", "\"${secret("SC_SERVER_URL").orEmpty()}\"")
-        buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/supercontroller/\"")
+        buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/mechasm/\"")
         buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL") ?: "osam4hyazea@gmail.com"}\"")
-        // المفتاح العام لتوقيع الاستحقاقات (ليس سرًا)؛ فارغ ⇒ لا امتيازات مدفوعة تُقبل
-        buildConfigField("String", "ENTITLEMENT_PUBLIC_KEY", "\"${secret("SC_ENTITLEMENT_PUBLIC_KEY").orEmpty()}\"")
-        // معرّف عميل الويب في Google Cloud لربط الحساب (ليس سرًا)؛ فارغ ⇒ مزامنة Drive وحدها بلا ربط الرصيد
-        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${secret("SC_GOOGLE_WEB_CLIENT_ID").orEmpty()}\"")
         buildConfigField("String", "MORE_APPS_URL", "\"https://play.google.com/store/apps/dev?id=MMLab\"")
     }
 
@@ -65,7 +59,7 @@ android {
         }
     }
 
-    // نسختان: play للمتجر، وowner للمالك (كل الميزات مفتوحة، بلا إعلانات ولا شراء). كود الفتح في src/owner فقط
+    // نسختان: play للمتجر، وowner للمالك (رصيد بلا حد وبلا إعلانات). كود الفتح في src/owner فقط
     flavorDimensions += "edition"
     productFlavors {
         create("play") {
@@ -99,9 +93,6 @@ android {
         buildConfig = true
     }
 
-    // وحدات التنزيل عند الطلب (Play Feature Delivery)
-    dynamicFeatures += setOf(":feature:headeye")
-
     packaging {
         resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin")
     }
@@ -116,12 +107,6 @@ dependencies {
     implementation(project(":feature:home"))
     implementation(project(":feature:settings"))
     implementation(project(":feature:adbreak"))
-    implementation(project(":feature:automations"))
-    implementation(project(":feature:store"))
-    implementation(project(":feature:devices"))
-    implementation(project(":core:automation"))
-    implementation(project(":core:devices"))
-    implementation(project(":core:sync"))
 
     implementation(libs.core.ktx)
     implementation(libs.appcompat)
@@ -139,15 +124,9 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.ump)
     implementation(libs.play.review)
-    implementation(libs.play.feature.delivery)
     implementation(libs.play.update)
     implementation(libs.oss.licenses)
     implementation(libs.profileinstaller)
-    implementation(libs.kotlinx.coroutines.play.services)
-    // الشراء والخادم في نسخة المتجر فقط؛ نسخة المالك لا تحملها
-    "playImplementation"(libs.billing)
-    "playImplementation"(libs.firebase.auth)
-    "playImplementation"(libs.firebase.appcheck.playintegrity)
 
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)

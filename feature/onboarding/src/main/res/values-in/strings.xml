@@ -1,27 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة in لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="onb_mika">Mika, robot Mecha 0</string>
-    <string name="onb_welcome_title">Hai, aku Mika</string>
-    <string name="onb_welcome_body">Aku membantu Anda mengontrol aplikasi, rumah, dan otomatisasi dengan tombol yang sudah Anda miliki, suara, atau gerakan ponsel.</string>
     <string name="onb_continue">Lanjutkan</string>
-    <string name="onb_goal_title">Apa yang ingin Anda kontrol?</string>
-    <string name="onb_goal_car">Mobil</string>
-    <string name="onb_goal_car_sub">Gunakan tombol mobil untuk video dan membaca.</string>
-    <string name="onb_goal_home">Rumah saya</string>
-    <string name="onb_goal_home_sub">Lampu, TV, dan perangkat pintar.</string>
-    <string name="onb_goal_apps">Aplikasi saya</string>
-    <string name="onb_goal_apps_sub">Remote, headphone, dan tombol volume.</string>
-    <string name="onb_access_title">Izinkan kontrol aplikasi</string>
-    <string name="onb_access_disclosure_title">Cara Mecha 0 menggunakan layanan Aksesibilitas</string>
-    <string name="onb_access_disclosure">• Memeriksa aplikasi mana yang ada di layar, agar hanya bertindak di aplikasi yang didukung.\n• Melakukan geser, ketuk, atau kembali/beranda/terbaru saat Anda memakai kontrol yang sudah diatur.\n• Menerima tekanan tombol volume dan Bluetooth yang Anda aktifkan, hanya saat aplikasi yang didukung terbuka.\n• Tidak membaca, mengumpulkan, menyimpan, atau membagikan teks, konten, atau data pribadi apa pun dari layar Anda.</string>
+    <string name="onb_access_title">Izinkan kontrol</string>
+    <string name="onb_access_disclosure_title">Cara Mecha SM memakai layanan aksesibilitas</string>
+    <string name="onb_access_disclosure">• Memeriksa aplikasi yang tampil agar hanya bekerja di aplikasi yang didukung.\n• Menggeser, mengetuk, atau menekan suka saat Anda memakai cara kontrol Anda.\n• Menerima tekanan tombol volume dan Bluetooth yang Anda aktifkan, hanya saat aplikasi yang didukung terbuka.\n• Tidak membaca, mengumpulkan, menyimpan, atau membagikan teks, isi, maupun data pribadi dari layar Anda.</string>
     <string name="onb_access_button">Setuju dan buka setelan</string>
-    <string name="onb_access_hint">Di setelan, buka \"Aplikasi terinstal\" atau \"Aplikasi yang didownload\", pilih \"Mecha 0\" dan aktifkan. Lalu kembali.</string>
-    <string name="onb_restricted">Jika tombolnya abu-abu (\"Setelan terbatas\"): buka Info aplikasi Mecha 0, ketuk ⋮ di atas, pilih \"Izinkan setelan terbatas\", lalu coba lagi.</string>
+    <string name="onb_access_hint">Di setelan, buka \"Aplikasi terinstal\" atau \"Aplikasi yang didownload\", pilih \"Mecha SM\" dan aktifkan. Lalu kembali.</string>
+    <string name="onb_restricted">Jika tombolnya abu-abu (\"Setelan terbatas\"): buka Info aplikasi Mecha SM, ketuk ⋮ di atas, pilih \"Izinkan setelan terbatas\", lalu coba lagi.</string>
     <string name="onb_access_done">Kontrol aplikasi aktif</string>
     <string name="onb_later">Nanti</string>
-    <string name="onb_partial">Tanpa ini, rumah pintar, otomatisasi, Mika, dan TV tetap berfungsi. Hanya kontrol aplikasi yang memerlukannya.</string>
-    <string name="onb_safety_title">Utamakan keselamatan</string>
-    <string name="onb_safety_body">Jangan mengoperasikan ponsel saat menyetir. Biarkan penumpang memakainya, atau gunakan hanya saat mobil diparkir.</string>
-    <string name="onb_safety_accept">Saya mengerti</string>
+    <string name="onb_step">Langkah %1$d dari %2$d</string>
+    <string name="onb_method_title">Ingin mengontrol dengan cara apa?</string>
+    <string name="onb_method_more">Anda bisa mengubahnya atau menambah suara nanti di Setelan.</string>
+    <string name="onb_try_title">Coba sekarang</string>
+    <string name="onb_finish">Berhasil, ayo mulai</string>
+    <string name="onb_skip">Lewati percobaan</string>
+    <string name="onb_safety">Jangan gunakan ponsel saat menyetir. Kontrol untuk penumpang atau saat mobil parkir.</string>
 </resources>

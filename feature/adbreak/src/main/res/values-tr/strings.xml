@@ -4,11 +4,11 @@
     <string name="ab_title">Reklam arası</string>
     <string name="ab_back">Geri</string>
     <string name="ab_heading">Kısa bir reklam zamanı</string>
-    <string name="ab_body">Kaydırma reklamdan hemen sonra devam eder. Reklamlar Mecha 0\'ı ücretsiz tutar.</string>
+    <string name="ab_body">Bakiyeniz bitti. Reklamdan sonra %1$d komut alır ve uygulamanıza dönersiniz.</string>
     <string name="ab_watch">Reklamı izle ve devam et</string>
     <string name="ab_loading">Reklam yükleniyor</string>
     <string name="ab_unavailable">Şu anda reklam yok. Reklamsız devam edebilirsin.</string>
     <string name="ab_continue">Devam et</string>
     <string name="ab_retry">Tekrar dene</string>
-    <string name="ab_returning">TikTok\'a dönülüyor</string>
+    <string name="ab_returning">Uygulamanıza dönülüyor</string>
 </resources>

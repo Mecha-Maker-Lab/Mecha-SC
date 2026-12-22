@@ -1,27 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة pt لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="onb_mika">Mika, o robô do Mecha 0</string>
-    <string name="onb_welcome_title">Oi, eu sou a Mika</string>
-    <string name="onb_welcome_body">Ajudo você a controlar seus apps, sua casa e suas automações com os botões que você já tem, sua voz ou um movimento do celular.</string>
     <string name="onb_continue">Continuar</string>
-    <string name="onb_goal_title">O que você quer controlar?</string>
-    <string name="onb_goal_car">O carro</string>
-    <string name="onb_goal_car_sub">Use os botões do carro para vídeos e leitura.</string>
-    <string name="onb_goal_home">Minha casa</string>
-    <string name="onb_goal_home_sub">Luzes, TVs e dispositivos inteligentes.</string>
-    <string name="onb_goal_apps">Meus apps</string>
-    <string name="onb_goal_apps_sub">Controles remotos, fones e os botões de volume.</string>
-    <string name="onb_access_title">Permitir controle de apps</string>
-    <string name="onb_access_disclosure_title">Como o Mecha 0 usa o serviço de acessibilidade</string>
-    <string name="onb_access_disclosure">• Verifica qual app está na tela, para agir só dentro dos apps compatíveis.\n• Faz um deslize, um toque ou voltar/início/recentes quando você usa um controle que configurou.\n• Recebe toques dos botões de volume e Bluetooth que você ativou, só enquanto um app compatível está aberto.\n• Não lê, coleta, armazena nem compartilha nenhum texto, conteúdo ou dado pessoal da sua tela.</string>
+    <string name="onb_access_title">Permitir o controle</string>
+    <string name="onb_access_disclosure_title">Como o Mecha SM usa o serviço de acessibilidade</string>
+    <string name="onb_access_disclosure">• Verifica qual app está na tela para agir só nos apps compatíveis.\n• Desliza, toca ou aperta Curtir quando você usa seu método de controle.\n• Recebe toques dos botões de volume e Bluetooth ativados, só com um app compatível aberto.\n• Não lê, coleta, guarda nem compartilha texto, conteúdo ou dados pessoais da sua tela.</string>
     <string name="onb_access_button">Concordar e abrir configurações</string>
-    <string name="onb_access_hint">Nas configurações, abra \"Apps instalados\" ou \"Apps baixados\", escolha \"Mecha 0\" e ative. Depois volte.</string>
-    <string name="onb_restricted">Se a chave estiver cinza (\"Configuração restrita\"): abra Informações do app do Mecha 0, toque em ⋮ no topo, escolha \"Permitir configurações restritas\" e tente de novo.</string>
+    <string name="onb_access_hint">Nas configurações, abra \"Apps instalados\" ou \"Apps baixados\", escolha \"Mecha SM\" e ative. Depois volte.</string>
+    <string name="onb_restricted">Se a chave estiver cinza (\"Configuração restrita\"): abra Informações do app do Mecha SM, toque em ⋮ no topo, escolha \"Permitir configurações restritas\" e tente de novo.</string>
     <string name="onb_access_done">O controle de apps está ativado</string>
     <string name="onb_later">Depois</string>
-    <string name="onb_partial">Sem isso, casa inteligente, automações, Mika e TVs continuam funcionando. Só o controle de apps precisa disso.</string>
-    <string name="onb_safety_title">Segurança em primeiro lugar</string>
-    <string name="onb_safety_body">Não mexa no celular enquanto dirige. Deixe um passageiro usar ou use só com o carro estacionado.</string>
-    <string name="onb_safety_accept">Entendi</string>
+    <string name="onb_step">Passo %1$d de %2$d</string>
+    <string name="onb_method_title">Como você quer controlar?</string>
+    <string name="onb_method_more">Você pode mudar ou adicionar a voz depois nas configurações.</string>
+    <string name="onb_try_title">Experimente agora</string>
+    <string name="onb_finish">Funciona, vamos começar</string>
+    <string name="onb_skip">Pular o teste</string>
+    <string name="onb_safety">Não use o telefone ao dirigir. O controle é para o passageiro ou com o carro parado.</string>
 </resources>

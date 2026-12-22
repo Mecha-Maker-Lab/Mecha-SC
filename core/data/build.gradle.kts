@@ -1,19 +1,12 @@
-// طبقة البيانات: Room (الأتمتة، السجل، الإحصاءات)، DataStore (الإعدادات، الربط، الإيجار)، Tink (بيانات الاعتماد)
+// طبقة البيانات: الإعدادات والربط ورصيد الأوامر في DataStore
 plugins {
-    id("supercontroller.android.library")
-    id("supercontroller.hilt")
+    id("mechasm.android.library")
+    id("mechasm.hilt")
     alias(libs.plugins.kover)
-    alias(libs.plugins.room)
-    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
-    namespace = "com.mmlab.supercontroller.core.data"
-}
-
-// تصدير مخططات Room لاختبارات الترحيل من كل إصدار سابق
-room {
-    schemaDirectory("$projectDir/schemas")
+    namespace = "com.mmlab.mechasm.core.data"
 }
 
 dependencies {
@@ -21,12 +14,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.datastore.preferences)
     implementation(libs.core.ktx)
-    implementation(libs.room.runtime)
-    implementation(libs.room.ktx)
-    ksp(libs.room.compiler)
-    implementation(libs.tink.android)
-    testImplementation(libs.room.testing)
-    testImplementation(libs.turbine)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
 }
@@ -38,8 +25,8 @@ kover {
         filters {
             excludes {
                 classes(
-                    "com.mmlab.supercontroller.core.data.di.*",
-                    "com.mmlab.supercontroller.core.data.CurrentActivity*",
+                    "com.mmlab.mechasm.core.data.di.*",
+                    "com.mmlab.mechasm.core.data.CurrentActivity*",
                     "hilt_aggregated_deps.*",
                     "*_Factory*",
                     "*_HiltModules*",

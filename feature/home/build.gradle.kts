@@ -1,12 +1,12 @@
 // ميزة: home
 plugins {
-    id("supercontroller.android.library")
-    id("supercontroller.android.compose")
-    id("supercontroller.hilt")
+    id("mechasm.android.library")
+    id("mechasm.android.compose")
+    id("mechasm.hilt")
 }
 
 android {
-    namespace = "com.mmlab.supercontroller.feature.home"
+    namespace = "com.mmlab.mechasm.feature.home"
 }
 
 dependencies {

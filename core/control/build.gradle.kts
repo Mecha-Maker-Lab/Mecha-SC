@@ -1,16 +1,17 @@
-// وحدة التحكم: استقبال أزرار السيارة (MediaSession)، وتنفيذ الإيماءات على TikTok (AccessibilityService)،
-// والتشغيل التلقائي عند اتصال سيارة المستخدم عبر Bluetooth
+// وحدة التحكم: أزرار الصوت والسماعة (MediaSession) والصوت والتمرير، وتنفيذ الإيماءات (AccessibilityService)
 plugins {
-    id("supercontroller.android.library")
-    id("supercontroller.hilt")
+    id("mechasm.android.library")
+    id("mechasm.android.compose")
+    id("mechasm.hilt")
 }
 
 android {
-    namespace = "com.mmlab.supercontroller.core.control"
+    namespace = "com.mmlab.mechasm.core.control"
 }
 
 dependencies {
     implementation(project(":core:domain"))
+    implementation(project(":designsystem"))
     implementation(libs.core.ktx)
     implementation(libs.lifecycle.service)
     implementation(libs.kotlinx.coroutines.android)

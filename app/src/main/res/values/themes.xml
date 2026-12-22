@@ -1,23 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- السمة الأساسية: بلا شريط إجراءات، والألوان الفعلية تأتي من Compose -->
-    <style name="Theme.SuperController" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.MechaSm" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/oz_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <!-- شاشة البداية من النظام: لون الخلفية ورمز التطبيق، ثم تكمل الحركة في Compose -->
-    <style name="Theme.SuperController.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.MechaSm.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/oz_background</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.SuperController</item>
-    </style>
-
-    <!-- لوحة ميكا فوق التطبيقات: نافذة شفافة، والتعتيم من لوحة Compose نفسها -->
-    <style name="Theme.SuperController.Mika" parent="Theme.SuperController">
-        <item name="android:windowIsTranslucent">true</item>
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:windowAnimationStyle">@null</item>
+        <item name="postSplashScreenTheme">@style/Theme.MechaSm</item>
     </style>
 </resources>

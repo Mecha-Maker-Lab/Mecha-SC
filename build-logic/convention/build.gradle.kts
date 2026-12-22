@@ -15,27 +15,23 @@ dependencies {
 gradlePlugin {
     plugins {
         register("androidApplication") {
-            id = "supercontroller.android.application"
+            id = "mechasm.android.application"
             implementationClass = "AndroidApplicationConventionPlugin"
         }
         register("androidLibrary") {
-            id = "supercontroller.android.library"
+            id = "mechasm.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
-        register("androidDynamicFeature") {
-            id = "supercontroller.android.dynamic.feature"
-            implementationClass = "AndroidDynamicFeatureConventionPlugin"
-        }
         register("androidCompose") {
-            id = "supercontroller.android.compose"
+            id = "mechasm.android.compose"
             implementationClass = "AndroidComposeConventionPlugin"
         }
         register("jvmLibrary") {
-            id = "supercontroller.jvm.library"
+            id = "mechasm.jvm.library"
             implementationClass = "JvmLibraryConventionPlugin"
         }
         register("hilt") {
-            id = "supercontroller.hilt"
+            id = "mechasm.hilt"
             implementationClass = "HiltConventionPlugin"
         }
     }

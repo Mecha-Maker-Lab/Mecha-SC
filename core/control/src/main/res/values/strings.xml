@@ -1,17 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_label">Mecha 0</string>
-    <string name="accessibility_summary">Controls supported video, reading, presentation and browser apps with your Bluetooth buttons, volume buttons, voice or motion.</string>
-    <string name="accessibility_description">Mecha 0 uses this service only to: (1) know which app is on screen, so it acts only inside the supported apps you chose, (2) perform a swipe, tap or system action (back, home, recents) when you use a control you set up, and (3) receive presses from the volume buttons and Bluetooth buttons you enabled, only while a supported app is open. It does not read, store or send any text or content from your screen, and it does not record what you type.</string>
-    <string name="session_channel_name">Control session</string>
-    <string name="session_notification_title">Mecha 0 is ready</string>
-    <string name="session_notification_text">Your buttons control the supported app while it is open.</string>
-    <string name="wake_channel_name">Wake word</string>
-    <string name="wake_notification_title">Mika is ready</string>
-    <string name="wake_notification_text">Say “Mika” to call her. The microphone opens only under the condition you chose.</string>
-    <string name="session_title_plain">Mecha 0</string>
-    <plurals name="head_unit_until_ad">
-        <item quantity="one">Mecha 0 — ad after %d command</item>
-        <item quantity="other">Mecha 0 — ad after %d commands</item>
-    </plurals>
+    <string name="accessibility_label">Mecha SM</string>
+    <string name="accessibility_summary">Controls TikTok, Instagram, YouTube and other supported apps with your volume buttons, headphones, voice or auto-scroll.</string>
+    <string name="accessibility_description">Mecha SM uses this service only to: (1) know which app is on screen, so it acts only inside the supported apps, (2) swipe, tap, or press the like button for you when you use a control you set up, and (3) receive presses from the volume buttons and Bluetooth buttons you turned on, only while a supported app is open. It does not read, store or send any text or content from your screen, and it does not record what you type.</string>
+    <string name="session_channel_name">Control</string>
+    <string name="session_notification_title">Mecha SM is ready</string>
+    <string name="session_notification_text">Control is on while a supported app is open.</string>
+    <string name="session_title_plain">Mecha SM</string>
+    <string name="session_title_balance">Mecha SM · %1$s commands left</string>
+    <string name="c_next">Next</string>
+    <string name="c_previous">Previous</string>
+    <string name="c_like">Like</string>
+    <string name="c_save">Save</string>
+    <string name="c_comments">Open comments</string>
+    <string name="c_share">Share</string>
+    <string name="c_play_pause">Play / pause</string>
+    <string name="c_seek_forward">Forward 10 s</string>
+    <string name="c_seek_back">Back 10 s</string>
+    <string name="p_single">Press</string>
+    <string name="p_double">Double press</string>
+    <string name="p_triple">Triple press</string>
+    <string name="p_long">Long press</string>
+    <string name="m_volume">Volume buttons</string>
+    <string name="m_auto_scroll">Auto-scroll</string>
+    <string name="m_bluetooth">Bluetooth headphones and remotes</string>
+    <string name="m_voice">Your voice</string>
+    <string name="mh_volume">Press the buttons on the side of your phone.</string>
+    <string name="mh_bluetooth">Headphones, car buttons, or a small remote.</string>
+    <string name="mh_auto_scroll">Videos move on by themselves, hands free.</string>
+    <string name="mh_voice">Say a word you choose, and it is done.</string>
+    <string name="c_none">Nothing</string>
+    <string name="k_volume_up">Volume up</string>
+    <string name="k_volume_down">Volume down</string>
+    <string name="k_next">Next button</string>
+    <string name="k_previous">Previous button</string>
+    <string name="k_play">Play button</string>
+    <string name="try_feed">Training video %1$d</string>
+    <string name="try_volume">Press a volume button now. One press moves to the next video.</string>
+    <string name="try_bluetooth">Press play or next on your headphones or remote now.</string>
+    <string name="try_auto_scroll">Just watch. The video moves on by itself.</string>
+    <string name="try_voice">Say one of the words you recorded.</string>
 </resources>

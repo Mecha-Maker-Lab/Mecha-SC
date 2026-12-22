@@ -1,11 +1,11 @@
-// نظام تصميم عائلة MMLab لتطبيق Super Controller: الرموز (ألوان، خطوط، أشكال، حركة) والمكوّنات المشتركة
+// نظام تصميم عائلة MMLab لتطبيق Mecha SM: الرموز (ألوان، خطوط، أشكال، حركة) والمكوّنات المشتركة
 plugins {
-    id("supercontroller.android.library")
-    id("supercontroller.android.compose")
+    id("mechasm.android.library")
+    id("mechasm.android.compose")
 }
 
 android {
-    namespace = "com.mmlab.supercontroller.designsystem"
+    namespace = "com.mmlab.mechasm.designsystem"
 }
 
 dependencies {

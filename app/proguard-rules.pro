@@ -1,4 +1,4 @@
-# قواعد R8 لتطبيق Super Controller
+# قواعد R8 لتطبيق Mecha SM
 
 # نحذف كل سجلات Log من نسخة الإصدار حتى لا يتسرب أي شيء إلى logcat
 # (قياس زمن الاستجابة ControlLatency يعمل في نسخة debug فقط لهذا السبب)
@@ -10,7 +10,7 @@
     public static int e(...);
 }
 
-# أسماء الأصناف المسلسلة (مسارات التنقل والسجل المحلي)
+# أسماء الأصناف المسلسلة (مسارات التنقل)
 -keepattributes *Annotation*, InnerClasses
 -keepclassmembers @kotlinx.serialization.Serializable class ** { *; }
 

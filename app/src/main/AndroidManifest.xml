@@ -14,27 +14,8 @@
     <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
     <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" tools:node="remove" />
 
-    <!-- الميكروفون لميكا فقط، يُطلب عند أول ضغطة على زر ميكا (التعرف على الكلام على الجهاز) -->
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- فقاعة ميكا فوق التطبيقات حين تكون خدمة Accessibility متوقفة (اختياري، يمنحه المستخدم يدويًا) -->
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-feature android:name="android.hardware.microphone" android:required="false" />
-    <!-- التلفاز: الواجهة تعمل بالأسهم (D-pad) ولا تحتاج شاشة لمس -->
-    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
-    <uses-feature android:name="android.software.leanback" android:required="false" />
-
-    <!-- رؤية التطبيقات القابلة للفتح فقط (لاختيار تطبيق في الأتمتة وميكا)، لا كل الحزم -->
+    <!-- رسالة «تواصل معنا»؛ والتطبيقات المدعومة معلنة في core:control -->
     <queries>
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.TTS_SERVICE" />
-        </intent>
-        <intent>
-            <action android:name="android.speech.RecognitionService" />
-        </intent>
         <intent>
             <action android:name="android.intent.action.SENDTO" />
             <data android:scheme="mailto" />
@@ -42,7 +23,7 @@
     </queries>
 
     <application
-        android:name=".SuperControllerApp"
+        android:name=".MechaSmApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
@@ -51,50 +32,20 @@
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:banner="@drawable/tv_banner"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SuperController"
+        android:theme="@style/Theme.MechaSm"
         tools:targetApi="37">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.SuperController.Starting"
+            android:theme="@style/Theme.MechaSm.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-            <!-- العودة من صفحة دخول SmartThings أو Tuya عبر الخادم (لا تحمل أي رمز) -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:host="cloud"
-                    android:scheme="supercontroller" />
-            </intent-filter>
-            <!-- اختصارات التطبيق (الضغط المطوّل على الأيقونة) -->
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity>
-
-        <!-- لوحة ميكا فوق أي تطبيق؛ وتُفتح بإيماءة المساعد إن اختارها المستخدم مساعدًا افتراضيًا -->
-        <activity
-            android:name=".mika.MikaActivity"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:taskAffinity="${applicationId}.mika"
-            android:theme="@style/Theme.SuperController.Mika"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.ASSIST" />
-                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 

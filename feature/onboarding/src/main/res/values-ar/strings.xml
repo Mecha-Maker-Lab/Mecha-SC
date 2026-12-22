@@ -1,29 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="onb_mika">ميكا، روبوت Mecha 0</string>
-    <string name="onb_welcome_title">أهلًا، أنا ميكا</string>
-    <string name="onb_welcome_body">أساعدك تتحكم في تطبيقاتك وبيتك وأتمتتك بالأزرار التي عندك، أو بصوتك، أو بحركة الهاتف.</string>
     <string name="onb_continue">متابعة</string>
-    <string name="onb_goal_title">وش تبي تتحكم فيه؟</string>
-    <string name="onb_goal_car">السيارة</string>
-    <string name="onb_goal_car_sub">أزرار السيارة للفيديو والقراءة.</string>
-    <string name="onb_goal_home">البيت</string>
-    <string name="onb_goal_home_sub">الإضاءة والتلفاز والأجهزة الذكية.</string>
-    <string name="onb_goal_apps">التطبيقات</string>
-    <string name="onb_goal_apps_sub">الريموت والسماعات وأزرار الصوت.</string>
-    <string name="onb_access_title">اسمح بالتحكم في التطبيقات</string>
-    <string name="onb_access_disclosure_title">كيف يستخدم Mecha 0 خدمة إمكانية الوصول</string>
-    <string name="onb_access_disclosure">• يعرف التطبيق الظاهر على الشاشة ليعمل داخل التطبيقات المدعومة فقط.
-• ينفّذ سحبة أو نقرة أو رجوع/الرئيسية/الأخيرة عند استخدام تحكم ضبطته.
-• يستقبل ضغطات أزرار الصوت وBluetooth التي فعّلتها أثناء فتح تطبيق مدعوم فقط.
-• لا يقرأ أي نص أو محتوى أو بيانات شخصية من الشاشة ولا يجمعها ولا يحفظها ولا يشاركها.</string>
+    <string name="onb_access_title">اسمح بالتحكم</string>
+    <string name="onb_access_disclosure_title">كيف يستخدم Mecha SM خدمة إمكانية الوصول</string>
+    <string name="onb_access_disclosure">• يعرف التطبيق الظاهر على الشاشة كي يعمل داخل التطبيقات المدعومة فقط.\n• يسحب أو ينقر أو يضغط زر الإعجاب حين تستخدم طريقة التحكم.\n• يستقبل ضغطات أزرار الصوت وأزرار Bluetooth التي فعّلتها، وفقط أثناء فتح تطبيق مدعوم.\n• لا يقرأ أي نص أو محتوى أو بيانات شخصية من شاشتك، ولا يجمعها ولا يحفظها ولا يشاركها.</string>
     <string name="onb_access_button">أوافق، افتح الإعدادات</string>
-    <string name="onb_access_hint">في الإعدادات افتح «التطبيقات المثبتة» أو «التطبيقات المنزّلة»، واختر «Mecha 0» وفعّله، ثم ارجع.</string>
-    <string name="onb_restricted">إن كان المفتاح رماديًا («إعداد مقيّد»): افتح معلومات تطبيق Mecha 0، واضغط ⋮ في الأعلى، واختر «السماح بالإعدادات المقيّدة»، ثم حاول مجددًا.</string>
+    <string name="onb_access_hint">في الإعدادات افتح «التطبيقات المثبتة» أو «التطبيقات المنزّلة»، واختر «Mecha SM» وفعّله، ثم ارجع.</string>
+    <string name="onb_restricted">إن كان المفتاح رماديًا («إعداد مقيّد»): افتح معلومات تطبيق Mecha SM، واضغط ⋮ في الأعلى، واختر «السماح بالإعدادات المقيّدة»، ثم حاول مجددًا.</string>
     <string name="onb_access_done">التحكم في التطبيقات مفعّل</string>
     <string name="onb_later">لاحقًا</string>
-    <string name="onb_partial">بدونها يعمل المنزل الذكي والأتمتة وميكا والتلفاز، وفقط التحكم في التطبيقات يحتاجها.</string>
-    <string name="onb_safety_title">السلامة أولًا</string>
-    <string name="onb_safety_body">لا تستخدم الهاتف أثناء القيادة. دع الراكب يستخدمه، أو استخدمه فقط والسيارة متوقفة.</string>
-    <string name="onb_safety_accept">فهمت</string>
+    <string name="onb_step">الخطوة %1$d من %2$d</string>
+    <string name="onb_method_title">كيف تريد أن تتحكم؟</string>
+    <string name="onb_method_more">يمكنك تغييرها أو إضافة الأوامر الصوتية لاحقًا من الإعدادات.</string>
+    <string name="onb_try_title">جرّب الآن</string>
+    <string name="onb_finish">يعمل، لنبدأ</string>
+    <string name="onb_skip">تخطي التجربة</string>
+    <string name="onb_safety">لا تستخدم الهاتف أثناء القيادة. التحكم للراكب أو والسيارة متوقفة.</string>
 </resources>
