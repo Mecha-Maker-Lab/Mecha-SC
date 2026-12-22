@@ -22,9 +22,6 @@ release-out/
 *.iml
 .DS_Store
 captures/
-# Cloud Functions
-functions/node_modules/
-functions/lib/
 .firebase/
 functions/build/
 app/src/main/play/

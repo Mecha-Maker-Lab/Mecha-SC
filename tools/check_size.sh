@@ -9,8 +9,7 @@ echo '{"supportedAbis":["arm64-v8a"],"supportedLocales":["ar"],"screenDensity":4
 java -jar "$BT" build-apks --bundle="$AAB" --output="$WORK/app.apks" --overwrite > /dev/null 2>&1
 size() { java -jar "$BT" get-size total --apks="$WORK/app.apks" --device-spec="$WORK/device.json" --modules="$1" 2>/dev/null | tail -1 | cut -d, -f2 | tr -dc '0-9'; }
 BASE=$(size base)
-ALL=$(size base,headeye)
-echo "base: $((BASE / 1024)) KB · headeye (on demand): $(((ALL - BASE) / 1024)) KB"
+echo "base: $((BASE / 1024)) KB"
 if [ "$BASE" -gt $((BUDGET_MB * 1024 * 1024)) ]; then
   echo "::error::حجم الوحدة الأساسية تجاوز ${BUDGET_MB}MB"
   exit 1
