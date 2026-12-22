@@ -26,7 +26,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -58,6 +57,7 @@ import com.mmlab.supercontroller.core.domain.devices.Platform
 import com.mmlab.supercontroller.core.domain.devices.Readings
 import com.mmlab.supercontroller.core.domain.devices.TvKey
 import com.mmlab.supercontroller.designsystem.R as DsR
+import com.mmlab.supercontroller.designsystem.component.MechaSwitch
 import com.mmlab.supercontroller.designsystem.component.OzTopBar
 import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.RivetedCard
@@ -134,7 +134,7 @@ fun DevicesRoute(onBack: () -> Unit, viewModel: DevicesViewModel = hiltViewModel
 fun DevicesScreen(state: DevicesUiState, onBack: () -> Unit, onEvent: (DevicesEvent) -> Unit) {
     val c = Oz.colors
     val card = Modifier.widthIn(max = Spacing.contentMaxWidth).fillMaxWidth()
-    Column(Modifier.fillMaxSize().background(c.background)) {
+    Column(Modifier.fillMaxSize()) {
         OzTopBar(stringResource(R.string.dv_title), onBack = onBack)
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
             item {
@@ -244,7 +244,7 @@ private fun DeviceCard(d: Device, modifier: Modifier, onEvent: (DevicesEvent) ->
                     PillButton(stringResource(R.string.dv_off), { onEvent(DevicesEvent.Power(d, false)) }, filled = false, enabled = d.reachable)
                 }
 
-                else -> Switch(d.on == true, { onEvent(DevicesEvent.Power(d, it)) }, enabled = d.reachable)
+                else -> MechaSwitch(d.on == true, { onEvent(DevicesEvent.Power(d, it)) }, enabled = d.reachable)
             }
         }
     }
@@ -334,7 +334,7 @@ private fun FormDialog(s: Setup.Form, busy: Boolean, error: SetupError?, onEvent
                 if (s.platform == Platform.MQTT) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.dv_f_tls), Modifier.weight(1f))
-                        Switch(tls, { tls = it })
+                        MechaSwitch(tls, { tls = it })
                     }
                 }
                 // التلفاز ينتظر موافقة على شاشته أثناء الاتصال
@@ -393,13 +393,13 @@ private fun EditDialog(d: Device, onEvent: (DevicesEvent) -> Unit) {
 }
 
 // إذن الاتصال وإذن الظهور للكمبيوتر (Android 12+)
-private val PC_PERMISSIONS = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+internal val PC_PERMISSIONS = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
     arrayOf(android.Manifest.permission.BLUETOOTH_CONNECT, android.Manifest.permission.BLUETOOTH_ADVERTISE)
 } else {
     emptyArray()
 }
 
-private const val VISIBLE_SECONDS = 120
+internal const val VISIBLE_SECONDS = 120
 
 private val TVS = setOf(Platform.SAMSUNG_TV, Platform.LG_WEBOS, Platform.ANDROID_TV, Platform.FIRE_TV)
 

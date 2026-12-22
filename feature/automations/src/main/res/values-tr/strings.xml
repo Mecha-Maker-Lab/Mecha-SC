@@ -90,7 +90,6 @@
     <string name="ed_minutes">%1$d dk</string>
     <string name="ed_name">Ad</string>
     <string name="ed_needs_device">Önce Cihazlarım\'a bir cihaz ekle.</string>
-    <string name="ed_next">İleri</string>
     <string name="ed_nfc_hint">Kaydettikten sonra yazmak için bir NFC etiketini telefonun arkasına tut.</string>
     <string name="ed_no_options">Seçenek gerekmiyor.</string>
     <string name="ed_no_paired">Eşlenmiş Bluetooth cihazı yok. Android ayarlarından bir tane eşle.</string>
@@ -109,7 +108,6 @@
     <string name="ed_step_trigger">Ne zaman</string>
     <string name="ed_step_conditions">Yalnızca şu durumda</string>
     <string name="ed_step_actions">Yap</string>
-    <string name="ed_step_save">Kaydet</string>
     <string name="ed_stream_media">Medya</string>
     <string name="ed_stream_ring">Zil sesi</string>
     <string name="ed_stream_alarm">Alarm</string>
@@ -123,7 +121,6 @@
     <string name="ed_up">Yukarı taşı</string>
     <string name="ed_url">Bağlantı (https://…)</string>
     <string name="ed_webhook_rule">HTTPS kullan. Düz HTTP yalnızca ev ağında çalışır. Başlıklar şifreli saklanır ve asla paylaşılmaz.</string>
-    <string name="ed_when">Ne zaman: %1$s</string>
     <string name="ed_wifi_denied">Konum izni olmadan bu tetikleyici ağ adını göremez.</string>
     <string name="ed_wifi_permission">Ağ adını okumak, uygulama kullanılırken konum izni gerektirir. Android bunu burada sorar.</string>
     <string name="err_actions">En az bir eylem ekle.</string>
@@ -236,4 +233,20 @@
     <string name="ed_ble_signal">Sinyal %1$d dBm</string>
     <string name="ed_ble_near">Yaklaşınca</string>
     <string name="ed_ble_far">Uzaklaşınca</string>
+    <string name="ed_pick_trigger">Ne zaman başlasın, seç</string>
+    <string name="ed_change">Değiştir</string>
+    <string name="ed_add_action">Eylem ekle</string>
+    <string name="ed_add_condition">Koşul ekle</string>
+    <string name="ed_missing">Tamamlamak için dokunun</string>
+    <string name="tpl_walk">Kulaklık takılı</string>
+    <string name="tpl_work_start">İş başlıyor</string>
+    <string name="tpl_arrived_work">İşe varış</string>
+    <string name="tpl_leave_home">Evden çıkış</string>
+    <string name="tpl_night_charge">Gece şarjı</string>
+    <string name="tpl_charge_full">Pil doldu</string>
+    <string name="tpl_gaming">Oyun modu</string>
+    <string name="tpl_video_time">Video zamanı</string>
+    <string name="tpl_nfc_desk">Masa NFC etiketi</string>
+    <string name="tpl_rest_reminder">Mola zamanı</string>
+    <string name="tpl_sunrise_off">Gün doğumunda ışıkları kapat</string>
 </resources>

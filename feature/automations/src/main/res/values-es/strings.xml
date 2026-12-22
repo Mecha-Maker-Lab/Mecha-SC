@@ -90,7 +90,6 @@
     <string name="ed_minutes">%1$d min</string>
     <string name="ed_name">Nombre</string>
     <string name="ed_needs_device">Primero añade un dispositivo en Mis dispositivos.</string>
-    <string name="ed_next">Siguiente</string>
     <string name="ed_nfc_hint">Después de guardar, acerca una etiqueta NFC a la parte trasera del teléfono para escribirla.</string>
     <string name="ed_no_options">No necesita opciones.</string>
     <string name="ed_no_paired">No hay dispositivos Bluetooth vinculados. Vincula uno en los ajustes de Android.</string>
@@ -106,10 +105,9 @@
     <string name="ed_search_app">Buscar apps</string>
     <string name="ed_shizuku">Necesita Shizuku (Ajustes › Avanzado).</string>
     <string name="ed_ssid">Nombre de la red Wi-Fi</string>
-    <string name="ed_step_trigger">Cuándo</string>
+    <string name="ed_step_trigger">Cuando</string>
     <string name="ed_step_conditions">Solo si</string>
     <string name="ed_step_actions">Hacer</string>
-    <string name="ed_step_save">Guardar</string>
     <string name="ed_stream_media">Multimedia</string>
     <string name="ed_stream_ring">Tono de llamada</string>
     <string name="ed_stream_alarm">Alarma</string>
@@ -123,7 +121,6 @@
     <string name="ed_up">Subir</string>
     <string name="ed_url">Enlace (https://…)</string>
     <string name="ed_webhook_rule">Usa HTTPS. HTTP sin cifrar solo funciona en tu red de casa. Los encabezados se guardan cifrados y nunca se comparten.</string>
-    <string name="ed_when">Cuándo: %1$s</string>
     <string name="ed_wifi_denied">Sin el permiso de ubicación, este disparador no puede ver el nombre de la red.</string>
     <string name="ed_wifi_permission">Leer el nombre de la red requiere el permiso de ubicación mientras se usa la app. Android te lo pide aquí.</string>
     <string name="err_actions">Añade al menos una acción.</string>
@@ -236,4 +233,20 @@
     <string name="ed_ble_signal">Señal %1$d dBm</string>
     <string name="ed_ble_near">Se acerca</string>
     <string name="ed_ble_far">Se aleja</string>
+    <string name="ed_pick_trigger">Elige cuándo empieza</string>
+    <string name="ed_change">Cambiar</string>
+    <string name="ed_add_action">Añadir una acción</string>
+    <string name="ed_add_condition">Añadir una condición</string>
+    <string name="ed_missing">Toca para completarlo</string>
+    <string name="tpl_walk">Auriculares puestos</string>
+    <string name="tpl_work_start">Empieza el trabajo</string>
+    <string name="tpl_arrived_work">Llegada al trabajo</string>
+    <string name="tpl_leave_home">Salir de casa</string>
+    <string name="tpl_night_charge">Carga nocturna</string>
+    <string name="tpl_charge_full">Batería cargada</string>
+    <string name="tpl_gaming">Modo juego</string>
+    <string name="tpl_video_time">Hora de vídeos</string>
+    <string name="tpl_nfc_desk">Etiqueta NFC del escritorio</string>
+    <string name="tpl_rest_reminder">Hora de descansar</string>
+    <string name="tpl_sunrise_off">Apagar luces al amanecer</string>
 </resources>

@@ -14,8 +14,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -38,6 +36,8 @@ import com.mmlab.supercontroller.core.domain.control.Command
 import com.mmlab.supercontroller.core.domain.control.ControlMethod
 import com.mmlab.supercontroller.core.domain.control.GlobalAction
 import com.mmlab.supercontroller.core.domain.control.MotionKeys
+import com.mmlab.supercontroller.designsystem.component.MechaRadio
+import com.mmlab.supercontroller.designsystem.component.MechaSlider
 import com.mmlab.supercontroller.designsystem.component.OzTopBar
 import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.PlainItem
@@ -184,16 +184,16 @@ private fun AutoScrollCard(state: MethodUiState, onEvent: (MethodEvent) -> Unit)
                     ).padding(vertical = Spacing.xs),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    RadioButton(selected = state.autoScrollAfterEnd == afterEnd, onClick = null)
+                    MechaRadio(state.autoScrollAfterEnd == afterEnd)
                     Text(stringResource(label), Modifier.padding(start = Spacing.sm), color = c.ink)
                 }
             }
         }
         Text(latinString(R.string.as_seconds, state.autoScrollSeconds), color = c.ink, modifier = Modifier.padding(top = Spacing.sm))
-        Slider(
+        MechaSlider(
             value = state.autoScrollSeconds.toFloat(),
             onValueChange = { onEvent(MethodEvent.AutoScroll(state.autoScrollAfterEnd, it.toInt())) },
-            valueRange = 3f..120f,
+            range = 3f..120f,
         )
         Text(stringResource(R.string.as_fallback), style = MaterialTheme.typography.bodySmall, color = c.inkMuted)
     }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة ja لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="onb_mika">Super Controller のロボット、ミカ</string>
+    <string name="onb_mika">Mecha 0 のロボット、ミカ</string>
     <string name="onb_welcome_title">こんにちは、ミカです</string>
     <string name="onb_welcome_body">今あるボタン、声、スマホの動きで、アプリや家、オートメーションを操作するお手伝いをします。</string>
     <string name="onb_continue">続ける</string>
@@ -13,11 +13,11 @@
     <string name="onb_goal_apps">アプリ</string>
     <string name="onb_goal_apps_sub">リモコン、ヘッドホン、音量ボタン。</string>
     <string name="onb_access_title">アプリ操作を許可</string>
-    <string name="onb_access_disclosure_title">Super Controller によるユーザー補助サービスの使い方</string>
+    <string name="onb_access_disclosure_title">Mecha 0 によるユーザー補助サービスの使い方</string>
     <string name="onb_access_disclosure">• 画面に表示中のアプリを確認し、対応アプリの中でのみ動作します。\n• 設定した操作を使ったときに、スワイプ、タップ、戻る/ホーム/最近使ったアプリを実行します。\n• 対応アプリが開いているときだけ、有効にした音量ボタンと Bluetooth ボタンの入力を受け取ります。\n• 画面上のテキスト、コンテンツ、個人データを読み取ったり、収集・保存・共有したりすることはありません。</string>
     <string name="onb_access_button">同意して設定を開く</string>
-    <string name="onb_access_hint">設定で「インストールされているアプリ」または「ダウンロードしたアプリ」を開き、「Super Controller」を選んでオンにしてから戻ってください。</string>
-    <string name="onb_restricted">スイッチがグレー表示（「制限付き設定」）の場合：Super Controller のアプリ情報を開き、上部の ⋮ をタップして「制限付き設定を許可」を選び、もう一度お試しください。</string>
+    <string name="onb_access_hint">設定で「インストールされているアプリ」または「ダウンロードしたアプリ」を開き、「Mecha 0」を選んでオンにしてから戻ってください。</string>
+    <string name="onb_restricted">スイッチがグレー表示（「制限付き設定」）の場合：Mecha 0 のアプリ情報を開き、上部の ⋮ をタップして「制限付き設定を許可」を選び、もう一度お試しください。</string>
     <string name="onb_access_done">アプリ操作がオンになりました</string>
     <string name="onb_later">後で</string>
     <string name="onb_partial">これがなくても、スマートホーム、オートメーション、ミカ、テレビは使えます。必要なのはアプリ操作だけです。</string>

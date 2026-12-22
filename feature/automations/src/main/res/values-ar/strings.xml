@@ -89,7 +89,6 @@
     <string name="ed_minutes">%1$d دقيقة</string>
     <string name="ed_name">الاسم</string>
     <string name="ed_needs_device">أضف جهازًا في «أجهزتي» أولًا.</string>
-    <string name="ed_next">التالي</string>
     <string name="ed_nfc_hint">بعد الحفظ، قرّب بطاقة NFC من ظهر الهاتف لكتابتها.</string>
     <string name="ed_no_options">لا يحتاج خيارات.</string>
     <string name="ed_no_paired">لا توجد أجهزة Bluetooth مقترنة. اقرن جهازًا من إعدادات Android.</string>
@@ -105,10 +104,9 @@
     <string name="ed_search_app">ابحث عن تطبيق</string>
     <string name="ed_shizuku">يحتاج Shizuku (الإعدادات › متقدم).</string>
     <string name="ed_ssid">اسم شبكة Wi-Fi</string>
-    <string name="ed_step_trigger">متى</string>
+    <string name="ed_step_trigger">عندما</string>
     <string name="ed_step_conditions">فقط إذا</string>
     <string name="ed_step_actions">نفّذ</string>
-    <string name="ed_step_save">حفظ</string>
     <string name="ed_stream_media">الوسائط</string>
     <string name="ed_stream_ring">الرنين</string>
     <string name="ed_stream_alarm">المنبّه</string>
@@ -122,7 +120,6 @@
     <string name="ed_up">للأعلى</string>
     <string name="ed_url">الرابط (https://…)</string>
     <string name="ed_webhook_rule">استخدم HTTPS. أما HTTP فيعمل على شبكة البيت فقط. الترويسات تُحفظ مشفّرة ولا تُشارك أبدًا.</string>
-    <string name="ed_when">متى: %1$s</string>
     <string name="ed_wifi_denied">بدون إذن الموقع لا يرى هذا المشغّل اسم الشبكة.</string>
     <string name="ed_wifi_permission">قراءة اسم الشبكة تحتاج إذن الموقع أثناء استخدام التطبيق، ويطلبه أندرويد منك هنا.</string>
     <string name="err_actions">أضف إجراءً واحدًا على الأقل.</string>
@@ -235,4 +232,20 @@
     <string name="ed_ble_signal">الإشارة %1$d dBm</string>
     <string name="ed_ble_near">تقترب</string>
     <string name="ed_ble_far">تبتعد</string>
+    <string name="ed_pick_trigger">اختر متى تبدأ</string>
+    <string name="ed_change">غيّرها</string>
+    <string name="ed_add_action">أضف أمرًا</string>
+    <string name="ed_add_condition">أضف شرطًا</string>
+    <string name="ed_missing">ناقص. اضغط لإكماله</string>
+    <string name="tpl_walk">السماعات على الأذن</string>
+    <string name="tpl_work_start">بداية الدوام</string>
+    <string name="tpl_arrived_work">الوصول إلى العمل</string>
+    <string name="tpl_leave_home">الخروج من البيت</string>
+    <string name="tpl_night_charge">الشحن الليلي</string>
+    <string name="tpl_charge_full">اكتمل الشحن</string>
+    <string name="tpl_gaming">وضع الألعاب</string>
+    <string name="tpl_video_time">وقت المشاهدة</string>
+    <string name="tpl_nfc_desk">بطاقة NFC على المكتب</string>
+    <string name="tpl_rest_reminder">وقت الراحة</string>
+    <string name="tpl_sunrise_off">إطفاء النور عند الشروق</string>
 </resources>

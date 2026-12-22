@@ -27,9 +27,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mmlab.supercontroller.core.domain.repo.InterstitialState
 import com.mmlab.supercontroller.designsystem.R as DsR
+import com.mmlab.supercontroller.designsystem.component.HoloMika
 import com.mmlab.supercontroller.designsystem.component.MechanicalLoader
-import com.mmlab.supercontroller.designsystem.component.OzMood
-import com.mmlab.supercontroller.designsystem.component.OzRobot
+import com.mmlab.supercontroller.designsystem.component.MikaState
 import com.mmlab.supercontroller.designsystem.component.OzTopBar
 import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.StatusLine
@@ -51,7 +51,7 @@ fun AdBreakRoute(onBack: () -> Unit, onFinished: () -> Unit, viewModel: AdBreakV
 @Composable
 fun AdBreakScreen(state: AdBreakUiState, onEvent: (AdBreakEvent) -> Unit, onBack: () -> Unit) {
     val c = Oz.colors
-    Column(Modifier.fillMaxSize().background(c.background)) {
+    Column(Modifier.fillMaxSize()) {
         OzTopBar(stringResource(R.string.ab_title), onBack = onBack, backLabel = stringResource(R.string.ab_back))
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Spacing.screen),
@@ -59,7 +59,7 @@ fun AdBreakScreen(state: AdBreakUiState, onEvent: (AdBreakEvent) -> Unit, onBack
         ) {
             Column(Modifier.widthIn(max = Spacing.contentMaxWidth).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 val unavailable = state.phase == InterstitialState.UNAVAILABLE
-                OzRobot(if (unavailable) OzMood.CONFUSED else OzMood.EXPLAINING, Modifier.size(width = 140.dp, height = 168.dp))
+                HoloMika(MikaState.IDLE, Modifier.size(width = 160.dp, height = 190.dp))
                 Spacer(Modifier.height(Spacing.md))
                 Text(
                     stringResource(R.string.ab_heading),

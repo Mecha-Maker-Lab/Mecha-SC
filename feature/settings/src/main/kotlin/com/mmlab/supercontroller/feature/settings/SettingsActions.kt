@@ -23,6 +23,15 @@ interface SettingsActions {
     /** صفحة المساعد الرقمي الافتراضي في النظام (يختار المستخدم ميكا بنفسه). */
     fun assistantSettings() = Unit
 
+    /** أصوات الهاتف للغة التطبيق (الرجالية أولًا). فارغة ⇒ لا صوت مثبتًا. */
+    suspend fun mikaVoices(): List<String> = emptyList()
+
+    /** يسمع المستخدم جملة قصيرة بصوت ميكا الحالي. */
+    suspend fun tryVoice() = Unit
+
+    /** إعدادات تحويل النص إلى كلام في الهاتف (تنزيل الأصوات). */
+    fun voiceSettings() = Unit
+
     /** ربط حساب Google (اختيار الحساب وموافقة Drive، وربط الرصيد في نسخة المتجر). */
     suspend fun connectGoogle(): ConnectOutcome
 }

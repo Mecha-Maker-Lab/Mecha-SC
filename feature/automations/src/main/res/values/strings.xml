@@ -89,7 +89,6 @@
     <string name="ed_minutes">%1$d min</string>
     <string name="ed_name">Name</string>
     <string name="ed_needs_device">Add a device in My devices first.</string>
-    <string name="ed_next">Next</string>
     <string name="ed_nfc_hint">After saving, hold an NFC tag to the back of the phone to write it.</string>
     <string name="ed_no_options">No options needed.</string>
     <string name="ed_no_paired">No paired Bluetooth devices. Pair one in Android settings.</string>
@@ -108,7 +107,6 @@
     <string name="ed_step_trigger">When</string>
     <string name="ed_step_conditions">Only if</string>
     <string name="ed_step_actions">Do</string>
-    <string name="ed_step_save">Save</string>
     <string name="ed_stream_media">Media</string>
     <string name="ed_stream_ring">Ringtone</string>
     <string name="ed_stream_alarm">Alarm</string>
@@ -122,7 +120,6 @@
     <string name="ed_up">Move up</string>
     <string name="ed_url">Link (https://…)</string>
     <string name="ed_webhook_rule">Use HTTPS. Plain HTTP works only on your home network. Headers are stored encrypted and never shared.</string>
-    <string name="ed_when">When: %1$s</string>
     <string name="ed_wifi_denied">Without location permission this trigger can’t see the network name.</string>
     <string name="ed_wifi_permission">Reading the network name needs location permission while the app is in use. Android asks you for it here.</string>
     <string name="err_actions">Add at least one action.</string>
@@ -235,4 +232,20 @@
     <string name="ed_ble_signal">Signal %1$d dBm</string>
     <string name="ed_ble_near">Comes near</string>
     <string name="ed_ble_far">Moves away</string>
+    <string name="ed_pick_trigger">Choose when it starts</string>
+    <string name="ed_change">Change</string>
+    <string name="ed_add_action">Add an action</string>
+    <string name="ed_add_condition">Add a condition</string>
+    <string name="ed_missing">Tap to complete it</string>
+    <string name="tpl_walk">Headphones on</string>
+    <string name="tpl_work_start">Work starts</string>
+    <string name="tpl_arrived_work">Arrived at work</string>
+    <string name="tpl_leave_home">Leaving home</string>
+    <string name="tpl_night_charge">Night charging</string>
+    <string name="tpl_charge_full">Battery is charged</string>
+    <string name="tpl_gaming">Gaming mode</string>
+    <string name="tpl_video_time">Video time</string>
+    <string name="tpl_nfc_desk">Desk NFC tag</string>
+    <string name="tpl_rest_reminder">Time for a break</string>
+    <string name="tpl_sunrise_off">Lights off at sunrise</string>
 </resources>

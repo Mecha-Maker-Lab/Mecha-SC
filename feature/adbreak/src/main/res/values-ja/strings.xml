@@ -4,7 +4,7 @@
     <string name="ab_title">広告タイム</string>
     <string name="ab_back">戻る</string>
     <string name="ab_heading">短い広告の時間です</string>
-    <string name="ab_body">広告のすぐ後にスクロールが再開します。広告のおかげで Super Controller は無料です。</string>
+    <string name="ab_body">広告のすぐ後にスクロールが再開します。広告のおかげで Mecha 0 は無料です。</string>
     <string name="ab_watch">広告を見て続ける</string>
     <string name="ab_loading">広告を読み込んでいます</string>
     <string name="ab_unavailable">現在表示できる広告がありません。そのまま続けられます。</string>

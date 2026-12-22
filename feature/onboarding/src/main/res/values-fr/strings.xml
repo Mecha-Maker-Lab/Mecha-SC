@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة fr لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="onb_mika">Mika, le robot de Super Controller</string>
+    <string name="onb_mika">Mika, le robot de Mecha 0</string>
     <string name="onb_welcome_title">Salut, je suis Mika</string>
     <string name="onb_welcome_body">Je vous aide à contrôler vos applis, votre maison et vos automatisations avec les boutons que vous avez déjà, votre voix ou un mouvement du téléphone.</string>
     <string name="onb_continue">Continuer</string>
@@ -13,11 +13,11 @@
     <string name="onb_goal_apps">Mes applis</string>
     <string name="onb_goal_apps_sub">Télécommandes, écouteurs et boutons de volume.</string>
     <string name="onb_access_title">Autoriser le contrôle des applis</string>
-    <string name="onb_access_disclosure_title">Comment Super Controller utilise le service d’accessibilité</string>
+    <string name="onb_access_disclosure_title">Comment Mecha 0 utilise le service d’accessibilité</string>
     <string name="onb_access_disclosure">• Il vérifie quelle appli est à l’écran, pour agir uniquement dans les applis compatibles.\n• Il effectue un balayage, un appui ou retour/accueil/récents quand vous utilisez une commande configurée.\n• Il reçoit les appuis des boutons de volume et Bluetooth que vous avez activés, seulement quand une appli compatible est ouverte.\n• Il ne lit, ne collecte, ne stocke ni ne partage aucun texte, contenu ou donnée personnelle de votre écran.</string>
     <string name="onb_access_button">Accepter et ouvrir les réglages</string>
-    <string name="onb_access_hint">Dans les réglages, ouvrez « Applis installées » ou « Applis téléchargées », choisissez « Super Controller » et activez-le. Puis revenez.</string>
-    <string name="onb_restricted">Si l’interrupteur est grisé (« Paramètre restreint ») : ouvrez Infos sur l’appli de Super Controller, touchez ⋮ en haut, choisissez « Autoriser les paramètres restreints », puis réessayez.</string>
+    <string name="onb_access_hint">Dans les réglages, ouvrez « Applis installées » ou « Applis téléchargées », choisissez « Mecha 0 » et activez-le. Puis revenez.</string>
+    <string name="onb_restricted">Si l’interrupteur est grisé (« Paramètre restreint ») : ouvrez Infos sur l’appli de Mecha 0, touchez ⋮ en haut, choisissez « Autoriser les paramètres restreints », puis réessayez.</string>
     <string name="onb_access_done">Le contrôle des applis est activé</string>
     <string name="onb_later">Plus tard</string>
     <string name="onb_partial">Sans cela, la maison connectée, les automatisations, Mika et les téléviseurs fonctionnent quand même. Seul le contrôle des applis en a besoin.</string>

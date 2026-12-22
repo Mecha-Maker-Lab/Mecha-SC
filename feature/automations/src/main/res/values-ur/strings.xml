@@ -90,7 +90,6 @@
     <string name="ed_minutes">%1$d منٹ</string>
     <string name="ed_name">نام</string>
     <string name="ed_needs_device">پہلے میری ڈیوائسز میں ایک ڈیوائس شامل کریں۔</string>
-    <string name="ed_next">اگلا</string>
     <string name="ed_nfc_hint">محفوظ کرنے کے بعد، لکھنے کے لیے NFC ٹیگ کو فون کی پشت سے لگائیں۔</string>
     <string name="ed_no_options">کسی اختیار کی ضرورت نہیں۔</string>
     <string name="ed_no_paired">کوئی جوڑی ہوئی بلوٹوتھ ڈیوائس نہیں۔ Android کی ترتیبات میں ایک جوڑیں۔</string>
@@ -106,10 +105,9 @@
     <string name="ed_search_app">ایپس تلاش کریں</string>
     <string name="ed_shizuku">Shizuku ضروری ہے (ترتیبات › جدید)۔</string>
     <string name="ed_ssid">Wi-Fi نیٹ ورک کا نام</string>
-    <string name="ed_step_trigger">کب</string>
+    <string name="ed_step_trigger">جب</string>
     <string name="ed_step_conditions">صرف اگر</string>
     <string name="ed_step_actions">کریں</string>
-    <string name="ed_step_save">محفوظ کریں</string>
     <string name="ed_stream_media">میڈیا</string>
     <string name="ed_stream_ring">رنگ ٹون</string>
     <string name="ed_stream_alarm">الارم</string>
@@ -123,7 +121,6 @@
     <string name="ed_up">اوپر لے جائیں</string>
     <string name="ed_url">لنک (https://…)</string>
     <string name="ed_webhook_rule">HTTPS استعمال کریں۔ سادہ HTTP صرف گھر کے نیٹ ورک پر چلتا ہے۔ ہیڈرز خفیہ کر کے محفوظ ہوتے ہیں اور کبھی شیئر نہیں ہوتے۔</string>
-    <string name="ed_when">کب: %1$s</string>
     <string name="ed_wifi_denied">مقام کی اجازت کے بغیر یہ ٹرگر نیٹ ورک کا نام نہیں دیکھ سکتا۔</string>
     <string name="ed_wifi_permission">نیٹ ورک کا نام پڑھنے کے لیے ایپ کے استعمال کے دوران مقام کی اجازت درکار ہے۔ اینڈرائیڈ یہیں پوچھتا ہے۔</string>
     <string name="err_actions">کم از کم ایک عمل شامل کریں۔</string>
@@ -236,4 +233,20 @@
     <string name="ed_ble_signal">سگنل %1$d dBm</string>
     <string name="ed_ble_near">قریب آئے</string>
     <string name="ed_ble_far">دور جائے</string>
+    <string name="ed_pick_trigger">منتخب کریں کب شروع ہو</string>
+    <string name="ed_change">تبدیل کریں</string>
+    <string name="ed_add_action">عمل شامل کریں</string>
+    <string name="ed_add_condition">شرط شامل کریں</string>
+    <string name="ed_missing">مکمل کرنے کے لیے تھپتھپائیں</string>
+    <string name="tpl_walk">ہیڈ فون لگے ہیں</string>
+    <string name="tpl_work_start">کام کا آغاز</string>
+    <string name="tpl_arrived_work">کام پر پہنچنا</string>
+    <string name="tpl_leave_home">گھر سے نکلنا</string>
+    <string name="tpl_night_charge">رات کی چارجنگ</string>
+    <string name="tpl_charge_full">بیٹری چارج ہو گئی</string>
+    <string name="tpl_gaming">گیمنگ موڈ</string>
+    <string name="tpl_video_time">ویڈیو کا وقت</string>
+    <string name="tpl_nfc_desk">میز کا NFC ٹیگ</string>
+    <string name="tpl_rest_reminder">وقفے کا وقت</string>
+    <string name="tpl_sunrise_off">طلوع آفتاب پر لائٹس بند</string>
 </resources>

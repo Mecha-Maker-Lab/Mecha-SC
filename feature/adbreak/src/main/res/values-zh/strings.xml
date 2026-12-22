@@ -4,7 +4,7 @@
     <string name="ab_title">广告时间</string>
     <string name="ab_back">返回</string>
     <string name="ab_heading">来看一段简短广告</string>
-    <string name="ab_body">广告结束后会立即继续滚动。广告让 Super Controller 保持免费。</string>
+    <string name="ab_body">广告结束后会立即继续滚动。广告让 Mecha 0 保持免费。</string>
     <string name="ab_watch">观看广告并继续</string>
     <string name="ab_loading">正在加载广告</string>
     <string name="ab_unavailable">暂时没有可用广告。你可以直接继续。</string>

@@ -3,7 +3,7 @@
     <string name="ab_title">Ad break</string>
     <string name="ab_back">Back</string>
     <string name="ab_heading">Time for a short ad</string>
-    <string name="ab_body">Scrolling continues right after the ad. Ads keep Super Controller free.</string>
+    <string name="ab_body">Scrolling continues right after the ad. Ads keep Mecha 0 free.</string>
     <string name="ab_watch">Watch the ad and continue</string>
     <string name="ab_loading">Loading the ad</string>
     <string name="ab_unavailable">No ad is available right now. You can continue without one.</string>

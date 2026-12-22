@@ -90,7 +90,6 @@
     <string name="ed_minutes">%1$d min</string>
     <string name="ed_name">Nom</string>
     <string name="ed_needs_device">Ajoutez d’abord un appareil dans Mes appareils.</string>
-    <string name="ed_next">Suivant</string>
     <string name="ed_nfc_hint">Après l’enregistrement, approchez une puce NFC du dos du téléphone pour l’écrire.</string>
     <string name="ed_no_options">Aucune option nécessaire.</string>
     <string name="ed_no_paired">Aucun appareil Bluetooth associé. Associez-en un dans les réglages Android.</string>
@@ -109,7 +108,6 @@
     <string name="ed_step_trigger">Quand</string>
     <string name="ed_step_conditions">Seulement si</string>
     <string name="ed_step_actions">Faire</string>
-    <string name="ed_step_save">Enregistrer</string>
     <string name="ed_stream_media">Multimédia</string>
     <string name="ed_stream_ring">Sonnerie</string>
     <string name="ed_stream_alarm">Alarme</string>
@@ -123,7 +121,6 @@
     <string name="ed_up">Monter</string>
     <string name="ed_url">Lien (https://…)</string>
     <string name="ed_webhook_rule">Utilisez HTTPS. Le HTTP simple ne fonctionne que sur votre réseau domestique. Les en-têtes sont chiffrés et jamais partagés.</string>
-    <string name="ed_when">Quand : %1$s</string>
     <string name="ed_wifi_denied">Sans l’autorisation de localisation, ce déclencheur ne voit pas le nom du réseau.</string>
     <string name="ed_wifi_permission">Lire le nom du réseau nécessite l’autorisation de localisation pendant l’utilisation de l’app. Android vous la demande ici.</string>
     <string name="err_actions">Ajoutez au moins une action.</string>
@@ -236,4 +233,20 @@
     <string name="ed_ble_signal">Signal %1$d dBm</string>
     <string name="ed_ble_near">S’approche</string>
     <string name="ed_ble_far">S’éloigne</string>
+    <string name="ed_pick_trigger">Choisir le déclencheur</string>
+    <string name="ed_change">Changer</string>
+    <string name="ed_add_action">Ajouter une action</string>
+    <string name="ed_add_condition">Ajouter une condition</string>
+    <string name="ed_missing">Appuyez pour compléter</string>
+    <string name="tpl_walk">Casque connecté</string>
+    <string name="tpl_work_start">Début du travail</string>
+    <string name="tpl_arrived_work">Arrivée au travail</string>
+    <string name="tpl_leave_home">Départ de la maison</string>
+    <string name="tpl_night_charge">Charge de nuit</string>
+    <string name="tpl_charge_full">Batterie chargée</string>
+    <string name="tpl_gaming">Mode jeu</string>
+    <string name="tpl_video_time">Moment vidéo</string>
+    <string name="tpl_nfc_desk">Tag NFC du bureau</string>
+    <string name="tpl_rest_reminder">C’est l’heure de la pause</string>
+    <string name="tpl_sunrise_off">Lumières éteintes au lever du soleil</string>
 </resources>

@@ -90,7 +90,6 @@
     <string name="ed_minutes">%1$d 分</string>
     <string name="ed_name">名前</string>
     <string name="ed_needs_device">先に「マイデバイス」でデバイスを追加してください。</string>
-    <string name="ed_next">次へ</string>
     <string name="ed_nfc_hint">保存後、NFC タグをスマホの背面にかざすと書き込めます。</string>
     <string name="ed_no_options">オプションは不要です。</string>
     <string name="ed_no_paired">ペア設定済みの Bluetooth デバイスがありません。Android の設定でペア設定してください。</string>
@@ -108,8 +107,7 @@
     <string name="ed_ssid">Wi-Fi ネットワーク名</string>
     <string name="ed_step_trigger">いつ</string>
     <string name="ed_step_conditions">条件</string>
-    <string name="ed_step_actions">実行内容</string>
-    <string name="ed_step_save">保存</string>
+    <string name="ed_step_actions">実行</string>
     <string name="ed_stream_media">メディア</string>
     <string name="ed_stream_ring">着信音</string>
     <string name="ed_stream_alarm">アラーム</string>
@@ -123,7 +121,6 @@
     <string name="ed_up">上へ移動</string>
     <string name="ed_url">リンク（https://…）</string>
     <string name="ed_webhook_rule">HTTPS を使ってください。暗号化されていない HTTP は自宅のネットワークでのみ使えます。ヘッダーは暗号化して保存され、共有されることはありません。</string>
-    <string name="ed_when">いつ：%1$s</string>
     <string name="ed_wifi_denied">位置情報の権限がないと、このトリガーはネットワーク名を確認できません。</string>
     <string name="ed_wifi_permission">ネットワーク名の読み取りには、アプリ使用中の位置情報の権限が必要です。Android がここで確認します。</string>
     <string name="err_actions">アクションを 1 つ以上追加してください。</string>
@@ -236,4 +233,20 @@
     <string name="ed_ble_signal">信号 %1$d dBm</string>
     <string name="ed_ble_near">近づいたとき</string>
     <string name="ed_ble_far">離れたとき</string>
+    <string name="ed_pick_trigger">開始のきっかけを選ぶ</string>
+    <string name="ed_change">変更</string>
+    <string name="ed_add_action">操作を追加</string>
+    <string name="ed_add_condition">条件を追加</string>
+    <string name="ed_missing">タップして入力</string>
+    <string name="tpl_walk">ヘッドホン接続</string>
+    <string name="tpl_work_start">仕事開始</string>
+    <string name="tpl_arrived_work">職場に到着</string>
+    <string name="tpl_leave_home">外出</string>
+    <string name="tpl_night_charge">夜の充電</string>
+    <string name="tpl_charge_full">充電完了</string>
+    <string name="tpl_gaming">ゲームモード</string>
+    <string name="tpl_video_time">動画の時間</string>
+    <string name="tpl_nfc_desk">デスクのNFCタグ</string>
+    <string name="tpl_rest_reminder">休憩の時間です</string>
+    <string name="tpl_sunrise_off">日の出に消灯</string>
 </resources>

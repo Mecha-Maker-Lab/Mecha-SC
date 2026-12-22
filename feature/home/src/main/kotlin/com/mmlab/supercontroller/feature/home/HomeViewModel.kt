@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -39,14 +40,31 @@ data class HomeUiState(
     val adsAllowed: Boolean = false,
     val untilBreak: Int = AdBreakSchedule.INTERVAL,
     val carConnected: Boolean = false,
-    val showTip: Boolean = false,
+    val powered: Boolean = true,
+    val proMode: Boolean = false,
+    val cardOrder: List<String> = emptyList(),
+    val pinned: Set<String> = emptySet(),
+    val guide: GuideStep? = null,
+    val offerBubble: Boolean = false,
 )
+
+/** خطوات البداية: تفعيل التحكم، ثم أول أمر ناجح. */
+enum class GuideStep { ACCESS, FIRST_COMMAND }
+
+object HomeTips {
+    const val GUIDE = "home"
+    const val BUBBLE = "bubble_offer"
+}
 
 sealed interface HomeEvent {
     data class Resumed(val accessibilityEnabled: Boolean) : HomeEvent
     data class SetMethod(val method: ControlMethod, val enabled: Boolean) : HomeEvent
-    data class SetMode(val mode: QuickMode) : HomeEvent
-    data object TipSeen : HomeEvent
+    data class SetMode(val mode: QuickMode?) : HomeEvent
+    data class SetPower(val on: Boolean) : HomeEvent
+    data class MoveCard(val key: String, val by: Int) : HomeEvent
+    data class PinCard(val key: String, val pinned: Boolean) : HomeEvent
+    data object EnableBubble : HomeEvent
+    data class TipSeen(val tip: String) : HomeEvent
 }
 
 @HiltViewModel
@@ -68,6 +86,7 @@ class HomeViewModel @Inject constructor(
             connected,
             b,
         ->
+        val succeeded = HomeTips.GUIDE in s.seenTips
         HomeUiState(
             accessibilityEnabled = access,
             methods = s.enabledMethods,
@@ -76,11 +95,25 @@ class HomeViewModel @Inject constructor(
             adsAllowed = !edition.ownerUnlocked && AdBreakSchedule.adsAllowed(s.sessionCount),
             untilBreak = left,
             carConnected = connected,
-            showTip = TIP !in s.seenTips,
+            powered = s.enabled,
+            proMode = s.proMode,
+            cardOrder = s.cardOrder,
+            pinned = s.pinnedCards,
+            guide = when {
+                succeeded -> null
+                !access -> GuideStep.ACCESS
+                else -> GuideStep.FIRST_COMMAND
+            },
+            offerBubble = succeeded && !s.mikaBubble && HomeTips.BUBBLE !in s.seenTips,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), HomeUiState())
 
     init {
+        // أول أمر ناجح يُعرف من عدّاد الأوامر، وعنده ينتهي الدليل للأبد
+        viewModelScope.launch {
+            adBreaks.untilBreak.first { it < AdBreakSchedule.INTERVAL }
+            settings.apply(SettingsChange.TipSeen(HomeTips.GUIDE))
+        }
         // الرصيد يتبع الاستحقاق الموقَّع؛ لا يُحسب محليًا أبدًا
         viewModelScope.launch {
             entitlements.entitlement.map { e ->
@@ -93,23 +126,33 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    @Suppress("CyclomaticComplexMethod") // توزيع أحداث بلا منطق
     fun onEvent(event: HomeEvent) {
         when (event) {
             is HomeEvent.Resumed -> accessibility.value = event.accessibilityEnabled
 
             is HomeEvent.SetMethod -> viewModelScope.launch { settings.setMethodEnabled(event.method, event.enabled) }
 
-            is HomeEvent.SetMode -> viewModelScope.launch {
-                val next = if (uiState.value.quickMode == event.mode) null else event.mode
-                settings.apply(SettingsChange.Mode(next))
+            is HomeEvent.SetMode -> change(SettingsChange.Mode(event.mode))
+
+            is HomeEvent.SetPower -> viewModelScope.launch { settings.setEnabled(event.on) }
+
+            is HomeEvent.MoveCard -> viewModelScope.launch {
+                val s = settings.current()
+                settings.apply(SettingsChange.CardOrder(HomeCards.move(s.cardOrder, s.pinnedCards, event.key, event.by)))
             }
 
-            HomeEvent.TipSeen -> viewModelScope.launch { settings.apply(SettingsChange.TipSeen(TIP)) }
+            is HomeEvent.PinCard -> change(SettingsChange.PinCard(event.key, event.pinned))
+
+            HomeEvent.EnableBubble -> change(SettingsChange.MikaBubble(true), SettingsChange.TipSeen(HomeTips.BUBBLE))
+
+            is HomeEvent.TipSeen -> change(SettingsChange.TipSeen(event.tip))
         }
     }
 
+    private fun change(vararg changes: SettingsChange) = viewModelScope.launch { changes.forEach { settings.apply(it) } }
+
     private companion object {
         const val STOP_TIMEOUT = 5_000L
-        const val TIP = "home"
     }
 }

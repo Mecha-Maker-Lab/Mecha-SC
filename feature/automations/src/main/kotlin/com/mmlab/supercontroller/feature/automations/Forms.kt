@@ -21,11 +21,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -58,6 +55,9 @@ import com.mmlab.supercontroller.core.domain.devices.Platform
 import com.mmlab.supercontroller.core.domain.devices.Scene
 import com.mmlab.supercontroller.core.domain.devices.TvKey
 import com.mmlab.supercontroller.core.domain.repo.QuickMode
+import com.mmlab.supercontroller.designsystem.component.MechaChip
+import com.mmlab.supercontroller.designsystem.component.MechaRadio
+import com.mmlab.supercontroller.designsystem.component.MechaSlider
 import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.PlainItem
 import com.mmlab.supercontroller.designsystem.format.latinString
@@ -125,6 +125,11 @@ enum class ActionKind(val label: Int, val group: Int) {
     BLUETOOTH(R.string.x_bluetooth, 3),
 }
 
+/** نوع القيمة المختارة، لإعادة فتح نموذجها. */
+internal fun kindOf(t: Trigger): TriggerKind = TriggerKind.entries.first { it.label == AutoLabels.trigger(t) }
+
+internal fun kindOf(a: Action): ActionKind = ActionKind.entries.first { it.label == AutoLabels.action(a) }
+
 /** الأنواع التي تحتاج جهازًا مضافًا في «أجهزتي»؛ تُعطَّل مع شرح حتى يُضاف جهاز. */
 val TriggerKind.needsDevice: Boolean get() = this == TriggerKind.DEVICE || this == TriggerKind.BLE
 val ActionKind.needsDevice: Boolean get() = group == 2
@@ -147,7 +152,7 @@ private fun DaysPicker(days: Set<DayOfWeek>, onChange: (Set<DayOfWeek>) -> Unit)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         // نبدأ بالأحد كما في أسبوع المنطقة
         (listOf(DayOfWeek.SUNDAY) + DayOfWeek.entries.filter { it != DayOfWeek.SUNDAY }).forEach { d ->
-            FilterChip(selected = d in days, onClick = {
+            MechaChip(selected = d in days, onClick = {
                 onChange(
                     if (d in
                         days
@@ -172,7 +177,7 @@ private fun <T> Choice(options: List<T>, selected: T, label: @Composable (T) -> 
                 }).padding(vertical = Spacing.xxs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                RadioButton(selected = o == selected, onClick = null)
+                MechaRadio(o == selected)
                 Text(label(o), Modifier.padding(start = Spacing.sm), color = Oz.colors.ink)
             }
         }
@@ -182,7 +187,7 @@ private fun <T> Choice(options: List<T>, selected: T, label: @Composable (T) -> 
 @Composable
 private fun LabeledSlider(text: String, value: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
     Text(text, color = Oz.colors.ink)
-    Slider(value = value, onValueChange = onChange, valueRange = range)
+    MechaSlider(value, onChange, range = range)
 }
 
 @Composable
@@ -192,7 +197,7 @@ private fun AppPicker(apps: List<LaunchableApp>, selected: String?, onPick: (Str
     LazyColumn(Modifier.heightIn(max = 280.dp)) {
         items(AppList.filter(apps, q), key = { it.packageName }) { a ->
             PlainItem(Modifier.fillMaxWidth(), onClick = { onPick(a.packageName) }) {
-                RadioButton(selected = a.packageName == selected, onClick = null)
+                MechaRadio(a.packageName == selected)
                 Text(a.label, Modifier.padding(start = Spacing.sm), color = Oz.colors.ink)
             }
         }
@@ -204,7 +209,7 @@ private fun DevicePicker(devices: List<PairedDevice>, selected: String?, onPick:
     if (devices.isEmpty()) Text(stringResource(R.string.ed_no_paired), color = Oz.colors.inkMuted)
     devices.forEach { d ->
         PlainItem(Modifier.fillMaxWidth(), onClick = { onPick(d) }) {
-            RadioButton(selected = d.address == selected, onClick = null)
+            MechaRadio(d.address == selected)
             Text(d.name, Modifier.padding(start = Spacing.sm), color = Oz.colors.ink)
         }
     }
@@ -543,7 +548,7 @@ private fun HomeDevicePicker(devices: List<Device>, selected: String?, onPick: (
     if (devices.isEmpty()) Text(stringResource(R.string.ed_needs_device), color = Oz.colors.inkMuted)
     devices.forEach { d ->
         PlainItem(Modifier.fillMaxWidth(), onClick = { onPick(d) }) {
-            RadioButton(selected = d.id == selected, onClick = null)
+            MechaRadio(d.id == selected)
             Text(if (d.room.isBlank()) d.name else "${d.name} · ${d.room}", Modifier.padding(start = Spacing.sm), color = Oz.colors.ink)
         }
     }
@@ -591,7 +596,7 @@ private fun BeaconPicker(search: BeaconSearch, selected: String?, onPick: (Strin
     if (!search.scanning && search.found.isEmpty() && !denied) Text(stringResource(R.string.ed_ble_none), color = Oz.colors.inkMuted)
     search.found.forEach { b ->
         PlainItem(Modifier.fillMaxWidth(), onClick = { onPick(b.id) }) {
-            RadioButton(selected = b.id == selected, onClick = null)
+            MechaRadio(b.id == selected)
             Column(Modifier.padding(start = Spacing.sm)) {
                 Text(b.name, color = Oz.colors.ink)
                 Text(latinString(R.string.ed_ble_signal, b.rssi), style = MaterialTheme.typography.bodySmall, color = Oz.colors.inkMuted)
@@ -605,7 +610,7 @@ private fun ScenePicker(scenes: List<Scene>, selected: String?, onPick: (Scene) 
     if (scenes.isEmpty()) Text(stringResource(R.string.ed_no_scenes), color = Oz.colors.inkMuted)
     scenes.forEach { sc ->
         PlainItem(Modifier.fillMaxWidth(), onClick = { onPick(sc) }) {
-            RadioButton(selected = sc.id == selected, onClick = null)
+            MechaRadio(sc.id == selected)
             Text(sc.name, Modifier.padding(start = Spacing.sm), color = Oz.colors.ink)
         }
     }

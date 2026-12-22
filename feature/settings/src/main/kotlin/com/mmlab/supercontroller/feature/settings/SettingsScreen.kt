@@ -1,7 +1,6 @@
 package com.mmlab.supercontroller.feature.settings
 
 import android.os.Build
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
@@ -14,6 +13,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -22,9 +23,10 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -35,14 +37,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,6 +55,8 @@ import com.mmlab.supercontroller.core.domain.repo.DarkStyle
 import com.mmlab.supercontroller.core.domain.repo.SettingsChange
 import com.mmlab.supercontroller.core.domain.repo.ThemeMode
 import com.mmlab.supercontroller.designsystem.R as DsR
+import com.mmlab.supercontroller.designsystem.component.Chevron
+import com.mmlab.supercontroller.designsystem.component.MechaRadio
 import com.mmlab.supercontroller.designsystem.component.OzTopBar
 import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.PlainItem
@@ -83,11 +90,69 @@ private fun currentLanguage(): AppLanguage {
     return AppLanguage.entries.firstOrNull { it.tag.isNotEmpty() && (it.tag == tag || (it == AppLanguage.INDONESIAN && tag == "id")) } ?: AppLanguage.SYSTEM
 }
 
-/** صفحات الإعدادات الفرعية. */
-private enum class Page { MAIN, FAQ, BATTERY, STORAGE }
+/** صفحات الإعدادات. الصفحات الرئيسية ([main]) تظهر بطاقاتٍ، والباقي يُفتح من داخلها. */
+enum class SettingsPage(val title: Int, val summary: Int? = null, val icon: Int = DsR.drawable.ic_info) {
+    LOOK(R.string.st_section_look, R.string.st_look_sub, DsR.drawable.ic_palette),
+    MIKA(R.string.st_section_mika, R.string.st_mika_sub, DsR.drawable.ic_mic),
+    CONTROL(R.string.st_section_control, R.string.st_control_sub, DsR.drawable.ic_control),
+    ACCOUNT(R.string.st_section_account, R.string.st_account_sub, DsR.drawable.ic_account),
+    PRIVACY(R.string.st_section_privacy, R.string.st_privacy_sub, DsR.drawable.ic_shield_lock),
+    ADVANCED(R.string.st_section_advanced, R.string.st_advanced_sub, DsR.drawable.ic_tune),
+    HELP(R.string.st_section_help, R.string.st_help_sub, DsR.drawable.ic_help),
+    FAQ(R.string.st_faq),
+    BATTERY(R.string.st_battery),
+    STORAGE(R.string.st_storage),
+    ;
+
+    companion object {
+        val main = entries.filter { it.summary != null }
+
+        fun of(name: String): SettingsPage = entries.firstOrNull { it.name == name } ?: LOOK
+    }
+}
+
+/** ما تخرج إليه صفحات الإعدادات. */
+data class SettingsNav(
+    val onBack: () -> Unit = {},
+    val onPage: (SettingsPage) -> Unit = {},
+    val onStore: () -> Unit = {},
+    val onPermissions: () -> Unit = {},
+    val onMika: () -> Unit = {},
+)
+
+/** تبويب الإعدادات: بطاقة لكل قسم، تفتح صفحته. */
+@Composable
+fun SettingsRoute(onPage: (SettingsPage) -> Unit) {
+    val c = Oz.colors
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(Spacing.screen),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Column(Modifier.widthIn(max = Spacing.contentMaxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            Text(
+                stringResource(R.string.st_title),
+                style = MaterialTheme.typography.headlineSmall,
+                color = c.ink,
+                modifier = Modifier.padding(bottom = Spacing.sm).semantics { heading() },
+            )
+            SettingsPage.main.forEach { p ->
+                RivetedCard(Modifier.fillMaxWidth(), onClick = { onPage(p) }) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                        Icon(painterResource(p.icon), null, Modifier.size(32.dp), tint = c.ink)
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(p.title), style = MaterialTheme.typography.titleMedium, color = c.ink)
+                            p.summary?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall, color = c.inkMuted) }
+                        }
+                        Chevron()
+                    }
+                }
+            }
+        }
+    }
+}
 
 @Composable
-fun SettingsRoute(actions: SettingsActions, onStore: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsPageRoute(page: SettingsPage, actions: SettingsActions, nav: SettingsNav, viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snack = remember { SnackbarHostState() }
     val context = LocalContext.current
@@ -126,206 +191,203 @@ fun SettingsRoute(actions: SettingsActions, onStore: () -> Unit, viewModel: Sett
         val text = runCatching { context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() } }.getOrNull()
         viewModel.onEvent(SettingsEvent.Import(text.orEmpty()))
     }
+    val files = FileActions(
+        onExport = { exporter.launch("mecha0-settings.json") },
+        onImport = { importer.launch(arrayOf("application/json", "text/plain")) },
+        onConnect = connect,
+    )
     Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f)) {
-            SettingsScreen(
-                state,
-                viewModel::onEvent,
-                actions,
-                onStore,
-                onExport = { exporter.launch("supercontroller-settings.json") },
-                onImport = { importer.launch(arrayOf("application/json", "text/plain")) },
-                onConnect = connect,
-            )
-        }
+        Box(Modifier.weight(1f)) { SettingsPageScreen(page, state, viewModel::onEvent, actions, nav, files) }
         SnackbarHost(snack)
     }
 }
 
+/** ما يحتاج النشاط: ملفات النسخة وربط الحساب. */
+data class FileActions(val onExport: () -> Unit = {}, val onImport: () -> Unit = {}, val onConnect: () -> Unit = {})
+
 @Composable
-fun SettingsScreen(
+fun SettingsPageScreen(
+    page: SettingsPage,
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     actions: SettingsActions,
-    onStore: () -> Unit,
-    onExport: () -> Unit,
-    onImport: () -> Unit,
-    onConnect: () -> Unit = {},
+    nav: SettingsNav,
+    files: FileActions = FileActions(),
 ) {
-    var page by rememberSaveable { mutableStateOf(Page.MAIN) }
-    BackHandler(enabled = page != Page.MAIN) { page = Page.MAIN }
-    when (page) {
-        Page.MAIN -> MainPage(state, onEvent, actions, PageCallbacks(onStore, onExport, onImport, onConnect)) { page = it }
-
-        Page.FAQ -> SubPage(R.string.st_faq, { page = Page.MAIN }) { FaqContent() }
-
-        Page.BATTERY -> SubPage(R.string.st_battery, { page = Page.MAIN }) { BatteryContent(actions) }
-
-        Page.STORAGE -> SubPage(R.string.st_storage, { page = Page.MAIN }) {
-            Text(stringResource(R.string.st_storage_empty), color = Oz.colors.inkMuted)
-        }
-    }
-}
-
-@Composable
-private fun SubPage(title: Int, onBack: () -> Unit, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxSize()) {
-        OzTopBar(stringResource(title), onBack = onBack, backLabel = stringResource(R.string.st_back))
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            content()
+        OzTopBar(stringResource(page.title), onBack = nav.onBack, backLabel = stringResource(R.string.st_back))
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Spacing.screen), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.widthIn(max = Spacing.contentMaxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                when (page) {
+                    SettingsPage.LOOK -> LookPage(state, onEvent)
+                    SettingsPage.MIKA -> MikaPage(state, onEvent, actions, nav)
+                    SettingsPage.CONTROL -> ControlPage(state, onEvent, actions, nav)
+                    SettingsPage.ACCOUNT -> AccountPage(state, onEvent, actions, nav, files)
+                    SettingsPage.PRIVACY -> PrivacyPage(state, onEvent, actions)
+                    SettingsPage.ADVANCED -> AdvancedPage(state, onEvent, nav, files)
+                    SettingsPage.HELP -> HelpPage(state, actions, nav)
+                    SettingsPage.FAQ -> FaqContent()
+                    SettingsPage.BATTERY -> BatteryContent(actions)
+                    SettingsPage.STORAGE -> Text(stringResource(R.string.st_storage_empty), color = Oz.colors.inkMuted)
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun MainPage(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, actions: SettingsActions, cb: PageCallbacks, open: (Page) -> Unit) {
-    val c = Oz.colors
+private fun LookPage(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
     val s = state.settings
-    var clearDialog by remember { mutableStateOf(false) }
-    var contactDialog by remember { mutableStateOf(false) }
     var language by remember { mutableStateOf(currentLanguage()) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Spacing.screen), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = Spacing.contentMaxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            SectionTitle(stringResource(R.string.st_section_look))
-            RivetedCard(Modifier.fillMaxWidth()) {
-                ChoiceGroup(
-                    stringResource(R.string.st_language),
-                    AppLanguage.entries.map { it to if (it == AppLanguage.SYSTEM) stringResource(R.string.st_language_system) else it.label },
-                    language,
-                ) {
-                    language = it
-                    AppCompatDelegate.setApplicationLocales(
-                        if (it == AppLanguage.SYSTEM) LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(it.tag),
-                    )
-                }
-                ChoiceGroup(
-                    stringResource(R.string.st_theme),
-                    listOf(
-                        ThemeMode.SYSTEM to stringResource(R.string.st_theme_system),
-                        ThemeMode.LIGHT to stringResource(R.string.st_theme_light),
-                        ThemeMode.DARK to stringResource(R.string.st_theme_dark),
-                    ),
-                    s.themeMode,
-                ) { onEvent(SettingsEvent.SetTheme(it)) }
-                ChoiceGroup(
-                    stringResource(R.string.st_dark_style),
-                    listOf(DarkStyle.NAVY_NIGHT to stringResource(R.string.st_dark_navy), DarkStyle.PURE_BLACK to stringResource(R.string.st_dark_pure)),
-                    s.darkStyle,
-                ) { onEvent(SettingsEvent.SetDarkStyle(it)) }
-                SwitchRow(stringResource(R.string.st_contrast), s.highContrast, { onEvent(SettingsEvent.Change(SettingsChange.HighContrast(it))) })
-                SwitchRow(stringResource(R.string.st_haptics), s.haptics, { onEvent(SettingsEvent.SetHaptics(it)) })
-                SwitchRow(stringResource(R.string.st_sound), s.commandSound, { onEvent(SettingsEvent.SetSound(it)) })
-            }
-
-            SectionTitle(stringResource(R.string.st_section_privacy))
-            RivetedCard(Modifier.fillMaxWidth()) {
-                SwitchRow(
-                    stringResource(R.string.st_diagnostics),
-                    s.diagnostics,
-                    { onEvent(SettingsEvent.Change(SettingsChange.Diagnostics(it))) },
-                    subtitle = stringResource(R.string.st_diagnostics_sub),
-                )
-                if (actions.adPrivacyRequired) LinkItem(DsR.drawable.ic_shield_lock, stringResource(R.string.st_privacy_ads), actions::adPrivacyChoices)
-            }
-
-            SectionTitle(stringResource(R.string.st_section_store))
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                LinkItem(DsR.drawable.ic_ads_click, stringResource(R.string.st_store), cb.onStore)
-            }
-
-            SectionTitle(stringResource(R.string.st_section_data))
-            RivetedCard(Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.st_backup_note), style = MaterialTheme.typography.bodySmall, color = c.inkMuted)
-                FlowRow(
-                    Modifier.padding(top = Spacing.sm),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-                ) {
-                    PillButton(stringResource(R.string.st_export), cb.onExport, filled = false, icon = DsR.drawable.ic_share)
-                    PillButton(stringResource(R.string.st_import), cb.onImport, filled = false)
-                }
-            }
-
-            SectionTitle(stringResource(R.string.st_section_sync))
-            SyncCard(state.sync, onEvent, cb.onConnect, actions::rate)
-
-            SectionTitle(stringResource(R.string.st_section_advanced))
-            RivetedCard(Modifier.fillMaxWidth()) {
-                SwitchRow(
-                    stringResource(R.string.st_shizuku),
-                    s.shizuku,
-                    { onEvent(SettingsEvent.Change(SettingsChange.Shizuku(it))) },
-                    subtitle = stringResource(R.string.st_shizuku_sub),
-                )
-            }
-            // طرق استدعاء ميكا: الفقاعة العائمة ودور المساعد الافتراضي
-            RivetedCard(Modifier.fillMaxWidth()) {
-                SwitchRow(
-                    stringResource(R.string.st_mika_bubble),
-                    s.mikaBubble,
-                    { on ->
-                        onEvent(SettingsEvent.Change(SettingsChange.MikaBubble(on)))
-                        if (on && !actions.bubbleReady()) actions.overlaySettings()
-                    },
-                    subtitle = stringResource(R.string.st_mika_bubble_sub),
-                )
-            }
-            LinkItem(DsR.drawable.ic_info, stringResource(R.string.st_mika_assistant), actions::assistantSettings)
-            WakeWordCard(state, onEvent)
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                LinkItem(DsR.drawable.ic_info, stringResource(R.string.st_battery)) { open(Page.BATTERY) }
-                LinkItem(DsR.drawable.ic_description, stringResource(R.string.st_storage)) { open(Page.STORAGE) }
-                LinkItem(DsR.drawable.ic_info, stringResource(R.string.st_notifications), actions::notificationSettings)
-            }
-
-            SectionTitle(stringResource(R.string.st_section_about))
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                LinkItem(DsR.drawable.ic_info, stringResource(R.string.st_faq)) { open(Page.FAQ) }
-                LinkItem(DsR.drawable.ic_mail, stringResource(R.string.st_contact)) { contactDialog = true }
-                LinkItem(DsR.drawable.ic_check_circle, stringResource(R.string.st_rate), actions::rate)
-                LinkItem(DsR.drawable.ic_share, stringResource(R.string.st_share), actions::share)
-                LinkItem(DsR.drawable.ic_apps, stringResource(R.string.st_more_apps), actions::moreApps)
-                LinkItem(DsR.drawable.ic_description, stringResource(R.string.st_licenses), actions::licenses)
-                LinkItem(DsR.drawable.ic_policy, stringResource(R.string.st_privacy), actions::privacyPolicy)
-                // حماية من النقر المخفي (Tapjacking) على زر المسح
-                PlainItem(Modifier.fillMaxWidth().filterTouchesWhenObscured(), onClick = { clearDialog = true }) {
-                    Icon(painterResource(DsR.drawable.ic_delete), null, tint = c.error)
-                    Spacer(Modifier.width(Spacing.md))
-                    Text(stringResource(R.string.st_clear), color = c.error, style = MaterialTheme.typography.bodyLarge)
-                }
-            }
-            Text(
-                latinString(R.string.st_version, actions.versionName),
-                style = TechValueStyle,
-                color = c.inkMuted,
-                modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.lg),
-            )
+    RivetedCard(Modifier.fillMaxWidth()) {
+        Dropdown(
+            stringResource(R.string.st_language),
+            AppLanguage.entries.map { it to if (it == AppLanguage.SYSTEM) stringResource(R.string.st_language_system) else it.label },
+            language,
+        ) {
+            language = it
+            val locales = if (it == AppLanguage.SYSTEM) LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(it.tag)
+            AppCompatDelegate.setApplicationLocales(locales)
         }
     }
-    if (clearDialog) {
-        AlertDialog(
-            onDismissRequest = { clearDialog = false },
-            title = { Text(stringResource(R.string.st_clear_title)) },
-            text = { Text(stringResource(R.string.st_clear_body)) },
-            confirmButton = {
-                // خياران: من الهاتف، أو من الهاتف وDrive (الثاني فقط والمزامنة مفعّلة)
-                Column(horizontalAlignment = Alignment.End) {
-                    TextButton(onClick = {
-                        clearDialog = false
-                        onEvent(SettingsEvent.ClearData(alsoDrive = false))
-                    }, modifier = Modifier.filterTouchesWhenObscured()) { Text(stringResource(R.string.st_clear_phone), color = c.error) }
-                    if (state.sync.enabled) {
-                        TextButton(onClick = {
-                            clearDialog = false
-                            onEvent(SettingsEvent.ClearData(alsoDrive = true))
-                        }, modifier = Modifier.filterTouchesWhenObscured()) { Text(stringResource(R.string.st_clear_phone_drive), color = c.error) }
-                    }
-                }
-            },
-            dismissButton = { TextButton(onClick = { clearDialog = false }) { Text(stringResource(R.string.st_cancel)) } },
+    RivetedCard(Modifier.fillMaxWidth()) {
+        ChoiceGroup(
+            stringResource(R.string.st_theme),
+            listOf(
+                ThemeMode.DARK to stringResource(R.string.st_theme_dark),
+                ThemeMode.LIGHT to stringResource(R.string.st_theme_light),
+                ThemeMode.SYSTEM to stringResource(R.string.st_theme_system),
+            ),
+            s.themeMode,
+        ) { onEvent(SettingsEvent.SetTheme(it)) }
+        if (s.themeMode != ThemeMode.LIGHT) {
+            ChoiceGroup(
+                stringResource(R.string.st_dark_style),
+                listOf(DarkStyle.NAVY_NIGHT to stringResource(R.string.st_dark_navy), DarkStyle.PURE_BLACK to stringResource(R.string.st_dark_pure)),
+                s.darkStyle,
+            ) { onEvent(SettingsEvent.SetDarkStyle(it)) }
+        }
+    }
+    RivetedCard(Modifier.fillMaxWidth()) {
+        SwitchRow(stringResource(R.string.st_contrast), s.highContrast, { onEvent(SettingsEvent.Change(SettingsChange.HighContrast(it))) })
+        SwitchRow(stringResource(R.string.st_haptics), s.haptics, { onEvent(SettingsEvent.SetHaptics(it)) })
+        SwitchRow(stringResource(R.string.st_ui_sounds), s.uiSounds, { onEvent(SettingsEvent.Change(SettingsChange.UiSounds(it))) })
+    }
+}
+
+@Composable
+private fun ControlPage(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, actions: SettingsActions, nav: SettingsNav) {
+    LinkItem(DsR.drawable.ic_check_circle, stringResource(R.string.st_permissions), nav.onPermissions)
+    RivetedCard(Modifier.fillMaxWidth()) {
+        SwitchRow(stringResource(R.string.st_sound), state.settings.commandSound, { onEvent(SettingsEvent.SetSound(it)) })
+    }
+    LinkItem(DsR.drawable.ic_info, stringResource(R.string.st_notifications), actions::notificationSettings)
+    LinkItem(DsR.drawable.ic_power, stringResource(R.string.st_battery)) { nav.onPage(SettingsPage.BATTERY) }
+}
+
+@Composable
+private fun AccountPage(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, actions: SettingsActions, nav: SettingsNav, files: FileActions) {
+    SyncCard(state.sync, onEvent, files.onConnect, actions::rate)
+    LinkItem(DsR.drawable.ic_store, stringResource(R.string.st_store), nav.onStore)
+}
+
+@Composable
+private fun PrivacyPage(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, actions: SettingsActions) {
+    val c = Oz.colors
+    var clearDialog by remember { mutableStateOf(false) }
+    RivetedCard(Modifier.fillMaxWidth()) {
+        SwitchRow(
+            stringResource(R.string.st_diagnostics),
+            state.settings.diagnostics,
+            { onEvent(SettingsEvent.Change(SettingsChange.Diagnostics(it))) },
+            subtitle = stringResource(R.string.st_diagnostics_sub),
         )
     }
+    if (actions.adPrivacyRequired) LinkItem(DsR.drawable.ic_shield_lock, stringResource(R.string.st_privacy_ads), actions::adPrivacyChoices)
+    LinkItem(DsR.drawable.ic_policy, stringResource(R.string.st_privacy), actions::privacyPolicy)
+    // حماية من النقر المخفي (Tapjacking) على زر المسح
+    PlainItem(Modifier.fillMaxWidth().filterTouchesWhenObscured(), onClick = { clearDialog = true }) {
+        Icon(painterResource(DsR.drawable.ic_delete), null, tint = c.error)
+        Spacer(Modifier.width(Spacing.md))
+        Text(stringResource(R.string.st_clear), color = c.error, style = MaterialTheme.typography.bodyLarge)
+    }
+    if (clearDialog) ClearDialog(state.sync.enabled, onEvent) { clearDialog = false }
+}
+
+@Composable
+private fun AdvancedPage(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, nav: SettingsNav, files: FileActions) {
+    val s = state.settings
+    val c = Oz.colors
+    RivetedCard(Modifier.fillMaxWidth()) {
+        val pro = { on: Boolean -> onEvent(SettingsEvent.Change(SettingsChange.ProMode(on))) }
+        SwitchRow(stringResource(R.string.st_pro), s.proMode, pro, subtitle = stringResource(R.string.st_pro_sub))
+    }
+    if (!s.proMode) return
+    RivetedCard(Modifier.fillMaxWidth()) {
+        SwitchRow(
+            stringResource(R.string.st_shizuku),
+            s.shizuku,
+            { onEvent(SettingsEvent.Change(SettingsChange.Shizuku(it))) },
+            subtitle = stringResource(R.string.st_shizuku_sub),
+        )
+    }
+    SectionTitle(stringResource(R.string.st_section_data))
+    RivetedCard(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.st_backup_note), style = MaterialTheme.typography.bodySmall, color = c.inkMuted)
+        FlowRow(
+            Modifier.padding(top = Spacing.sm),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+        ) {
+            PillButton(stringResource(R.string.st_export), files.onExport, filled = false, icon = DsR.drawable.ic_share)
+            PillButton(stringResource(R.string.st_import), files.onImport, filled = false)
+        }
+    }
+    LinkItem(DsR.drawable.ic_description, stringResource(R.string.st_storage)) { nav.onPage(SettingsPage.STORAGE) }
+}
+
+@Composable
+private fun HelpPage(state: SettingsUiState, actions: SettingsActions, nav: SettingsNav) {
+    var contactDialog by remember { mutableStateOf(false) }
+    LinkItem(DsR.drawable.ic_help, stringResource(R.string.st_faq)) { nav.onPage(SettingsPage.FAQ) }
+    LinkItem(DsR.drawable.ic_mail, stringResource(R.string.st_contact)) { contactDialog = true }
+    LinkItem(DsR.drawable.ic_favorite, stringResource(R.string.st_rate), actions::rate)
+    LinkItem(DsR.drawable.ic_share, stringResource(R.string.st_share), actions::share)
+    LinkItem(DsR.drawable.ic_apps, stringResource(R.string.st_more_apps), actions::moreApps)
+    LinkItem(DsR.drawable.ic_description, stringResource(R.string.st_licenses), actions::licenses)
+    Text(
+        latinString(R.string.st_version, actions.versionName),
+        style = TechValueStyle,
+        color = Oz.colors.inkMuted,
+        modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.lg),
+    )
     if (contactDialog) ContactDialog(state.hasCrashReport, actions) { contactDialog = false }
+}
+
+/** المسح خياران: من الهاتف، أو من الهاتف وDrive (الثاني فقط والمزامنة مفعّلة). */
+@Composable
+private fun ClearDialog(synced: Boolean, onEvent: (SettingsEvent) -> Unit, onDismiss: () -> Unit) {
+    val c = Oz.colors
+    val clear = { drive: Boolean ->
+        onDismiss()
+        onEvent(SettingsEvent.ClearData(alsoDrive = drive))
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.st_clear_title)) },
+        text = { Text(stringResource(R.string.st_clear_body)) },
+        confirmButton = {
+            Column(horizontalAlignment = Alignment.End) {
+                TextButton({ clear(false) }, Modifier.filterTouchesWhenObscured()) { Text(stringResource(R.string.st_clear_phone), color = c.error) }
+                if (synced) {
+                    TextButton({ clear(true) }, Modifier.filterTouchesWhenObscured()) {
+                        Text(stringResource(R.string.st_clear_phone_drive), color = c.error)
+                    }
+                }
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.st_cancel)) } },
+    )
 }
 
 /** الملاحظات: بريد بعنوان من الإعداد، ومعلومات الجهاز وسجل الأعطال اختياريان. */
@@ -413,21 +475,48 @@ internal fun <T> ChoiceGroup(title: String, options: List<Pair<T, String>>, sele
                 }).padding(vertical = Spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                RadioButton(selected = value == selected, onClick = null)
+                MechaRadio(value == selected)
                 Text(label, Modifier.padding(start = Spacing.sm), color = Oz.colors.ink)
             }
         }
     }
 }
 
+/** قائمة منسدلة: تعرض المختار وتفتح الباقي عند اللمس. */
 @Composable
-private fun LinkItem(icon: Int, label: String, onClick: () -> Unit) {
-    PlainItem(Modifier.fillMaxWidth(), onClick = onClick) {
-        Icon(painterResource(icon), null, tint = Oz.colors.ink)
-        Spacer(Modifier.width(Spacing.md))
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = Oz.colors.ink)
+internal fun <T> Dropdown(title: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
+    val c = Oz.colors
+    var open by remember { mutableStateOf(false) }
+    Text(title, style = MaterialTheme.typography.titleSmall, color = c.ink)
+    Box(Modifier.padding(top = Spacing.xs)) {
+        PlainItem(Modifier.fillMaxWidth(), onClick = { open = true }) {
+            val shown = options.firstOrNull { it.first == selected }?.second.orEmpty()
+            Text(shown, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = c.ink)
+            Icon(painterResource(DsR.drawable.ic_chevron), null, Modifier.size(20.dp).rotate(DOWN), tint = c.inkMuted)
+        }
+        DropdownMenu(open, { open = false }, containerColor = c.surface) {
+            options.forEach { (value, label) ->
+                DropdownMenuItem(
+                    text = { Text(label, color = c.ink) },
+                    onClick = {
+                        open = false
+                        onSelect(value)
+                    },
+                    trailingIcon = { if (value == selected) Icon(painterResource(DsR.drawable.ic_check_circle), null, tint = c.accent) },
+                )
+            }
+        }
     }
 }
 
-/** إجراءات الصفحة الرئيسية مجمّعة (تبقي توقيع الدالة قصيرًا). */
-private data class PageCallbacks(val onStore: () -> Unit, val onExport: () -> Unit, val onImport: () -> Unit, val onConnect: () -> Unit)
+private const val DOWN = 90f
+
+@Composable
+internal fun LinkItem(icon: Int, label: String, onClick: () -> Unit) {
+    PlainItem(Modifier.fillMaxWidth(), onClick = onClick) {
+        Icon(painterResource(icon), null, tint = Oz.colors.ink)
+        Spacer(Modifier.width(Spacing.md))
+        Text(label, style = MaterialTheme.typography.bodyLarge, color = Oz.colors.ink, modifier = Modifier.weight(1f))
+        Chevron()
+    }
+}

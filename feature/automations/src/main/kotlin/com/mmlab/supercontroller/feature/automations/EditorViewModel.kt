@@ -15,6 +15,7 @@ import com.mmlab.supercontroller.core.domain.devices.BeaconSighting
 import com.mmlab.supercontroller.core.domain.devices.Device
 import com.mmlab.supercontroller.core.domain.devices.DeviceHub
 import com.mmlab.supercontroller.core.domain.devices.Scene
+import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.Optional
 import javax.inject.Inject
@@ -32,13 +33,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** خطوات المحرر بالترتيب: المُشغِّل ← الشروط ← الإجراءات ← الحفظ. */
-enum class EditorStep { TRIGGER, CONDITIONS, ACTIONS, SAVE }
-
 data class EditorUiState(
     val loaded: Boolean = false,
     val isNew: Boolean = true,
-    val step: EditorStep = EditorStep.TRIGGER,
+    /** وضع المحترف يُظهر الشروط والخيارات المتقدمة. */
+    val pro: Boolean = false,
     val name: String = "",
     val trigger: Trigger? = null,
     val conditions: List<Condition> = emptyList(),
@@ -57,12 +56,12 @@ data class EditorUiState(
 )
 
 sealed interface EditorEvent {
-    data class Go(val step: EditorStep) : EditorEvent
     data class Name(val value: String) : EditorEvent
     data class SetTrigger(val trigger: Trigger) : EditorEvent
     data class AddCondition(val condition: Condition) : EditorEvent
     data class RemoveCondition(val index: Int) : EditorEvent
     data class AddAction(val action: Action, val delaySeconds: Int) : EditorEvent
+    data class ReplaceAction(val index: Int, val action: Action, val delaySeconds: Int) : EditorEvent
     data class RemoveAction(val index: Int) : EditorEvent
     data class MoveAction(val from: Int, val to: Int) : EditorEvent
     data class Cooldown(val minutes: Int) : EditorEvent
@@ -84,6 +83,7 @@ class EditorViewModel @Inject constructor(
     private val repo: AutomationRepository,
     private val ids: IdGenerator,
     hub: Optional<DeviceHub>,
+    settings: SettingsRepository,
 ) : ViewModel() {
     private val hub: DeviceHub? = hub.getOrNull()
     private var beaconScan: Job? = null
@@ -109,6 +109,7 @@ class EditorViewModel @Inject constructor(
                 }
             }
         }
+        settings.settings.onEach { st -> state.update { it.copy(pro = st.proMode) } }.launchIn(viewModelScope)
         // قائمة الأجهزة والمشاهد تتبع المحور؛ والتحديث يجلب المشاهد من المنصات
         this.hub?.let { h ->
             combine(h.devices, h.scenes) { d, sc -> d to sc }
@@ -149,11 +150,9 @@ class EditorViewModel @Inject constructor(
     }
 
     private fun reduce(s: EditorUiState, e: EditorEvent): EditorUiState = when (e) {
-        is EditorEvent.Go -> s.copy(step = e.step)
-
         is EditorEvent.Name -> s.copy(name = e.value.take(AutomationLimits.MAX_NAME))
 
-        is EditorEvent.SetTrigger -> s.copy(trigger = e.trigger, step = EditorStep.CONDITIONS).also { beaconScan?.cancel() }.copy(scanningBeacons = false)
+        is EditorEvent.SetTrigger -> s.copy(trigger = e.trigger, scanningBeacons = false).also { beaconScan?.cancel() }
 
         is EditorEvent.AddCondition -> s.copy(conditions = s.conditions + e.condition)
 
@@ -166,6 +165,10 @@ class EditorViewModel @Inject constructor(
         } else {
             s.copy(actions = s.actions + ActionStep(e.action, e.delaySeconds))
         }
+
+        is EditorEvent.ReplaceAction -> s.copy(
+            actions = s.actions.mapIndexed { i, a -> if (i == e.index) ActionStep(e.action, e.delaySeconds) else a },
+        )
 
         is EditorEvent.RemoveAction -> s.copy(actions = s.actions.filterIndexed { i, _ -> i != e.index })
 

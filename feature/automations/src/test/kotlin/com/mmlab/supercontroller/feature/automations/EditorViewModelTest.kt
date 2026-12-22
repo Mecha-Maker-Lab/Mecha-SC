@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.google.common.truth.Truth.assertThat
 import com.mmlab.supercontroller.core.domain.automation.Action
 import com.mmlab.supercontroller.core.domain.automation.ActionResult
+import com.mmlab.supercontroller.core.domain.automation.ActionStep
 import com.mmlab.supercontroller.core.domain.automation.Automation
 import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
 import com.mmlab.supercontroller.core.domain.automation.Trigger
@@ -14,6 +15,9 @@ import com.mmlab.supercontroller.core.domain.devices.DeviceHub
 import com.mmlab.supercontroller.core.domain.devices.DeviceKind
 import com.mmlab.supercontroller.core.domain.devices.Platform
 import com.mmlab.supercontroller.core.domain.devices.Scene
+import com.mmlab.supercontroller.core.domain.repo.Settings
+import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
+import java.lang.reflect.Proxy
 import java.util.Optional
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,6 +50,10 @@ class EditorViewModelTest {
         override fun scanBeacons() =
             flowOf(BeaconSighting("ibeacon:x:1:1", "Far", -90), BeaconSighting("mac:AA", "Keys", -50), BeaconSighting("ibeacon:x:1:1", "Far", -70))
     }
+    private val prefs = MutableStateFlow(Settings())
+
+    // المحرر يقرأ الإعدادات فقط، فيكفي وكيل يعيد التدفق
+    private val settings = Proxy.newProxyInstance(javaClass.classLoader, arrayOf(SettingsRepository::class.java)) { _, _, _ -> prefs } as SettingsRepository
     private val saved = mutableListOf<Automation>()
     private val repo = object : AutomationRepository {
         override val automations = MutableStateFlow(emptyList<Automation>())
@@ -63,7 +71,7 @@ class EditorViewModelTest {
     @After fun reset() = Dispatchers.resetMain()
 
     @Test fun devicesAndScenesComeFromTheHub() {
-        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.of(hub))
+        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.of(hub), settings)
         assertThat(vm.uiState.value.homeDevices).containsExactly(tv)
         assertThat(vm.uiState.value.scenes.map { it.name }).containsExactly("Relax")
         assertThat(hub.refreshed).isTrue()
@@ -73,7 +81,7 @@ class EditorViewModelTest {
     }
 
     @Test fun savesDeviceTriggerAndActions() {
-        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.of(hub))
+        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.of(hub), settings)
         vm.onEvent(EditorEvent.Name("TV off at night"))
         vm.onEvent(EditorEvent.SetTrigger(Trigger.DeviceState(tv.id, "power", "on")))
         vm.onEvent(EditorEvent.AddAction(Action.SetDeviceValue(tv.id, "key", "VOLUME_DOWN"), 0))
@@ -87,15 +95,26 @@ class EditorViewModelTest {
     }
 
     @Test fun worksWithoutDevicesModuleAndReportsMissingTrigger() {
-        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.empty())
+        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.empty(), settings)
         assertThat(vm.uiState.value.homeDevices).isEmpty()
         vm.onEvent(EditorEvent.Save)
         assertThat(vm.uiState.value.errors).containsExactly("trigger")
         assertThat(saved).isEmpty()
     }
 
+    @Test fun replacesAStepInPlaceAndFollowsProMode() {
+        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.of(hub), settings)
+        assertThat(vm.uiState.value.pro).isFalse()
+        vm.onEvent(EditorEvent.AddAction(Action.Vibrate(100), 0))
+        vm.onEvent(EditorEvent.AddAction(Action.Speak("hi"), 0))
+        vm.onEvent(EditorEvent.ReplaceAction(0, Action.Vibrate(500), 3))
+        assertThat(vm.uiState.value.actions).containsExactly(ActionStep(Action.Vibrate(500), 3), ActionStep(Action.Speak("hi"))).inOrder()
+        prefs.value = Settings(proMode = true)
+        assertThat(vm.uiState.value.pro).isTrue()
+    }
+
     @Test fun beaconSearchListsEachBeaconOnceStrongestFirst() {
-        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.of(hub))
+        val vm = EditorViewModel(SavedStateHandle(), repo, { "a1" }, Optional.of(hub), settings)
         vm.onEvent(EditorEvent.ScanBeacons)
         val s = vm.uiState.value
         assertThat(s.scanningBeacons).isFalse()

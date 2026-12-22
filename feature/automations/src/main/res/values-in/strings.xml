@@ -90,7 +90,6 @@
     <string name="ed_minutes">%1$d mnt</string>
     <string name="ed_name">Nama</string>
     <string name="ed_needs_device">Tambahkan perangkat di Perangkat saya terlebih dahulu.</string>
-    <string name="ed_next">Berikutnya</string>
     <string name="ed_nfc_hint">Setelah disimpan, tempelkan tag NFC ke bagian belakang ponsel untuk menulisnya.</string>
     <string name="ed_no_options">Tidak perlu opsi.</string>
     <string name="ed_no_paired">Tidak ada perangkat Bluetooth tersambung. Sambungkan di setelan Android.</string>
@@ -106,10 +105,9 @@
     <string name="ed_search_app">Cari aplikasi</string>
     <string name="ed_shizuku">Memerlukan Shizuku (Setelan › Lanjutan).</string>
     <string name="ed_ssid">Nama jaringan Wi-Fi</string>
-    <string name="ed_step_trigger">Kapan</string>
+    <string name="ed_step_trigger">Ketika</string>
     <string name="ed_step_conditions">Hanya jika</string>
     <string name="ed_step_actions">Lakukan</string>
-    <string name="ed_step_save">Simpan</string>
     <string name="ed_stream_media">Media</string>
     <string name="ed_stream_ring">Nada dering</string>
     <string name="ed_stream_alarm">Alarm</string>
@@ -123,7 +121,6 @@
     <string name="ed_up">Pindah ke atas</string>
     <string name="ed_url">Tautan (https://…)</string>
     <string name="ed_webhook_rule">Gunakan HTTPS. HTTP biasa hanya berfungsi di jaringan rumah Anda. Header disimpan terenkripsi dan tidak pernah dibagikan.</string>
-    <string name="ed_when">Kapan: %1$s</string>
     <string name="ed_wifi_denied">Tanpa izin lokasi, pemicu ini tidak dapat melihat nama jaringan.</string>
     <string name="ed_wifi_permission">Membaca nama jaringan memerlukan izin lokasi saat aplikasi digunakan. Android memintanya di sini.</string>
     <string name="err_actions">Tambahkan setidaknya satu tindakan.</string>
@@ -236,4 +233,20 @@
     <string name="ed_ble_signal">Sinyal %1$d dBm</string>
     <string name="ed_ble_near">Mendekat</string>
     <string name="ed_ble_far">Menjauh</string>
+    <string name="ed_pick_trigger">Pilih kapan dimulai</string>
+    <string name="ed_change">Ubah</string>
+    <string name="ed_add_action">Tambah tindakan</string>
+    <string name="ed_add_condition">Tambah syarat</string>
+    <string name="ed_missing">Ketuk untuk melengkapi</string>
+    <string name="tpl_walk">Headphone terpasang</string>
+    <string name="tpl_work_start">Mulai kerja</string>
+    <string name="tpl_arrived_work">Tiba di kantor</string>
+    <string name="tpl_leave_home">Keluar rumah</string>
+    <string name="tpl_night_charge">Mengisi daya malam</string>
+    <string name="tpl_charge_full">Baterai terisi</string>
+    <string name="tpl_gaming">Mode game</string>
+    <string name="tpl_video_time">Waktu menonton</string>
+    <string name="tpl_nfc_desk">Tag NFC meja</string>
+    <string name="tpl_rest_reminder">Waktunya istirahat</string>
+    <string name="tpl_sunrise_off">Matikan lampu saat fajar</string>
 </resources>

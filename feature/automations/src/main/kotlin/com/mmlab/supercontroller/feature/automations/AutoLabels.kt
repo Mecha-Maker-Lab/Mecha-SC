@@ -5,6 +5,7 @@ import com.mmlab.supercontroller.core.domain.automation.Action
 import com.mmlab.supercontroller.core.domain.automation.Condition
 import com.mmlab.supercontroller.core.domain.automation.RunReason
 import com.mmlab.supercontroller.core.domain.automation.Trigger
+import java.util.Locale
 
 /** أسماء أنواع المُشغِّلات والشروط والإجراءات والأسباب (مفاتيح ثابتة تُترجم). */
 object AutoLabels {
@@ -64,7 +65,56 @@ object AutoLabels {
         "low_battery" -> R.string.tpl_low_battery
         "charging_lights" -> R.string.tpl_charging_lights
         "sunset_lights" -> R.string.tpl_sunset_lights
+        "walk" -> R.string.tpl_walk
+        "work_start" -> R.string.tpl_work_start
+        "arrived_work" -> R.string.tpl_arrived_work
+        "leave_home" -> R.string.tpl_leave_home
+        "night_charge" -> R.string.tpl_night_charge
+        "charge_full" -> R.string.tpl_charge_full
+        "gaming" -> R.string.tpl_gaming
+        "video_time" -> R.string.tpl_video_time
+        "nfc_desk" -> R.string.tpl_nfc_desk
+        "rest_reminder" -> R.string.tpl_rest_reminder
+        "sunrise_off" -> R.string.tpl_sunrise_off
         else -> R.string.tpl_presentation
+    }
+
+    /** تفصيل قصير لا يحتاج ترجمة (وقت، نسبة، اسم)، أو null إن لم يوجد. */
+    fun detail(t: Trigger): String? = when (t) {
+        is Trigger.TimeOfDay -> String.format(Locale.US, "%02d:%02d", t.hour, t.minute)
+        is Trigger.BluetoothDevice -> t.name
+        is Trigger.WifiNetwork -> t.ssid
+        is Trigger.Battery -> "${t.percent}%"
+        else -> null
+    }?.takeIf { it.isNotBlank() }
+
+    fun detail(a: Action): String? = when (a) {
+        is Action.SetVolume -> "${a.percent}%"
+        is Action.OpenUrl -> a.url
+        is Action.Webhook -> a.url
+        is Action.Speak -> a.text
+        is Action.ShowNotification -> a.title
+        is Action.CopyText -> a.text
+        else -> null
+    }?.takeIf { it.isNotBlank() }
+
+    /** القالب يترك ما يخص المستخدم فارغًا (جهازه، شبكته، تطبيقه)، فنطلب إكماله. */
+    fun missing(t: Trigger): Boolean = when (t) {
+        is Trigger.BluetoothDevice -> t.address.isBlank()
+        is Trigger.WifiNetwork -> t.ssid.isBlank()
+        is Trigger.AppEvent -> t.packageName.isBlank()
+        is Trigger.NotificationFrom -> t.packageName.isBlank()
+        is Trigger.DeviceState -> t.deviceId.isBlank()
+        is Trigger.BleProximity -> t.beaconId.isBlank()
+        else -> false
+    }
+
+    fun missing(a: Action): Boolean = when (a) {
+        is Action.OpenApp -> a.packageName.isBlank()
+        is Action.DevicePower -> a.deviceId.isBlank()
+        is Action.SetDeviceValue -> a.deviceId.isBlank()
+        is Action.RunScene -> a.sceneId.isBlank()
+        else -> false
     }
 
     @StringRes fun reason(r: RunReason): Int = when (r) {

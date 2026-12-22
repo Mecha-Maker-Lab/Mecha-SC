@@ -90,7 +90,6 @@
     <string name="ed_minutes">%1$d 分钟</string>
     <string name="ed_name">名称</string>
     <string name="ed_needs_device">请先在\"我的设备\"中添加设备。</string>
-    <string name="ed_next">下一步</string>
     <string name="ed_nfc_hint">保存后，将 NFC 标签贴近手机背面即可写入。</string>
     <string name="ed_no_options">无需选项。</string>
     <string name="ed_no_paired">没有已配对的蓝牙设备。请在 Android 设置中配对。</string>
@@ -106,10 +105,9 @@
     <string name="ed_search_app">搜索应用</string>
     <string name="ed_shizuku">需要 Shizuku（设置 › 高级）。</string>
     <string name="ed_ssid">Wi-Fi 网络名称</string>
-    <string name="ed_step_trigger">何时</string>
+    <string name="ed_step_trigger">当</string>
     <string name="ed_step_conditions">仅当</string>
     <string name="ed_step_actions">执行</string>
-    <string name="ed_step_save">保存</string>
     <string name="ed_stream_media">媒体</string>
     <string name="ed_stream_ring">铃声</string>
     <string name="ed_stream_alarm">闹钟</string>
@@ -123,7 +121,6 @@
     <string name="ed_up">上移</string>
     <string name="ed_url">链接（https://…）</string>
     <string name="ed_webhook_rule">请使用 HTTPS。普通 HTTP 仅在家庭网络中可用。请求头会加密保存，绝不会分享。</string>
-    <string name="ed_when">何时：%1$s</string>
     <string name="ed_wifi_denied">没有位置权限，此触发器无法看到网络名称。</string>
     <string name="ed_wifi_permission">读取网络名称需要在使用应用期间的位置权限。Android 会在这里向你请求。</string>
     <string name="err_actions">请至少添加一个操作。</string>
@@ -236,4 +233,20 @@
     <string name="ed_ble_signal">信号 %1$d dBm</string>
     <string name="ed_ble_near">靠近时</string>
     <string name="ed_ble_far">远离时</string>
+    <string name="ed_pick_trigger">选择何时开始</string>
+    <string name="ed_change">更改</string>
+    <string name="ed_add_action">添加操作</string>
+    <string name="ed_add_condition">添加条件</string>
+    <string name="ed_missing">点按以补全</string>
+    <string name="tpl_walk">戴上耳机</string>
+    <string name="tpl_work_start">开始上班</string>
+    <string name="tpl_arrived_work">到达公司</string>
+    <string name="tpl_leave_home">离开家</string>
+    <string name="tpl_night_charge">夜间充电</string>
+    <string name="tpl_charge_full">电量已充足</string>
+    <string name="tpl_gaming">游戏模式</string>
+    <string name="tpl_video_time">观看时间</string>
+    <string name="tpl_nfc_desk">桌面 NFC 标签</string>
+    <string name="tpl_rest_reminder">该休息了</string>
+    <string name="tpl_sunrise_off">日出时关灯</string>
 </resources>

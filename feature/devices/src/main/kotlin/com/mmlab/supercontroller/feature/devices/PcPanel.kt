@@ -18,7 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -48,6 +47,7 @@ import com.mmlab.supercontroller.core.devices.hid.PcCommand
 import com.mmlab.supercontroller.core.devices.hid.PcKey
 import com.mmlab.supercontroller.core.devices.hid.PcShortcut
 import com.mmlab.supercontroller.designsystem.R as DsR
+import com.mmlab.supercontroller.designsystem.component.MechaChip
 import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.PlainItem
 import com.mmlab.supercontroller.designsystem.component.StatusLine
@@ -90,7 +90,7 @@ internal fun PcDialog(s: Setup.Pc, state: HidState, skipped: String, onEvent: (D
                 PcStatus(state, onEvent)
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     PcTab.entries.forEach { t ->
-                        FilterChip(s.tab == t, { onEvent(DevicesEvent.PcShowTab(t)) }, label = { Text(stringResource(tabLabel(t))) })
+                        MechaChip(s.tab == t, { onEvent(DevicesEvent.PcShowTab(t)) }, label = { Text(stringResource(tabLabel(t))) })
                     }
                 }
                 when (s.tab) {

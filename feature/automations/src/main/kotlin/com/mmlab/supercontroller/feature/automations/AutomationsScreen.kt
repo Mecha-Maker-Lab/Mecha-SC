@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -24,7 +25,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,6 +51,7 @@ import com.mmlab.supercontroller.core.domain.automation.Automation
 import com.mmlab.supercontroller.core.domain.automation.RunOutcome
 import com.mmlab.supercontroller.core.domain.automation.Templates
 import com.mmlab.supercontroller.designsystem.R as DsR
+import com.mmlab.supercontroller.designsystem.component.MechaSwitch
 import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.RivetedCard
 import com.mmlab.supercontroller.designsystem.component.StatusLine
@@ -132,7 +133,7 @@ fun AutomationsScreen(
         uri ?: return@rememberLauncherForActivityResult
         runCatching { context.contentResolver.openOutputStream(uri)?.use { it.write(export(null).toByteArray()) } }
     }
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().statusBarsPadding()) {
         PrimaryTabRow(selectedTabIndex = tab) {
             listOf(R.string.au_tab_mine, R.string.au_tab_templates, R.string.au_tab_history).forEachIndexed { i, l ->
                 Tab(selected = tab == i, onClick = { tab = i }, text = { Text(stringResource(l)) })
@@ -259,7 +260,7 @@ private fun AutomationCard(a: Automation, canPin: Boolean, onEvent: (Automations
                     color = c.inkMuted,
                 )
             }
-            Switch(checked = a.enabled, onCheckedChange = { onEvent(AutomationsEvent.Toggle(a, it)) })
+            MechaSwitch(checked = a.enabled, onCheckedChange = { onEvent(AutomationsEvent.Toggle(a, it)) })
         }
         // الأزرار تلتف لسطر جديد كاملة بدل تكسير الكلمة على الشاشات الضيقة والخط الكبير
         FlowRow(
