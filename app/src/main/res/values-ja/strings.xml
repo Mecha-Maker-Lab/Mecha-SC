@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة ja لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="splash_description">MMLab の Super Controller：ミカが壁を突き破る</string>
-    <string name="share_title">Super Controller を共有</string>
-    <string name="share_text">Super Controller：車のボタン、声、どんなリモコンでも、アプリ・家・オートメーションを操作できます。</string>
-    <string name="contact_subject">Super Controller へのフィードバック</string>
+    <string name="splash_description">MMLab の Mecha 0：ミカが壁を突き破る</string>
+    <string name="share_title">Mecha 0 を共有</string>
+    <string name="share_text">Mecha 0：車のボタン、声、どんなリモコンでも、アプリ・家・オートメーションを操作できます。</string>
+    <string name="contact_subject">Mecha 0 へのフィードバック</string>
     <string name="contact_body_info">アプリのバージョン：%1$s\nAndroid：%2$s\nデバイス：%3$s\n\n</string>
     <string name="no_app_to_open">これを開けるアプリがありません。ブラウザかメールアプリをインストールしてください。</string>
-    <string name="safe_mode_message">Super Controller が予期せず 2 回終了しました。このセッションでは広告と同期を一時停止しています。</string>
+    <string name="safe_mode_message">Mecha 0 が予期せず 2 回終了しました。このセッションでは広告と同期を一時停止しています。</string>
     <string name="ad_label">広告</string>
     <string name="update_restart">再起動して更新</string>
-    <string name="tab_control">操作</string>
+    <string name="tab_control">コントローラー</string>
     <string name="tab_automations">オートメーション</string>
     <string name="tab_store">ストア</string>
     <string name="tab_settings">設定</string>
-    <string name="rd_title">準備状況</string>
+    <string name="rd_title">権限</string>
     <string name="rd_ready">必要な準備はすべて整っています。</string>
     <string name="rd_not_ready">必要なものが不足しています。下で修正してください。</string>
     <string name="rd_fix">修正する</string>
@@ -33,11 +33,10 @@
     <string name="rd_dnd">サイレントモードへのアクセス</string>
     <string name="rd_dnd_why">サイレントモードをオン・オフするアクションのためだけに使います。</string>
     <string name="rd_mic">ミカ用のマイク</string>
-    <string name="rd_mic_why">ミカのボタンを押している間だけ使います。音声はスマホ上で認識されます。</string>
+    <string name="rd_mic_why">話すボタンを押したときかミカを呼んだときだけ使います。端末がお使いの言語に対応していれば端末内で、なければ端末の音声サービスがインターネット経由で認識します。</string>
     <string name="rd_lan">ローカル ネットワーク</string>
     <string name="rd_lan_why">自宅の Wi-Fi 上のデバイスを見つけて操作し、Webhook を送るためです。</string>
-    <string name="search_title">検索</string>
-    <string name="search_hint">画面、設定、オートメーションを検索</string>
+    <string name="search_hint">検索またはコマンドを話す</string>
     <string name="search_empty">見つかりませんでした。別の言葉で試してください。</string>
     <string name="search_new_automation">新しいオートメーション</string>
     <string name="devices_title">マイデバイス</string>
@@ -50,7 +49,7 @@
     <string name="driving_exit">運転モードを終了</string>
     <string name="mika_name">ミカ</string>
     <string name="head_eye_module_title">頭と目で操作</string>
-    <string name="mika_hint">「次へ」や「電気をつけて」のように、話すか入力してください。</string>
+    <string name="mika_hint">何をしましょうか？</string>
     <string name="mika_type">ミカに入力</string>
     <string name="mika_listen">ミカと話す</string>
     <string name="mika_not_heard">聞き取れませんでした。もう一度話すか、入力してください。</string>
@@ -61,7 +60,7 @@
     <string name="mika_no">いいえ</string>
     <string name="mika_cancelled">キャンセルしました。</string>
     <string name="mika_ok">完了しました。</string>
-    <string name="mika_needs_access">それにはアプリ操作をオンにする必要があります。「準備状況」を開いて修正してください。</string>
+    <string name="mika_needs_access">それにはアプリ操作をオンにする必要があります。「権限」を開いて修正してください。</string>
     <string name="mika_device_failed">デバイスが応答しませんでした。</string>
     <string name="mika_device_on">%1$s はオンです。</string>
     <string name="mika_device_off">%1$s はオフです。</string>
@@ -97,4 +96,39 @@
         <item quantity="other">今日の残りトークン：%d</item>
     </plurals>
     <string name="splash_subtitle">スーパーコントローラー</string>
+    <string name="splash_tagline">特別な体験を。\n身の回りの世界へ、かんたんにアクセスして操作。</string>
+    <string name="tab_search">検索</string>
+    <string name="search_group_screens">画面</string>
+    <string name="search_clear">消去</string>
+    <string name="search_voice">音声で検索</string>
+    <string name="search_listening">聞いています…</string>
+    <string name="search_recent">最近の検索</string>
+    <string name="search_recent_clear">すべて消去</string>
+    <string name="search_try">お試し</string>
+    <string name="search_try_1">次へ</string>
+    <string name="search_try_2">残高</string>
+    <string name="search_try_3">スマホの動き</string>
+    <string name="search_try_4">言語</string>
+    <string name="search_command">ミカはこれをコマンドとして理解しました</string>
+    <string name="search_run">実行</string>
+    <string name="search_set_power">操作（メインスイッチ）</string>
+    <string name="search_set_bubble">ミカのバブル</string>
+    <string name="search_set_haptics">押したときの振動</string>
+    <string name="search_set_ui_sounds">ボタン音</string>
+    <string name="search_set_command_sound">コマンド実行時の音</string>
+    <string name="search_set_contrast">高コントラスト</string>
+    <string name="search_set_pro">プロモード</string>
+    <string name="mika_greet_name">%1$sさん、何をしましょうか？</string>
+    <string name="mika_needs_internet">この端末の音声認識にはインターネットが必要です。接続するか入力してください。</string>
+    <string name="mika_no_speech_service">お使いの言語に対応した音声サービスがありません。「Google 音声サービス」を入れるか更新、または入力してください。</string>
+    <string name="mika_mic_needed">聞き取るにはマイクが必要です。権限で許可するか、入力してください。</string>
+    <string name="mika_online_notice">この端末にお使いの言語がないため、端末のオンライン音声サービスを使います。</string>
+    <string name="mika_no_voice">この端末にはお使いの言語の声がありません。設定のミカから追加してください。</string>
+    <string name="mika_voice_sample">ミカ、準備完了。ご命令を。</string>
+    <string name="mika_keyboard">入力する</string>
+    <string name="mika_stop">聞くのをやめる</string>
+    <string name="mika_close">ミカを閉じる</string>
+    <string name="mika_bubble_open">ミカ。ダブルタップでオプション</string>
+    <string name="mika_settings">ミカの設定</string>
+    <string name="mika_hide">アプリを開くまで隠す</string>
 </resources>

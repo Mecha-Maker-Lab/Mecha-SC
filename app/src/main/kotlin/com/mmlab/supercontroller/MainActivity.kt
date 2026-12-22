@@ -1,5 +1,6 @@
 package com.mmlab.supercontroller
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,8 +33,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.rememberNavController
 import com.mmlab.supercontroller.ads.AdsManager
-import com.mmlab.supercontroller.ads.BannerAd
 import com.mmlab.supercontroller.core.automation.AutomationRuntime
+import com.mmlab.supercontroller.core.automation.Speaker
 import com.mmlab.supercontroller.core.control.CarConnectionMonitor
 import com.mmlab.supercontroller.core.devices.cloud.CloudSetup
 import com.mmlab.supercontroller.core.domain.repo.CrashLogRepository
@@ -43,10 +45,15 @@ import com.mmlab.supercontroller.crash.CrashGuard
 import com.mmlab.supercontroller.crash.Telemetry
 import com.mmlab.supercontroller.designsystem.component.PillButton
 import com.mmlab.supercontroller.designsystem.component.WallBreakIntro
+import com.mmlab.supercontroller.designsystem.theme.LocalMechaFeedback
 import com.mmlab.supercontroller.designsystem.theme.Oz
 import com.mmlab.supercontroller.designsystem.theme.OzTheme
 import com.mmlab.supercontroller.designsystem.theme.Spacing
+import com.mmlab.supercontroller.feature.settings.SettingsPage
 import com.mmlab.supercontroller.links.ActivitySettingsActions
+import com.mmlab.supercontroller.links.rememberAppFeedback
+import com.mmlab.supercontroller.mika.MikaBubble
+import com.mmlab.supercontroller.mika.MikaSounds
 import com.mmlab.supercontroller.mika.WakeWordController
 import com.mmlab.supercontroller.nav.AdBreakRoute
 import com.mmlab.supercontroller.nav.AutomationsTab
@@ -54,6 +61,7 @@ import com.mmlab.supercontroller.nav.DevicesRoute
 import com.mmlab.supercontroller.nav.DrivingRoute
 import com.mmlab.supercontroller.nav.EditorRoute
 import com.mmlab.supercontroller.nav.OnboardingRoute
+import com.mmlab.supercontroller.nav.SettingsPageRoute
 import com.mmlab.supercontroller.nav.StoreTab
 import com.mmlab.supercontroller.play.PlayEngagement
 import com.mmlab.supercontroller.shell.AppShell
@@ -64,7 +72,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 /**
- * النشاط الوحيد: مقدمة كسر الجدار (3 ثوانٍ تقريبًا، تُتخطى باللمس)، ثم الإعداد الأولي أو الهيكل.
+ * النشاط الوحيد: مقدمة كسر الجدار (تُتخطى باللمس بعد ظهور الشعار)، ثم الإعداد الأولي أو الهيكل.
  * يفتح الاستراحة الإعلانية أو شاشة من اختصار إن طُلبت عبر النية.
  */
 @AndroidEntryPoint
@@ -89,6 +97,10 @@ class MainActivity : AppCompatActivity() {
 
     @Inject lateinit var wake: WakeWordController
 
+    @Inject lateinit var speaker: Speaker
+
+    @Inject lateinit var bubble: MikaBubble
+
     @Inject lateinit var returning: ReturningUser
 
     private val viewModel: MainViewModel by viewModels()
@@ -103,7 +115,7 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) consumeIntent(intent)
         // تطبيق مفتوح ⇒ يسمح النظام ببدء خدمة المقدمة إن احتاجتها أتمتة
         runtime.start()
-        val actions = ActivitySettingsActions(this, ads, crashLog, google)
+        val actions = ActivitySettingsActions(this, ads, crashLog, google, speaker)
         val skipIntro = savedInstanceState == null && pendingDestination.value != null
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -115,6 +127,7 @@ class MainActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         wake.sync()
+        bubble.appOpened()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -144,16 +157,22 @@ class MainActivity : AppCompatActivity() {
             // المقدمة لا تُعاد عند الفتح من اختصار أو للاستراحة الإعلانية
             var introDone by rememberSaveable { mutableStateOf(skipIntro) }
             SystemBars(dark)
-            if (!introDone) {
-                WallBreakIntro(
-                    stringResource(R.string.splash_description),
-                    stringResource(R.string.app_name),
-                    stringResource(R.string.splash_subtitle),
-                ) { introDone = true }
-            } else {
-                MainContent(state, actions, skipIntro)
-                // بعد إعادة التثبيت: الحساب والمشتريات تعود بصمت (مرة لكل تثبيت)
-                LaunchedEffect(Unit) { returning.run(this@MainActivity) }
+            CompositionLocalProvider(LocalMechaFeedback provides rememberAppFeedback(s.haptics, s.uiSounds)) {
+                if (!introDone) {
+                    val sounds = remember { MikaSounds(this@MainActivity) }
+                    DisposableEffect(Unit) { onDispose(sounds::release) }
+                    WallBreakIntro(
+                        stringResource(R.string.splash_description),
+                        stringResource(R.string.app_name),
+                        stringResource(R.string.splash_subtitle),
+                        stringResource(R.string.splash_tagline),
+                        onStart = sounds::intro,
+                    ) { introDone = true }
+                } else {
+                    MainContent(state, actions, skipIntro)
+                    // بعد إعادة التثبيت: الحساب والمشتريات تعود بصمت (مرة لكل تثبيت)
+                    LaunchedEffect(Unit) { returning.run(this@MainActivity) }
+                }
             }
         }
     }
@@ -162,7 +181,6 @@ class MainActivity : AppCompatActivity() {
     private fun MainContent(state: MainUiState, actions: ActivitySettingsActions, openedFromIntent: Boolean) {
         val nav = rememberNavController()
         val safeMode by crashGuard.safeMode.collectAsStateWithLifecycle()
-        val adsReady by ads.ready.collectAsStateWithLifecycle()
         val updateReady by play.updateDownloaded.collectAsStateWithLifecycle()
         val pending by pendingDestination.collectAsStateWithLifecycle()
         val startOnboarding = remember { state.needsOnboarding }
@@ -184,6 +202,7 @@ class MainActivity : AppCompatActivity() {
                 DESTINATION_AUTOMATIONS -> nav.navigate(AutomationsTab) { launchSingleTop = true }
                 DESTINATION_NEW_AUTOMATION -> nav.navigate(EditorRoute())
                 DESTINATION_DEVICES -> nav.navigate(DevicesRoute) { launchSingleTop = true }
+                DESTINATION_MIKA_SETTINGS -> nav.navigate(SettingsPageRoute(SettingsPage.MIKA.name)) { launchSingleTop = true }
                 DESTINATION_STORE -> nav.navigate(StoreTab) { launchSingleTop = true }
             }
             pendingDestination.value = null
@@ -202,7 +221,7 @@ class MainActivity : AppCompatActivity() {
             startOnboarding,
             ShellCallbacks(
                 settingsActions = actions,
-                banner = {
+                notices = {
                     Column {
                         if (updateReady) {
                             PillButton(
@@ -211,10 +230,7 @@ class MainActivity : AppCompatActivity() {
                                 Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
                             )
                         }
-                        when {
-                            safeMode -> SafeModeNote()
-                            state.adsActive && adsReady -> BannerAd(ads)
-                        }
+                        if (safeMode) SafeModeNote()
                     }
                 },
                 onNewAutomationSaved = {
@@ -270,10 +286,16 @@ class MainActivity : AppCompatActivity() {
         const val DESTINATION_AUTOMATIONS = "automations"
         const val DESTINATION_NEW_AUTOMATION = "new_automation"
         const val DESTINATION_STORE = "store"
+        const val DESTINATION_MIKA_SETTINGS = "mika_settings"
+
+        fun intent(context: Context, destination: String): Intent =
+            Intent(context, MainActivity::class.java).putExtra(EXTRA_DESTINATION, destination).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
         private const val DESTINATION_DEVICES = "devices"
         private const val CLOUD_SCHEME = "supercontroller"
         private const val CLOUD_HOST = "cloud"
-        private val DESTINATIONS = setOf(DESTINATION_AD_BREAK, DESTINATION_DRIVING, DESTINATION_AUTOMATIONS, DESTINATION_NEW_AUTOMATION, DESTINATION_STORE)
+        private val DESTINATIONS =
+            setOf(DESTINATION_AD_BREAK, DESTINATION_DRIVING, DESTINATION_AUTOMATIONS, DESTINATION_NEW_AUTOMATION, DESTINATION_STORE, DESTINATION_MIKA_SETTINGS)
         private const val INTERSTITIAL_TIMEOUT_MS = 5_000L
     }
 }

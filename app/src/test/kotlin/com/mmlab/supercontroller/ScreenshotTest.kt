@@ -7,15 +7,22 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import com.mmlab.supercontroller.core.devices.pad.PadStyle
+import com.mmlab.supercontroller.core.domain.automation.Templates
 import com.mmlab.supercontroller.core.domain.repo.InterstitialState
+import com.mmlab.supercontroller.designsystem.component.ArmorBackground
 import com.mmlab.supercontroller.designsystem.component.WallBreakIntro
 import com.mmlab.supercontroller.designsystem.theme.OzTheme
 import com.mmlab.supercontroller.feature.adbreak.AdBreakScreen
 import com.mmlab.supercontroller.feature.adbreak.AdBreakUiState
+import com.mmlab.supercontroller.feature.automations.EditorUiState
 import com.mmlab.supercontroller.feature.devices.PcTab
+import com.mmlab.supercontroller.feature.home.GuideStep
 import com.mmlab.supercontroller.feature.onboarding.OnboardingScreen
 import com.mmlab.supercontroller.feature.onboarding.OnboardingStep
 import com.mmlab.supercontroller.feature.onboarding.OnboardingUiState
+import com.mmlab.supercontroller.feature.settings.SettingsPage
+import com.mmlab.supercontroller.mika.MikaUiState
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,7 +39,7 @@ class ScreenshotTest {
     @get:Rule val compose = createComposeRule()
 
     private fun shot(name: String, dark: Boolean = false, navy: Boolean = true, hc: Boolean = false, content: @Composable () -> Unit) {
-        compose.setContent { OzTheme(dark = dark, navy = navy, highContrast = hc, reducedMotion = true) { content() } }
+        compose.setContent { OzTheme(dark = dark, navy = navy, highContrast = hc, reducedMotion = true) { ArmorBackground { content() } } }
         compose.onNode(isRoot()).captureRoboImage("src/test/screenshots/$name.png")
     }
 
@@ -65,7 +72,7 @@ class ScreenshotTest {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             OzTheme(dark = true, navy = false, highContrast = false, reducedMotion = false) {
-                WallBreakIntro("intro", stringResource(R.string.app_name), stringResource(R.string.splash_subtitle)) {}
+                WallBreakIntro("intro", stringResource(R.string.app_name), stringResource(R.string.splash_subtitle), stringResource(R.string.splash_tagline)) {}
             }
         }
         compose.mainClock.advanceTimeBy(INTRO_TITLE_MS)
@@ -128,6 +135,65 @@ class ScreenshotTest {
 
     @Test
     @Config(qualifiers = "+ar-ldrtl")
+    fun settings_ar_navy() = shot("settings_ar_navy", dark = true) { Shots.Settings() }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun settings_ar_mika() = shot("settings_ar_mika", dark = true) { Shots.SettingsPageShot(SettingsPage.MIKA) }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun settings_ar_look() = shot("settings_ar_look", dark = true) { Shots.SettingsPageShot(SettingsPage.LOOK) }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun search_ar_empty() = shot("search_ar_empty", dark = true) { Shots.Search() }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun search_ar_results() = shot("search_ar_results", dark = true) { Shots.Search("الصوت", command = "أطفئ نور الغرفة") }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun gamepad_ar_hub() = shot("gamepad_ar_hub", dark = true) { Shots.PadHubShot() }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun gamepad_ar_portrait() = shot("gamepad_ar_portrait", dark = true) { Shots.Pad(PadStyle.XBOX) }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl-w891dp-h411dp-land")
+    fun gamepad_ar_landscape() = shot("gamepad_ar_landscape", dark = true) { Shots.Pad(PadStyle.PLAYSTATION) }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl-w891dp-h411dp-land")
+    fun gamepad_ar_edit() = shot("gamepad_ar_edit", dark = true) { Shots.Pad(PadStyle.PLAYSTATION, editing = true) }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun editor_ar_blocks() = shot("editor_ar_blocks", dark = true) {
+        val t = Templates.byKey("leave_home")!!.build("a", "")
+        Shots.Editor(EditorUiState(loaded = true, trigger = t.trigger, actions = t.actions))
+    }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun under_zero_ar() = shot("under_zero_ar", dark = true) { Shots.UnderZero() }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun mika_ar_talking() = shot("mika_ar_talking", dark = true) {
+        Shots.Mika(MikaUiState(reply = stringResource(R.string.mika_voice_sample)), talk = 1f)
+    }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
+    fun home_ar_guide() = shot("home_ar_guide", dark = true) {
+        Shots.Home(Shots.home.copy(accessibilityEnabled = false, guide = GuideStep.ACCESS, powered = false))
+    }
+
+    @Test
+    @Config(qualifiers = "+ar-ldrtl")
     fun settings_ar_light() = shot("settings_ar_light") { Shots.Settings() }
 
     @Test
@@ -156,6 +222,6 @@ class ScreenshotTest {
 
     private companion object {
         // نهاية تكسّر الجدار وظهور العلامة واختفائها (3900ms) + منتصف عبور الضوء الأول
-        const val INTRO_TITLE_MS = 4550L
+        const val INTRO_TITLE_MS = 5000L
     }
 }

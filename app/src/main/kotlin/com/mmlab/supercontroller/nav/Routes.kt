@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 /** مسارات التنقل الآمنة النوع. */
 @Serializable data object OnboardingRoute
 
-// التبويبات الأربعة
+// التبويبات الخمسة
 @Serializable data object ControlTab
 
 @Serializable data object AutomationsTab
@@ -13,6 +13,8 @@ import kotlinx.serialization.Serializable
 @Serializable data object StoreTab
 
 @Serializable data object SettingsTab
+
+@Serializable data object SearchTab
 
 // الشاشات الفرعية
 @Serializable data class MethodRoute(val method: String)
@@ -23,7 +25,11 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object DevicesRoute
 
-@Serializable data object SearchRoute
+@Serializable data class SettingsPageRoute(val page: String)
+
+@Serializable data object UnderZeroRoute
+
+@Serializable data object GamepadRoute
 
 @Serializable data object DrivingRoute
 

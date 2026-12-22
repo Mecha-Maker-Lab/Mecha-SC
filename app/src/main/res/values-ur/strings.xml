@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة ur لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="splash_description">MMLab کا Super Controller: میکا دیوار توڑ کر نکلتی ہے</string>
-    <string name="share_title">Super Controller شیئر کریں</string>
-    <string name="share_text">Super Controller: اپنی ایپس، گھر اور آٹومیشنز کو گاڑی کے بٹنوں، اپنی آواز یا کسی بھی ریموٹ سے کنٹرول کریں۔</string>
-    <string name="contact_subject">Super Controller کے بارے میں رائے</string>
+    <string name="splash_description">MMLab کا Mecha 0: میکا دیوار توڑ کر نکلتی ہے</string>
+    <string name="share_title">Mecha 0 شیئر کریں</string>
+    <string name="share_text">Mecha 0: اپنی ایپس، گھر اور آٹومیشنز کو گاڑی کے بٹنوں، اپنی آواز یا کسی بھی ریموٹ سے کنٹرول کریں۔</string>
+    <string name="contact_subject">Mecha 0 کے بارے میں رائے</string>
     <string name="contact_body_info">ایپ ورژن: %1$s\nAndroid: %2$s\nڈیوائس: %3$s\n\n</string>
     <string name="no_app_to_open">کوئی ایپ اسے نہیں کھول سکتی۔ براؤزر یا ای میل ایپ انسٹال کریں۔</string>
-    <string name="safe_mode_message">Super Controller دو بار اچانک بند ہو گیا۔ اس سیشن میں اشتہارات اور مطابقت پذیری روک دی گئی ہے۔</string>
+    <string name="safe_mode_message">Mecha 0 دو بار اچانک بند ہو گیا۔ اس سیشن میں اشتہارات اور مطابقت پذیری روک دی گئی ہے۔</string>
     <string name="ad_label">اشتہار</string>
     <string name="update_restart">اپ ڈیٹ کے لیے دوبارہ شروع کریں</string>
-    <string name="tab_control">کنٹرول</string>
+    <string name="tab_control">کنٹرولرز</string>
     <string name="tab_automations">آٹومیشنز</string>
     <string name="tab_store">اسٹور</string>
     <string name="tab_settings">ترتیبات</string>
-    <string name="rd_title">تیاری</string>
+    <string name="rd_title">اجازتیں</string>
     <string name="rd_ready">ضرورت کی ہر چیز تیار ہے۔</string>
     <string name="rd_not_ready">کوئی ضروری چیز موجود نہیں۔ نیچے ٹھیک کریں۔</string>
     <string name="rd_fix">ٹھیک کریں</string>
@@ -33,11 +33,10 @@
     <string name="rd_dnd">ڈسٹرب نہ کریں تک رسائی</string>
     <string name="rd_dnd_why">صرف اس عمل کے لیے جو ڈسٹرب نہ کریں کو آن یا آف کرتا ہے۔</string>
     <string name="rd_mic">میکا کے لیے مائیکروفون</string>
-    <string name="rd_mic_why">صرف جب آپ میکا کا بٹن دبائیں۔ آواز فون پر ہی پہچانی جاتی ہے۔</string>
+    <string name="rd_mic_why">صرف جب آپ بولنے کا بٹن دبائیں یا میکا کو پکاریں۔ اگر آپ کی زبان فون پر دستیاب ہو تو بات فون پر ہی سمجھی جاتی ہے، ورنہ فون کی اسپیچ سروس انٹرنیٹ کے ذریعے سمجھتی ہے۔</string>
     <string name="rd_lan">مقامی نیٹ ورک</string>
     <string name="rd_lan_why">گھر کے Wi-Fi پر ڈیوائسز تلاش اور کنٹرول کرنے اور انہیں ویب ہُک بھیجنے کے لیے۔</string>
-    <string name="search_title">تلاش</string>
-    <string name="search_hint">اسکرینز، ترتیبات اور آٹومیشنز تلاش کریں</string>
+    <string name="search_hint">تلاش کریں یا حکم دیں</string>
     <string name="search_empty">کچھ نہیں ملا۔ کوئی اور لفظ آزمائیں۔</string>
     <string name="search_new_automation">نئی آٹومیشن</string>
     <string name="devices_title">میری ڈیوائسز</string>
@@ -50,7 +49,7 @@
     <string name="driving_exit">ڈرائیونگ موڈ سے باہر نکلیں</string>
     <string name="mika_name">میکا</string>
     <string name="head_eye_module_title">سر اور آنکھ سے کنٹرول</string>
-    <string name="mika_hint">جو چاہیں بولیں یا لکھیں، جیسے \"اگلا\" یا \"لائٹ جلاؤ\"۔</string>
+    <string name="mika_hint">آپ کو کیا چاہیے؟</string>
     <string name="mika_type">میکا کو لکھیں</string>
     <string name="mika_listen">میکا سے بات کریں</string>
     <string name="mika_not_heard">میں سن نہیں سکی۔ دوبارہ کوشش کریں یا لکھ دیں۔</string>
@@ -61,7 +60,7 @@
     <string name="mika_no">نہیں</string>
     <string name="mika_cancelled">منسوخ کر دیا۔</string>
     <string name="mika_ok">ہو گیا۔</string>
-    <string name="mika_needs_access">اس کے لیے ایپ کنٹرول آن ہونا چاہیے۔ ٹھیک کرنے کے لیے تیاری کھولیں۔</string>
+    <string name="mika_needs_access">اس کے لیے ایپ کنٹرول آن ہونا چاہیے۔ ٹھیک کرنے کے لیے اجازتیں کھولیں۔</string>
     <string name="mika_device_failed">ڈیوائس نے جواب نہیں دیا۔</string>
     <string name="mika_device_on">%1$s آن ہے۔</string>
     <string name="mika_device_off">%1$s آف ہے۔</string>
@@ -98,4 +97,39 @@
         <item quantity="other">آج %d ٹوکن باقی ہیں</item>
     </plurals>
     <string name="splash_subtitle">سپر کنٹرولر</string>
+    <string name="splash_tagline">ایک غیر معمولی تجربہ۔\nاپنے اردگرد کی دنیا تک آسان رسائی اور کنٹرول۔</string>
+    <string name="tab_search">تلاش</string>
+    <string name="search_group_screens">اسکرینیں</string>
+    <string name="search_clear">صاف کریں</string>
+    <string name="search_voice">آواز سے تلاش</string>
+    <string name="search_listening">سن رہا ہوں…</string>
+    <string name="search_recent">حالیہ</string>
+    <string name="search_recent_clear">سب صاف کریں</string>
+    <string name="search_try">آزمائیں</string>
+    <string name="search_try_1">اگلا</string>
+    <string name="search_try_2">میرا بیلنس</string>
+    <string name="search_try_3">فون کی حرکات</string>
+    <string name="search_try_4">زبان</string>
+    <string name="search_command">میکا اسے ایک حکم سمجھتا ہے</string>
+    <string name="search_run">چلائیں</string>
+    <string name="search_set_power">کنٹرول (مرکزی سوئچ)</string>
+    <string name="search_set_bubble">میکا ببل</string>
+    <string name="search_set_haptics">دبانے پر وائبریشن</string>
+    <string name="search_set_ui_sounds">بٹنوں کی آواز</string>
+    <string name="search_set_command_sound">حکم چلنے پر آواز</string>
+    <string name="search_set_contrast">زیادہ کنٹراسٹ</string>
+    <string name="search_set_pro">پرو موڈ</string>
+    <string name="mika_greet_name">خوش آمدید %1$s، آپ کو کیا چاہیے؟</string>
+    <string name="mika_needs_internet">اس فون پر بات سمجھنے کے لیے انٹرنیٹ چاہیے۔ کنیکٹ کریں یا لکھ دیں۔</string>
+    <string name="mika_no_speech_service">اس فون پر آپ کی زبان کی اسپیچ سروس نہیں ہے۔ “Speech Services by Google” انسٹال یا اپ ڈیٹ کریں، یا لکھ دیں۔</string>
+    <string name="mika_mic_needed">آپ کو سننے کے لیے مائیکروفون چاہیے۔ اجازتوں میں اجازت دیں یا لکھیں۔</string>
+    <string name="mika_online_notice">آپ کی زبان اس فون پر انسٹال نہیں، اس لیے فون کی آن لائن اسپیچ سروس استعمال ہو رہی ہے۔</string>
+    <string name="mika_no_voice">اس فون پر آپ کی زبان کی آواز نہیں۔ سیٹنگز، میکا سے شامل کریں۔</string>
+    <string name="mika_voice_sample">میکا تیار ہے۔ حکم دیجیے۔</string>
+    <string name="mika_keyboard">لکھیں</string>
+    <string name="mika_stop">سننا بند کریں</string>
+    <string name="mika_close">میکا بند کریں</string>
+    <string name="mika_bubble_open">میکا۔ اختیارات کے لیے دو بار ٹیپ کریں</string>
+    <string name="mika_settings">میکا کی سیٹنگز</string>
+    <string name="mika_hide">ایپ کھولنے تک چھپائیں</string>
 </resources>

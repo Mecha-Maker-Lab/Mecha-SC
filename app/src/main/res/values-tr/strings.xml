@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة tr لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="splash_description">MMLab\'den Super Controller: Mika duvarı aşıyor</string>
-    <string name="share_title">Super Controller\'ı paylaş</string>
-    <string name="share_text">Super Controller: uygulamalarını, evini ve otomasyonlarını araç düğmeleriyle, sesinle ya da herhangi bir kumandayla yönet.</string>
-    <string name="contact_subject">Super Controller geri bildirimi</string>
+    <string name="splash_description">MMLab\'den Mecha 0: Mika duvarı aşıyor</string>
+    <string name="share_title">Mecha 0\'ı paylaş</string>
+    <string name="share_text">Mecha 0: uygulamalarını, evini ve otomasyonlarını araç düğmeleriyle, sesinle ya da herhangi bir kumandayla yönet.</string>
+    <string name="contact_subject">Mecha 0 geri bildirimi</string>
     <string name="contact_body_info">Uygulama sürümü: %1$s\nAndroid: %2$s\nCihaz: %3$s\n\n</string>
     <string name="no_app_to_open">Bunu açabilecek bir uygulama yok. Bir tarayıcı ya da e-posta uygulaması yükle.</string>
-    <string name="safe_mode_message">Super Controller iki kez beklenmedik şekilde kapandı. Bu oturumda reklamlar ve eşitleme duraklatıldı.</string>
+    <string name="safe_mode_message">Mecha 0 iki kez beklenmedik şekilde kapandı. Bu oturumda reklamlar ve eşitleme duraklatıldı.</string>
     <string name="ad_label">Reklam</string>
     <string name="update_restart">Güncellemek için yeniden başlat</string>
-    <string name="tab_control">Kontrol</string>
+    <string name="tab_control">Kumandalar</string>
     <string name="tab_automations">Otomasyonlar</string>
     <string name="tab_store">Mağaza</string>
     <string name="tab_settings">Ayarlar</string>
-    <string name="rd_title">Hazırlık</string>
+    <string name="rd_title">İzinler</string>
     <string name="rd_ready">Gereken her şey hazır.</string>
     <string name="rd_not_ready">Gereken bir şey eksik. Aşağıdan düzelt.</string>
     <string name="rd_fix">Düzelt</string>
@@ -33,11 +33,10 @@
     <string name="rd_dnd">Rahatsız Etmeyin erişimi</string>
     <string name="rd_dnd_why">Yalnızca Rahatsız Etmeyin\'i açıp kapatan eylem için.</string>
     <string name="rd_mic">Mika için mikrofon</string>
-    <string name="rd_mic_why">Yalnızca Mika\'nın düğmesine basarken. Konuşma telefonda tanınır.</string>
+    <string name="rd_mic_why">Yalnızca konuş düğmesine bastığınızda veya Mika’yı çağırdığınızda. Diliniz telefonda varsa konuşma telefonda tanınır, yoksa telefonun konuşma hizmeti internet üzerinden tanır.</string>
     <string name="rd_lan">Yerel ağ</string>
     <string name="rd_lan_why">Ev Wi-Fi\'ındaki cihazları bulmak, kontrol etmek ve onlara webhook göndermek için.</string>
-    <string name="search_title">Ara</string>
-    <string name="search_hint">Ekran, ayar ve otomasyon ara</string>
+    <string name="search_hint">Ara veya komut söyle</string>
     <string name="search_empty">Bir şey bulunamadı. Başka bir kelime dene.</string>
     <string name="search_new_automation">Yeni otomasyon</string>
     <string name="devices_title">Cihazlarım</string>
@@ -50,7 +49,7 @@
     <string name="driving_exit">Sürüş modundan çık</string>
     <string name="mika_name">Mika</string>
     <string name="head_eye_module_title">Baş ve göz kontrolü</string>
-    <string name="mika_hint">İstediğini söyle ya da yaz, örneğin \"sonraki\" veya \"ışığı aç\".</string>
+    <string name="mika_hint">Neye ihtiyacınız var?</string>
     <string name="mika_type">Mika\'ya yaz</string>
     <string name="mika_listen">Mika ile konuş</string>
     <string name="mika_not_heard">Anlayamadım. Tekrar dene ya da yaz.</string>
@@ -61,7 +60,7 @@
     <string name="mika_no">Hayır</string>
     <string name="mika_cancelled">İptal edildi.</string>
     <string name="mika_ok">Tamam.</string>
-    <string name="mika_needs_access">Bunun için uygulama kontrolünün açık olması gerekiyor. Düzeltmek için Hazırlık\'ı aç.</string>
+    <string name="mika_needs_access">Bunun için uygulama kontrolünün açık olması gerekiyor. Düzeltmek için İzinler’i aç.</string>
     <string name="mika_device_failed">Cihaz yanıt vermedi.</string>
     <string name="mika_device_on">%1$s açık.</string>
     <string name="mika_device_off">%1$s kapalı.</string>
@@ -98,4 +97,39 @@
         <item quantity="other">Bugün %d jeton kaldı</item>
     </plurals>
     <string name="splash_subtitle">Süper Kontrolcü</string>
+    <string name="splash_tagline">Olağanüstü bir deneyim.\nÇevrenizdeki dünyaya kolay erişim ve kontrol.</string>
+    <string name="tab_search">Ara</string>
+    <string name="search_group_screens">Ekranlar</string>
+    <string name="search_clear">Temizle</string>
+    <string name="search_voice">Sesle ara</string>
+    <string name="search_listening">Dinliyorum…</string>
+    <string name="search_recent">Son aramalar</string>
+    <string name="search_recent_clear">Tümünü sil</string>
+    <string name="search_try">Deneyin</string>
+    <string name="search_try_1">Sonraki</string>
+    <string name="search_try_2">Bakiye</string>
+    <string name="search_try_3">Telefon hareketleri</string>
+    <string name="search_try_4">Dil</string>
+    <string name="search_command">Mika bunu bir komut olarak anlıyor</string>
+    <string name="search_run">Çalıştır</string>
+    <string name="search_set_power">Kontrol (ana anahtar)</string>
+    <string name="search_set_bubble">Mika balonu</string>
+    <string name="search_set_haptics">Basınca titreşim</string>
+    <string name="search_set_ui_sounds">Düğme sesleri</string>
+    <string name="search_set_command_sound">Komut çalışınca ses</string>
+    <string name="search_set_contrast">Yüksek kontrast</string>
+    <string name="search_set_pro">Uzman modu</string>
+    <string name="mika_greet_name">Merhaba %1$s. Neye ihtiyacınız var?</string>
+    <string name="mika_needs_internet">Bu telefonda konuşma tanıma internet gerektirir. Bağlanın ya da yazın.</string>
+    <string name="mika_no_speech_service">Bu telefonda diliniz için çalışan bir konuşma hizmeti yok. “Google Konuşma Hizmetleri”ni yükleyin, güncelleyin ya da yazın.</string>
+    <string name="mika_mic_needed">Sizi duymak için mikrofona ihtiyacım var. İzinler’den verin ya da yazın.</string>
+    <string name="mika_online_notice">Diliniz bu telefonda yüklü değil; telefonun çevrimiçi konuşma hizmeti kullanılıyor.</string>
+    <string name="mika_no_voice">Bu telefonda diliniz için ses yok. Ayarlar, Mika bölümünden ekleyin.</string>
+    <string name="mika_voice_sample">Mika hazır. Emri verin.</string>
+    <string name="mika_keyboard">Yaz</string>
+    <string name="mika_stop">Dinlemeyi durdur</string>
+    <string name="mika_close">Mika’yı kapat</string>
+    <string name="mika_bubble_open">Mika. Seçenekler için iki kez dokunun</string>
+    <string name="mika_settings">Mika ayarları</string>
+    <string name="mika_hide">Uygulamayı açana dek gizle</string>
 </resources>

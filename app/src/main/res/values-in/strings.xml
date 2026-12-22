@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة in لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="splash_description">Super Controller dari MMLab: Mika menembus dinding</string>
-    <string name="share_title">Bagikan Super Controller</string>
-    <string name="share_text">Super Controller: kendalikan aplikasi, rumah, dan otomatisasi Anda dengan tombol mobil, suara, atau remote apa pun.</string>
-    <string name="contact_subject">Masukan Super Controller</string>
+    <string name="splash_description">Mecha 0 dari MMLab: Mika menembus dinding</string>
+    <string name="share_title">Bagikan Mecha 0</string>
+    <string name="share_text">Mecha 0: kendalikan aplikasi, rumah, dan otomatisasi Anda dengan tombol mobil, suara, atau remote apa pun.</string>
+    <string name="contact_subject">Masukan Mecha 0</string>
     <string name="contact_body_info">Versi aplikasi: %1$s\nAndroid: %2$s\nPerangkat: %3$s\n\n</string>
     <string name="no_app_to_open">Tidak ada aplikasi yang bisa membuka ini. Pasang browser atau aplikasi email.</string>
-    <string name="safe_mode_message">Super Controller tertutup tiba-tiba dua kali. Iklan dan sinkronisasi dijeda untuk sesi ini.</string>
+    <string name="safe_mode_message">Mecha 0 tertutup tiba-tiba dua kali. Iklan dan sinkronisasi dijeda untuk sesi ini.</string>
     <string name="ad_label">Iklan</string>
     <string name="update_restart">Mulai ulang untuk memperbarui</string>
-    <string name="tab_control">Kontrol</string>
+    <string name="tab_control">Pengendali</string>
     <string name="tab_automations">Otomatisasi</string>
     <string name="tab_store">Toko</string>
     <string name="tab_settings">Setelan</string>
-    <string name="rd_title">Kesiapan</string>
+    <string name="rd_title">Izin</string>
     <string name="rd_ready">Semua yang diperlukan sudah siap.</string>
     <string name="rd_not_ready">Ada yang diperlukan tetapi belum ada. Perbaiki di bawah.</string>
     <string name="rd_fix">Perbaiki</string>
@@ -33,11 +33,10 @@
     <string name="rd_dnd">Akses Jangan Ganggu</string>
     <string name="rd_dnd_why">Hanya untuk tindakan yang menyalakan atau mematikan Jangan Ganggu.</string>
     <string name="rd_mic">Mikrofon untuk Mika</string>
-    <string name="rd_mic_why">Hanya saat Anda menekan tombol Mika. Ucapan dikenali di ponsel.</string>
+    <string name="rd_mic_why">Hanya saat Anda menekan tombol bicara atau memanggil Mika. Ucapan dikenali di ponsel bila bahasa Anda tersedia, jika tidak lewat layanan suara ponsel melalui internet.</string>
     <string name="rd_lan">Jaringan lokal</string>
     <string name="rd_lan_why">Untuk menemukan dan mengontrol perangkat di Wi-Fi rumah Anda dan mengirim webhook ke perangkat tersebut.</string>
-    <string name="search_title">Cari</string>
-    <string name="search_hint">Cari layar, setelan, dan otomatisasi</string>
+    <string name="search_hint">Cari atau ucapkan perintah</string>
     <string name="search_empty">Tidak ditemukan. Coba kata lain.</string>
     <string name="search_new_automation">Otomatisasi baru</string>
     <string name="devices_title">Perangkat saya</string>
@@ -50,7 +49,7 @@
     <string name="driving_exit">Keluar dari mode berkendara</string>
     <string name="mika_name">Mika</string>
     <string name="head_eye_module_title">Kontrol kepala dan mata</string>
-    <string name="mika_hint">Ucapkan atau ketik yang Anda mau, misalnya \"berikutnya\" atau \"nyalakan lampu\".</string>
+    <string name="mika_hint">Apa yang Anda butuhkan?</string>
     <string name="mika_type">Ketik ke Mika</string>
     <string name="mika_listen">Bicara dengan Mika</string>
     <string name="mika_not_heard">Saya tidak menangkapnya. Coba lagi atau ketik.</string>
@@ -61,7 +60,7 @@
     <string name="mika_no">Tidak</string>
     <string name="mika_cancelled">Dibatalkan.</string>
     <string name="mika_ok">Selesai.</string>
-    <string name="mika_needs_access">Untuk itu kontrol aplikasi harus aktif. Buka Kesiapan untuk memperbaikinya.</string>
+    <string name="mika_needs_access">Untuk itu kontrol aplikasi harus aktif. Buka Izin untuk memperbaikinya.</string>
     <string name="mika_device_failed">Perangkat tidak merespons.</string>
     <string name="mika_device_on">%1$s menyala.</string>
     <string name="mika_device_off">%1$s mati.</string>
@@ -97,4 +96,39 @@
         <item quantity="other">Sisa %d token hari ini</item>
     </plurals>
     <string name="splash_subtitle">Pengendali Super</string>
+    <string name="splash_tagline">Pengalaman luar biasa.\nMudah mengakses dan mengendalikan dunia di sekitar Anda.</string>
+    <string name="tab_search">Cari</string>
+    <string name="search_group_screens">Layar</string>
+    <string name="search_clear">Hapus</string>
+    <string name="search_voice">Cari dengan suara</string>
+    <string name="search_listening">Mendengarkan…</string>
+    <string name="search_recent">Terbaru</string>
+    <string name="search_recent_clear">Hapus semua</string>
+    <string name="search_try">Coba</string>
+    <string name="search_try_1">Berikutnya</string>
+    <string name="search_try_2">Saldo</string>
+    <string name="search_try_3">Gerakan ponsel</string>
+    <string name="search_try_4">Bahasa</string>
+    <string name="search_command">Mika memahami ini sebagai perintah</string>
+    <string name="search_run">Jalankan</string>
+    <string name="search_set_power">Kontrol (sakelar utama)</string>
+    <string name="search_set_bubble">Gelembung Mika</string>
+    <string name="search_set_haptics">Getar saat ditekan</string>
+    <string name="search_set_ui_sounds">Suara tombol</string>
+    <string name="search_set_command_sound">Suara saat perintah dijalankan</string>
+    <string name="search_set_contrast">Kontras tinggi</string>
+    <string name="search_set_pro">Mode pro</string>
+    <string name="mika_greet_name">Halo %1$s. Apa yang Anda butuhkan?</string>
+    <string name="mika_needs_internet">Pengenalan suara di ponsel ini butuh internet. Sambungkan, atau ketik.</string>
+    <string name="mika_no_speech_service">Tidak ada layanan suara untuk bahasa Anda di ponsel ini. Pasang atau perbarui “Layanan Ucapan Google”, atau ketik.</string>
+    <string name="mika_mic_needed">Saya butuh mikrofon untuk mendengar Anda. Izinkan di Izin, atau ketik.</string>
+    <string name="mika_online_notice">Bahasa Anda belum terpasang di ponsel ini, jadi layanan suara daring ponsel digunakan.</string>
+    <string name="mika_no_voice">Ponsel ini tidak punya suara untuk bahasa Anda. Tambahkan di Setelan, Mika.</string>
+    <string name="mika_voice_sample">Mika siap. Beri perintah.</string>
+    <string name="mika_keyboard">Ketik saja</string>
+    <string name="mika_stop">Berhenti mendengarkan</string>
+    <string name="mika_close">Tutup Mika</string>
+    <string name="mika_bubble_open">Mika. Ketuk dua kali untuk opsi</string>
+    <string name="mika_settings">Setelan Mika</string>
+    <string name="mika_hide">Sembunyikan sampai saya membuka aplikasi</string>
 </resources>

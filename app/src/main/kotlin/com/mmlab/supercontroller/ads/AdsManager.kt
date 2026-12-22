@@ -92,8 +92,6 @@ class AdsManager @Inject constructor(@ApplicationContext private val context: Co
         scope.launch { MobileAds.initialize(context) { _ready.value = true } }
     }
 
-    val bannerUnitId: String get() = BuildConfig.ADMOB_BANNER_ID
-
     fun request(): AdRequest = AdRequest.Builder().build()
 
     /** تحميل إعلان بيني خلال مهلة محدودة. null إن لم تجهز الحزمة أو فشل التحميل أو انتهت المهلة. */

@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.mmlab.supercontroller.designsystem.component.ArmorBackground
 import com.mmlab.supercontroller.designsystem.theme.OzTheme
 import org.junit.Rule
 import org.junit.Test
@@ -25,17 +26,20 @@ import org.robolectric.annotation.GraphicsMode
 class StoreScreenshotTest {
     @get:Rule val compose = createComposeRule()
 
-    private val screens = listOf("1_control", "2_automations", "3_store", "4_settings")
+    private val screens = listOf("1_control", "2_automations", "3_store", "4_search", "5_settings")
 
     private fun capture(lang: String, device: String) {
         var screen by mutableIntStateOf(0)
         compose.setContent {
-            OzTheme(dark = false, reducedMotion = true) {
-                when (screen) {
-                    0 -> Shots.Home()
-                    1 -> Shots.Automations()
-                    2 -> Shots.Store()
-                    else -> Shots.Settings()
+            OzTheme(dark = true, reducedMotion = true) {
+                ArmorBackground {
+                    when (screen) {
+                        0 -> Shots.Home()
+                        1 -> Shots.Automations()
+                        2 -> Shots.Store()
+                        3 -> Shots.Search("الصوت".takeIf { lang == "ar" } ?: "sound")
+                        else -> Shots.Settings()
+                    }
                 }
             }
         }

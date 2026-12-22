@@ -12,6 +12,7 @@ import com.google.android.gms.oss.licenses.OssLicensesMenuActivity
 import com.mmlab.supercontroller.BuildConfig
 import com.mmlab.supercontroller.R
 import com.mmlab.supercontroller.ads.AdsManager
+import com.mmlab.supercontroller.core.automation.Speaker
 import com.mmlab.supercontroller.core.control.ControlAccessibilityService
 import com.mmlab.supercontroller.core.domain.repo.CrashLogRepository
 import com.mmlab.supercontroller.core.sync.ConnectResult
@@ -25,6 +26,7 @@ class ActivitySettingsActions(
     private val ads: AdsManager,
     private val crashLog: CrashLogRepository,
     private val google: GoogleAuth,
+    private val speaker: Speaker,
 ) : SettingsActions {
     override val versionName: String = BuildConfig.VERSION_NAME
     override val adPrivacyRequired: Boolean get() = ads.privacyOptionsRequired.value
@@ -75,6 +77,16 @@ class ActivitySettingsActions(
         if (runCatching { activity.startActivity(Intent(Settings.ACTION_VOICE_INPUT_SETTINGS)) }.isFailure) {
             start(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
         }
+    }
+
+    override suspend fun mikaVoices(): List<String> = speaker.voices()
+
+    override suspend fun tryVoice() {
+        speaker.speak(activity.getString(R.string.mika_voice_sample), "mika_voice_sample")
+    }
+
+    override fun voiceSettings() {
+        start(Intent("com.android.settings.TTS_SETTINGS"))
     }
 
     override fun moreApps() = open(BuildConfig.MORE_APPS_URL.toUri())

@@ -2,34 +2,30 @@ package com.mmlab.supercontroller.mika
 
 import android.content.Context
 import android.content.Intent
-import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mmlab.supercontroller.R
+import com.mmlab.supercontroller.core.automation.SpeakResult
 import com.mmlab.supercontroller.core.automation.Speaker
 import com.mmlab.supercontroller.core.control.AutoScroller
 import com.mmlab.supercontroller.core.control.ControlDispatcher
 import com.mmlab.supercontroller.core.control.ControlSessionService
 import com.mmlab.supercontroller.core.control.GesturePerformer
 import com.mmlab.supercontroller.core.domain.automation.AutomationLauncher
-import com.mmlab.supercontroller.core.domain.automation.AutomationRepository
 import com.mmlab.supercontroller.core.domain.automation.PauseState
 import com.mmlab.supercontroller.core.domain.automation.RunHistoryRepository
 import com.mmlab.supercontroller.core.domain.automation.RunOutcome
 import com.mmlab.supercontroller.core.domain.control.ControlMethod
 import com.mmlab.supercontroller.core.domain.devices.DeviceHub
-import com.mmlab.supercontroller.core.domain.mika.MikaContext
 import com.mmlab.supercontroller.core.domain.mika.MikaIntent
 import com.mmlab.supercontroller.core.domain.mika.MikaParser
-import com.mmlab.supercontroller.core.domain.mika.Named
 import com.mmlab.supercontroller.core.domain.mika.Phrase
 import com.mmlab.supercontroller.core.domain.monetization.EntitlementRepository
-import com.mmlab.supercontroller.core.domain.text.TextNormalizer
+import com.mmlab.supercontroller.core.domain.repo.SettingsRepository
 import com.mmlab.supercontroller.designsystem.component.MikaState
 import com.mmlab.supercontroller.designsystem.format.latinDigits
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.util.Locale
 import java.util.Optional
 import javax.inject.Inject
 import kotlin.jvm.optionals.getOrNull
@@ -48,6 +44,11 @@ data class MikaUiState(
     val heard: String = "",
     val reply: String = "",
     val chips: List<MikaChip> = emptyList(),
+    val listening: Boolean = false,
+    /** سطر معلومة صغير (مثل: الاستماع عبر الإنترنت)، أو null. */
+    val notice: String? = null,
+    /** الهاتف صامت: الرد نص فقط. */
+    val silent: Boolean = false,
     /** إجراء ينتظر «أكيد؟». */
     val confirm: MikaIntent? = null,
     val openStore: Boolean = false,
@@ -59,36 +60,92 @@ data class MikaUiState(
  * (الأجهزة، الأتمتة، الإيقاف)، ولا يشتري بالصوت أبدًا، ويقترح 3 عبارات حين لا يفهم ويتعلّم من الاختيار.
  */
 @HiltViewModel
+@Suppress("TooManyFunctions", "LongParameterList")
 class MikaViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val dispatcher: ControlDispatcher,
     private val performer: GesturePerformer,
     private val scroller: AutoScroller,
-    private val automations: AutomationRepository,
+    private val known: MikaContextSource,
     private val launcher: AutomationLauncher,
     private val history: RunHistoryRepository,
     private val entitlements: EntitlementRepository,
     private val speaker: Speaker,
+    private val settings: SettingsRepository,
     private val devices: Optional<DeviceHub>,
-) : ViewModel() {
+) : ViewModel(),
+    HearSink {
     private val state = MutableStateFlow(MikaUiState())
     val uiState: StateFlow<MikaUiState> = state.asStateFlow()
-    private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    fun listening(on: Boolean) = state.update { it.copy(face = if (on) MikaState.LISTENING else MikaState.IDLE) }
+    /** شدة كلام ميكا (للفم) وشدة صوت المستخدم (للعينين). */
+    val talkLevel: StateFlow<Float> = speaker.level
+    private val hear = MutableStateFlow(0f)
+    val hearLevel: StateFlow<Float> = hear.asStateFlow()
 
-    fun failedToHear() = say(context.getString(R.string.mika_not_heard), MikaState.ERROR)
+    /** فتح اللوحة: تحية قصيرة باسم المستخدم إن أدخله (نص بلا نطق كي لا يغطي على كلامه). */
+    fun opened() {
+        viewModelScope.launch {
+            val name = settings.current().userName
+            val hello = if (name.isBlank()) context.getString(R.string.mika_hint) else context.getString(R.string.mika_greet_name, name)
+            state.update { if (it.reply.isBlank()) it.copy(reply = hello, silent = speaker.ringerSilent()) else it }
+        }
+    }
 
-    fun onText(text: String) {
+    fun closed() {
+        speaker.stop()
+        state.value = MikaUiState()
+    }
+
+    /** لمسة تقاطع كلامه. */
+    override fun quiet() = speaker.stop()
+
+    override fun listening(on: Boolean) {
+        if (!on) hear.value = 0f
+        state.update { it.copy(listening = on, face = if (on) MikaState.LISTENING else MikaState.IDLE, heard = if (on) "" else it.heard) }
+    }
+
+    /** النص كما يصل أثناء الكلام. */
+    override fun hearing(text: String) = state.update { it.copy(heard = text) }
+
+    override fun voiceLevel(level: Float) {
+        hear.value = level
+    }
+
+    /** العربية غير منزّلة على الهاتف فانتقلنا لخدمة تحتاج إنترنت: نخبر المستخدم. */
+    override fun onlineNotice() = state.update { it.copy(notice = context.getString(R.string.mika_online_notice)) }
+
+    override fun failedToHear(why: HearFailure) = say(
+        when (why) {
+            HearFailure.NOT_HEARD -> R.string.mika_not_heard
+            HearFailure.NO_INTERNET -> R.string.mika_needs_internet
+            HearFailure.NO_SERVICE -> R.string.mika_no_speech_service
+            HearFailure.NO_PERMISSION -> R.string.mika_mic_needed
+        },
+        MikaState.ERROR,
+    )
+
+    override fun onText(text: String) {
         if (text.isBlank()) return
-        state.update { MikaUiState(face = MikaState.THINKING, heard = text) }
-        viewModelScope.launch { handle(MikaParser.parse(text, context()), text) }
+        state.update { MikaUiState(face = MikaState.THINKING, heard = text, notice = it.notice, silent = speaker.ringerSilent()) }
+        viewModelScope.launch { handle(MikaParser.parse(text, known.current()), text) }
+    }
+
+    /** أمر ضغط المستخدم «نفّذ» عليه في البحث: الضغطة نفسها هي الموافقة. */
+    fun runNow(text: String) {
+        state.update { MikaUiState(face = MikaState.THINKING, heard = text, silent = speaker.ringerSilent()) }
+        viewModelScope.launch {
+            when (val intent = MikaParser.parse(text, known.current())) {
+                is MikaIntent.Unknown, is MikaIntent.AskWhich -> handle(intent, text)
+                else -> execute(intent)
+            }
+        }
     }
 
     fun onChip(chip: MikaChip) {
         // يتعلّم: النص الذي لم يُفهم ← العبارة التي اختارها المستخدم (على الجهاز فقط)
         if (chip.learnFrom != null && chip.phrase != null) {
-            prefs.edit { putString(TextNormalizer.normalize(chip.learnFrom), chip.phrase.name) }
+            known.learn(chip.learnFrom, chip.phrase)
         }
         viewModelScope.launch { handle(chip.intent, chip.label) }
     }
@@ -96,7 +153,7 @@ class MikaViewModel @Inject constructor(
     fun confirm(yes: Boolean) {
         val pending = state.value.confirm ?: return
         state.update { it.copy(confirm = null) }
-        if (!yes) return say(context.getString(R.string.mika_cancelled))
+        if (!yes) return say(R.string.mika_cancelled)
         viewModelScope.launch { execute(pending) }
     }
 
@@ -105,21 +162,6 @@ class MikaViewModel @Inject constructor(
 
     fun consumedNavigation() = state.update { it.copy(openStore = false, openEditor = false) }
 
-    private suspend fun context(): MikaContext {
-        val learned = prefs.all.mapNotNull { (k, v) -> runCatching { k to Phrase.valueOf(v as String) }.getOrNull() }.toMap()
-        val apps = context.packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
-            .map { Named(it.activityInfo.packageName, it.loadLabel(context.packageManager).toString()) }
-        return MikaContext(
-            language = Locale.getDefault().language,
-            devices = devices.getOrNull()?.devices?.first()?.map {
-                Named(it.id, it.name, listOfNotNull(it.room.takeIf(String::isNotBlank)?.let { r -> "${it.name} $r" }))
-            }.orEmpty(),
-            apps = apps,
-            automations = automations.all().map { Named(it.id, it.name) },
-            learned = learned,
-        )
-    }
-
     private suspend fun handle(intent: MikaIntent, heard: String) {
         when (intent) {
             // ما يغيّر شيئًا خارج الشاشة: نسأل «أكيد؟» أولًا
@@ -127,7 +169,7 @@ class MikaViewModel @Inject constructor(
 
             is MikaIntent.Simple -> if (intent.phrase == Phrase.PAUSE_AUTOMATIONS || intent.phrase == Phrase.STOP_CONTROL) ask(intent) else execute(intent)
 
-            is MikaIntent.Unknown -> state.update {
+            is MikaIntent.Unknown -> prompt(R.string.mika_unknown) {
                 it.copy(
                     face = MikaState.ERROR,
                     reply = context.getString(R.string.mika_unknown),
@@ -135,7 +177,7 @@ class MikaViewModel @Inject constructor(
                 )
             }
 
-            is MikaIntent.AskWhich -> state.update {
+            is MikaIntent.AskWhich -> prompt(R.string.mika_which) {
                 it.copy(
                     face = MikaState.THINKING,
                     reply = context.getString(R.string.mika_which),
@@ -158,7 +200,12 @@ class MikaViewModel @Inject constructor(
         }
     }
 
-    private fun ask(intent: MikaIntent) = state.update {
+    private fun prompt(res: Int, change: (MikaUiState) -> MikaUiState) {
+        state.update(change)
+        voice(context.getString(res), context.resources.getResourceEntryName(res))
+    }
+
+    private fun ask(intent: MikaIntent) = prompt(R.string.mika_sure) {
         it.copy(face = MikaState.THINKING, reply = context.getString(R.string.mika_sure), confirm = intent, chips = emptyList())
     }
 
@@ -176,7 +223,7 @@ class MikaViewModel @Inject constructor(
             ) {
                 done(R.string.mika_ok)
             } else {
-                say(context.getString(R.string.mika_needs_access), MikaState.ERROR)
+                say(R.string.mika_needs_access, MikaState.ERROR)
             }
 
             is MikaIntent.OpenApp -> {
@@ -185,7 +232,7 @@ class MikaViewModel @Inject constructor(
                     context.startActivity(i)
                     done(R.string.mika_ok)
                 } else {
-                    say(context.getString(R.string.mika_unknown), MikaState.ERROR)
+                    say(R.string.mika_unknown, MikaState.ERROR)
                 }
             }
 
@@ -196,7 +243,7 @@ class MikaViewModel @Inject constructor(
                         R.string.mika_ok,
                     )
                 } else {
-                    say(context.getString(R.string.mika_device_failed), MikaState.ERROR)
+                    say(R.string.mika_device_failed, MikaState.ERROR)
                 }
             }
 
@@ -214,10 +261,10 @@ class MikaViewModel @Inject constructor(
             is MikaIntent.RunAutomation -> {
                 val r = launcher.runNow(intent.automationId)
                 when {
-                    r == null -> say(context.getString(R.string.mika_unknown), MikaState.ERROR)
-                    r.tokensEmpty -> say(context.getString(R.string.mika_no_tokens), MikaState.ERROR)
+                    r == null -> say(R.string.mika_unknown, MikaState.ERROR)
+                    r.tokensEmpty -> say(R.string.mika_no_tokens, MikaState.ERROR)
                     r.record.outcome == RunOutcome.SUCCESS -> done(R.string.mika_ok)
-                    else -> say(context.getString(R.string.mika_run_failed), MikaState.ERROR)
+                    else -> say(R.string.mika_run_failed, MikaState.ERROR)
                 }
             }
 
@@ -233,17 +280,17 @@ class MikaViewModel @Inject constructor(
                 ) {
                     done(R.string.mika_ok)
                 } else {
-                    say(context.getString(R.string.mika_unknown), MikaState.ERROR)
+                    say(R.string.mika_unknown, MikaState.ERROR)
                 }
             }
 
             is MikaIntent.CreateAutomation -> {
-                say(context.getString(R.string.mika_create))
+                say(R.string.mika_create)
                 state.update { it.copy(openEditor = true) }
             }
 
             MikaIntent.PurchaseNotByVoice -> {
-                say(context.getString(R.string.mika_no_voice_purchase))
+                say(R.string.mika_no_voice_purchase)
                 state.update { it.copy(openStore = true) }
             }
 
@@ -295,11 +342,26 @@ class MikaViewModel @Inject constructor(
         }
     }
 
-    private suspend fun done(res: Int) = say(context.getString(res), MikaState.SUCCESS)
+    private fun done(res: Int) = say(res, MikaState.SUCCESS)
 
-    private fun say(text: String, face: MikaState = MikaState.IDLE) {
-        state.update { it.copy(face = face, reply = text, chips = emptyList()) }
-        viewModelScope.launch { speaker.speak(text) }
+    /** جملة ثابتة: مفتاحها اسم المورد، فتُستخدم التسجيلة إن وُجدت. */
+    private fun say(res: Int, face: MikaState = MikaState.IDLE) = say(context.getString(res), face, context.resources.getResourceEntryName(res))
+
+    private fun say(text: String, face: MikaState = MikaState.IDLE, key: String? = null) {
+        state.update { it.copy(face = face, reply = text, chips = emptyList(), silent = speaker.ringerSilent()) }
+        voice(text, key)
+    }
+
+    /** ينطق إن لم يكن الهاتف صامتًا، ويقول للمستخدم ما ينقص بدل الصمت المحيّر. */
+    private fun voice(text: String, key: String? = null) {
+        if (speaker.ringerSilent()) return
+        viewModelScope.launch {
+            val missing = when (speaker.speak(text, key)) {
+                SpeakResult.NO_ENGINE, SpeakResult.NO_LANGUAGE -> context.getString(R.string.mika_no_voice)
+                else -> null
+            }
+            if (missing != null) state.update { it.copy(notice = missing) }
+        }
     }
 
     private fun phraseLabel(p: Phrase): String = context.getString(
@@ -323,8 +385,4 @@ class MikaViewModel @Inject constructor(
             Phrase.AUTO_SCROLL -> R.string.mp_auto_scroll
         },
     )
-
-    private companion object {
-        const val PREFS = "mika_learned"
-    }
 }

@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة zh لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="splash_description">MMLab 出品的 Super Controller：Mika 破墙而出</string>
-    <string name="share_title">分享 Super Controller</string>
-    <string name="share_text">Super Controller：用车载按键、语音或任意遥控器控制你的应用、家居和自动化。</string>
-    <string name="contact_subject">Super Controller 反馈</string>
+    <string name="splash_description">MMLab 出品的 Mecha 0：Mika 破墙而出</string>
+    <string name="share_title">分享 Mecha 0</string>
+    <string name="share_text">Mecha 0：用车载按键、语音或任意遥控器控制你的应用、家居和自动化。</string>
+    <string name="contact_subject">Mecha 0 反馈</string>
     <string name="contact_body_info">应用版本：%1$s\nAndroid：%2$s\n设备：%3$s\n\n</string>
     <string name="no_app_to_open">没有应用能打开此内容。请安装浏览器或邮件应用。</string>
-    <string name="safe_mode_message">Super Controller 意外关闭了两次。本次会话已暂停广告和同步。</string>
+    <string name="safe_mode_message">Mecha 0 意外关闭了两次。本次会话已暂停广告和同步。</string>
     <string name="ad_label">广告</string>
     <string name="update_restart">重启以更新</string>
-    <string name="tab_control">控制</string>
+    <string name="tab_control">控制器</string>
     <string name="tab_automations">自动化</string>
     <string name="tab_store">商店</string>
     <string name="tab_settings">设置</string>
-    <string name="rd_title">准备情况</string>
+    <string name="rd_title">权限</string>
     <string name="rd_ready">所需的一切都已就绪。</string>
     <string name="rd_not_ready">缺少必要项目，请在下方修复。</string>
     <string name="rd_fix">修复</string>
@@ -33,11 +33,10 @@
     <string name="rd_dnd">勿扰模式权限</string>
     <string name="rd_dnd_why">仅用于开启或关闭勿扰模式的操作。</string>
     <string name="rd_mic">Mika 的麦克风</string>
-    <string name="rd_mic_why">仅在你按住 Mika 按钮时使用。语音在手机上识别。</string>
+    <string name="rd_mic_why">仅在你按下说话或呼叫 Mika 时使用。若手机支持你的语言，语音在手机上识别，否则通过手机的语音服务联网识别。</string>
     <string name="rd_lan">本地网络</string>
     <string name="rd_lan_why">用于查找和控制家庭 Wi-Fi 上的设备并向其发送 Webhook。</string>
-    <string name="search_title">搜索</string>
-    <string name="search_hint">搜索页面、设置和自动化</string>
+    <string name="search_hint">搜索或说出指令</string>
     <string name="search_empty">未找到结果。换个词试试。</string>
     <string name="search_new_automation">新建自动化</string>
     <string name="devices_title">我的设备</string>
@@ -50,7 +49,7 @@
     <string name="driving_exit">退出驾驶模式</string>
     <string name="mika_name">Mika</string>
     <string name="head_eye_module_title">头部和眼睛控制</string>
-    <string name="mika_hint">说出或输入你想做的事，例如\"下一个\"或\"开灯\"。</string>
+    <string name="mika_hint">需要什么？</string>
     <string name="mika_type">给 Mika 打字</string>
     <string name="mika_listen">和 Mika 说话</string>
     <string name="mika_not_heard">我没听清。请再试一次或直接输入。</string>
@@ -61,7 +60,7 @@
     <string name="mika_no">否</string>
     <string name="mika_cancelled">已取消。</string>
     <string name="mika_ok">完成。</string>
-    <string name="mika_needs_access">这需要开启应用控制。打开\"准备情况\"进行修复。</string>
+    <string name="mika_needs_access">这需要开启应用控制。打开\"权限\"进行修复。</string>
     <string name="mika_device_failed">设备没有响应。</string>
     <string name="mika_device_on">%1$s 已打开。</string>
     <string name="mika_device_off">%1$s 已关闭。</string>
@@ -97,4 +96,39 @@
         <item quantity="other">今天还剩 %d 个代币</item>
     </plurals>
     <string name="splash_subtitle">超级控制器</string>
+    <string name="splash_tagline">非凡体验。\n轻松触达并掌控你身边的世界。</string>
+    <string name="tab_search">搜索</string>
+    <string name="search_group_screens">页面</string>
+    <string name="search_clear">清除</string>
+    <string name="search_voice">语音搜索</string>
+    <string name="search_listening">正在聆听…</string>
+    <string name="search_recent">最近搜索</string>
+    <string name="search_recent_clear">全部清除</string>
+    <string name="search_try">试试</string>
+    <string name="search_try_1">下一个</string>
+    <string name="search_try_2">余额</string>
+    <string name="search_try_3">手机动作</string>
+    <string name="search_try_4">语言</string>
+    <string name="search_command">Mika 将此理解为指令</string>
+    <string name="search_run">执行</string>
+    <string name="search_set_power">控制（总开关）</string>
+    <string name="search_set_bubble">Mika 悬浮球</string>
+    <string name="search_set_haptics">按键振动</string>
+    <string name="search_set_ui_sounds">按钮音效</string>
+    <string name="search_set_command_sound">执行指令时提示音</string>
+    <string name="search_set_contrast">高对比度</string>
+    <string name="search_set_pro">专业模式</string>
+    <string name="mika_greet_name">%1$s，你好。需要什么？</string>
+    <string name="mika_needs_internet">此手机的语音识别需要联网。请连接网络或直接输入。</string>
+    <string name="mika_no_speech_service">此手机没有可用于你的语言的语音服务。请安装或更新“Google 语音服务”，或直接输入。</string>
+    <string name="mika_mic_needed">我需要麦克风才能听到你。请在权限中允许，或直接输入。</string>
+    <string name="mika_online_notice">此手机未安装你的语言，因此使用手机的在线语音服务。</string>
+    <string name="mika_no_voice">此手机没有你的语言的语音。请在设置的 Mika 中添加。</string>
+    <string name="mika_voice_sample">Mika 已就绪，请下达指令。</string>
+    <string name="mika_keyboard">改为输入</string>
+    <string name="mika_stop">停止聆听</string>
+    <string name="mika_close">关闭 Mika</string>
+    <string name="mika_bubble_open">Mika。双击查看选项</string>
+    <string name="mika_settings">Mika 设置</string>
+    <string name="mika_hide">隐藏，直到我打开应用</string>
 </resources>

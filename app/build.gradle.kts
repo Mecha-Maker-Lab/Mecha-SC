@@ -26,7 +26,6 @@ fun secret(name: String): String? = System.getenv(name)?.takeIf { it.isNotBlank(
 
 // معرّفات AdMob: معرّفات الاختبار الرسمية من Google افتراضيًا حتى توضع المعرّفات الحقيقية في .env
 val admobAppId = secret("OZTOK_ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
-val admobBanner = secret("OZTOK_ADMOB_BANNER_ID") ?: "ca-app-pub-3940256099942544/9214589741"
 val admobInterstitial = secret("OZTOK_ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-3940256099942544/1033173712"
 val admobRewarded = secret("OZTOK_ADMOB_REWARDED_ID") ?: "ca-app-pub-3940256099942544/5224354917"
 
@@ -38,9 +37,8 @@ android {
         applicationId = "com.mmlab.supercontroller"
         // في CI يأتي رقم الإصدار من رقم التشغيل حتى يزيد مع كل رفع إلى Play
         versionCode = System.getenv("OZTOK_VERSION_CODE")?.toIntOrNull() ?: 1
-        versionName = "1.0.0"
+        versionName = "1.1.0"
         manifestPlaceholders["admobAppId"] = admobAppId
-        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBanner\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitial\"")
         buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewarded\"")
         // عنوان خادم Firebase Functions (ليس سرًا)؛ فارغ ⇒ التطبيق يعمل دون خادم بالمنحة المجانية فقط
@@ -145,7 +143,6 @@ dependencies {
     implementation(libs.play.update)
     implementation(libs.oss.licenses)
     implementation(libs.profileinstaller)
-    implementation(libs.compose.material3.navigation.suite)
     implementation(libs.kotlinx.coroutines.play.services)
     // الشراء والخادم في نسخة المتجر فقط؛ نسخة المالك لا تحملها
     "playImplementation"(libs.billing)

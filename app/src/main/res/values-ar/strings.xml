@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="splash_description">Super Controller من MMLab: ميكا يكسر الجدار</string>
-    <string name="share_title">شارك Super Controller</string>
-    <string name="share_text">Super Controller: تحكم في تطبيقاتك وبيتك وأتمتتك بأزرار السيارة أو صوتك أو أي ريموت.</string>
-    <string name="contact_subject">ملاحظات عن Super Controller</string>
+    <string name="splash_description">Mecha 0 من MMLab: ميكا يكسر الجدار</string>
+    <string name="share_title">شارك Mecha 0</string>
+    <string name="share_text">Mecha 0: تحكم في تطبيقاتك وبيتك وأتمتتك بأزرار السيارة أو صوتك أو أي ريموت.</string>
+    <string name="contact_subject">ملاحظات عن Mecha 0</string>
     <string name="contact_body_info">إصدار التطبيق: %1$s
 Android: %2$s
 الجهاز: %3$s
 
 </string>
     <string name="no_app_to_open">لا يوجد تطبيق يفتح هذا. ثبّت متصفحًا أو تطبيق بريد.</string>
-    <string name="safe_mode_message">أُغلق Super Controller فجأة مرتين. أوقفنا الإعلانات والمزامنة في هذه الجلسة.</string>
+    <string name="safe_mode_message">أُغلق Mecha 0 فجأة مرتين. أوقفنا الإعلانات والمزامنة في هذه الجلسة.</string>
     <string name="ad_label">إعلان</string>
     <string name="update_restart">أعد التشغيل للتحديث</string>
-    <string name="tab_control">التحكم</string>
+    <string name="tab_control">المتحكمات</string>
     <string name="tab_automations">الأتمتة</string>
     <string name="tab_store">المتجر</string>
     <string name="tab_settings">الإعدادات</string>
-    <string name="rd_title">الجاهزية</string>
+    <string name="rd_title">الأذونات</string>
     <string name="rd_ready">كل ما يلزم جاهز.</string>
     <string name="rd_not_ready">ينقص شيء مطلوب. أصلحه بالأسفل.</string>
     <string name="rd_fix">أصلحها</string>
@@ -36,11 +36,10 @@ Android: %2$s
     <string name="rd_dnd">الوصول إلى «عدم الإزعاج»</string>
     <string name="rd_dnd_why">فقط لإجراء تشغيل «عدم الإزعاج» أو إيقافه.</string>
     <string name="rd_mic">الميكروفون لميكا</string>
-    <string name="rd_mic_why">فقط أثناء ضغطك زر ميكا. الكلام يُفهم على الهاتف.</string>
+    <string name="rd_mic_why">فقط حين تضغط زر التحدث أو تنادي ميكا. يُفهم كلامك على الهاتف إن كانت لغتك متاحة عليه، وإلا فعبر خدمة الكلام في هاتفك بالإنترنت.</string>
     <string name="rd_lan">الشبكة المحلية</string>
     <string name="rd_lan_why">للعثور على الأجهزة في شبكة بيتك والتحكم فيها وإرسال Webhook إليها.</string>
-    <string name="search_title">بحث</string>
-    <string name="search_hint">ابحث في الشاشات والإعدادات والأتمتة</string>
+    <string name="search_hint">ابحث أو قل أمرًا</string>
     <string name="search_empty">لا نتائج. جرّب كلمة أخرى.</string>
     <string name="search_new_automation">أتمتة جديدة</string>
     <string name="devices_title">أجهزتي</string>
@@ -53,7 +52,7 @@ Android: %2$s
     <string name="driving_exit">اخرج من وضع القيادة</string>
     <string name="mika_name">ميكا</string>
     <string name="head_eye_module_title">التحكم بالرأس والعين</string>
-    <string name="mika_hint">قل أو اكتب ما تريد، مثل «التالي» أو «شغّل النور».</string>
+    <string name="mika_hint">ماذا تحتاج؟</string>
     <string name="mika_type">اكتب لميكا</string>
     <string name="mika_listen">كلّم ميكا</string>
     <string name="mika_not_heard">ما سمعتك زين. جرّب مرة ثانية أو اكتبها.</string>
@@ -64,7 +63,7 @@ Android: %2$s
     <string name="mika_no">لا</string>
     <string name="mika_cancelled">ألغيت.</string>
     <string name="mika_ok">تم.</string>
-    <string name="mika_needs_access">أحتاج تفعيل التحكم في التطبيقات لهذا. افتح «الجاهزية» لإصلاحه.</string>
+    <string name="mika_needs_access">أحتاج تفعيل التحكم في التطبيقات لهذا. افتح «الأذونات» لإصلاحه.</string>
     <string name="mika_device_failed">الجهاز ما رد.</string>
     <string name="mika_device_on">%1$s شغّال.</string>
     <string name="mika_device_off">%1$s مطفأ.</string>
@@ -98,4 +97,39 @@ Android: %2$s
     <string name="sc_automations">الأتمتة</string>
     <plurals name="mika_balance"><item quantity="zero">لا رموز متبقية اليوم</item><item quantity="one">باقي رمز واحد اليوم</item><item quantity="two">باقي رمزان اليوم</item><item quantity="few">باقي %d رموز اليوم</item><item quantity="many">باقي %d رمزًا اليوم</item><item quantity="other">باقي %d رمز اليوم</item></plurals>
     <string name="splash_subtitle">المتحكم الخارق</string>
+    <string name="splash_tagline">تجربة استثنائية.\nوسهولة الوصول والتحكم في العالم من حولك.</string>
+    <string name="tab_search">البحث</string>
+    <string name="search_group_screens">الشاشات</string>
+    <string name="search_clear">مسح</string>
+    <string name="search_voice">ابحث بصوتك</string>
+    <string name="search_listening">أسمعك…</string>
+    <string name="search_recent">آخر ما بحثت عنه</string>
+    <string name="search_recent_clear">امسح الكل</string>
+    <string name="search_try">جرّب</string>
+    <string name="search_try_1">التالي</string>
+    <string name="search_try_2">كم رصيدي</string>
+    <string name="search_try_3">حركات الهاتف</string>
+    <string name="search_try_4">اللغة</string>
+    <string name="search_command">ميكا يفهم هذا أمرًا</string>
+    <string name="search_run">نفّذ</string>
+    <string name="search_set_power">التحكم (المفتاح الرئيسي)</string>
+    <string name="search_set_bubble">فقاعة ميكا</string>
+    <string name="search_set_haptics">الاهتزاز عند الضغط</string>
+    <string name="search_set_ui_sounds">أصوات الأزرار</string>
+    <string name="search_set_command_sound">صوت عند تنفيذ أمر</string>
+    <string name="search_set_contrast">تباين عالٍ</string>
+    <string name="search_set_pro">وضع المحترف</string>
+    <string name="mika_greet_name">مرحبًا %1$s، ماذا تحتاج؟</string>
+    <string name="mika_needs_internet">فهم الكلام على هذا الهاتف يحتاج إنترنت. اتصل، أو اكتب طلبك.</string>
+    <string name="mika_no_speech_service">لا توجد في هذا الهاتف خدمة كلام تعمل بلغتك. ثبّت أو حدّث تطبيق «خدمات الكلام من Google»، أو اكتب طلبك.</string>
+    <string name="mika_mic_needed">أحتاج الميكروفون كي أسمعك. اسمح به من الأذونات، أو اكتب.</string>
+    <string name="mika_online_notice">لغتك غير منزّلة على هذا الهاتف، لذلك نستخدم خدمة الكلام في هاتفك عبر الإنترنت.</string>
+    <string name="mika_no_voice">لا يوجد في هذا الهاتف صوت بلغتك. أضف صوتًا من الإعدادات، ثم ميكا والصوت.</string>
+    <string name="mika_voice_sample">ميكا جاهز. أعطني الأمر.</string>
+    <string name="mika_keyboard">اكتب بدل الكلام</string>
+    <string name="mika_stop">أوقف الاستماع</string>
+    <string name="mika_close">أغلق ميكا</string>
+    <string name="mika_bubble_open">ميكا. انقر مرتين للخيارات</string>
+    <string name="mika_settings">إعدادات ميكا</string>
+    <string name="mika_hide">إلغاء: أخفه حتى أفتح التطبيق</string>
 </resources>

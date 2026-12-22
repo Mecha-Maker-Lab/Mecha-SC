@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ترجمة es لـ values/strings.xml بالمفاتيح نفسها -->
 <resources>
-    <string name="splash_description">Super Controller de MMLab: Mika atraviesa la pared</string>
-    <string name="share_title">Compartir Super Controller</string>
-    <string name="share_text">Super Controller: controla tus apps, tu casa y tus automatizaciones con los botones del coche, tu voz o cualquier mando.</string>
-    <string name="contact_subject">Comentarios sobre Super Controller</string>
+    <string name="splash_description">Mecha 0 de MMLab: Mika atraviesa la pared</string>
+    <string name="share_title">Compartir Mecha 0</string>
+    <string name="share_text">Mecha 0: controla tus apps, tu casa y tus automatizaciones con los botones del coche, tu voz o cualquier mando.</string>
+    <string name="contact_subject">Comentarios sobre Mecha 0</string>
     <string name="contact_body_info">Versión de la app: %1$s\nAndroid: %2$s\nDispositivo: %3$s\n\n</string>
     <string name="no_app_to_open">Ninguna app puede abrir esto. Instala un navegador o una app de correo.</string>
-    <string name="safe_mode_message">Super Controller se cerró de forma inesperada dos veces. Los anuncios y la sincronización están en pausa en esta sesión.</string>
+    <string name="safe_mode_message">Mecha 0 se cerró de forma inesperada dos veces. Los anuncios y la sincronización están en pausa en esta sesión.</string>
     <string name="ad_label">Anuncio</string>
     <string name="update_restart">Reiniciar para actualizar</string>
-    <string name="tab_control">Control</string>
+    <string name="tab_control">Controles</string>
     <string name="tab_automations">Automatizaciones</string>
     <string name="tab_store">Tienda</string>
     <string name="tab_settings">Ajustes</string>
-    <string name="rd_title">Preparación</string>
+    <string name="rd_title">Permisos</string>
     <string name="rd_ready">Todo lo necesario está listo.</string>
     <string name="rd_not_ready">Falta algo necesario. Arréglalo abajo.</string>
     <string name="rd_fix">Arreglar</string>
@@ -33,11 +33,10 @@
     <string name="rd_dnd">Acceso a No molestar</string>
     <string name="rd_dnd_why">Solo para la acción que activa o desactiva No molestar.</string>
     <string name="rd_mic">Micrófono para Mika</string>
-    <string name="rd_mic_why">Solo mientras pulsas el botón de Mika. La voz se reconoce en el teléfono.</string>
+    <string name="rd_mic_why">Solo cuando pulsas hablar o llamas a Mika. La voz se reconoce en el teléfono si tu idioma está disponible; si no, con el servicio de voz del teléfono por internet.</string>
     <string name="rd_lan">Red local</string>
     <string name="rd_lan_why">Para encontrar y controlar dispositivos en tu Wi-Fi y enviarles webhooks.</string>
-    <string name="search_title">Buscar</string>
-    <string name="search_hint">Buscar pantallas, ajustes y automatizaciones</string>
+    <string name="search_hint">Busca o di una orden</string>
     <string name="search_empty">No se encontró nada. Prueba otra palabra.</string>
     <string name="search_new_automation">Nueva automatización</string>
     <string name="devices_title">Mis dispositivos</string>
@@ -50,7 +49,7 @@
     <string name="driving_exit">Salir del modo conducción</string>
     <string name="mika_name">Mika</string>
     <string name="head_eye_module_title">Control con cabeza y ojos</string>
-    <string name="mika_hint">Di o escribe lo que quieras, como «siguiente» o «enciende la luz».</string>
+    <string name="mika_hint">¿Qué necesitas?</string>
     <string name="mika_type">Escribir a Mika</string>
     <string name="mika_listen">Hablar con Mika</string>
     <string name="mika_not_heard">No te he entendido. Inténtalo de nuevo o escríbelo.</string>
@@ -61,7 +60,7 @@
     <string name="mika_no">No</string>
     <string name="mika_cancelled">Cancelado.</string>
     <string name="mika_ok">Hecho.</string>
-    <string name="mika_needs_access">Para eso necesito el control de apps activado. Abre Preparación para arreglarlo.</string>
+    <string name="mika_needs_access">Para eso necesito el control de apps activado. Abre Permisos para arreglarlo.</string>
     <string name="mika_device_failed">El dispositivo no respondió.</string>
     <string name="mika_device_on">%1$s está encendido.</string>
     <string name="mika_device_off">%1$s está apagado.</string>
@@ -99,4 +98,39 @@
         <item quantity="other">Te quedan %d fichas hoy</item>
     </plurals>
     <string name="splash_subtitle">El Súper Controlador</string>
+    <string name="splash_tagline">Una experiencia excepcional.\nAcceso y control fáciles del mundo que te rodea.</string>
+    <string name="tab_search">Buscar</string>
+    <string name="search_group_screens">Pantallas</string>
+    <string name="search_clear">Borrar</string>
+    <string name="search_voice">Buscar por voz</string>
+    <string name="search_listening">Escuchando…</string>
+    <string name="search_recent">Recientes</string>
+    <string name="search_recent_clear">Borrar todo</string>
+    <string name="search_try">Prueba</string>
+    <string name="search_try_1">Siguiente</string>
+    <string name="search_try_2">Mi saldo</string>
+    <string name="search_try_3">Movimientos del teléfono</string>
+    <string name="search_try_4">Idioma</string>
+    <string name="search_command">Mika lo entiende como una orden</string>
+    <string name="search_run">Ejecutar</string>
+    <string name="search_set_power">Control (interruptor principal)</string>
+    <string name="search_set_bubble">Burbuja de Mika</string>
+    <string name="search_set_haptics">Vibración al pulsar</string>
+    <string name="search_set_ui_sounds">Sonidos de botones</string>
+    <string name="search_set_command_sound">Sonido al ejecutar una orden</string>
+    <string name="search_set_contrast">Alto contraste</string>
+    <string name="search_set_pro">Modo pro</string>
+    <string name="mika_greet_name">Hola, %1$s. ¿Qué necesitas?</string>
+    <string name="mika_needs_internet">El reconocimiento de voz necesita internet en este teléfono. Conéctate o escríbelo.</string>
+    <string name="mika_no_speech_service">No hay un servicio de voz que funcione en tu idioma. Instala o actualiza «Servicios de voz de Google», o escríbelo.</string>
+    <string name="mika_mic_needed">Necesito el micrófono para oírte. Permítelo en Permisos o escribe.</string>
+    <string name="mika_online_notice">Tu idioma no está instalado en este teléfono; se usa su servicio de voz en línea.</string>
+    <string name="mika_no_voice">Este teléfono no tiene voz en tu idioma. Añade una en Ajustes, Mika.</string>
+    <string name="mika_voice_sample">Mika está listo. Da la orden.</string>
+    <string name="mika_keyboard">Escribir</string>
+    <string name="mika_stop">Dejar de escuchar</string>
+    <string name="mika_close">Cerrar Mika</string>
+    <string name="mika_bubble_open">Mika. Toca dos veces para ver opciones</string>
+    <string name="mika_settings">Ajustes de Mika</string>
+    <string name="mika_hide">Ocultar hasta que abra la app</string>
 </resources>
