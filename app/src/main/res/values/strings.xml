@@ -1,17 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">OzTok</string>
-    <string name="splash_description">OzTok by MMLab</string>
-    <string name="welcome_title">Hi, I am Oz</string>
-    <string name="welcome_subtitle">Your car buttons will scroll TikTok for you. Eyes on the road.</string>
-    <string name="welcome_skip">Skip</string>
-    <string name="oz_description">Oz the robot waving with a media remote</string>
-    <string name="share_title">Share OzTok</string>
-    <string name="share_text">OzTok lets the buttons in your car scroll TikTok: next, previous and pause.</string>
-    <string name="contact_subject">OzTok feedback</string>
-    <string name="contact_body_info">App version: %1$s\nAndroid: %2$s\nDevice: %3$s\n\n</string>
+    <string name="app_name" translatable="false">Mecha SM</string>
+    <string name="splash_description">Mecha SM by MMLab: Mika breaks through the wall</string>
+    <string name="share_title">Share Mecha SM</string>
+    <string name="share_text">Mecha SM: control TikTok, Instagram, YouTube and more with your volume buttons, headphones or voice.</string>
+    <string name="contact_subject">Mecha SM feedback</string>
+    <string name="contact_body_info">App version: %1$s
+Android: %2$s
+Device: %3$s
+
+</string>
     <string name="no_app_to_open">No app can open this. Install a browser or an email app.</string>
-    <string name="safe_mode_message">OzTok closed unexpectedly twice. Ads and sync are paused for this session.</string>
-    <string name="ad_label">Ad</string>
-    <string name="update_restart">Restart</string>
+    <string name="safe_mode_message">Mecha SM closed unexpectedly twice. Ads are paused for this session.</string>
+    <string name="update_restart">Restart to update</string>
+    <string name="tab_settings">Settings</string>
+    <string name="rd_title">Permissions</string>
+    <string name="rd_ready">Everything needed is ready.</string>
+    <string name="rd_not_ready">Something needed is missing. Fix it below.</string>
+    <string name="rd_fix">Allow</string>
+    <string name="rd_access">Control inside apps</string>
+    <string name="rd_access_why">Required. It lets Mecha SM swipe and like for you in the supported apps. In the list, choose Mecha SM and turn it on.</string>
+    <string name="rd_battery">Run in the background</string>
+    <string name="rd_battery_why">Recommended. Some phones stop the app to save battery, and the buttons stop working.</string>
+    <string name="rd_mic">Microphone</string>
+    <string name="rd_mic_why">Only for voice commands. Sound is analyzed on your phone and is never saved or sent.</string>
+    <!-- اسم التطبيق بلغة المستخدم تحت العنوان اللاتيني؛ بالإنجليزية مطابق للعنوان فلا يظهر مرتين -->
+    <string name="splash_subtitle">Control your apps faster</string>
+    <string name="splash_tagline">An exceptional experience.\nEasy access and control of the world around you.</string>
+    <string name="tab_home">Home</string>
 </resources>

@@ -15,23 +15,23 @@ dependencies {
 gradlePlugin {
     plugins {
         register("androidApplication") {
-            id = "oztok.android.application"
+            id = "mechasm.android.application"
             implementationClass = "AndroidApplicationConventionPlugin"
         }
         register("androidLibrary") {
-            id = "oztok.android.library"
+            id = "mechasm.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
         register("androidCompose") {
-            id = "oztok.android.compose"
+            id = "mechasm.android.compose"
             implementationClass = "AndroidComposeConventionPlugin"
         }
         register("jvmLibrary") {
-            id = "oztok.jvm.library"
+            id = "mechasm.jvm.library"
             implementationClass = "JvmLibraryConventionPlugin"
         }
         register("hilt") {
-            id = "oztok.hilt"
+            id = "mechasm.hilt"
             implementationClass = "HiltConventionPlugin"
         }
     }

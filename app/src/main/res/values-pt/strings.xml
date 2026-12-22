@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة pt لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="splash_description">Mecha SM da MMLab: Mika atravessa a parede</string>
+    <string name="share_title">Compartilhar o Mecha SM</string>
+    <string name="share_text">Mecha SM: controle TikTok, Instagram, YouTube e mais com os botões de volume, o fone ou a voz.</string>
+    <string name="contact_subject">Comentários sobre o Mecha SM</string>
+    <string name="contact_body_info">Versão do app: %1$s\nAndroid: %2$s\nDispositivo: %3$s\n\n</string>
+    <string name="no_app_to_open">Nenhum app consegue abrir isto. Instale um navegador ou um app de e-mail.</string>
+    <string name="safe_mode_message">O Mecha SM fechou inesperadamente duas vezes. Os anúncios estão pausados nesta sessão.</string>
+    <string name="update_restart">Reiniciar para atualizar</string>
+    <string name="tab_settings">Configurações</string>
+    <string name="rd_title">Permissões</string>
+    <string name="rd_ready">Tudo o que é necessário está pronto.</string>
+    <string name="rd_not_ready">Falta algo necessário. Corrija abaixo.</string>
+    <string name="rd_fix">Permitir</string>
+    <string name="rd_access">Controle dentro dos apps</string>
+    <string name="rd_access_why">Obrigatório. Permite que o Mecha SM deslize e curta por você nos apps compatíveis. Na lista, escolha Mecha SM e ative.</string>
+    <string name="rd_battery">Funcionar em segundo plano</string>
+    <string name="rd_battery_why">Recomendado. Alguns telefones param o app para economizar bateria e os botões deixam de funcionar.</string>
+    <string name="rd_mic">Microfone</string>
+    <string name="rd_mic_why">Só para comandos de voz. O som é analisado no telefone e nunca é salvo nem enviado.</string>
+    <string name="splash_subtitle">Controle seus apps mais rápido</string>
+    <string name="splash_tagline">Uma experiência excepcional.\nAcesso e controle fáceis do mundo ao seu redor.</string>
+    <string name="tab_home">Início</string>
+</resources>

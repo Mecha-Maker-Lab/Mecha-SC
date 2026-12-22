@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة tr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="home_access_off">Kontrolün çalışması için bir izin eksik.</string>
+    <string name="home_fix">İzin ver</string>
+    <string name="home_balance">Kalan komut: %1$d</string>
+    <string name="home_power">Kontrol</string>
+    <string name="home_power_on">Kontrol açık</string>
+    <string name="home_power_off">Kontrol kapalı</string>
+    <string name="home_apps">Bir uygulama seçin</string>
+    <string name="home_start">Başlat</string>
+    <string name="home_install">Yükle</string>
+    <string name="home_place_videos">Videolar</string>
+    <string name="home_place_posts">Gönderiler</string>
+    <string name="home_how">Nasıl kontrol edilir</string>
+    <string name="home_change">Kontrol yöntemini değiştir</string>
+    <string name="home_no_method">Açık bir kontrol yöntemi yok.</string>
+    <string name="home_balance_title">Bakiyeniz</string>
+    <string name="home_balance_help">Her komut bir hak kullanır. Sıfırda kısa bir reklam %1$d hak daha verir.</string>
+    <string name="home_ad_more">Reklam izle: +%1$d</string>
+    <string name="home_ad_loading">Reklam yükleniyor…</string>
+    <string name="home_ad_earned">%1$d komut eklendi.</string>
+    <string name="home_ad_skipped">Reklam erken kapatıldı, bir şey eklenmedi.</string>
+    <string name="home_ad_unavailable">Şu anda reklam yok. Daha sonra tekrar deneyin.</string>
+</resources>

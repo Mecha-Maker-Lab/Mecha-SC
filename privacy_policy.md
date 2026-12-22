@@ -1,77 +1,84 @@
-# سياسة الخصوصية — OzTok
+# سياسة الخصوصية — Mecha SM
 
-آخر تحديث: 18 ديسمبر 2026 · الناشر: MMLab (Mecha Maker Lab) · التواصل: CONTACT_EMAIL
+آخر تحديث: 22 ديسمبر 2026 · الناشر: MMLab (Mecha Maker Lab) · التواصل: osam4hyazea@gmail.com
 
 ## ما الذي يفعله التطبيق
-OzTok يحوّل أزرار الوسائط في سيارتك (عبر البلوتوث) إلى تمرير ولمس داخل TikTok فقط.
+Mecha SM يتيح لك التحكم في تطبيقات السوشال ميديا (TikTok وInstagram وYouTube وX وFacebook وSnapchat وThreads) بأزرار الصوت، أو سماعة أو ريموت Bluetooth، أو التمرير التلقائي، أو كلمات تسجّلها بصوتك. لا يحتاج حسابًا، وليس لنا خادم يستقبل بياناتك. التطبيق للبالغين (18+).
 
-## البيانات التي نعالجها
-| البيانات | لماذا | أين تُحفظ |
+## ما يبقى على هاتفك فقط
+| البيانات | لماذا |
+|---|---|
+| الإعدادات وأعمال الأزرار ورصيد الأوامر | تشغيل التطبيق وتذكّر اختياراتك. قد تدخل النسخ الاحتياطي لهاتفك في حساب Google الخاص بك إن كان مفعّلًا |
+| الميكروفون للأوامر الصوتية (متوقف حتى تفعّله) | يعمل عند تسجيل كلماتك، وعند الاستماع لها وتطبيق مدعوم مفتوح أمامك أو في منطقة التجربة. يُحلَّل الصوت على الهاتف ولا يُحفظ ولا يُرسل؛ تبقى بصمة صغيرة لكل كلمة على الهاتف خارج النسخ الاحتياطي |
+| سجل الأعطال المحلي (اسم الخطأ وسطور الشيفرة فقط) | إصلاح الأعطال؛ لا يُرسل إلا إن أرفقته بنفسك في رسالة بريد |
+
+## ما يصل إلى خدمات Google
+| البيانات | لماذا | أين |
 |---|---|---|
-| عدّاد التمريرات حتى الفاصل الإعلاني التالي | معرفة موعد الإعلان (كل 50 ثم 30 تمريرة بالتناوب) | على هاتفك فقط |
-| اسم سيارة البلوتوث وعنوانها | تشغيل الخدمة مع سيارتك فقط | على هاتفك فقط |
-| الإعدادات (المظهر، عكس الأزرار…) | تذكّر تفضيلاتك | على هاتفك فقط |
-| سجل الأعطال (اسم الخطأ وسطور الشيفرة فقط، دون رسائل أو محتوى) | إصلاح الأعطال | على هاتفك، ولا يُرسل إلا إن أرفقته بنفسك في رسالة بريد |
-| تقارير الأعطال التلقائية (نوع الخطأ، سطور الشيفرة، طراز الجهاز وإصدار النظام) | إصلاح الأعطال | Google Firebase Crashlytics |
-| أسماء الشاشات التي تفتحها داخل التطبيق ومعرّف تثبيت عشوائي | معرفة الشاشات المستخدمة وتحسينها | Google Firebase Analytics |
+| معرّف الإعلانات وبيانات الجهاز والموقع التقريبي من عنوان الإنترنت | عرض الإعلانات | Google AdMob |
+| تقارير الأعطال (نوع الخطأ، سطور الشيفرة، طراز الجهاز وإصدار النظام) | إصلاح الأعطال | Firebase Crashlytics (يمكن إيقافها من الإعدادات) |
+| أسماء شاشات التطبيق التي فُتحت، دون أي محتوى | تحسين التطبيق | Firebase Analytics (يمكن إيقافها من الإعدادات) |
 
 ## خدمة إمكانية الوصول
-يستخدم OzTok واجهة AccessibilityService لغرض واحد: تنفيذ إيماءة تمرير أو لمسة داخل TikTok عند ضغطك زرًا في السيارة، ومعرفة إن كان TikTok هو التطبيق الظاهر. **لا يقرأ محتوى الشاشة، ولا يجمع النصوص، ولا يحفظ أو يرسل أي بيانات من هذه الخدمة**، ولا يتصرف في أي تطبيق آخر.
+نستخدم واجهة AccessibilityService لأربعة أشياء فقط: معرفة **اسم** التطبيق الظاهر كي نعمل داخل التطبيقات المدعومة وحدها، وتنفيذ السحب أو اللمس الذي طلبته، وإيجاد زر الإعجاب في X بمعرّفه البرمجي لضغطه، واستقبال ضغطات أزرار الصوت وBluetooth التي فعّلتها. **لا نقرأ النصوص ولا المحتوى ولا ما تكتبه، ولا نحفظ أو نرسل أي بيانات من هذه الخدمة.**
 
 ## الإعلانات
-التطبيق مجاني بالكامل ويعتمد على إعلانات Google AdMob: شريط في الشاشة الرئيسية، وإعلان عند فتح التطبيق، و**فاصل إعلاني إجباري** بعد كل 50 تمريرة ثم 30 ثم 50 وهكذا (لا إعلانات في أول جلسة). عند حلول الفاصل يتوقف التمرير وتُفتح شاشة OzTok، وتضغط بنفسك لعرض الإعلان ثم تعود إلى TikTok؛ **لا نعرض أي إعلان فوق TikTok**، وإن تعذّر تحميل الإعلان تكمل بدونه. قد تجمع AdMob معرّفات الجهاز وبيانات تقريبية وفق [سياسة Google](https://policies.google.com/technologies/ads)، ونطلب موافقتك أولًا حيث يلزم القانون (UMP). يمكنك تغيير خيارات الخصوصية الإعلانية من الإعدادات. لا نستخدم معرّف الإعلانات (AD_ID).
+التطبيق مجاني ويعتمد على إعلانات Google AdMob: عند انتهاء رصيد الأوامر يظهر إعلان داخل شاشة Mecha SM وحدها ثم تعود إلى تطبيقك، ويمكنك مشاهدة إعلانات إضافية باختيارك لزيادة الرصيد. لا نعرض إعلانًا فوق تطبيق آخر. قد تستخدم AdMob معرّف الإعلانات وبيانات الجهاز وفق [سياسة Google](https://policies.google.com/technologies/ads). نطلب موافقتك أولًا حيث يلزم القانون (UMP)، ويمكنك تغيير خيارات الخصوصية الإعلانية من الإعدادات.
 
-## لا حسابات ولا مشتريات
-لا يوجد تسجيل دخول ولا اشتراكات ولا مشتريات داخل التطبيق، ولا نحفظ أي بيانات عنك على خوادمنا.
+## المشتريات
+لا توجد مشتريات ولا اشتراكات في التطبيق.
 
 ## ما لا نفعله
-لا نبيع بياناتك، ولا نجمع الموقع أو جهات الاتصال أو الصور أو الميكروفون، ولا نربط بيانات التحليلات بهويتك أو نستخدمها للإعلانات.
+لا نبيع بياناتك، ولا نجمع جهات الاتصال أو الصور أو الرسائل أو حساباتك في تطبيقات السوشال ميديا، ولا نسجّل الصوت، ولا نربط بيانات التحليلات بهويتك.
 
 ## الأمان والاحتفاظ والحذف
-كل الاتصالات مشفّرة (HTTPS). تحتفظ Google ببيانات Crashlytics وAnalytics وفق مدد الاحتفاظ الافتراضية لـ Firebase. لحذف بياناتك من هاتفك: الإعدادات ← «مسح البيانات» أو أزل التطبيق. ولطلب حذف بيانات Crashlytics/Analytics المرتبطة بجهازك راسلنا على CONTACT_EMAIL وننفّذ الطلب خلال 30 يومًا.
+كل الاتصالات بالإنترنت مشفّرة (HTTPS). لحذف بياناتك من الهاتف: الإعدادات ← الخصوصية ← «امسح بياناتي»، أو أزل التطبيق. لحذف بيانات Crashlytics أو Analytics المرتبطة بتثبيتك راسلنا على osam4hyazea@gmail.com وننفّذ الطلب خلال 30 يومًا.
 
 ## الأطفال
-التطبيق موجّه للبالغين (18+) ولا يستهدف الأطفال.
+التطبيق للبالغين (18+) ولا يستهدف الأطفال.
 
 ## التغييرات
 سننشر أي تعديل على هذه الصفحة مع تاريخ التحديث.
 
 ---
+# Privacy Policy — Mecha SM
 
-# Privacy Policy — OzTok
-
-Last updated: December 18, 2026 · Publisher: MMLab (Mecha Maker Lab) · Contact: CONTACT_EMAIL
+Last updated: December 22, 2026 · Publisher: MMLab (Mecha Maker Lab) · Contact: osam4hyazea@gmail.com
 
 ## What the app does
-OzTok turns your car's Bluetooth media buttons into swipes and taps inside TikTok only.
+Mecha SM lets you control social media apps (TikTok, Instagram, YouTube, X, Facebook, Snapchat and Threads) with your volume buttons, Bluetooth headphones or a remote, auto-scroll, or words you record in your own voice. It needs no account, and we run no server that receives your data. The app is for adults (18+).
 
-## Data we process
-| Data | Why | Where it is stored |
+## What stays on your phone only
+| Data | Why |
+|---|---|
+| Settings, button actions and your command balance | To run the app and remember your choices. They may be included in your phone's own backup to your Google account if you use it |
+| The microphone for voice commands (off until you turn it on) | Used while you record your words, and to listen for them while a supported app is open in front of you or in the try area. Sound is analyzed on the phone and never saved or sent; a small pattern for each word stays on the phone, outside backups |
+| The local crash log (error name and code lines only) | To fix crashes; sent only if you attach it to an email yourself |
+
+## What reaches Google's services
+| Data | Why | Where |
 |---|---|---|
-| Scroll counter until the next ad break | Know when the next ad is due (every 50 then 30 scrolls, alternating) | On your phone only |
-| Your car's Bluetooth name and address | Run only with your car | On your phone only |
-| Settings (theme, reversed buttons…) | Remember your preferences | On your phone only |
-| Crash log (error class and code lines only, no messages or content) | Fix crashes | On your phone; sent only if you attach it to an email yourself |
-| Automatic crash reports (error type, code lines, device model and OS version) | Fix crashes | Google Firebase Crashlytics |
-| Names of the screens you open in the app and a random installation ID | Learn which screens are used and improve them | Google Firebase Analytics |
+| Advertising ID, device data and approximate location from your internet address | To show ads | Google AdMob |
+| Crash reports (error type, code lines, device model and OS version) | To fix crashes | Firebase Crashlytics (can be turned off in Settings) |
+| Names of the app screens opened, never content | To improve the app | Firebase Analytics (can be turned off in Settings) |
 
 ## Accessibility service
-OzTok uses the AccessibilityService API for one purpose: to perform a swipe or tap inside TikTok when you press a car button, and to know whether TikTok is the app in front. **It does not read screen content, does not collect text, and does not store or send any data from this service**, and it never acts in any other app.
+We use the AccessibilityService API for four things only: to know the **name** of the app in front so we act only inside supported apps, to perform the swipe or tap you asked for, to find the like button in X by its technical ID and press it, and to receive presses of the volume and Bluetooth buttons you turned on. **We do not read text, content or what you type, and we do not store or send any data from this service.**
 
 ## Ads
-The app is completely free and funded by Google AdMob ads: a banner on the home screen, an ad on app open, and a **mandatory ad break** after every 50 scrolls, then 30, then 50 and so on (no ads in your first session). When a break is due, scrolling stops and an OzTok screen opens; you tap to show the ad yourself and then return to TikTok. **We never show an ad over TikTok**, and if the ad cannot load you continue without it. AdMob may collect device identifiers and approximate data under [Google's policy](https://policies.google.com/technologies/ads); we ask for your consent first where the law requires (UMP). You can change ad privacy choices in Settings. We do not use the advertising ID (AD_ID).
+The app is free and funded by Google AdMob ads: when your command balance runs out, an ad is shown only inside Mecha SM's own screen before you return to your app, and you can choose to watch extra ads to add to your balance. We never show an ad over another app. AdMob may use the advertising ID and device data under [Google's policy](https://policies.google.com/technologies/ads). We ask for your consent first where the law requires it (UMP), and you can change ad privacy choices in Settings.
 
-## No accounts, no purchases
-There is no sign-in, no subscription and no in-app purchase, and we keep no data about you on our own servers.
+## Purchases
+The app has no purchases or subscriptions.
 
-## What we do not do
-We do not sell your data, and we do not collect location, contacts, photos or the microphone. We do not link analytics to your identity or use it for advertising.
+## What we don't do
+We do not sell your data, collect contacts, photos, messages or your social media accounts, record audio, or link analytics to your identity.
 
 ## Security, retention and deletion
-All traffic is encrypted (HTTPS). Google keeps Crashlytics and Analytics data under Firebase's default retention periods. To delete data on your phone: Settings → "Clear data", or uninstall the app. To request deletion of Crashlytics/Analytics data tied to your device, email CONTACT_EMAIL and we handle it within 30 days.
+All internet connections are encrypted (HTTPS). To delete your data from the phone: Settings → Privacy → "Clear my data", or uninstall the app. To delete Crashlytics or Analytics data tied to your install, email osam4hyazea@gmail.com and we will act within 30 days.
 
 ## Children
 The app is for adults (18+) and is not directed at children.
 
 ## Changes
-Any change will be posted on this page with the update date.
+We will post any change on this page with the update date.

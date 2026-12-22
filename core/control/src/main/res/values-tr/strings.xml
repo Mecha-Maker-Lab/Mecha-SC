@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة tr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="accessibility_label">Mecha SM</string>
+    <string name="accessibility_summary">TikTok, Instagram, YouTube ve desteklenen diğer uygulamaları ses tuşları, kulaklık, sesiniz veya otomatik kaydırma ile kontrol eder.</string>
+    <string name="accessibility_description">Mecha SM bu hizmeti yalnızca şunlar için kullanır: (1) yalnızca desteklenen uygulamalarda çalışmak için ekrandaki uygulamayı bilmek, (2) ayarladığınız bir kontrolü kullandığınızda sizin yerinize kaydırmak, dokunmak veya beğen düğmesine basmak ve (3) açtığınız ses ve Bluetooth tuşlarının basışlarını yalnızca desteklenen bir uygulama açıkken almak. Ekranınızdaki hiçbir metni veya içeriği okumaz, saklamaz veya göndermez; yazdıklarınızı kaydetmez.</string>
+    <string name="session_channel_name">Kontrol</string>
+    <string name="session_notification_title">Mecha SM hazır</string>
+    <string name="session_notification_text">Desteklenen bir uygulama açıkken kontrol etkindir.</string>
+    <string name="session_title_plain">Mecha SM</string>
+    <string name="session_title_balance">Mecha SM · kalan komut: %1$s</string>
+    <string name="c_next">Sonraki</string>
+    <string name="c_previous">Önceki</string>
+    <string name="c_like">Beğen</string>
+    <string name="c_save">Kaydet</string>
+    <string name="c_comments">Yorumları aç</string>
+    <string name="c_share">Paylaş</string>
+    <string name="c_play_pause">Oynat / duraklat</string>
+    <string name="c_seek_forward">10 sn ileri</string>
+    <string name="c_seek_back">10 sn geri</string>
+    <string name="p_single">Basma</string>
+    <string name="p_double">Çift basma</string>
+    <string name="p_triple">Üçlü basma</string>
+    <string name="p_long">Uzun basma</string>
+    <string name="m_volume">Ses düğmeleri</string>
+    <string name="m_auto_scroll">Otomatik kaydırma</string>
+    <string name="m_bluetooth">Bluetooth kulaklık ve kumandalar</string>
+    <string name="m_voice">Sesiniz</string>
+    <string name="mh_volume">Telefonun yanındaki tuşlara basın.</string>
+    <string name="mh_bluetooth">Kulaklık, araba tuşları veya küçük bir kumanda.</string>
+    <string name="mh_auto_scroll">Videolar siz dokunmadan kendi kendine ilerler.</string>
+    <string name="mh_voice">Seçtiğiniz bir kelimeyi söyleyin, yapılsın.</string>
+    <string name="c_none">Hiçbiri</string>
+    <string name="k_volume_up">Ses açma</string>
+    <string name="k_volume_down">Ses kısma</string>
+    <string name="k_next">İleri tuşu</string>
+    <string name="k_previous">Geri tuşu</string>
+    <string name="k_play">Oynat tuşu</string>
+    <string name="try_feed">Deneme videosu %1$d</string>
+    <string name="try_volume">Şimdi bir ses tuşuna basın. Bir basış sonraki videoya geçer.</string>
+    <string name="try_bluetooth">Şimdi kulaklık veya kumandada oynat ya da ileri tuşuna basın.</string>
+    <string name="try_auto_scroll">Sadece izleyin, video kendi kendine ilerler.</string>
+    <string name="try_voice">Kaydettiğiniz kelimelerden birini söyleyin.</string>
+</resources>

@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_title">OzTok</string>
-    <string name="home_settings">Settings</string>
-    <string name="home_switch">OzTok is on</string>
-    <string name="home_switch_sub_on">Car buttons control TikTok when it is open.</string>
-    <string name="home_switch_sub_off">Car buttons work as usual.</string>
-    <plurals name="home_until_ad">
-        <item quantity="one">Next ad in %d scroll</item>
-        <item quantity="other">Next ad in %d scrolls</item>
-    </plurals>
-    <string name="home_ads">Ads</string>
-    <string name="home_ads_rule">A short ad after 50 scrolls, then after 30, alternating. Play and pause don\'t count.</string>
-    <string name="home_ads_first_session">No ads during your first session.</string>
-    <string name="home_access_off">Car control is off. Turn on the OzTok Accessibility service.</string>
-    <string name="home_access_fix">Open settings</string>
-    <string name="home_car">Car: %1$s</string>
-    <string name="home_car_connected">Connected</string>
-    <string name="home_car_disconnected">Not connected</string>
+    <string name="home_access_off">One permission is missing before control can work.</string>
+    <string name="home_fix">Allow it</string>
+    <string name="home_balance">Commands left: %1$d</string>
+    <string name="home_power">Control</string>
+    <string name="home_power_on">Control is on</string>
+    <string name="home_power_off">Control is off</string>
+    <string name="home_apps">Choose an app</string>
+    <string name="home_start">Start</string>
+    <string name="home_install">Install</string>
+    <string name="home_place_videos">Videos</string>
+    <string name="home_place_posts">Posts</string>
+    <string name="home_how">How to control</string>
+    <string name="home_change">Change the control method</string>
+    <string name="home_no_method">No control method is on.</string>
+    <string name="home_balance_title">Your balance</string>
+    <string name="home_balance_help">Each command uses one. At zero, a short ad gives you %1$d again.</string>
+    <string name="home_ad_more">Watch an ad: +%1$d</string>
+    <string name="home_ad_loading">Loading the ad…</string>
+    <string name="home_ad_earned">Added %1$d commands.</string>
+    <string name="home_ad_skipped">The ad was closed early, so nothing was added.</string>
+    <string name="home_ad_unavailable">No ad is available right now. Try again later.</string>
 </resources>

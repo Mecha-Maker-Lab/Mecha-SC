@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- السمة الأساسية: بلا شريط إجراءات، والألوان الفعلية تأتي من Compose -->
-    <style name="Theme.OzTok" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.MechaSm" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/oz_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <!-- شاشة البداية من النظام: لون الخلفية ورمز التطبيق، ثم تكمل الحركة في Compose -->
-    <style name="Theme.OzTok.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.MechaSm.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/oz_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.OzTok</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.MechaSm</item>
     </style>
 </resources>

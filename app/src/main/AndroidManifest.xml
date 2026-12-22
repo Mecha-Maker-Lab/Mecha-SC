@@ -4,9 +4,9 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- لا نستخدم معرّف الإعلانات ولا واجهات Privacy Sandbox -->
-    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
-    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
+    <!-- معرّف الإعلانات للإعلانات المخصّصة بعد موافقة UMP (التطبيق للبالغين 18+)؛ ولا نستخدم واجهة الإسناد في Privacy Sandbox -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" />
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove" />
     <!-- تضيفها مكتبات Google ولا نحتاجها: لا بصمة ولا رسائل دفع -->
@@ -14,12 +14,8 @@
     <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
     <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" tools:node="remove" />
 
-    <!-- نحتاج رؤية تطبيق TikTok فقط (للتحقق من تثبيته وفتحه)، لا قائمة كل التطبيقات -->
+    <!-- رسالة «تواصل معنا»؛ والتطبيقات المدعومة معلنة في core:control -->
     <queries>
-        <package android:name="com.zhiliaoapp.musically" />
-        <package android:name="com.ss.android.ugc.trill" />
-        <package android:name="com.zhiliaoapp.musically.go" />
-        <package android:name="com.tiktok.lite.go" />
         <intent>
             <action android:name="android.intent.action.SENDTO" />
             <data android:scheme="mailto" />
@@ -27,7 +23,7 @@
     </queries>
 
     <application
-        android:name=".OzTokApp"
+        android:name=".MechaSmApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
@@ -38,14 +34,14 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
-        android:theme="@style/Theme.OzTok"
+        android:theme="@style/Theme.MechaSm"
         tools:targetApi="37">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.OzTok.Starting"
+            android:theme="@style/Theme.MechaSm.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

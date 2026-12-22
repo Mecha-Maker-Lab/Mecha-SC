@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ur لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="home_access_off">کنٹرول کے لیے ایک اجازت باقی ہے۔</string>
+    <string name="home_fix">اجازت دیں</string>
+    <string name="home_balance">باقی کمانڈز: %1$d</string>
+    <string name="home_power">کنٹرول</string>
+    <string name="home_power_on">کنٹرول آن ہے</string>
+    <string name="home_power_off">کنٹرول بند ہے</string>
+    <string name="home_apps">ایپ منتخب کریں</string>
+    <string name="home_start">شروع</string>
+    <string name="home_install">انسٹال</string>
+    <string name="home_place_videos">ویڈیوز</string>
+    <string name="home_place_posts">پوسٹس</string>
+    <string name="home_how">کنٹرول کیسے کریں</string>
+    <string name="home_change">کنٹرول کا طریقہ بدلیں</string>
+    <string name="home_no_method">کنٹرول کا کوئی طریقہ آن نہیں۔</string>
+    <string name="home_balance_title">آپ کا بیلنس</string>
+    <string name="home_balance_help">ہر کمانڈ ایک خرچ کرتی ہے۔ صفر پر ایک مختصر اشتہار دوبارہ %1$d دیتا ہے۔</string>
+    <string name="home_ad_more">اشتہار دیکھیں: +%1$d</string>
+    <string name="home_ad_loading">اشتہار لوڈ ہو رہا ہے…</string>
+    <string name="home_ad_earned">%1$d کمانڈز شامل ہو گئیں۔</string>
+    <string name="home_ad_skipped">اشتہار پہلے بند ہو گیا، کچھ شامل نہیں ہوا۔</string>
+    <string name="home_ad_unavailable">ابھی کوئی اشتہار دستیاب نہیں۔ بعد میں کوشش کریں۔</string>
+</resources>

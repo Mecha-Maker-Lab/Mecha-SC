@@ -1,16 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="splash_description">OzTok من MMLab</string>
-    <string name="welcome_title">أهلًا، أنا Oz</string>
-    <string name="welcome_subtitle">أزرار سيارتك تقلّب TikTok عنك. عيناك على الطريق.</string>
-    <string name="welcome_skip">تخطٍّ</string>
-    <string name="oz_description">الروبوت Oz يلوّح بجهاز تحكم</string>
-    <string name="share_title">مشاركة OzTok</string>
-    <string name="share_text">OzTok يجعل أزرار سيارتك تقلّب TikTok: التالي والسابق والإيقاف المؤقت.</string>
-    <string name="contact_subject">ملاحظات حول OzTok</string>
-    <string name="contact_body_info">إصدار التطبيق: %1$s\nAndroid: %2$s\nالجهاز: %3$s\n\n</string>
-    <string name="no_app_to_open">لا يوجد تطبيق يفتح هذا. يلزم تثبيت متصفح أو تطبيق بريد.</string>
-    <string name="safe_mode_message">أُغلق OzTok فجأة مرتين. الإعلانات والمزامنة متوقفة في هذه الجلسة.</string>
-    <string name="ad_label">إعلان</string>
-    <string name="update_restart">إعادة التشغيل</string>
+    <string name="splash_description">Mecha SM من MMLab: ميكا يكسر الجدار</string>
+    <string name="share_title">شارك Mecha SM</string>
+    <string name="share_text">Mecha SM: تحكم في TikTok وInstagram وYouTube وغيرها بأزرار الصوت أو السماعة أو صوتك.</string>
+    <string name="contact_subject">ملاحظات عن Mecha SM</string>
+    <string name="contact_body_info">إصدار التطبيق: %1$s
+Android: %2$s
+الجهاز: %3$s
+
+</string>
+    <string name="no_app_to_open">لا يوجد تطبيق يفتح هذا. ثبّت متصفحًا أو تطبيق بريد.</string>
+    <string name="safe_mode_message">أُغلق Mecha SM فجأة مرتين. أوقفنا الإعلانات في هذه الجلسة.</string>
+    <string name="update_restart">أعد التشغيل للتحديث</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="rd_title">الأذونات</string>
+    <string name="rd_ready">كل ما يلزم جاهز.</string>
+    <string name="rd_not_ready">ينقص شيء مطلوب. أصلحه بالأسفل.</string>
+    <string name="rd_fix">السماح</string>
+    <string name="rd_access">التحكم داخل التطبيقات</string>
+    <string name="rd_access_why">ضرورية. تسمح لـ Mecha SM بالسحب والإعجاب بدلًا منك في التطبيقات المدعومة. اختر Mecha SM من القائمة وفعّله.</string>
+    <string name="rd_battery">العمل في الخلفية</string>
+    <string name="rd_battery_why">مستحسنة. بعض الهواتف توقف التطبيق لتوفير البطارية فتتوقف الأزرار.</string>
+    <string name="rd_mic">الميكروفون</string>
+    <string name="rd_mic_why">للأوامر الصوتية فقط. يُحلَّل الصوت على هاتفك ولا يُحفظ ولا يُرسل أبدًا.</string>
+    <string name="splash_subtitle">تحكم في تطبيقاتك أسرع</string>
+    <string name="splash_tagline">تجربة استثنائية.\nوسهولة الوصول والتحكم في العالم من حولك.</string>
+    <string name="tab_home">الرئيسية</string>
 </resources>

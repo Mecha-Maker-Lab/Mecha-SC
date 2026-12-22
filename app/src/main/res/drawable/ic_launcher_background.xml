@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- خلفية الأيقونة: اللون المميّز لـ OzTok (بنفسجي الإشارة) -->
+<!-- خلفية الأيقونة: كحلي الليل #0B1120 (استثناء معتمد من المالك بدل لون التمييز) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#5A3DB5" />
+    <solid android:color="#0B1120" />
 </shape>

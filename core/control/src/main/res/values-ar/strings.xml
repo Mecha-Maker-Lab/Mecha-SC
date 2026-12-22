@@ -1,17 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_label">أزرار السيارة في OzTok</string>
-    <string name="accessibility_summary">ينتقل بين فيديوهات TikTok عند الضغط على أزرار الوسائط في السيارة.</string>
-    <string name="accessibility_description">يستخدم OzTok هذه الخدمة لأمرين فقط: (1) معرفة هل TikTok أو TikTok Lite هو التطبيق الظاهر على الشاشة، و(2) تنفيذ سحبة أو نقرة على TikTok عند الضغط على التالي أو السابق أو التشغيل/الإيقاف في السيارة. لا تقرأ الخدمة أي نص أو محتوى من الشاشة ولا تحفظه ولا ترسله.</string>
-    <string name="session_channel_name">الاتصال بالسيارة</string>
-    <string name="session_notification_title">OzTok متصل بالسيارة</string>
-    <string name="session_notification_text">أزرار السيارة تتحكم في TikTok أثناء فتحه.</string>
-    <plurals name="head_unit_until_ad">
-        <item quantity="zero">OzTok — الإعلان الآن</item>
-        <item quantity="one">OzTok — إعلان بعد تمريرة واحدة</item>
-        <item quantity="two">OzTok — إعلان بعد تمريرتين</item>
-        <item quantity="few">OzTok — إعلان بعد %d تمريرات</item>
-        <item quantity="many">OzTok — إعلان بعد %d تمريرة</item>
-        <item quantity="other">OzTok — إعلان بعد %d تمريرة</item>
-    </plurals>
+    <string name="accessibility_label">Mecha SM</string>
+    <string name="accessibility_summary">يتحكم في TikTok وInstagram وYouTube وبقية التطبيقات المدعومة بأزرار الصوت أو السماعة أو صوتك أو التمرير التلقائي.</string>
+    <string name="accessibility_description">يستخدم Mecha SM هذه الخدمة لثلاثة أمور فقط: (1) معرفة التطبيق الظاهر على الشاشة كي يعمل داخل التطبيقات المدعومة وحدها، (2) السحب أو النقر أو ضغط زر الإعجاب بدلًا منك حين تستخدم طريقة تحكم فعّلتها، (3) استقبال ضغطات أزرار الصوت وأزرار Bluetooth التي فعّلتها، وفقط أثناء فتح تطبيق مدعوم. لا يقرأ أي نص أو محتوى من شاشتك ولا يحفظه ولا يرسله، ولا يسجّل ما تكتبه.</string>
+    <string name="session_channel_name">التحكم</string>
+    <string name="session_notification_title">Mecha SM جاهز</string>
+    <string name="session_notification_text">التحكم يعمل ما دام أحد التطبيقات المدعومة مفتوحًا.</string>
+    <string name="session_title_plain">Mecha SM</string>
+    <string name="session_title_balance">Mecha SM · الأوامر المتبقية: %1$s</string>
+    <string name="c_next">التالي</string>
+    <string name="c_previous">السابق</string>
+    <string name="c_like">إعجاب</string>
+    <string name="c_save">حفظ</string>
+    <string name="c_comments">فتح التعليقات</string>
+    <string name="c_share">مشاركة</string>
+    <string name="c_play_pause">تشغيل / إيقاف</string>
+    <string name="c_seek_forward">تقديم 10 ثوانٍ</string>
+    <string name="c_seek_back">ترجيع 10 ثوانٍ</string>
+    <string name="p_single">ضغطة</string>
+    <string name="p_double">ضغطتان</string>
+    <string name="p_triple">ثلاث ضغطات</string>
+    <string name="p_long">ضغطة مطوّلة</string>
+    <string name="m_volume">أزرار الصوت</string>
+    <string name="m_auto_scroll">التمرير التلقائي</string>
+    <string name="m_bluetooth">سماعات وريموتات Bluetooth</string>
+    <string name="m_voice">صوتك</string>
+    <string name="mh_volume">اضغط أزرار الصوت على جانب الهاتف.</string>
+    <string name="mh_bluetooth">سماعتك أو أزرار السيارة أو ريموت صغير.</string>
+    <string name="mh_auto_scroll">تنتقل الفيديوهات وحدها دون لمس.</string>
+    <string name="mh_voice">قل كلمة تختارها أنت فيُنفَّذ الأمر.</string>
+    <string name="c_none">بلا عمل</string>
+    <string name="k_volume_up">رفع الصوت</string>
+    <string name="k_volume_down">خفض الصوت</string>
+    <string name="k_next">زر التالي</string>
+    <string name="k_previous">زر السابق</string>
+    <string name="k_play">زر التشغيل</string>
+    <string name="try_feed">فيديو تدريب رقم %1$d</string>
+    <string name="try_volume">اضغط زر الصوت الآن. ضغطة واحدة تنقلك إلى الفيديو التالي.</string>
+    <string name="try_bluetooth">اضغط الآن زر التشغيل أو التالي في السماعة أو الريموت.</string>
+    <string name="try_auto_scroll">شاهد فقط، الفيديو ينتقل وحده.</string>
+    <string name="try_voice">قل إحدى الكلمات التي سجّلتها.</string>
 </resources>

@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""مولّد صور المتجر لـ OzTok (أداة بناء، خارج التطبيق).
+"""مولّد صور المتجر لـ Mecha SM (أداة بناء، خارج التطبيق).
 
-- store/icon_512.png و store/experiments/icon_alt_512.png من docs/brand/oztok_logo.svg
-- store/feature_graphic_1024x500.png
+- store/experiments/icon_alt_512.png: الأيقونة البديلة للتجارب على خلفية عنابية
+- store/feature_graphic_1024x500.png: وجه ميكا على كحلي الليل مع الاسم والوصف
 - store/<lang>/screenshots/<phone|tablet7|tablet10>/*.png: اللقطات الحقيقية من
-  app/src/test/store (يسجلها StoreScreenshotTest) داخل إطار بألوان التطبيق مع تعليق قصير.
+  app/src/test/store (يسجلها StoreScreenshotTest) داخل إطار بألوان الهوية مع تعليق قصير.
 - docs/design_preview.png: لوحة معاينة لنظام التصميم من لقطات Roborazzi.
 
-الاستخدام: python3 tools/store_assets.py   (يتطلب: pip install pillow cairosvg، وPillow مع raqm للعربية)
+الاستخدام: python3 tools/store_assets.py   (يتطلب: pip install pillow، وPillow مع raqm للعربية)
 """
-import io
 import pathlib
 
-import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "designsystem/src/main/res/font"
-PAPER, INK, VIOLET, VIOLET_LIGHT, SOFT = "#FFFDF7", "#16161A", "#5A3DB5", "#B9A6F5", "#ECE7FA"
+BRAND = ROOT / "docs/brand"
+# كحلي الليل للخلفية، وورقي للنص والبطاقات، وحبري للحدود والظلال، وعنابي للتمييز 
+PAPER, INK, NAVY, MAROON, SOFT = "#FFFDF7", "#16161A", "#0B1120", "#6A2436", "#C9CEDB"
 
 CAPTIONS = {
-    "ar": ["أزرار سيارتك تقلّب TikTok", "اختبر أزرار سيارتك"],
-    "en": ["Your car buttons scroll TikTok", "Test your car buttons"],
+    "ar": ["اختر التطبيق واضغط تشغيل", "جرّب زرك قبل أن تبدأ", "أنت تقرر عمل كل ضغطة", "أو دعه ينتقل وحده", "أربع طرق للتحكم"],
+    "en": ["Pick an app and press Start", "Try your button before you begin", "You decide what each press does", "Or let it move on by itself", "Four ways to control"],
 }
 # المقاس النهائي لكل جهاز (نسبة أبعاد ≤ 2 كما يشترط Play)
 FRAMES = {"phone": (1080, 1920), "tablet7": (1200, 1920), "tablet10": (1600, 2560)}
@@ -31,20 +31,14 @@ def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONTS / f"ibm_plex_sans_arabic_{weight}.ttf"), size, layout_engine=ImageFont.Layout.RAQM)
 
 
-def logo(size: int, crop: float = 0.70) -> Image.Image:
-    # نقص هامش الـ viewBox حتى يملأ الرمز الأيقونة
-    pad = 108 * (1 - crop) / 2
-    svg = (ROOT / "docs/brand/oztok_logo.svg").read_text().replace('viewBox="0 0 108 108"', f'viewBox="{pad} {pad} {108 - 2 * pad} {108 - 2 * pad}"')
-    return Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=size, output_height=size))).convert("RGBA")
+def face(size: int) -> Image.Image:
+    return Image.open(BRAND / "mika_face.png").convert("RGBA").resize((size, size), Image.LANCZOS)
 
 
-def rivet(d: ImageDraw.ImageDraw, x: int, y: int, r: int, color: str = INK) -> None:
-    d.ellipse((x - r, y - r, x + r, y + r), fill=color)
-
-
-def icon(background: str, path: pathlib.Path) -> None:
-    img = Image.new("RGBA", (512, 512), background)
-    img.alpha_composite(logo(512))
+def icon_alt(path: pathlib.Path) -> None:
+    # بديل لتجربة الأيقونة في Play: الوجه كاملًا على العنابي
+    img = Image.new("RGBA", (512, 512), MAROON)
+    img.alpha_composite(face(440), (36, 36))
     img.convert("RGB").save(path)
 
 
@@ -56,27 +50,33 @@ def text_center(d: ImageDraw.ImageDraw, box: tuple, text: str, f: ImageFont.Free
 
 
 def feature_graphic(path: pathlib.Path) -> None:
-    img = Image.new("RGBA", (1024, 500), VIOLET)
+    img = Image.new("RGBA", (1024, 500), NAVY)
     d = ImageDraw.Draw(img)
-    # بطاقة ورقية مبرشمة بظل صلب، والرمز على اليسار
-    d.rounded_rectangle((70, 90, 390, 410), 24, fill=INK)
-    d.rounded_rectangle((58, 78, 378, 398), 24, fill=PAPER, outline=INK, width=6)
-    rivet(d, 82, 102, 6)
-    rivet(d, 354, 102, 6)
-    img.alpha_composite(logo(300), (68, 88))
-    text_center(d, (420, 120, 990, 250), "OzTok", font("bold", 120), PAPER, "en")
-    text_center(d, (420, 250, 990, 320), "أزرار سيارتك تقلّب TikTok", font("semibold", 44), PAPER, "ar")
-    text_center(d, (420, 320, 990, 380), "Your car buttons scroll TikTok", font("regular", 34), SOFT, "en")
+    img.alpha_composite(face(400), (20, 50))
+    mark = Image.open(ROOT / "designsystem/src/main/res/drawable-nodpi/mechasm_wordmark.webp").convert("RGBA")
+    mark = mark.resize((540, round(mark.height * 540 / mark.width)), Image.LANCZOS)
+    img.alpha_composite(mark, (435, 225 - mark.height))
+    text_center(d, (420, 255, 990, 325), "تحكم في تطبيقاتك أسرع", font("semibold", 44), PAPER, "ar")
+    text_center(d, (420, 325, 990, 385), "Control your apps faster", font("regular", 30), SOFT, "en")
     img.convert("RGB").save(path)
+
+
+def rivet(d: ImageDraw.ImageDraw, x: int, y: int, r: int, color: str = INK) -> None:
+    d.ellipse((x - r, y - r, x + r, y + r), fill=color)
 
 
 def framed(raw: Image.Image, size: tuple, caption: str, lang: str) -> Image.Image:
     w, h = size
-    img = Image.new("RGBA", size, VIOLET)
+    img = Image.new("RGBA", size, NAVY)
     d = ImageDraw.Draw(img)
     cap_h = int(h * 0.16)
-    text_center(d, (int(w * 0.06), 0, int(w * 0.94), cap_h), caption, font("bold", int(w * 0.06)), PAPER, lang)
-    # اللقطة كما هي (تصغير فقط) داخل إطار حبري مبرشم بظل صلب
+    # نصغّر الخط حتى يتسع التعليق لعرض الإطار
+    size = int(w * 0.06)
+    direction = "rtl" if lang == "ar" else "ltr"
+    while size > 20 and d.textlength(caption, font=font("bold", size), direction=direction) > w * 0.88:
+        size -= 2
+    text_center(d, (int(w * 0.06), 0, int(w * 0.94), cap_h), caption, font("bold", size), PAPER, lang)
+    # اللقطة كما هي (تصغير فقط) داخل إطار حبري بظل صلب
     avail_w, avail_h = int(w * 0.84), h - cap_h - int(h * 0.05)
     scale = min(avail_w / raw.width, avail_h / raw.height)
     shot = raw.convert("RGB").resize((int(raw.width * scale), int(raw.height * scale)), Image.LANCZOS)
@@ -85,6 +85,7 @@ def framed(raw: Image.Image, size: tuple, caption: str, lang: str) -> Image.Imag
     d.rounded_rectangle((x - b + s, y - b + s, x + shot.width + b + s, y + shot.height + b + s), 18, fill=INK)
     d.rounded_rectangle((x - b, y - b, x + shot.width + b, y + shot.height + b), 18, fill=INK)
     img.paste(shot, (x, y))
+    # نقطتان أعلى الإطار: شكل ثابت لصور متجر MMLab (CLAUDE.md)
     for rx in (x + 3 * b, x + shot.width - 3 * b):
         rivet(d, rx, y - b // 2 - 1, max(3, b // 2 + 1), PAPER)
     return img.convert("RGB")
@@ -96,12 +97,15 @@ def screenshots() -> None:
             src = ROOT / "app/src/test/store" / lang / device
             out = ROOT / "store" / lang / "screenshots" / device
             out.mkdir(parents=True, exist_ok=True)
+            # نحذف اللقطات القديمة حتى لا تبقى صور شاشات أُزيلت
+            for old in out.glob("*.png"):
+                old.unlink()
             for i, raw in enumerate(sorted(src.glob("*.png"))):
                 framed(Image.open(raw), size, captions[i], lang).save(out / raw.name)
 
 
 def design_preview() -> None:
-    names = ["home_ar_light", "home_ar_pureBlack", "home_ar_softBlack", "settings_en_pureBlack", "adbreak_en_light", "adbreak_ar_softBlack"]
+    names = ["home_ar_navy", "home_ar_light", "onboarding_ar_method", "onboarding_ar_tryDone", "method_ar_voice", "settings_ar_light"]
     shots = [Image.open(ROOT / "app/src/test/screenshots" / f"{n}.png").convert("RGB") for n in names]
     tw = 400
     thumbs = [s.resize((tw, int(s.height * tw / s.width))) for s in shots]
@@ -114,8 +118,7 @@ def design_preview() -> None:
 
 if __name__ == "__main__":
     (ROOT / "store/experiments").mkdir(parents=True, exist_ok=True)
-    icon(VIOLET, ROOT / "store/icon_512.png")
-    icon(PAPER, ROOT / "store/experiments/icon_alt_512.png")
+    icon_alt(ROOT / "store/experiments/icon_alt_512.png")
     feature_graphic(ROOT / "store/feature_graphic_1024x500.png")
     screenshots()
     design_preview()

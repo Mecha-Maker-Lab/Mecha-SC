@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة tr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="splash_description">MMLab\'den Mecha SM: Mika duvarı aşıyor</string>
+    <string name="share_title">Mecha SM\'ı paylaş</string>
+    <string name="share_text">Mecha SM: TikTok, Instagram, YouTube ve daha fazlasını ses tuşları, kulaklık veya sesinizle kontrol edin.</string>
+    <string name="contact_subject">Mecha SM geri bildirimi</string>
+    <string name="contact_body_info">Uygulama sürümü: %1$s\nAndroid: %2$s\nCihaz: %3$s\n\n</string>
+    <string name="no_app_to_open">Bunu açabilecek bir uygulama yok. Bir tarayıcı ya da e-posta uygulaması yükle.</string>
+    <string name="safe_mode_message">Mecha SM iki kez beklenmedik şekilde kapandı. Bu oturumda reklamlar durduruldu.</string>
+    <string name="update_restart">Güncellemek için yeniden başlat</string>
+    <string name="tab_settings">Ayarlar</string>
+    <string name="rd_title">İzinler</string>
+    <string name="rd_ready">Gereken her şey hazır.</string>
+    <string name="rd_not_ready">Gereken bir şey eksik. Aşağıdan düzelt.</string>
+    <string name="rd_fix">İzin ver</string>
+    <string name="rd_access">Uygulamalarda kontrol</string>
+    <string name="rd_access_why">Gerekli. Mecha SM’in desteklenen uygulamalarda sizin yerinize kaydırmasını ve beğenmesini sağlar. Listeden Mecha SM’i seçip açın.</string>
+    <string name="rd_battery">Arka planda çalışma</string>
+    <string name="rd_battery_why">Önerilir. Bazı telefonlar pil tasarrufu için uygulamayı durdurur ve tuşlar çalışmaz.</string>
+    <string name="rd_mic">Mikrofon</string>
+    <string name="rd_mic_why">Yalnızca sesli komutlar için. Ses telefonunuzda analiz edilir, asla saklanmaz veya gönderilmez.</string>
+    <string name="splash_subtitle">Uygulamalarınızı daha hızlı kontrol edin</string>
+    <string name="splash_tagline">Olağanüstü bir deneyim.\nÇevrenizdeki dünyaya kolay erişim ve kontrol.</string>
+    <string name="tab_home">Ana sayfa</string>
+</resources>

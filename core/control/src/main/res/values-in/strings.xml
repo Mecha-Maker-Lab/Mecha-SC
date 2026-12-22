@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة in لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="accessibility_label">Mecha SM</string>
+    <string name="accessibility_summary">Mengontrol TikTok, Instagram, YouTube, dan aplikasi lain yang didukung dengan tombol volume, headphone, suara, atau gulir otomatis.</string>
+    <string name="accessibility_description">Mecha SM memakai layanan ini hanya untuk: (1) mengetahui aplikasi yang tampil agar hanya bekerja di aplikasi yang didukung, (2) menggeser, mengetuk, atau menekan tombol suka untuk Anda saat memakai kontrol yang Anda atur, dan (3) menerima tekanan tombol volume dan Bluetooth yang Anda aktifkan, hanya saat aplikasi yang didukung terbuka. Layanan ini tidak membaca, menyimpan, atau mengirim teks maupun isi layar Anda, dan tidak merekam yang Anda ketik.</string>
+    <string name="session_channel_name">Kontrol</string>
+    <string name="session_notification_title">Mecha SM siap</string>
+    <string name="session_notification_text">Kontrol aktif selama aplikasi yang didukung terbuka.</string>
+    <string name="session_title_plain">Mecha SM</string>
+    <string name="session_title_balance">Mecha SM · sisa perintah: %1$s</string>
+    <string name="c_next">Berikutnya</string>
+    <string name="c_previous">Sebelumnya</string>
+    <string name="c_like">Suka</string>
+    <string name="c_save">Simpan</string>
+    <string name="c_comments">Buka komentar</string>
+    <string name="c_share">Bagikan</string>
+    <string name="c_play_pause">Putar / jeda</string>
+    <string name="c_seek_forward">Maju 10 dtk</string>
+    <string name="c_seek_back">Mundur 10 dtk</string>
+    <string name="p_single">Tekan</string>
+    <string name="p_double">Tekan dua kali</string>
+    <string name="p_triple">Tekan tiga kali</string>
+    <string name="p_long">Tekan lama</string>
+    <string name="m_volume">Tombol volume</string>
+    <string name="m_auto_scroll">Gulir otomatis</string>
+    <string name="m_bluetooth">Headphone dan remote Bluetooth</string>
+    <string name="m_voice">Suara Anda</string>
+    <string name="mh_volume">Tekan tombol di sisi ponsel.</string>
+    <string name="mh_bluetooth">Headphone, tombol mobil, atau remote kecil.</string>
+    <string name="mh_auto_scroll">Video berpindah sendiri tanpa disentuh.</string>
+    <string name="mh_voice">Ucapkan kata pilihan Anda, langsung dijalankan.</string>
+    <string name="c_none">Tidak ada</string>
+    <string name="k_volume_up">Volume naik</string>
+    <string name="k_volume_down">Volume turun</string>
+    <string name="k_next">Tombol berikutnya</string>
+    <string name="k_previous">Tombol sebelumnya</string>
+    <string name="k_play">Tombol putar</string>
+    <string name="try_feed">Video latihan %1$d</string>
+    <string name="try_volume">Tekan tombol volume sekarang. Satu tekanan pindah ke video berikutnya.</string>
+    <string name="try_bluetooth">Tekan putar atau berikutnya di headphone atau remote sekarang.</string>
+    <string name="try_auto_scroll">Cukup lihat, video berpindah sendiri.</string>
+    <string name="try_voice">Ucapkan salah satu kata yang Anda rekam.</string>
+</resources>

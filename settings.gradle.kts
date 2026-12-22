@@ -14,7 +14,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "OzTok"
+rootProject.name = "MechaSM"
 include(":app")
 include(":core:domain")
 include(":core:data")

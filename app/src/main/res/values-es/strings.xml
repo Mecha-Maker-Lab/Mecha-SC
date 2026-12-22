@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة es لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="splash_description">Mecha SM de MMLab: Mika atraviesa la pared</string>
+    <string name="share_title">Compartir Mecha SM</string>
+    <string name="share_text">Mecha SM: controla TikTok, Instagram, YouTube y más con los botones de volumen, los auriculares o la voz.</string>
+    <string name="contact_subject">Comentarios sobre Mecha SM</string>
+    <string name="contact_body_info">Versión de la app: %1$s\nAndroid: %2$s\nDispositivo: %3$s\n\n</string>
+    <string name="no_app_to_open">Ninguna app puede abrir esto. Instala un navegador o una app de correo.</string>
+    <string name="safe_mode_message">Mecha SM se cerró dos veces de forma inesperada. Los anuncios están en pausa en esta sesión.</string>
+    <string name="update_restart">Reiniciar para actualizar</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="rd_title">Permisos</string>
+    <string name="rd_ready">Todo lo necesario está listo.</string>
+    <string name="rd_not_ready">Falta algo necesario. Arréglalo abajo.</string>
+    <string name="rd_fix">Permitir</string>
+    <string name="rd_access">Control dentro de las apps</string>
+    <string name="rd_access_why">Obligatorio. Permite a Mecha SM deslizar y dar Me gusta por ti en las apps compatibles. En la lista, elige Mecha SM y actívalo.</string>
+    <string name="rd_battery">Funcionar en segundo plano</string>
+    <string name="rd_battery_why">Recomendado. Algunos teléfonos cierran la app para ahorrar batería y los botones dejan de funcionar.</string>
+    <string name="rd_mic">Micrófono</string>
+    <string name="rd_mic_why">Solo para los comandos de voz. El sonido se analiza en tu teléfono y nunca se guarda ni se envía.</string>
+    <string name="splash_subtitle">Controla tus apps más rápido</string>
+    <string name="splash_tagline">Una experiencia excepcional.\nAcceso y control fáciles del mundo que te rodea.</string>
+    <string name="tab_home">Inicio</string>
+</resources>

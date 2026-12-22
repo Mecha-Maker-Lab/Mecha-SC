@@ -1,0 +1,75 @@
+# بناء المالك: يدوي فقط (workflow_dispatch)، ويرفض العمل إن كان المستودع عامًا، ولا يُرفع إلى Play أبدًا.
+# الناتج APK شامل موقّع بمفتاح الرفع نفسه، في إصدار GitHub مسودة لا يراه إلا أصحاب المستودع.
+name: Owner build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  owner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # الحارس: نسأل GitHub عن خصوصية المستودع ونتوقف فورًا إن كان عامًا
+      - name: Refuse unless the repository is private
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PRIVATE=$(gh api "repos/${GITHUB_REPOSITORY}" --jq .private)
+          if [ "$PRIVATE" != "true" ]; then
+            echo "::error::المستودع عام: بناء المالك لا يعمل إلا في مستودع خاص"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      # مخزن المفاتيح وكلمة مروره إلى ملفات مؤقتة بصلاحية للمالك فقط؛ لا يُطبع شيء
+      - name: Restore keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.OZTOK_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.OZTOK_KEYSTORE_PASSWORD }}
+        run: |
+          umask 077
+          printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/upload.p12"
+          printf '%s' "$KEYSTORE_PASSWORD" > "$RUNNER_TEMP/ks.pass"
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload.p12" -storetype PKCS12 -storepass:file "$RUNNER_TEMP/ks.pass" -alias upload > /dev/null 2>&1; then
+            echo "::error::السر OZTOK_KEYSTORE_BASE64 أو OZTOK_KEYSTORE_PASSWORD غير صحيح"
+            exit 1
+          fi
+          echo "OZTOK_KEYSTORE_PATH=$RUNNER_TEMP/upload.p12" >> "$GITHUB_ENV"
+      # نسخة المالك بلا Firebase، فلا نحتاج google-services.json
+      - name: Build owner bundle
+        env:
+          OZTOK_KEYSTORE_PASSWORD: ${{ secrets.OZTOK_KEYSTORE_PASSWORD }}
+          OZTOK_KEY_PASSWORD: ${{ secrets.OZTOK_KEYSTORE_PASSWORD }}
+          OZTOK_KEY_ALIAS: upload
+          OZTOK_CONTACT_EMAIL: ${{ secrets.OZTOK_CONTACT_EMAIL }}
+          OZTOK_VERSION_CODE: ${{ github.run_number }}
+        run: ./gradlew :app:bundleOwnerRelease --stacktrace
+      # APK شامل واحد من الحزمة، بأداة bundletool الرسمية
+      - name: Build universal APK
+        run: |
+          curl -sfLo "$RUNNER_TEMP/bundletool.jar" https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          java -jar "$RUNNER_TEMP/bundletool.jar" build-apks --mode=universal \
+            --bundle=app/build/outputs/bundle/ownerRelease/app-owner-release.aab --output="$RUNNER_TEMP/owner.apks" \
+            --ks="$RUNNER_TEMP/upload.p12" --ks-key-alias=upload --ks-pass="file:$RUNNER_TEMP/ks.pass" --key-pass="file:$RUNNER_TEMP/ks.pass"
+          unzip -o -q "$RUNNER_TEMP/owner.apks" universal.apk -d "$RUNNER_TEMP"
+          V=$(grep -m1 'versionName' app/build.gradle.kts | cut -d'"' -f2)
+          mv "$RUNNER_TEMP/universal.apk" "MechaSM-owner-$V.apk"
+          echo "OWNER_VERSION=$V" >> "$GITHUB_ENV"
+      - name: Remove secret files
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.p12" "$RUNNER_TEMP/ks.pass"
+      # إصدار مسودة: لا يظهر للعامة، ويُنزَّل من صفحة Releases بحسابك
+      - name: Draft private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "owner-v${OWNER_VERSION}-${GITHUB_RUN_NUMBER}" "MechaSM-owner-${OWNER_VERSION}.apk" \
+            --draft --title "Mecha SM (owner) ${OWNER_VERSION}" --notes "بناء المالك الخاص. لا تشاركه ولا ترفعه إلى Play."

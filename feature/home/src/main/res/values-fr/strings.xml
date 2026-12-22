@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة fr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="home_access_off">Il manque une autorisation pour que le contrôle fonctionne.</string>
+    <string name="home_fix">Autoriser</string>
+    <string name="home_balance">Commandes restantes : %1$d</string>
+    <string name="home_power">Contrôle</string>
+    <string name="home_power_on">Contrôle activé</string>
+    <string name="home_power_off">Contrôle désactivé</string>
+    <string name="home_apps">Choisissez une appli</string>
+    <string name="home_start">Démarrer</string>
+    <string name="home_install">Installer</string>
+    <string name="home_place_videos">Vidéos</string>
+    <string name="home_place_posts">Publications</string>
+    <string name="home_how">Comment contrôler</string>
+    <string name="home_change">Changer de méthode de contrôle</string>
+    <string name="home_no_method">Aucune méthode de contrôle active.</string>
+    <string name="home_balance_title">Votre solde</string>
+    <string name="home_balance_help">Chaque commande en utilise une. À zéro, une courte pub vous en redonne %1$d.</string>
+    <string name="home_ad_more">Regarder une pub : +%1$d</string>
+    <string name="home_ad_loading">Chargement de la pub…</string>
+    <string name="home_ad_earned">%1$d commandes ajoutées.</string>
+    <string name="home_ad_skipped">La pub a été fermée trop tôt, rien n’a été ajouté.</string>
+    <string name="home_ad_unavailable">Aucune pub disponible pour le moment. Réessayez plus tard.</string>
+</resources>

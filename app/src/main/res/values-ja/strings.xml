@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ja لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="splash_description">MMLab の Mecha SM：ミカが壁を突き破る</string>
+    <string name="share_title">Mecha SM を共有</string>
+    <string name="share_text">Mecha SM: 音量ボタン、ヘッドホン、声で TikTok、Instagram、YouTube などを操作。</string>
+    <string name="contact_subject">Mecha SM へのフィードバック</string>
+    <string name="contact_body_info">アプリのバージョン：%1$s\nAndroid：%2$s\nデバイス：%3$s\n\n</string>
+    <string name="no_app_to_open">これを開けるアプリがありません。ブラウザかメールアプリをインストールしてください。</string>
+    <string name="safe_mode_message">Mecha SM が 2 回予期せず終了しました。このセッションでは広告を停止しています。</string>
+    <string name="update_restart">再起動して更新</string>
+    <string name="tab_settings">設定</string>
+    <string name="rd_title">権限</string>
+    <string name="rd_ready">必要な準備はすべて整っています。</string>
+    <string name="rd_not_ready">必要なものが不足しています。下で修正してください。</string>
+    <string name="rd_fix">許可する</string>
+    <string name="rd_access">アプリ内の操作</string>
+    <string name="rd_access_why">必須です。対応アプリで Mecha SM が代わりにスワイプや「いいね」をします。一覧で Mecha SM を選んでオンにしてください。</string>
+    <string name="rd_battery">バックグラウンドで実行</string>
+    <string name="rd_battery_why">推奨です。電池節約のためアプリが止まり、ボタンが効かなくなるスマホがあります。</string>
+    <string name="rd_mic">マイク</string>
+    <string name="rd_mic_why">音声コマンド専用です。音声はスマホ上で解析され、保存も送信もされません。</string>
+    <string name="splash_subtitle">アプリをもっと速く操作</string>
+    <string name="splash_tagline">特別な体験を。\n身の回りの世界へ、かんたんにアクセスして操作。</string>
+    <string name="tab_home">ホーム</string>
+</resources>

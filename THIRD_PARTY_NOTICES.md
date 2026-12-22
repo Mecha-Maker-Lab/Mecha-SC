@@ -1,6 +1,6 @@
 # Third-Party Notices — إشعارات المكونات الخارجية
 
-OzTok includes the following third-party components, used under the licenses listed. Full texts:
+Mecha SM includes the following third-party components, used under the licenses listed. Full texts:
 Apache 2.0 at https://www.apache.org/licenses/LICENSE-2.0, SIL OFL 1.1 at https://openfontlicense.org.
 The in-app "Open-source licenses" screen lists every shipped library.
 
@@ -17,7 +17,7 @@ The in-app "Open-source licenses" screen lists every shipped library.
 | Google Play In-App Review / In-App Updates | 2.0.2 / 2.1.0 | Play Core Software Development Kit Terms of Service |
 | Google Play services OSS Licenses | 17.5.3 | Apache 2.0 |
 | Firebase Crashlytics, Analytics (BOM) | 35.3.0 | Apache 2.0 / Firebase Terms of Service |
-| IBM Plex Sans Arabic, IBM Plex Mono (fonts, © IBM Corp.) | 1.x | SIL Open Font License 1.1 |
+| IBM Plex Sans Arabic (fonts, © IBM Corp.) | 1.x | SIL Open Font License 1.1 |
 | Material Symbols Rounded (icons, © Google) | — | Apache 2.0 |
 
 ## Development and testing only — للتطوير والاختبار فقط

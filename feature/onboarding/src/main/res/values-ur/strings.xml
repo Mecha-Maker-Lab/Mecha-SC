@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ur لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="onb_continue">جاری رکھیں</string>
+    <string name="onb_access_title">کنٹرول کی اجازت دیں</string>
+    <string name="onb_access_disclosure_title">Mecha SM ایکسیسبیلٹی سروس کیسے استعمال کرتا ہے</string>
+    <string name="onb_access_disclosure">• یہ دیکھتا ہے کہ اسکرین پر کون سی ایپ ہے تاکہ صرف معاون ایپس میں کام کرے۔\n• جب آپ اپنا کنٹرول استعمال کریں تو سوائپ، ٹیپ یا لائک کا بٹن دباتا ہے۔\n• صرف معاون ایپ کھلی ہونے پر آپ کے فعال کردہ والیوم اور Bluetooth بٹنوں کے دباؤ وصول کرتا ہے۔\n• آپ کی اسکرین کا کوئی متن، مواد یا ذاتی ڈیٹا نہ پڑھتا ہے، نہ جمع کرتا ہے، نہ محفوظ کرتا ہے، نہ شیئر کرتا ہے۔</string>
+    <string name="onb_access_button">متفق ہوں اور ترتیبات کھولیں</string>
+    <string name="onb_access_hint">ترتیبات میں \"انسٹال شدہ ایپس\" یا \"ڈاؤن لوڈ کردہ ایپس\" کھولیں، \"Mecha SM\" منتخب کریں اور آن کریں۔ پھر واپس آئیں۔</string>
+    <string name="onb_restricted">اگر سوئچ دھندلا ہو (\"محدود ترتیب\"): Mecha SM کی ایپ کی معلومات کھولیں، اوپر ⋮ پر تھپتھپائیں، \"محدود ترتیبات کی اجازت دیں\" منتخب کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="onb_access_done">ایپ کنٹرول آن ہے</string>
+    <string name="onb_later">بعد میں</string>
+    <string name="onb_step">مرحلہ %1$d از %2$d</string>
+    <string name="onb_method_title">آپ کیسے کنٹرول کرنا چاہتے ہیں؟</string>
+    <string name="onb_method_more">بعد میں ترتیبات سے اسے بدل سکتے ہیں یا آواز شامل کر سکتے ہیں۔</string>
+    <string name="onb_try_title">ابھی آزمائیں</string>
+    <string name="onb_finish">کام کرتا ہے، شروع کریں</string>
+    <string name="onb_skip">آزمائش چھوڑیں</string>
+    <string name="onb_safety">گاڑی چلاتے ہوئے فون استعمال نہ کریں۔ کنٹرول مسافر کے لیے یا کھڑی گاڑی میں ہے۔</string>
+</resources>

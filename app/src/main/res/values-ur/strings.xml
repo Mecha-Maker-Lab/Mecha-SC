@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ur لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="splash_description">MMLab کا Mecha SM: میکا دیوار توڑ کر نکلتی ہے</string>
+    <string name="share_title">Mecha SM شیئر کریں</string>
+    <string name="share_text">Mecha SM: والیوم بٹن، ہیڈفون یا آواز سے TikTok، Instagram، YouTube وغیرہ کنٹرول کریں۔</string>
+    <string name="contact_subject">Mecha SM کے بارے میں رائے</string>
+    <string name="contact_body_info">ایپ ورژن: %1$s\nAndroid: %2$s\nڈیوائس: %3$s\n\n</string>
+    <string name="no_app_to_open">کوئی ایپ اسے نہیں کھول سکتی۔ براؤزر یا ای میل ایپ انسٹال کریں۔</string>
+    <string name="safe_mode_message">Mecha SM دو بار اچانک بند ہوا۔ اس سیشن کے لیے اشتہارات روک دیے گئے ہیں۔</string>
+    <string name="update_restart">اپ ڈیٹ کے لیے دوبارہ شروع کریں</string>
+    <string name="tab_settings">ترتیبات</string>
+    <string name="rd_title">اجازتیں</string>
+    <string name="rd_ready">ضرورت کی ہر چیز تیار ہے۔</string>
+    <string name="rd_not_ready">کوئی ضروری چیز موجود نہیں۔ نیچے ٹھیک کریں۔</string>
+    <string name="rd_fix">اجازت دیں</string>
+    <string name="rd_access">ایپس کے اندر کنٹرول</string>
+    <string name="rd_access_why">ضروری۔ Mecha SM کو معاون ایپس میں آپ کی جگہ سوائپ اور لائک کرنے دیتی ہے۔ فہرست میں Mecha SM منتخب کر کے آن کریں۔</string>
+    <string name="rd_battery">پس منظر میں چلنا</string>
+    <string name="rd_battery_why">تجویز کردہ۔ کچھ فون بیٹری بچانے کے لیے ایپ بند کر دیتے ہیں اور بٹن کام چھوڑ دیتے ہیں۔</string>
+    <string name="rd_mic">مائیکروفون</string>
+    <string name="rd_mic_why">صرف صوتی کمانڈز کے لیے۔ آواز کا تجزیہ فون پر ہوتا ہے، نہ محفوظ ہوتی ہے نہ بھیجی جاتی ہے۔</string>
+    <string name="splash_subtitle">اپنی ایپس کو تیزی سے کنٹرول کریں</string>
+    <string name="splash_tagline">ایک غیر معمولی تجربہ۔\nاپنے اردگرد کی دنیا تک آسان رسائی اور کنٹرول۔</string>
+    <string name="tab_home">ہوم</string>
+</resources>

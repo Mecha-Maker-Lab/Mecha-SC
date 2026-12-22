@@ -1,99 +1,73 @@
-# بنية OzTok
+# بنية Mecha SM
 
 ## الطبقات والوحدات
 
 ```mermaid
 flowchart TD
-    app[":app<br/>MainActivity · NavHost · Ads · CrashGuard · Telemetry"]
-    onb[":feature:onboarding"]
-    home[":feature:home"]
-    set[":feature:settings"]
-    ab[":feature:adbreak"]
-    ctl[":core:control<br/>MediaSession · Accessibility · BT · FGS"]
-    data[":core:data<br/>DataStore: الإعدادات · عدّاد الإعلانات"]
-    dom[":core:domain<br/>KeyMapper · ControlEngine · AdBreakSchedule"]
+    app[":app<br/>MainActivity · تبويبان · الإعلانات · الصلاحيات · سجل الأعطال"]
+    feat[":feature:*<br/>onboarding · home · settings · adbreak"]
+    ctl[":core:control<br/>Accessibility · MediaSession · التمرير التلقائي · الاستماع · منطقة التجربة"]
+    data[":core:data<br/>DataStore"]
+    dom[":core:domain<br/>Kotlin خالص: ControlEngine · PressDetector · SupportedApps · Balance · WordMatcher"]
     ds[":designsystem"]
-    fb[("Firebase: Crashlytics + Analytics<br/>(اختياري)")]
 
-    app --> onb & home & set & ab
-    app --> data & ctl & ds
-    app -. google-services.json .-> fb
-    onb & home & set & ab --> dom
-    onb & home & set --> ctl
-    onb & home & set & ab --> ds
-    ctl --> dom
+    app --> feat & ctl & data & ds
+    feat --> ctl & dom & ds
+    ctl --> dom & ds
     data --> dom
 ```
 
-- `core:domain` Kotlin خالص بلا Android (يتحقق منه Konsist).
-- الميزات لا تعرف بعضها؛ التنقل بينها في `:app` بمسارات `@Serializable`.
-- `core:control` يعرّف `AppLinks` و`:app` ينفّذها، فلا تعتمد طبقة التحكم على الواجهة.
+- `core:domain` Kotlin خالص بلا Android (يتحقق منه Konsist)، والخيوط تُحقن (`@IoDispatcher` / `@DefaultDispatcher`) ولا تُكتب مباشرة.
+- الميزات لا تعرف بعضها؛ التنقل في `:app` بمسارات `@Serializable`.
+- نكهتان: `play` (المتجر) و`owner` (بناء المالك الخاص بلا إعلانات ولا حدود، `applicationIdSuffix=.owner`، لا يُرفع إلى Play أبدًا).
 
-## مسار ضغطة الزر (الهدف < 150ms)
+## مسار ضغطة الزر
 
 ```mermaid
 sequenceDiagram
-    participant Car as السيارة (Bluetooth AVRCP)
-    participant MS as MediaSession (ControlSessionService)
+    participant In as المصدر (أزرار الصوت · Bluetooth · المؤقت · الكلمة)
+    participant R as PressRouter
+    participant D as ControlDispatcher
     participant E as ControlEngine
-    participant A as DataStoreAdBreakRepository
     participant G as GesturePerformer (AccessibilityService)
-    participant TT as TikTok
-    Car->>MS: KEYCODE_MEDIA_NEXT
-    MS->>E: onKey (Main.immediate، بلا تبديل خيط)
-    E->>E: التطبيق الظاهر TikTok؟ مفعّل؟ (عكس الأزرار)
-    E->>A: onScroll() في الذاكرة
-    A-->>E: Allowed(untilBreak)
-    E-->>MS: Perform(NEXT)
-    MS->>G: dispatchGesture(سحب 60ms)
-    G->>TT: الفيديو التالي
-    MS->>MS: تحديث العنوان «OzTok — إعلان بعد n تمريرة»
-    A--)A: حفظ في DataStore في الخلفية
+    participant App as التطبيق المدعوم
+    In->>R: ضغطة
+    R->>D: مفردة / مزدوجة / ثلاثية / مطوّلة
+    D->>E: onInput (Main.immediate)
+    E->>E: التطبيق الظاهر مدعوم؟ الطريقة مفعّلة؟ في الرصيد أمر؟
+    alt الرصيد صفر
+        E-->>D: استراحة إعلانية
+    else
+        E-->>G: الإيماءة
+        G->>App: dispatchGesture / زر الإعجاب
+    end
 ```
 
-## الاستراحة الإعلانية (50 ثم 30 بالتناوب)
+**منطقة التجربة** (أول تشغيل، وصفحة كل طريقة): ما دامت ظاهرة تذهب الضغطات إلى فيديو التدريب (`TryArea`) بدل التطبيقات، ولا تُخصم من الرصيد. تعمل حتى قبل السماح بخدمة إمكانية الوصول لأن الضغطات تصل إلى نشاطنا (`MainActivity.dispatchKeyEvent`).
 
-```mermaid
-sequenceDiagram
-    participant MS as ControlSessionService
-    participant E as ControlEngine
-    participant UI as شاشة الاستراحة (OzTok)
-    participant Ad as AdMob (بيني)
-    participant TT as TikTok
-    MS->>E: الضغطة رقم 51
-    E-->>MS: AdBreak (لا تمرير)
-    MS->>UI: فتح شاشة الاستراحة
-    UI->>Ad: تحميل الإعلان
-    UI->>UI: نقرة «مشاهدة الإعلان والمتابعة»
-    UI->>Ad: عرض الإعلان فوق نشاطنا
-    Ad-->>UI: أُغلق الإعلان
-    UI->>UI: complete() ⇒ الفترة التالية 30
-    UI->>TT: moveTaskToBack ⇒ عودة إلى TikTok
-```
+## الرصيد والإعلانات
+
+كل أمر يخصم واحدًا من 25. عند الصفر يتوقف التحكم وتُفتح شاشة الاستراحة داخل Mecha SM؛ نقرة تعرض الإعلان، ثم يعود الرصيد إلى 25 ويعود المستخدم إلى تطبيقه. إن لم يتوفر إعلان (دون إنترنت مثلًا) يعود الرصيد دون إعلان. إعلان المكافأة من الرئيسية يضيف 50 ويتراكم. لا إعلان فوق تطبيق آخر أبدًا.
 
 ## القرارات وأسبابها
 
 | القرار | السبب |
 |---|---|
-| **التقاط الأزرار بـ MediaSession نشطة فقط و TikTok ظاهر** | أزرار السيارة تذهب لآخر جلسة تشغّل صوتًا. نجعل جلستنا «تشغّل» صوتًا صامتًا بلا Audio Focus كي لا نوقف صوت TikTok ولا نسرق الأزرار حين لا يكون TikTok مفتوحًا. |
-| **الإيماءات عبر AccessibilityService (`dispatchGesture`)** | الطريقة الرسمية الوحيدة بلا root للتحكم في تطبيق آخر. الإفصاح البارز يسبق التفعيل، و`isAccessibilityTool=false`. |
-| **فحص التطبيق الظاهر قبل كل إجراء** | لا عدّ ولا إيماءة خارج TikTok أبدًا. |
-| **أبعاد الإيماءات ثابتة في `GestureSpec`** | طلب المواصفات: غير قابلة للتغيير عن بُعد. أي تغيير في TikTok يُصلح بتحديث. |
-| **نموذج إعلانات فقط بلا رصيد ولا اشتراك** | قرار المستخدم: بلا خطة Blaze وبلا نظام دفع حاليًا. أُزيل الرصيد على الخادم وCloud Functions وFirestore وRemote Config وPlay Billing وتسجيل الدخول. |
-| **إعلان بيني إجباري بعد 50 ثم 30 تمريرة** | طلب المستخدم صراحة؛ يتجاوز قاعدة «لا إعلانات بينية» العامة. المنطق في `AdBreakSchedule` (Kotlin خالص ومختبر). |
-| **الإعلان في شاشة استراحة داخل OzTok بعد نقرة، لا فوق TikTok** | عرض إعلان تلقائيًا فوق تطبيق آخر يُعد «إعلانًا خارج التطبيق» ويخالف سياسة Google Play وAdMob. التمرير يبقى متوقفًا حتى تكتمل الاستراحة، فيبقى الإعلان إجباريًا. |
-| **دون إنترنت أو عند فشل الإعلان تكتمل الاستراحة دون إعلان** | التطبيق لا يحبس المستخدم أبدًا؛ زر «المتابعة» مع «إعادة المحاولة». |
-| **العدّاد محلي في DataStore ومنسوخ احتياطيًا، ولا يُمسح مع "مسح البيانات"** | لا يُصفَّر بإغلاق التطبيق أو إعادة التشغيل أو المسح، فلا يصير ذلك طريقًا لتخطي الإعلان. |
-| **Firebase لـ Crashlytics وAnalytics فقط، واختياري وقت البناء** | طلب المستخدم؛ يتجاوز قاعدة «لا Firebase» العامة. يعمل على خطة Spark المجانية، وبلا معرّف الإعلانات، ومعطّل في نسخ debug. |
-| **الخدمة الأمامية من نوع `connectedDevice`** | تبدأ عند اتصال سيارة المستخدم المختارة فقط، وعند الانفصال لا نلمس TikTok. |
-| **KSP غير تزايدي** | KSP التزايدي يفشل أحيانًا بعد تغيير `core:domain`؛ البناء الموثوق أهم من ثوانٍ قليلة. |
-| **لا كود أصلي (NDK)** | لا حاجة: المسار الحرج قصير وفي Kotlin، ولا قياس يبرر غير ذلك. |
+| **الإيماءات عبر AccessibilityService** | الطريقة الرسمية الوحيدة بلا root للتحكم في تطبيق آخر. الإفصاح البارز يسبق التفعيل، و`isAccessibilityTool=false`. |
+| **فحص التطبيق الظاهر قبل كل أمر** | لا خصم ولا إيماءة خارج التطبيقات المدعومة. |
+| **الإعجاب في X بمعرّف الزر** | النقر المزدوج في X يفتح المنشور، فنبحث عن زر الإعجاب بمعرّفه (`inline_like`) ونضغطه. لا نقرأ نصًا. |
+| **خرائط الإيماءات ثابتة داخل التطبيق** | غير قابلة للتنزيل عن بُعد (سياسة Play). أي تغيير يأتي بتحديث. |
+| **الكلمات بصوت المستخدم (MFCC + DTW)** | تعمل بأي لغة وعلى الهاتف وحده بلا إنترنت، وبلا نموذج بترخيص غير تجاري. ثلاثة تسجيلات لكل كلمة. |
+| **الرصيد على الهاتف بلا خادم** | لا مشتريات ولا حساب، فلا شيء ذا قيمة مالية يستحق خادمًا. |
+| **KSP غير تزايدي** | KSP التزايدي يفشل أحيانًا بعد تغيير `core:domain`. |
 
 ## البيانات
 
-| أين | ماذا |
-|---|---|
-| DataStore `settings` | الإعدادات (المفتاح، السيارة، العكس، المظهر، عدد الجلسات). تُنسخ احتياطيًا (Auto Backup). |
-| DataStore `ad_breaks` | التمريرات منذ آخر إعلان، وموضع الدورة (50 أو 30). تُنسخ احتياطيًا. |
-| `noBackupFilesDir/crash` | آخر 5 أعطال (بيانات تقنية فقط). |
-| Firebase (إن وُجد `google-services.json`) | تقارير الأعطال، وأسماء الشاشات العامة. لا بيانات شخصية. |
+| أين | ماذا | نسخ احتياطي |
+|---|---|---|
+| DataStore `settings` | الإعدادات والطرق المفعّلة والمظهر | نعم |
+| DataStore `bindings` | ما غيّره المستخدم من أعمال الأزرار | نعم |
+| DataStore `balance` | الأوامر المتبقية | نعم |
+| `noBackupFilesDir/voice.bin` | بصمات الكلمات (أرقام MFCC، لا صوت) | لا |
+| `noBackupFilesDir/crash` | آخر 5 أعطال (بيانات تقنية فقط) | لا |
+| Firebase (إن وُجد `google-services.json`) | تقارير الأعطال وأسماء الشاشات، ويوقفها المستخدم من الإعدادات | — |

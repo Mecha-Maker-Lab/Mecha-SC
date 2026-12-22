@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة pt لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="onb_continue">Continuar</string>
+    <string name="onb_access_title">Permitir o controle</string>
+    <string name="onb_access_disclosure_title">Como o Mecha SM usa o serviço de acessibilidade</string>
+    <string name="onb_access_disclosure">• Verifica qual app está na tela para agir só nos apps compatíveis.\n• Desliza, toca ou aperta Curtir quando você usa seu método de controle.\n• Recebe toques dos botões de volume e Bluetooth ativados, só com um app compatível aberto.\n• Não lê, coleta, guarda nem compartilha texto, conteúdo ou dados pessoais da sua tela.</string>
+    <string name="onb_access_button">Concordar e abrir configurações</string>
+    <string name="onb_access_hint">Nas configurações, abra \"Apps instalados\" ou \"Apps baixados\", escolha \"Mecha SM\" e ative. Depois volte.</string>
+    <string name="onb_restricted">Se a chave estiver cinza (\"Configuração restrita\"): abra Informações do app do Mecha SM, toque em ⋮ no topo, escolha \"Permitir configurações restritas\" e tente de novo.</string>
+    <string name="onb_access_done">O controle de apps está ativado</string>
+    <string name="onb_later">Depois</string>
+    <string name="onb_step">Passo %1$d de %2$d</string>
+    <string name="onb_method_title">Como você quer controlar?</string>
+    <string name="onb_method_more">Você pode mudar ou adicionar a voz depois nas configurações.</string>
+    <string name="onb_try_title">Experimente agora</string>
+    <string name="onb_finish">Funciona, vamos começar</string>
+    <string name="onb_skip">Pular o teste</string>
+    <string name="onb_safety">Não use o telefone ao dirigir. O controle é para o passageiro ou com o carro parado.</string>
+</resources>

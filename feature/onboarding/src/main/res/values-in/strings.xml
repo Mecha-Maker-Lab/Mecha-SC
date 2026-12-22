@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة in لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="onb_continue">Lanjutkan</string>
+    <string name="onb_access_title">Izinkan kontrol</string>
+    <string name="onb_access_disclosure_title">Cara Mecha SM memakai layanan aksesibilitas</string>
+    <string name="onb_access_disclosure">• Memeriksa aplikasi yang tampil agar hanya bekerja di aplikasi yang didukung.\n• Menggeser, mengetuk, atau menekan suka saat Anda memakai cara kontrol Anda.\n• Menerima tekanan tombol volume dan Bluetooth yang Anda aktifkan, hanya saat aplikasi yang didukung terbuka.\n• Tidak membaca, mengumpulkan, menyimpan, atau membagikan teks, isi, maupun data pribadi dari layar Anda.</string>
+    <string name="onb_access_button">Setuju dan buka setelan</string>
+    <string name="onb_access_hint">Di setelan, buka \"Aplikasi terinstal\" atau \"Aplikasi yang didownload\", pilih \"Mecha SM\" dan aktifkan. Lalu kembali.</string>
+    <string name="onb_restricted">Jika tombolnya abu-abu (\"Setelan terbatas\"): buka Info aplikasi Mecha SM, ketuk ⋮ di atas, pilih \"Izinkan setelan terbatas\", lalu coba lagi.</string>
+    <string name="onb_access_done">Kontrol aplikasi aktif</string>
+    <string name="onb_later">Nanti</string>
+    <string name="onb_step">Langkah %1$d dari %2$d</string>
+    <string name="onb_method_title">Ingin mengontrol dengan cara apa?</string>
+    <string name="onb_method_more">Anda bisa mengubahnya atau menambah suara nanti di Setelan.</string>
+    <string name="onb_try_title">Coba sekarang</string>
+    <string name="onb_finish">Berhasil, ayo mulai</string>
+    <string name="onb_skip">Lewati percobaan</string>
+    <string name="onb_safety">Jangan gunakan ponsel saat menyetir. Kontrol untuk penumpang atau saat mobil parkir.</string>
+</resources>

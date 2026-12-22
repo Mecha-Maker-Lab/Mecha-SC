@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_title">OzTok</string>
-    <string name="home_settings">الإعدادات</string>
-    <string name="home_switch">OzTok يعمل</string>
-    <string name="home_switch_sub_on">أزرار السيارة تتحكم في TikTok أثناء فتحه.</string>
-    <string name="home_switch_sub_off">أزرار السيارة تعمل كالمعتاد.</string>
-    <plurals name="home_until_ad">
-        <item quantity="zero">الإعلان القادم الآن</item>
-        <item quantity="one">الإعلان القادم بعد تمريرة واحدة</item>
-        <item quantity="two">الإعلان القادم بعد تمريرتين</item>
-        <item quantity="few">الإعلان القادم بعد %d تمريرات</item>
-        <item quantity="many">الإعلان القادم بعد %d تمريرة</item>
-        <item quantity="other">الإعلان القادم بعد %d تمريرة</item>
-    </plurals>
-    <string name="home_ads">الإعلانات</string>
-    <string name="home_ads_rule">إعلان قصير بعد 50 تمريرة، ثم بعد 30، وهكذا بالتناوب. التشغيل والإيقاف لا يُحتسبان.</string>
-    <string name="home_ads_first_session">لا إعلانات في الجلسة الأولى.</string>
-    <string name="home_access_off">التحكم من السيارة متوقف. يلزم تفعيل خدمة Accessibility الخاصة بـ OzTok.</string>
-    <string name="home_access_fix">فتح الإعدادات</string>
-    <string name="home_car">السيارة: %1$s</string>
-    <string name="home_car_connected">متصلة</string>
-    <string name="home_car_disconnected">غير متصلة</string>
+    <string name="home_access_off">تنقص صلاحية واحدة ليعمل التحكم.</string>
+    <string name="home_fix">السماح بها</string>
+    <string name="home_balance">الأوامر المتبقية: %1$d</string>
+    <string name="home_power">التحكم</string>
+    <string name="home_power_on">التحكم يعمل</string>
+    <string name="home_power_off">التحكم متوقف</string>
+    <string name="home_apps">اختر التطبيق</string>
+    <string name="home_start">تشغيل</string>
+    <string name="home_install">تثبيت</string>
+    <string name="home_place_videos">الفيديوهات</string>
+    <string name="home_place_posts">المنشورات</string>
+    <string name="home_how">كيف أتحكم؟</string>
+    <string name="home_change">تغيير طريقة التحكم</string>
+    <string name="home_no_method">لا توجد طريقة تحكم مفعّلة.</string>
+    <string name="home_balance_title">رصيدك</string>
+    <string name="home_balance_help">كل أمر يخصم واحدًا. عند الصفر يظهر إعلان قصير ويعود لك %1$d.</string>
+    <string name="home_ad_more">شاهد إعلانًا: +%1$d</string>
+    <string name="home_ad_loading">جارٍ تحميل الإعلان…</string>
+    <string name="home_ad_earned">أُضيف إلى رصيدك %1$d.</string>
+    <string name="home_ad_skipped">أُغلق الإعلان قبل نهايته، فلم يُضف شيء.</string>
+    <string name="home_ad_unavailable">لا يوجد إعلان متاح الآن. حاول لاحقًا.</string>
 </resources>

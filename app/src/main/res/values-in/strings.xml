@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة in لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="splash_description">Mecha SM dari MMLab: Mika menembus dinding</string>
+    <string name="share_title">Bagikan Mecha SM</string>
+    <string name="share_text">Mecha SM: kontrol TikTok, Instagram, YouTube, dan lainnya dengan tombol volume, headphone, atau suara.</string>
+    <string name="contact_subject">Masukan Mecha SM</string>
+    <string name="contact_body_info">Versi aplikasi: %1$s\nAndroid: %2$s\nPerangkat: %3$s\n\n</string>
+    <string name="no_app_to_open">Tidak ada aplikasi yang bisa membuka ini. Pasang browser atau aplikasi email.</string>
+    <string name="safe_mode_message">Mecha SM tertutup tak terduga dua kali. Iklan dijeda untuk sesi ini.</string>
+    <string name="update_restart">Mulai ulang untuk memperbarui</string>
+    <string name="tab_settings">Setelan</string>
+    <string name="rd_title">Izin</string>
+    <string name="rd_ready">Semua yang diperlukan sudah siap.</string>
+    <string name="rd_not_ready">Ada yang diperlukan tetapi belum ada. Perbaiki di bawah.</string>
+    <string name="rd_fix">Izinkan</string>
+    <string name="rd_access">Kontrol di dalam aplikasi</string>
+    <string name="rd_access_why">Wajib. Mecha SM dapat menggeser dan menyukai untuk Anda di aplikasi yang didukung. Di daftar, pilih Mecha SM lalu aktifkan.</string>
+    <string name="rd_battery">Berjalan di latar belakang</string>
+    <string name="rd_battery_why">Disarankan. Beberapa ponsel menghentikan aplikasi untuk hemat baterai sehingga tombol tidak bekerja.</string>
+    <string name="rd_mic">Mikrofon</string>
+    <string name="rd_mic_why">Hanya untuk perintah suara. Suara dianalisis di ponsel dan tidak pernah disimpan atau dikirim.</string>
+    <string name="splash_subtitle">Kontrol aplikasi Anda lebih cepat</string>
+    <string name="splash_tagline">Pengalaman luar biasa.\nMudah mengakses dan mengendalikan dunia di sekitar Anda.</string>
+    <string name="tab_home">Beranda</string>
+</resources>

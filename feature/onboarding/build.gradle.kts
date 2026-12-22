@@ -1,12 +1,12 @@
 // ميزة: onboarding
 plugins {
-    id("oztok.android.library")
-    id("oztok.android.compose")
-    id("oztok.hilt")
+    id("mechasm.android.library")
+    id("mechasm.android.compose")
+    id("mechasm.hilt")
 }
 
 android {
-    namespace = "com.mmlab.oztok.feature.onboarding"
+    namespace = "com.mmlab.mechasm.feature.onboarding"
 }
 
 dependencies {
@@ -14,6 +14,7 @@ dependencies {
     implementation(project(":core:control"))
     implementation(project(":designsystem"))
     implementation(libs.core.ktx)
+    implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.hilt.navigation.compose)

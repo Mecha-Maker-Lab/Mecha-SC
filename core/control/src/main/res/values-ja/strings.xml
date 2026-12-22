@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ja لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="accessibility_label">Mecha SM</string>
+    <string name="accessibility_summary">音量ボタン、ヘッドホン、声、自動スクロールで TikTok、Instagram、YouTube などの対応アプリを操作します。</string>
+    <string name="accessibility_description">Mecha SM はこのサービスを次の目的だけに使います：(1) 画面上のアプリを知り、対応アプリの中だけで動作する、(2) 設定した操作を使ったとき、代わりにスワイプ、タップ、「いいね」ボタンを押す、(3) 対応アプリを開いている間だけ、有効にした音量ボタンと Bluetooth ボタンの操作を受け取る。画面の文字や内容を読み取り、保存、送信することはなく、入力内容も記録しません。</string>
+    <string name="session_channel_name">操作</string>
+    <string name="session_notification_title">Mecha SM の準備ができました</string>
+    <string name="session_notification_text">対応アプリを開いている間、操作が有効です。</string>
+    <string name="session_title_plain">Mecha SM</string>
+    <string name="session_title_balance">Mecha SM · 残りコマンド: %1$s</string>
+    <string name="c_next">次へ</string>
+    <string name="c_previous">前へ</string>
+    <string name="c_like">いいね</string>
+    <string name="c_save">保存</string>
+    <string name="c_comments">コメントを開く</string>
+    <string name="c_share">共有</string>
+    <string name="c_play_pause">再生 / 一時停止</string>
+    <string name="c_seek_forward">10 秒進む</string>
+    <string name="c_seek_back">10 秒戻る</string>
+    <string name="p_single">押す</string>
+    <string name="p_double">2 回押す</string>
+    <string name="p_triple">3 回押す</string>
+    <string name="p_long">長押し</string>
+    <string name="m_volume">音量ボタン</string>
+    <string name="m_auto_scroll">自動スクロール</string>
+    <string name="m_bluetooth">Bluetooth ヘッドホンとリモコン</string>
+    <string name="m_voice">あなたの声</string>
+    <string name="mh_volume">スマホ側面のボタンを押します。</string>
+    <string name="mh_bluetooth">ヘッドホン、車のボタン、小型リモコン。</string>
+    <string name="mh_auto_scroll">触らなくても動画が自動で進みます。</string>
+    <string name="mh_voice">自分で決めた言葉を言うだけです。</string>
+    <string name="c_none">なし</string>
+    <string name="k_volume_up">音量を上げる</string>
+    <string name="k_volume_down">音量を下げる</string>
+    <string name="k_next">次へボタン</string>
+    <string name="k_previous">前へボタン</string>
+    <string name="k_play">再生ボタン</string>
+    <string name="try_feed">練習動画 %1$d</string>
+    <string name="try_volume">音量ボタンを押してみましょう。1 回押すと次の動画に進みます。</string>
+    <string name="try_bluetooth">ヘッドホンやリモコンの再生または次へを押してみましょう。</string>
+    <string name="try_auto_scroll">見ているだけで、動画が自動で進みます。</string>
+    <string name="try_voice">録音した言葉を 1 つ言ってください。</string>
+</resources>

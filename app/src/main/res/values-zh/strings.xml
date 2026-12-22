@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة zh لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="splash_description">MMLab 出品的 Mecha SM：Mika 破墙而出</string>
+    <string name="share_title">分享 Mecha SM</string>
+    <string name="share_text">Mecha SM：用音量键、耳机或语音控制 TikTok、Instagram、YouTube 等应用。</string>
+    <string name="contact_subject">Mecha SM 反馈</string>
+    <string name="contact_body_info">应用版本：%1$s\nAndroid：%2$s\n设备：%3$s\n\n</string>
+    <string name="no_app_to_open">没有应用能打开此内容。请安装浏览器或邮件应用。</string>
+    <string name="safe_mode_message">Mecha SM 意外关闭了两次。本次会话已暂停广告。</string>
+    <string name="update_restart">重启以更新</string>
+    <string name="tab_settings">设置</string>
+    <string name="rd_title">权限</string>
+    <string name="rd_ready">所需的一切都已就绪。</string>
+    <string name="rd_not_ready">缺少必要项目，请在下方修复。</string>
+    <string name="rd_fix">允许</string>
+    <string name="rd_access">在应用内控制</string>
+    <string name="rd_access_why">必需。允许 Mecha SM 在支持的应用中代您滑动和点赞。在列表中选择 Mecha SM 并开启。</string>
+    <string name="rd_battery">后台运行</string>
+    <string name="rd_battery_why">建议开启。部分手机为省电会停止应用，按键随之失效。</string>
+    <string name="rd_mic">麦克风</string>
+    <string name="rd_mic_why">仅用于语音指令。声音在手机上分析，绝不保存或发送。</string>
+    <string name="splash_subtitle">更快地控制您的应用</string>
+    <string name="splash_tagline">非凡体验。\n轻松触达并掌控你身边的世界。</string>
+    <string name="tab_home">首页</string>
+</resources>

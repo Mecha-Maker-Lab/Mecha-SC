@@ -15,7 +15,7 @@ navigation = "2.10.2"
 datastore = "1.3.0"
 # لا نستخدم WorkManager مباشرة؛ الإصدار لرفع ما تسحبه AdMob ضمنيًا (انظر build.gradle.kts)
 work = "2.12.0"
-media = "1.8.0"
+guava = "33.8.0-android"
 playAds = "25.6.0"
 ump = "4.0.0"
 firebaseBom = "35.3.0"
@@ -34,7 +34,6 @@ ossLicenses = "17.5.3"
 ossLicensesPlugin = "0.13.0"
 playPublisher = "4.1.2"
 profileinstaller = "1.4.1"
-guava = "33.8.0-android"
 roborazzi = "1.82.0"
 kover = "0.9.11"
 konsist = "0.18.1"
@@ -60,10 +59,8 @@ core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
 lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 lifecycle-service = { module = "androidx.lifecycle:lifecycle-service", version.ref = "lifecycle" }
-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "lifecycle" }
 navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
 datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
-media = { module = "androidx.media:media", version.ref = "media" }
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlinMetadata" }

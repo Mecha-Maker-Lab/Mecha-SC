@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة pt لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="ab_title">Intervalo</string>
+    <string name="ab_back">Voltar</string>
+    <string name="ab_heading">Hora de um anúncio curto</string>
+    <string name="ab_body">Seu saldo acabou. Depois do anúncio você recebe %1$d comandos e volta ao seu app.</string>
+    <string name="ab_watch">Assistir ao anúncio e continuar</string>
+    <string name="ab_loading">Carregando o anúncio</string>
+    <string name="ab_unavailable">Nenhum anúncio disponível agora. Você pode continuar sem ele.</string>
+    <string name="ab_continue">Continuar</string>
+    <string name="ab_retry">Tentar de novo</string>
+    <string name="ab_returning">Voltando ao seu app</string>
+</resources>

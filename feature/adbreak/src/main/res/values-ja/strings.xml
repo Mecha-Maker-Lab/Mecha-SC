@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ja لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="ab_title">広告タイム</string>
+    <string name="ab_back">戻る</string>
+    <string name="ab_heading">短い広告の時間です</string>
+    <string name="ab_body">残り回数がなくなりました。広告の後、%1$d 回もらえてアプリに戻ります。</string>
+    <string name="ab_watch">広告を見て続ける</string>
+    <string name="ab_loading">広告を読み込んでいます</string>
+    <string name="ab_unavailable">現在表示できる広告がありません。そのまま続けられます。</string>
+    <string name="ab_continue">続ける</string>
+    <string name="ab_retry">再試行</string>
+    <string name="ab_returning">アプリに戻ります</string>
+</resources>

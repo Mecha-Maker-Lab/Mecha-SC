@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة tr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="onb_continue">Devam et</string>
+    <string name="onb_access_title">Kontrole izin verin</string>
+    <string name="onb_access_disclosure_title">Mecha SM erişilebilirlik hizmetini nasıl kullanır</string>
+    <string name="onb_access_disclosure">• Yalnızca desteklenen uygulamalarda çalışmak için ekrandaki uygulamaya bakar.\n• Kontrol yönteminizi kullandığınızda kaydırır, dokunur veya beğen düğmesine basar.\n• Açtığınız ses ve Bluetooth tuşlarının basışlarını yalnızca desteklenen bir uygulama açıkken alır.\n• Ekranınızdaki hiçbir metni, içeriği veya kişisel veriyi okumaz, toplamaz, saklamaz veya paylaşmaz.</string>
+    <string name="onb_access_button">Kabul et ve ayarları aç</string>
+    <string name="onb_access_hint">Ayarlarda \"Yüklü uygulamalar\" ya da \"İndirilen uygulamalar\"ı aç, \"Mecha SM\"ı seç ve aç. Sonra geri dön.</string>
+    <string name="onb_restricted">Anahtar griyse (\"Kısıtlanmış ayar\"): Mecha SM\'ın Uygulama bilgisi\'ni aç, üstteki ⋮ simgesine dokun, \"Kısıtlanmış ayarlara izin ver\"i seç ve tekrar dene.</string>
+    <string name="onb_access_done">Uygulama kontrolü açık</string>
+    <string name="onb_later">Sonra</string>
+    <string name="onb_step">Adım %1$d / %2$d</string>
+    <string name="onb_method_title">Nasıl kontrol etmek istersiniz?</string>
+    <string name="onb_method_more">Bunu daha sonra Ayarlar’dan değiştirebilir veya ses ekleyebilirsiniz.</string>
+    <string name="onb_try_title">Şimdi deneyin</string>
+    <string name="onb_finish">Çalışıyor, başlayalım</string>
+    <string name="onb_skip">Denemeyi atla</string>
+    <string name="onb_safety">Araç kullanırken telefonu kullanmayın. Kontrol yolcu için veya araç park halindeyken içindir.</string>
+</resources>

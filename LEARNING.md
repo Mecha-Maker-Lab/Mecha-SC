@@ -1,4 +1,4 @@
-# تعلّم من OzTok
+# تعلّم من Mecha SM
 
 كل مفهوم مستخدم في المشروع، باختصار، ومكانه في الشيفرة.
 
@@ -12,16 +12,15 @@
 | **Hilt** | يُنشئ الكائنات ويمررها تلقائيًا (حقن الاعتماديات) | `@HiltViewModel`, `DataModule`, `AppModule` |
 | **Dispatchers المحقونة** | خيوط التنفيذ تُمرَّر بدل كتابتها مباشرة، ليسهل الاختبار | `DispatchersModule`, `@IoDispatcher` |
 | **Clean Architecture** | المنطق في `domain` بلا Android، والتنفيذ في `data` | `core/domain`, `core/data` |
-| **Repository** | واجهة في المجال تخفي مصدر البيانات | `AdBreakRepository`, `SettingsRepository` |
+| **Repository** | واجهة في المجال تخفي مصدر البيانات | `BalanceRepository`, `SettingsRepository` |
 | **AppResult** | نتيجة مغلقة (نجاح/فشل بنوع خطأ) بدل رمي الاستثناءات بين الطبقات | `AppResult.kt` |
-| **DataStore** | تخزين إعدادات صغير وآمن للخيوط | `DataStoreSettingsRepository`, `DataStoreAdBreakRepository` |
+| **DataStore** | تخزين إعدادات صغير وآمن للخيوط | `DataStoreSettingsRepository`, `DataStoreBalanceRepository` |
 | **MediaSession** | الطريقة التي يستقبل بها تطبيق أزرار الوسائط من السيارة والسماعات | `ControlSessionService` |
-| **AccessibilityService** | خدمة يفعّلها المستخدم؛ تقرأ التطبيق الظاهر وترسل إيماءات | `TikTokAccessibilityService`, `GesturePerformer` |
-| **Foreground Service** | خدمة بإشعار ظاهر تبقى أثناء القيادة | `ControlSessionService` |
-| **Navigation Compose (type-safe)** | التنقل بمسارات `@Serializable` بدل نصوص | `nav/Routes.kt`, `OzTokNavHost` |
-| **SplashScreen API** | شاشة البداية الرسمية ثم الحركة المخصصة | `MainActivity`, `AnimatedSplash` |
+| **AccessibilityService** | خدمة يفعّلها المستخدم؛ تقرأ التطبيق الظاهر وترسل إيماءات | `ControlAccessibilityService`, `GesturePerformer` |
+| **Foreground Service** | خدمة بإشعار ظاهر تبقى ما دام التحكم يعمل | `ControlSessionService` |
+| **Navigation Compose (type-safe)** | التنقل بمسارات `@Serializable` بدل نصوص | `nav/Routes.kt`, `AppShell` |
+| **SplashScreen API** | شاشة البداية الرسمية ثم الحركة المخصصة | `MainActivity`, `WallBreakIntro` |
 | **Per-app language** | تبديل اللغة داخل التطبيق | `AppCompatDelegate.setApplicationLocales` في الإعدادات |
-| **plurals** | صيغ العدد العربية الست | `res/values-ar/strings.xml` |
 | **Interstitial ad** | إعلان بملء الشاشة يُعرض في الفاصل الإعلاني | `AdMobInterstitialAds` |
 | **Crashlytics / Analytics** | تقارير الأعطال وأسماء الشاشات عبر Firebase | `Telemetry` |
 | **UMP** | نموذج موافقة الإعلانات (أوروبا) | `AdsManager.gatherConsent` |

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة fr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="splash_description">Mecha SM par MMLab : Mika traverse le mur</string>
+    <string name="share_title">Partager Mecha SM</string>
+    <string name="share_text">Mecha SM : contrôlez TikTok, Instagram, YouTube et plus avec les boutons de volume, le casque ou la voix.</string>
+    <string name="contact_subject">Avis sur Mecha SM</string>
+    <string name="contact_body_info">Version de l’appli : %1$s\nAndroid : %2$s\nAppareil : %3$s\n\n</string>
+    <string name="no_app_to_open">Aucune appli ne peut ouvrir ceci. Installez un navigateur ou une appli de messagerie.</string>
+    <string name="safe_mode_message">Mecha SM s’est fermé deux fois de façon inattendue. Les pubs sont en pause pour cette session.</string>
+    <string name="update_restart">Redémarrer pour mettre à jour</string>
+    <string name="tab_settings">Réglages</string>
+    <string name="rd_title">Autorisations</string>
+    <string name="rd_ready">Tout ce qu’il faut est prêt.</string>
+    <string name="rd_not_ready">Il manque quelque chose. Corrigez-le ci-dessous.</string>
+    <string name="rd_fix">Autoriser</string>
+    <string name="rd_access">Contrôle dans les applis</string>
+    <string name="rd_access_why">Obligatoire. Permet à Mecha SM de balayer et d’aimer à votre place dans les applis prises en charge. Dans la liste, choisissez Mecha SM et activez-le.</string>
+    <string name="rd_battery">Fonctionner en arrière-plan</string>
+    <string name="rd_battery_why">Recommandé. Certains téléphones arrêtent l’appli pour économiser la batterie et les boutons ne marchent plus.</string>
+    <string name="rd_mic">Micro</string>
+    <string name="rd_mic_why">Seulement pour les commandes vocales. Le son est analysé sur votre téléphone, jamais conservé ni envoyé.</string>
+    <string name="splash_subtitle">Contrôlez vos applis plus vite</string>
+    <string name="splash_tagline">Une expérience exceptionnelle.\nUn accès et un contrôle faciles du monde qui vous entoure.</string>
+    <string name="tab_home">Accueil</string>
+</resources>

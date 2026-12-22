@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة in لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="home_access_off">Satu izin lagi diperlukan agar kontrol berfungsi.</string>
+    <string name="home_fix">Izinkan</string>
+    <string name="home_balance">Sisa perintah: %1$d</string>
+    <string name="home_power">Kontrol</string>
+    <string name="home_power_on">Kontrol aktif</string>
+    <string name="home_power_off">Kontrol nonaktif</string>
+    <string name="home_apps">Pilih aplikasi</string>
+    <string name="home_start">Mulai</string>
+    <string name="home_install">Pasang</string>
+    <string name="home_place_videos">Video</string>
+    <string name="home_place_posts">Postingan</string>
+    <string name="home_how">Cara mengontrol</string>
+    <string name="home_change">Ubah cara kontrol</string>
+    <string name="home_no_method">Tidak ada cara kontrol yang aktif.</string>
+    <string name="home_balance_title">Saldo Anda</string>
+    <string name="home_balance_help">Setiap perintah memakai satu. Saat nol, iklan singkat memberi %1$d lagi.</string>
+    <string name="home_ad_more">Tonton iklan: +%1$d</string>
+    <string name="home_ad_loading">Memuat iklan…</string>
+    <string name="home_ad_earned">%1$d perintah ditambahkan.</string>
+    <string name="home_ad_skipped">Iklan ditutup lebih awal, tidak ada yang ditambahkan.</string>
+    <string name="home_ad_unavailable">Belum ada iklan sekarang. Coba lagi nanti.</string>
+</resources>

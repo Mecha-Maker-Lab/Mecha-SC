@@ -2,9 +2,9 @@
 import java.util.Properties
 
 plugins {
-    id("oztok.android.application")
-    id("oztok.android.compose")
-    id("oztok.hilt")
+    id("mechasm.android.application")
+    id("mechasm.android.compose")
+    id("mechasm.hilt")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.oss.licenses)
     alias(libs.plugins.roborazzi)
@@ -26,23 +26,23 @@ fun secret(name: String): String? = System.getenv(name)?.takeIf { it.isNotBlank(
 
 // معرّفات AdMob: معرّفات الاختبار الرسمية من Google افتراضيًا حتى توضع المعرّفات الحقيقية في .env
 val admobAppId = secret("OZTOK_ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
-val admobBanner = secret("OZTOK_ADMOB_BANNER_ID") ?: "ca-app-pub-3940256099942544/9214589741"
 val admobInterstitial = secret("OZTOK_ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-3940256099942544/1033173712"
+val admobRewarded = secret("OZTOK_ADMOB_REWARDED_ID") ?: "ca-app-pub-3940256099942544/5224354917"
 
 android {
-    namespace = "com.mmlab.oztok"
+    namespace = "com.mmlab.mechasm"
 
     defaultConfig {
         // معرّف الحزمة ثابت بعد الإصدار الأول ولا يتغير أبدًا
-        applicationId = "com.mmlab.oztok"
+        applicationId = "com.mmlab.mechasm"
         // في CI يأتي رقم الإصدار من رقم التشغيل حتى يزيد مع كل رفع إلى Play
         versionCode = System.getenv("OZTOK_VERSION_CODE")?.toIntOrNull() ?: 1
         versionName = "1.0.0"
         manifestPlaceholders["admobAppId"] = admobAppId
-        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBanner\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitial\"")
-        buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/oztok/\"")
-        buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL").orEmpty()}\"")
+        buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewarded\"")
+        buildConfigField("String", "PRIVACY_URL", "\"https://mecha-maker-lab.github.io/privacy/mechasm/\"")
+        buildConfigField("String", "CONTACT_EMAIL", "\"${secret("OZTOK_CONTACT_EMAIL") ?: "osam4hyazea@gmail.com"}\"")
         buildConfigField("String", "MORE_APPS_URL", "\"https://play.google.com/store/apps/dev?id=MMLab\"")
     }
 
@@ -59,6 +59,18 @@ android {
         }
     }
 
+    // نسختان: play للمتجر، وowner للمالك (رصيد بلا حد وبلا إعلانات). كود الفتح في src/owner فقط
+    flavorDimensions += "edition"
+    productFlavors {
+        create("play") {
+            dimension = "edition"
+        }
+        create("owner") {
+            dimension = "edition"
+            applicationIdSuffix = ".owner"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -69,9 +81,9 @@ android {
         }
     }
 
-    // لغتان فقط، ولا نقسّم اللغات في AAB حتى يعمل تبديل اللغة داخل التطبيق دون تنزيل
+    // عشر لغات، ولا نقسّم اللغات في AAB حتى يعمل تبديل اللغة داخل التطبيق دون تنزيل
     androidResources {
-        localeFilters += setOf("ar", "en")
+        localeFilters += setOf("ar", "en", "fr", "es", "tr", "ur", "in", "pt", "zh", "ja")
     }
     bundle {
         language { enableSplit = false }

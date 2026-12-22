@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة in لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="ab_title">Jeda iklan</string>
+    <string name="ab_back">Kembali</string>
+    <string name="ab_heading">Waktunya iklan singkat</string>
+    <string name="ab_body">Saldo Anda habis. Setelah iklan, Anda mendapat %1$d perintah dan kembali ke aplikasi.</string>
+    <string name="ab_watch">Tonton iklan dan lanjutkan</string>
+    <string name="ab_loading">Memuat iklan</string>
+    <string name="ab_unavailable">Tidak ada iklan saat ini. Anda bisa lanjut tanpa iklan.</string>
+    <string name="ab_continue">Lanjutkan</string>
+    <string name="ab_retry">Coba lagi</string>
+    <string name="ab_returning">Kembali ke aplikasi Anda</string>
+</resources>

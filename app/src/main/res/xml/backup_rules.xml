@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- النسخ الاحتياطي التلقائي (Android 11 وأقدم): الإعدادات وعدّاد الإعلانات فقط، ولا نحفظ سجل الأعطال -->
+<!-- النسخ الاحتياطي التلقائي (Android 11 وأقدم): الإعدادات وعمل الأزرار ورصيد الأوامر؛ لا كلمات المستخدم الصوتية ولا سجل الأعطال -->
 <full-backup-content>
     <include domain="file" path="datastore/settings.preferences_pb" />
-    <include domain="file" path="datastore/ad_breaks.preferences_pb" />
+    <include domain="file" path="datastore/balance.preferences_pb" />
+    <include domain="file" path="datastore/bindings.preferences_pb" />
 </full-backup-content>

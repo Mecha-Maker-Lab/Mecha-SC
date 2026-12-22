@@ -1,12 +1,12 @@
 // ميزة: settings
 plugins {
-    id("oztok.android.library")
-    id("oztok.android.compose")
-    id("oztok.hilt")
+    id("mechasm.android.library")
+    id("mechasm.android.compose")
+    id("mechasm.hilt")
 }
 
 android {
-    namespace = "com.mmlab.oztok.feature.settings"
+    namespace = "com.mmlab.mechasm.feature.settings"
 }
 
 dependencies {

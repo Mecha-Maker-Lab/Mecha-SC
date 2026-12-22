@@ -1,25 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="onb_step">الخطوة %1$s من %2$s</string>
-    <string name="onb_safety_title">السلامة أولًا</string>
-    <string name="onb_safety_body">لا يُستخدم OzTok أثناء القيادة. يتحكم الراكب في الفيديوهات، أو يُستخدم والسيارة متوقفة فقط.</string>
-    <string name="onb_safety_accept">مفهوم</string>
-    <string name="onb_access_title">السماح بالتحكم من السيارة</string>
-    <string name="onb_access_body">يحتاج OzTok خدمة Accessibility للانتقال بين فيديوهات TikTok عند الضغط على أزرار السيارة.</string>
-    <string name="onb_access_disclosure_title">كيف يستخدم OzTok خدمة Accessibility</string>
-    <string name="onb_access_disclosure">• يتحقق فقط هل TikTok أو TikTok Lite هو التطبيق الظاهر على الشاشة.\n• ينفّذ سحبة (الفيديو التالي أو السابق) أو نقرة (تشغيل/إيقاف) على TikTok عند الضغط على زر في السيارة.\n• لا يقرأ أي نص أو محتوى أو بيانات شخصية من الشاشة، ولا يجمعها ولا يحفظها ولا يشاركها.\n• لا يفعل شيئًا في أي تطبيق آخر.</string>
-    <string name="onb_access_button">موافقة وفتح الإعدادات</string>
-    <string name="onb_access_hint">في الإعدادات: افتح \"التطبيقات المثبتة\" أو \"التطبيقات التي تم تنزيلها\"، واختر \"أزرار السيارة في OzTok\" وفعّلها.</string>
-    <string name="onb_access_done">خدمة Accessibility مفعّلة</string>
-    <string name="onb_device_title">اختيار السيارة</string>
-    <string name="onb_device_body">اختيار السيارة من أجهزة Bluetooth المقترنة بهذا الهاتف. يعمل OzTok مع هذا الجهاز فقط.</string>
-    <string name="onb_device_permission">السماح بالوصول إلى Bluetooth</string>
-    <string name="onb_device_permission_body">يحتاج OzTok هذا الإذن لرؤية أجهزة Bluetooth المقترنة ومعرفة وقت اتصال السيارة.</string>
-    <string name="onb_device_empty_title">لا أجهزة مقترنة</string>
-    <string name="onb_device_empty_body">إقران الهاتف بالسيارة من إعدادات Bluetooth، ثم العودة إلى هنا.</string>
-    <string name="onb_device_open_bt">فتح إعدادات Bluetooth</string>
-    <string name="onb_device_selected">مختار</string>
-    <string name="onb_finish">إنهاء</string>
     <string name="onb_continue">متابعة</string>
-    <string name="oz_explaining">Oz روبوت MMLab يشرح</string>
+    <string name="onb_access_title">اسمح بالتحكم</string>
+    <string name="onb_access_disclosure_title">كيف يستخدم Mecha SM خدمة إمكانية الوصول</string>
+    <string name="onb_access_disclosure">• يعرف التطبيق الظاهر على الشاشة كي يعمل داخل التطبيقات المدعومة فقط.\n• يسحب أو ينقر أو يضغط زر الإعجاب حين تستخدم طريقة التحكم.\n• يستقبل ضغطات أزرار الصوت وأزرار Bluetooth التي فعّلتها، وفقط أثناء فتح تطبيق مدعوم.\n• لا يقرأ أي نص أو محتوى أو بيانات شخصية من شاشتك، ولا يجمعها ولا يحفظها ولا يشاركها.</string>
+    <string name="onb_access_button">أوافق، افتح الإعدادات</string>
+    <string name="onb_access_hint">في الإعدادات افتح «التطبيقات المثبتة» أو «التطبيقات المنزّلة»، واختر «Mecha SM» وفعّله، ثم ارجع.</string>
+    <string name="onb_restricted">إن كان المفتاح رماديًا («إعداد مقيّد»): افتح معلومات تطبيق Mecha SM، واضغط ⋮ في الأعلى، واختر «السماح بالإعدادات المقيّدة»، ثم حاول مجددًا.</string>
+    <string name="onb_access_done">التحكم في التطبيقات مفعّل</string>
+    <string name="onb_later">لاحقًا</string>
+    <string name="onb_step">الخطوة %1$d من %2$d</string>
+    <string name="onb_method_title">كيف تريد أن تتحكم؟</string>
+    <string name="onb_method_more">يمكنك تغييرها أو إضافة الأوامر الصوتية لاحقًا من الإعدادات.</string>
+    <string name="onb_try_title">جرّب الآن</string>
+    <string name="onb_finish">يعمل، لنبدأ</string>
+    <string name="onb_skip">تخطي التجربة</string>
+    <string name="onb_safety">لا تستخدم الهاتف أثناء القيادة. التحكم للراكب أو والسيارة متوقفة.</string>
 </resources>

@@ -1,32 +1,35 @@
-OzTok lets your car's Bluetooth media buttons control TikTok.
+Control your apps faster. Pick an app, press Start, and move through videos without touching the screen.
 
-• Next → next video
-• Previous → previous video
-• Play/Pause → pause or resume the video
+APPS
+• TikTok
+• Instagram (Reels)
+• YouTube (Shorts)
+• X
+• Facebook (Reels)
+• Snapchat (Spotlight)
+• Threads
+Not every command is available in X and Threads.
 
-How it works
-Choose your car once. When your phone connects to it and TikTok is open in front of you, OzTok catches presses on your steering-wheel or head-unit buttons and turns them into a swipe or tap on TikTok only. When TikTok closes or the car disconnects, everything stops on its own.
+WAYS TO CONTROL
+• The volume buttons on the side of your phone
+• Bluetooth headphones, remotes and car buttons
+• Auto-scroll with the time you choose
+• Your voice: record a short word for each command, in any language
 
-Built for safety
-OzTok is for passengers and for when you are parked. Do not interact with your screen while driving, and always follow your local traffic laws.
+SIMPLE FROM THE FIRST PRESS
+• One press: next
+• Two presses: like
+• Three presses: previous
+• Long press: play or pause
+Change any press, and try it on a training video inside the app before you begin. Outside the supported apps, your volume buttons work as usual.
 
-Completely free
-• No subscriptions and no sign-in.
-• A short ad break after every 50 scrolls, then 30, then 50 and so on; Play/Pause never counts.
-• No ads on first use, and never an ad over TikTok: scrolling stops, you tap to show the ad, then you go back.
+FREE WITH ADS
+You have a balance of 25 commands. When it runs out, a short ad refills it. Want more ready? Choose to watch an ad and get 50 commands each time. No purchases and no subscriptions.
 
-Features
-• Works with TikTok and TikTok Lite.
-• Full Arabic and English, with right-to-left support.
-• Light and dark themes (pure black or soft dark).
-• Button test to see what your car sends.
-• Option to reverse the button direction.
-• One main switch turns everything off.
+PRIVACY
+No account needed. Sound is analyzed on your phone and is never saved or sent.
 
-Why does OzTok need the Accessibility service?
-OzTok uses the AccessibilityService API only to perform a swipe or tap gesture inside TikTok when you press a button in your car. It does not read screen content, does not collect what you type, and does not act in any other app.
+WHY THE ACCESSIBILITY SERVICE?
+So the app can swipe, tap or press like for you, know that the open app is supported, and receive your button presses. It does not read text or what you type, and it does not store or send anything from your screen.
 
-Privacy
-No account and no sign-in; your settings stay on your phone. We do not sell your data or share it for advertising beyond what AdMob ads need, after your consent.
-
-OzTok is an independent app and is not affiliated with TikTok or ByteDance.
+For adults 18+. Do not use your phone while driving; control is for a passenger or a parked car. Mecha SM is independent and not affiliated with TikTok, Meta, Google, X or Snap.

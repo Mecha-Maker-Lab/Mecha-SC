@@ -1,12 +1,12 @@
 // ميزة: home
 plugins {
-    id("oztok.android.library")
-    id("oztok.android.compose")
-    id("oztok.hilt")
+    id("mechasm.android.library")
+    id("mechasm.android.compose")
+    id("mechasm.hilt")
 }
 
 android {
-    namespace = "com.mmlab.oztok.feature.home"
+    namespace = "com.mmlab.mechasm.feature.home"
 }
 
 dependencies {
@@ -15,6 +15,7 @@ dependencies {
     implementation(project(":designsystem"))
     implementation(libs.core.ktx)
     implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.activity.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.hilt.navigation.compose)
     implementation(libs.kotlinx.coroutines.android)

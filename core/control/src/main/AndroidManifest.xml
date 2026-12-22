@@ -2,17 +2,34 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Bluetooth: معرفة اتصال سيارة المستخدم (Android 12+ يتطلب BLUETOOTH_CONNECT؛ الأقدم يكفيه BLUETOOTH) -->
-    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-    <!-- خدمة المقدمة أثناء اتصال السيارة: تبقي جلسة الوسائط حية لاستقبال الأزرار -->
+    <!-- خدمة المقدمة أثناء التحكم: تبقي جلسة الوسائط حية لاستقبال أزرار السماعة والسيارة -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- يشترط Android 14+ إذنًا من مجموعة الاتصال لنوع connectedDevice؛ هذا عادي ولا يُسأل عنه المستخدم، فلا نطلب إذن Bluetooth -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <!-- الأوامر الصوتية: اختيارية ومطفأة افتراضيًا، والصوت يُحلَّل على الهاتف فقط -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- رؤية التطبيقات المدعومة وحدها، لا كل ما على الهاتف -->
+    <queries>
+        <package android:name="com.zhiliaoapp.musically" />
+        <package android:name="com.ss.android.ugc.trill" />
+        <package android:name="com.zhiliaoapp.musically.go" />
+        <package android:name="com.tiktok.lite.go" />
+        <package android:name="com.instagram.android" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.twitter.android" />
+        <package android:name="com.facebook.katana" />
+        <package android:name="com.snapchat.android" />
+        <package android:name="com.instagram.barcelona" />
+    </queries>
 
     <application>
         <!-- خدمة Accessibility: يربطها النظام فقط (BIND_ACCESSIBILITY_SERVICE)، لذلك exported=true إلزامي -->
         <service
-            android:name=".TikTokAccessibilityService"
+            android:name=".ControlAccessibilityService"
             android:exported="true"
             android:label="@string/accessibility_label"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
@@ -25,10 +42,10 @@
                 android:resource="@xml/accessibility_config" />
         </service>
 
-        <!-- خدمة الجلسة: داخلية فقط -->
+        <!-- خدمة التحكم: داخلية فقط -->
         <service
             android:name=".ControlSessionService"
             android:exported="false"
-            android:foregroundServiceType="connectedDevice" />
+            android:foregroundServiceType="connectedDevice|microphone" />
     </application>
 </manifest>

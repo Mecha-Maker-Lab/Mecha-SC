@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة zh لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="accessibility_label">Mecha SM</string>
+    <string name="accessibility_summary">用音量键、耳机、语音或自动滚动控制 TikTok、Instagram、YouTube 等支持的应用。</string>
+    <string name="accessibility_description">Mecha SM 仅将此服务用于：(1) 了解屏幕上是哪个应用，从而只在支持的应用中工作；(2) 当您使用已设置的控制方式时，代您滑动、点按或按下点赞按钮；(3) 仅在支持的应用打开时，接收您已开启的音量键和蓝牙按键。它不会读取、保存或发送屏幕上的任何文字或内容，也不会记录您的输入。</string>
+    <string name="session_channel_name">控制</string>
+    <string name="session_notification_title">Mecha SM 已就绪</string>
+    <string name="session_notification_text">支持的应用打开时，控制保持开启。</string>
+    <string name="session_title_plain">Mecha SM</string>
+    <string name="session_title_balance">Mecha SM · 剩余指令：%1$s</string>
+    <string name="c_next">下一个</string>
+    <string name="c_previous">上一个</string>
+    <string name="c_like">点赞</string>
+    <string name="c_save">收藏</string>
+    <string name="c_comments">打开评论</string>
+    <string name="c_share">分享</string>
+    <string name="c_play_pause">播放 / 暂停</string>
+    <string name="c_seek_forward">快进 10 秒</string>
+    <string name="c_seek_back">后退 10 秒</string>
+    <string name="p_single">单击</string>
+    <string name="p_double">双击</string>
+    <string name="p_triple">三击</string>
+    <string name="p_long">长按</string>
+    <string name="m_volume">音量键</string>
+    <string name="m_auto_scroll">自动滚动</string>
+    <string name="m_bluetooth">蓝牙耳机和遥控器</string>
+    <string name="m_voice">您的声音</string>
+    <string name="mh_volume">按手机侧面的按键。</string>
+    <string name="mh_bluetooth">耳机、车载按键或小遥控器。</string>
+    <string name="mh_auto_scroll">视频自动切换，无需动手。</string>
+    <string name="mh_voice">说出您选的词即可执行。</string>
+    <string name="c_none">无操作</string>
+    <string name="k_volume_up">音量加</string>
+    <string name="k_volume_down">音量减</string>
+    <string name="k_next">下一首键</string>
+    <string name="k_previous">上一首键</string>
+    <string name="k_play">播放键</string>
+    <string name="try_feed">练习视频 %1$d</string>
+    <string name="try_volume">现在按一下音量键，按一次切换到下一个视频。</string>
+    <string name="try_bluetooth">现在按耳机或遥控器上的播放键或下一首键。</string>
+    <string name="try_auto_scroll">只需观看，视频会自动切换。</string>
+    <string name="try_voice">说出您录制的一个词。</string>
+</resources>

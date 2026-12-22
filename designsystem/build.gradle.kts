@@ -1,11 +1,11 @@
-// نظام تصميم عائلة MMLab لتطبيق OzTok: الرموز (ألوان، خطوط، أشكال، حركة) والمكوّنات المشتركة
+// نظام تصميم عائلة MMLab لتطبيق Mecha SM: الرموز (ألوان، خطوط، أشكال، حركة) والمكوّنات المشتركة
 plugins {
-    id("oztok.android.library")
-    id("oztok.android.compose")
+    id("mechasm.android.library")
+    id("mechasm.android.compose")
 }
 
 android {
-    namespace = "com.mmlab.oztok.designsystem"
+    namespace = "com.mmlab.mechasm.designsystem"
 }
 
 dependencies {

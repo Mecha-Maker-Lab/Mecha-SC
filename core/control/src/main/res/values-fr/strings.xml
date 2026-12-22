@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة fr لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="accessibility_label">Mecha SM</string>
+    <string name="accessibility_summary">Contrôle TikTok, Instagram, YouTube et les autres applis prises en charge avec les boutons de volume, le casque, la voix ou le défilement automatique.</string>
+    <string name="accessibility_description">Mecha SM utilise ce service uniquement pour : (1) savoir quelle appli est à l’écran, afin d’agir seulement dans les applis prises en charge, (2) balayer, toucher ou appuyer sur le bouton J’aime à votre place quand vous utilisez une commande configurée, et (3) recevoir les appuis des boutons de volume et Bluetooth activés, seulement quand une appli prise en charge est ouverte. Il ne lit, n’enregistre et n’envoie aucun texte ni contenu de votre écran, et n’enregistre pas ce que vous tapez.</string>
+    <string name="session_channel_name">Contrôle</string>
+    <string name="session_notification_title">Mecha SM est prêt</string>
+    <string name="session_notification_text">Le contrôle est actif tant qu’une appli prise en charge est ouverte.</string>
+    <string name="session_title_plain">Mecha SM</string>
+    <string name="session_title_balance">Mecha SM · commandes restantes : %1$s</string>
+    <string name="c_next">Suivant</string>
+    <string name="c_previous">Précédent</string>
+    <string name="c_like">J’aime</string>
+    <string name="c_save">Enregistrer</string>
+    <string name="c_comments">Ouvrir les commentaires</string>
+    <string name="c_share">Partager</string>
+    <string name="c_play_pause">Lecture / pause</string>
+    <string name="c_seek_forward">Avancer de 10 s</string>
+    <string name="c_seek_back">Reculer de 10 s</string>
+    <string name="p_single">Appui</string>
+    <string name="p_double">Double appui</string>
+    <string name="p_triple">Triple appui</string>
+    <string name="p_long">Appui long</string>
+    <string name="m_volume">Boutons de volume</string>
+    <string name="m_auto_scroll">Défilement auto</string>
+    <string name="m_bluetooth">Casques et télécommandes Bluetooth</string>
+    <string name="m_voice">Votre voix</string>
+    <string name="mh_volume">Appuyez sur les boutons du côté du téléphone.</string>
+    <string name="mh_bluetooth">Casque, boutons de la voiture ou petite télécommande.</string>
+    <string name="mh_auto_scroll">Les vidéos défilent toutes seules, sans les mains.</string>
+    <string name="mh_voice">Dites un mot de votre choix, et c’est fait.</string>
+    <string name="c_none">Rien</string>
+    <string name="k_volume_up">Volume +</string>
+    <string name="k_volume_down">Volume −</string>
+    <string name="k_next">Bouton suivant</string>
+    <string name="k_previous">Bouton précédent</string>
+    <string name="k_play">Bouton lecture</string>
+    <string name="try_feed">Vidéo d’essai %1$d</string>
+    <string name="try_volume">Appuyez maintenant sur un bouton de volume. Un appui passe à la vidéo suivante.</string>
+    <string name="try_bluetooth">Appuyez maintenant sur lecture ou suivant sur votre casque ou télécommande.</string>
+    <string name="try_auto_scroll">Regardez : la vidéo avance toute seule.</string>
+    <string name="try_voice">Dites un des mots enregistrés.</string>
+</resources>

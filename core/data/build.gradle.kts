@@ -1,12 +1,12 @@
-// طبقة البيانات: الإعدادات المحلية وعدّاد الاستراحات الإعلانية (DataStore)
+// طبقة البيانات: الإعدادات والربط ورصيد الأوامر في DataStore
 plugins {
-    id("oztok.android.library")
-    id("oztok.hilt")
+    id("mechasm.android.library")
+    id("mechasm.hilt")
     alias(libs.plugins.kover)
 }
 
 android {
-    namespace = "com.mmlab.oztok.core.data"
+    namespace = "com.mmlab.mechasm.core.data"
 }
 
 dependencies {
@@ -14,7 +14,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.datastore.preferences)
     implementation(libs.core.ktx)
-    testImplementation(libs.turbine)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
 }
@@ -26,8 +25,8 @@ kover {
         filters {
             excludes {
                 classes(
-                    "com.mmlab.oztok.core.data.di.*",
-                    "com.mmlab.oztok.core.data.CurrentActivity*",
+                    "com.mmlab.mechasm.core.data.di.*",
+                    "com.mmlab.mechasm.core.data.CurrentActivity*",
                     "hilt_aggregated_deps.*",
                     "*_Factory*",
                     "*_HiltModules*",

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة ja لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="home_access_off">操作するには許可が 1 つ足りません。</string>
+    <string name="home_fix">許可する</string>
+    <string name="home_balance">残りコマンド: %1$d</string>
+    <string name="home_power">操作</string>
+    <string name="home_power_on">操作オン</string>
+    <string name="home_power_off">操作オフ</string>
+    <string name="home_apps">アプリを選ぶ</string>
+    <string name="home_start">開始</string>
+    <string name="home_install">入手</string>
+    <string name="home_place_videos">動画</string>
+    <string name="home_place_posts">投稿</string>
+    <string name="home_how">操作方法</string>
+    <string name="home_change">操作方法を変更</string>
+    <string name="home_no_method">有効な操作方法がありません。</string>
+    <string name="home_balance_title">残り回数</string>
+    <string name="home_balance_help">1 操作で 1 回消費します。0 になると短い広告で %1$d 回に戻ります。</string>
+    <string name="home_ad_more">広告を見る: +%1$d</string>
+    <string name="home_ad_loading">広告を読み込み中…</string>
+    <string name="home_ad_earned">%1$d 回追加しました。</string>
+    <string name="home_ad_skipped">広告が途中で閉じられたため、追加されませんでした。</string>
+    <string name="home_ad_unavailable">現在、広告がありません。後でもう一度お試しください。</string>
+</resources>

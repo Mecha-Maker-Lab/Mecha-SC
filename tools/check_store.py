@@ -48,7 +48,7 @@ for lang in ("ar", "en"):
 expect_size(STORE / "icon_512.png", (512, 512))
 expect_size(STORE / "experiments" / "icon_alt_512.png", (512, 512))
 expect_size(STORE / "feature_graphic_1024x500.png", (1024, 500))
-for extra in ("privacy_policy.md", "docs/privacy/oztok/index.html", "docs/app-ads.txt",
+for extra in ("privacy_policy.md", "docs/privacy/mechasm/index.html", "docs/app-ads.txt",
               "store/play_console_answers.md", "store/release_guide.md"):
     if not (ROOT / extra).exists():
         errors.append(f"missing {extra}")

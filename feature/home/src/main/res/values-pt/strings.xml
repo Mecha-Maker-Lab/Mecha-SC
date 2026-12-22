@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ترجمة pt لـ values/strings.xml بالمفاتيح نفسها -->
+<resources>
+    <string name="home_access_off">Falta uma permissão para o controle funcionar.</string>
+    <string name="home_fix">Permitir</string>
+    <string name="home_balance">Comandos restantes: %1$d</string>
+    <string name="home_power">Controle</string>
+    <string name="home_power_on">Controle ligado</string>
+    <string name="home_power_off">Controle desligado</string>
+    <string name="home_apps">Escolha um app</string>
+    <string name="home_start">Iniciar</string>
+    <string name="home_install">Instalar</string>
+    <string name="home_place_videos">Vídeos</string>
+    <string name="home_place_posts">Publicações</string>
+    <string name="home_how">Como controlar</string>
+    <string name="home_change">Mudar o método de controle</string>
+    <string name="home_no_method">Nenhum método de controle ativo.</string>
+    <string name="home_balance_title">Seu saldo</string>
+    <string name="home_balance_help">Cada comando gasta um. No zero, um anúncio curto devolve %1$d.</string>
+    <string name="home_ad_more">Ver um anúncio: +%1$d</string>
+    <string name="home_ad_loading">Carregando o anúncio…</string>
+    <string name="home_ad_earned">%1$d comandos adicionados.</string>
+    <string name="home_ad_skipped">O anúncio foi fechado antes do fim, nada foi adicionado.</string>
+    <string name="home_ad_unavailable">Nenhum anúncio disponível agora. Tente mais tarde.</string>
+</resources>
